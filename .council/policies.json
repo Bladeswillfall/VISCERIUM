@@ -1,0 +1,73 @@
+{
+  "version": "0.3.0",
+  "execution": {
+    "max_parallel": 4,
+    "max_delegation_depth": 2,
+    "timeout_seconds": 900,
+    "retries_per_provider": 1,
+    "writer_worktrees_required": true,
+    "auto_execute_writers": false,
+    "auto_merge": false
+  },
+  "data": {
+    "default_class": "internal",
+    "classes": [
+      "public",
+      "internal",
+      "confidential",
+      "secret",
+      "customer_pii"
+    ],
+    "customer_pii_requires_explicit_provider_configuration": true,
+    "secret_values_must_not_be_put_in_prompts": true
+  },
+  "human_gates": {
+    "writer_execution": true,
+    "production_deploy": true,
+    "destructive_database_change": true,
+    "secret_rotation": true,
+    "cloud_resource_deletion": true,
+    "automatic_merge": true
+  },
+  "authority": [
+    "reproducible_tests_and_measured_behavior",
+    "repository_contracts_and_authoritative_docs",
+    "specialist_evidence_inside_jurisdiction",
+    "architecture_reasoning",
+    "generalist_preference",
+    "majority_vote"
+  ],
+  "blocking_roles": [
+    "security_engineer",
+    "test_engineer",
+    "privacy_governance"
+  ],
+  "routing": {
+    "external_router_env": "COUNCIL_ROUTER_CMD",
+    "external_router_timeout_seconds": 10,
+    "fallback": "heuristic",
+    "agents_sdk": {
+      "enabled": true,
+      "router_model": "gpt-5.6-luna",
+      "router_reasoning": "low",
+      "escalation_model": "gpt-5.6-terra",
+      "escalation_reasoning": "high",
+      "max_turns": 2
+    }
+  },
+  "laya": {
+    "enabled": true,
+    "url": "http://127.0.0.1:8765",
+    "url_env": "LAYA_URL",
+    "timeout_seconds": 5,
+    "minimum_confidence": 0.35
+  },
+  "staffing": {
+    "enabled": true,
+    "model": "gpt-5.6-luna",
+    "reasoning": "low",
+    "escalation_model": "gpt-5.6-terra",
+    "escalation_reasoning": "high",
+    "max_turns": 2
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision",
+    "rationale",
+    "accepted_findings",
+    "rejected_findings",
+    "blockers",
+    "next_actions",
+    "confidence",
+    "status"
+  ],
+  "properties": {
+    "decision": {
+      "type": "string"
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "accepted_findings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rejected_findings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "needs_human",
+        "blocked",
+        "partial"
+      ]
+    }
+  }
+}

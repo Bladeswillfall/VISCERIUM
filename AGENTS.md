@@ -9,6 +9,10 @@ Before doing any work in this repository, every AI agent **MUST**:
 3. Apply its rules throughout planning, implementation, review, and testing. For interface and design work, `slop.md` is the governing default whenever the user's explicit instructions do not conflict with it.
 4. Before declaring the task complete, reread the entire file and perform a point-by-point audit of the work against it. Fix every issue found and test every affected interface and interactive control.
 
+### Council advisory exception
+
+Strictly read-only, non-visual Council specialists may read `slop.advisory.md` instead of the full file when its recorded SHA-256 matches `slop.md`. Writers, UI/design/accessibility roles, and the Chair's final audit must still read `slop.md` in full. The specialist must state which source it used in its evidence.
+
 This preflight applies to **every interaction and every task in the repository**, including tasks that initially appear unrelated to UI or design. It may not be skipped because a task is small, urgent, non-visual, or because the file was read during an earlier session.
 
 The user's specific, unambiguous instruction overrides a conflicting default in `slop.md`. Otherwise, `slop.md` wins.

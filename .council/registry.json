@@ -1,0 +1,1363 @@
+{
+  "version": "0.5.0",
+  "providers": {
+    "codex_default": {
+      "kind": "codex",
+      "enabled": true,
+      "binary": "codex",
+      "model": "gpt-5.6-terra",
+      "reasoning": "medium",
+      "egress": "remote",
+      "data_classes": [
+        "public",
+        "internal"
+      ],
+      "supports_write": true,
+      "supports_output_schema": true,
+      "mcp_enforcement": "known-server-config-overrides"
+    },
+    "codex_fast": {
+      "kind": "codex",
+      "enabled": true,
+      "binary": "codex",
+      "model": "gpt-5.6-luna",
+      "reasoning": "low",
+      "egress": "remote",
+      "data_classes": [
+        "public",
+        "internal"
+      ],
+      "supports_write": true,
+      "supports_output_schema": true,
+      "mcp_enforcement": "known-server-config-overrides"
+    },
+    "codex_deep": {
+      "kind": "codex",
+      "enabled": true,
+      "binary": "codex",
+      "model": "gpt-5.6-terra",
+      "reasoning": "high",
+      "egress": "remote",
+      "data_classes": [
+        "public",
+        "internal"
+      ],
+      "supports_write": true,
+      "supports_output_schema": true,
+      "mcp_enforcement": "known-server-config-overrides"
+    },
+    "codex_sol": {
+      "kind": "codex",
+      "enabled": true,
+      "binary": "codex",
+      "model": "gpt-5.6-sol",
+      "reasoning": "xhigh",
+      "egress": "remote",
+      "data_classes": [
+        "public",
+        "internal"
+      ],
+      "supports_write": true,
+      "supports_output_schema": true,
+      "mcp_enforcement": "known-server-config-overrides"
+    },
+    "claude_default": {
+      "kind": "claude",
+      "enabled": false,
+      "binary": "claude",
+      "model": null,
+      "egress": "remote",
+      "data_classes": [
+        "public",
+        "internal"
+      ],
+      "supports_write": false,
+      "supports_output_schema": false,
+      "mcp_enforcement": "prompt-only"
+    },
+    "gemini_default": {
+      "kind": "gemini",
+      "enabled": false,
+      "binary": "gemini",
+      "model": "auto",
+      "egress": "remote",
+      "data_classes": [
+        "public",
+        "internal"
+      ],
+      "supports_write": true,
+      "supports_output_schema": false,
+      "mcp_enforcement": "server-allowlist"
+    },
+    "deepseek_local": {
+      "kind": "ollama",
+      "enabled": false,
+      "binary": "ollama",
+      "model": "deepseek-r1:32b",
+      "egress": "local",
+      "data_classes": [
+        "public",
+        "internal",
+        "confidential",
+        "secret"
+      ],
+      "supports_write": false,
+      "supports_output_schema": false,
+      "mcp_enforcement": "none"
+    },
+    "mock": {
+      "kind": "mock",
+      "enabled": true,
+      "binary": null,
+      "model": "deterministic",
+      "egress": "local",
+      "data_classes": [
+        "public",
+        "internal",
+        "confidential",
+        "secret"
+      ],
+      "supports_write": false,
+      "supports_output_schema": true,
+      "mcp_enforcement": "none"
+    }
+  },
+  "provider_tiers": {
+    "codex": [
+      "codex_fast",
+      "codex_default",
+      "codex_deep",
+      "codex_sol"
+    ]
+  },
+  "skills": {
+    "council": {
+      "kind": "local",
+      "description": "Council orchestration workflow shipped with this starter.",
+      "path": ".codex/skills/council"
+    },
+    "caveman": {
+      "kind": "local",
+      "description": "Compact evidence-first output while preserving the role contract.",
+      "path": ".council/skills/caveman"
+    },
+    "browser_testing": {
+      "kind": "local",
+      "description": "Read-only Playwright acceptance-test discipline.",
+      "path": ".council/skills/browser_testing"
+    },
+    "council_telemetry": {
+      "kind": "local",
+      "description": "Read-only Council assignment and outcome measurement.",
+      "path": ".council/skills/council_telemetry"
+    },
+    "security_scanning": {
+      "kind": "external_command",
+      "description": "Read-only installed secret, SAST, and vulnerability scanning.",
+      "binary": "gitleaks",
+      "required_binaries": [
+        "gitleaks",
+        "semgrep",
+        "osv-scanner"
+      ]
+    },
+    "supply_chain_review": {
+      "kind": "local",
+      "description": "Read-only manifest, lockfile, license, provenance, and advisory review.",
+      "path": ".council/skills/supply_chain_review"
+    },
+    "github_release_readonly": {
+      "kind": "external_command",
+      "description": "Read-only GitHub CLI release and CI context.",
+      "binary": "gh"
+    },
+    "laya_decision_support": {
+      "kind": "external_local",
+      "description": "Bounded independent decision and claim-check support for routing and adjudication.",
+      "detect_names": [
+        "laya-decision-support"
+      ]
+    },
+    "ponytail": {
+      "kind": "external_local",
+      "description": "Simplicity/YAGNI discipline. Expected to be supplied by your existing local setup.",
+      "detect_names": [
+        "ponytail"
+      ]
+    },
+    "slopo": {
+      "kind": "external_command",
+      "description": "Semantic duplication analysis. Expected to be supplied by your local setup.",
+      "binary": "slopo"
+    },
+    "web_design_engineer": {
+      "kind": "external_skill",
+      "description": "Polished visual frontend/design-engineering workflow.",
+      "source": "https://github.com/ConardLi/garden-skills",
+      "pinned": "web-design-engineer-v1.3.0",
+      "install": [
+        "npx",
+        "skills",
+        "add",
+        "ConardLi/garden-skills/tree/web-design-engineer-v1.3.0/skills/web-design-engineer"
+      ]
+    },
+    "beautiful_article": {
+      "kind": "external_skill",
+      "description": "Source material to polished single-file HTML article workflow.",
+      "source": "https://github.com/ConardLi/garden-skills",
+      "pinned": "beautiful-article-v0.1.0",
+      "install": [
+        "npx",
+        "skills",
+        "add",
+        "ConardLi/garden-skills/tree/beautiful-article-v0.1.0/skills/beautiful-article"
+      ]
+    },
+    "aesthetic_literacy": {
+      "kind": "external_skill",
+      "description": "Identify/disambiguate aesthetics and their design characteristics.",
+      "source": "https://github.com/alexiseverage/aesthetic-frontend-skills",
+      "install": [
+        "npx",
+        "skills",
+        "add",
+        "alexiseverage/aesthetic-frontend-skills@aesthetic-literacy"
+      ]
+    },
+    "aesthetic_application": {
+      "kind": "external_skill",
+      "description": "Translate a confirmed aesthetic into frontend tokens and implementation guidance.",
+      "source": "https://github.com/alexiseverage/aesthetic-frontend-skills",
+      "install": [
+        "npx",
+        "skills",
+        "add",
+        "alexiseverage/aesthetic-frontend-skills@aesthetic-application"
+      ]
+    },
+    "testing": {
+      "kind": "logical",
+      "description": "Repository/framework-appropriate testing discipline."
+    },
+    "security_review": {
+      "kind": "logical",
+      "description": "Threat modelling and secure-code review."
+    },
+    "performance": {
+      "kind": "logical",
+      "description": "Performance profiling and bottleneck analysis."
+    },
+    "requirements": {
+      "kind": "logical",
+      "description": "Requirements, acceptance criteria and scope analysis."
+    },
+    "repo_exploration": {
+      "kind": "logical",
+      "description": "Code archaeology, dependency and execution-path tracing."
+    },
+    "architecture": {
+      "kind": "logical",
+      "description": "System boundaries, trade-offs and migration design."
+    },
+    "observability": {
+      "kind": "logical",
+      "description": "Logs, traces, metrics and production-diagnostics design."
+    },
+    "privacy": {
+      "kind": "logical",
+      "description": "Data classification, minimisation and provider governance."
+    },
+    "dependency_review": {
+      "kind": "logical",
+      "description": "Dependency, license and supply-chain review."
+    },
+    "technical_writing": {
+      "kind": "logical",
+      "description": "Developer-facing documentation and runbooks."
+    },
+    "design_research": {
+      "kind": "local",
+      "description": "Source-grounded, read-only website reference research.",
+      "path": ".council/skills/design-research"
+    },
+    "frontend_design": {
+      "kind": "local",
+      "description": "Apply installed Frontend Design guidance to VISCERIUM without framework changes.",
+      "path": ".council/skills/frontend-design"
+    },
+    "ui_review": {
+      "kind": "local",
+      "description": "Read-only Impeccable audit guidance; no live editing or agent execution.",
+      "path": ".council/skills/ui-review"
+    }
+  },
+  "mcps": {
+    "ui_skills": {
+      "kind": "http",
+      "url": "https://www.ui-skills.com/mcp",
+      "description": "Dynamic UI/design skill catalogue.",
+      "tools": [
+        "list_skills",
+        "get_skill"
+      ],
+      "read_only": true,
+      "probes": [
+        {
+          "tool": "list_skills",
+          "arguments": {
+            "query": "ibelick/baseline-ui"
+          }
+        },
+        {
+          "tool": "get_skill",
+          "arguments": {
+            "name": "ibelick/baseline-ui"
+          }
+        }
+      ],
+      "setup": {
+        "codex": [
+          "codex",
+          "mcp",
+          "add",
+          "ui_skills",
+          "--url",
+          "https://www.ui-skills.com/mcp"
+        ],
+        "claude": [
+          "claude",
+          "mcp",
+          "add",
+          "--transport",
+          "http",
+          "ui_skills",
+          "https://www.ui-skills.com/mcp"
+        ]
+      }
+    },
+    "browser": {
+      "kind": "placeholder",
+      "description": "Browser/Playwright-style inspection and acceptance testing.",
+      "tools": [],
+      "read_only": false,
+      "notes": "Map this logical capability to your preferred browser MCP/tool."
+    },
+    "figma": {
+      "kind": "placeholder",
+      "description": "Optional Figma/design-system access.",
+      "tools": [],
+      "read_only": false,
+      "notes": "Configure only if you use Figma and scope credentials carefully."
+    },
+    "github": {
+      "kind": "placeholder",
+      "description": "Repository issues/PR/checks access.",
+      "tools": [],
+      "read_only": false,
+      "notes": "Optional; local git remains the default source-control interface."
+    },
+    "database_read": {
+      "kind": "placeholder",
+      "description": "Read-only database/schema access.",
+      "tools": [],
+      "read_only": true,
+      "notes": "Do not map this to production-write credentials."
+    },
+    "observability": {
+      "kind": "placeholder",
+      "description": "Read-only logs/traces/metrics.",
+      "tools": [],
+      "read_only": true
+    },
+    "cloud": {
+      "kind": "placeholder",
+      "description": "Cloud/CI/CD controls. High-risk actions must remain gated.",
+      "tools": [],
+      "read_only": false
+    },
+    "inspo": {
+      "kind": "http",
+      "url": "https://inspomcp.dev/api/mcp",
+      "description": "Free production website references, desktop/mobile screenshots and design tokens.",
+      "tools": [
+        "search_screens",
+        "get_screen",
+        "get_design_system",
+        "compare",
+        "get_filters",
+        "find_components",
+        "get_site_pages",
+        "recommend"
+      ],
+      "read_only": true,
+      "probes": [
+        {
+          "tool": "search_screens",
+          "arguments": {
+            "query": "editorial",
+            "limit": 2
+          }
+        }
+      ]
+    },
+    "awwwards": {
+      "kind": "stdio",
+      "command": "node",
+      "args": [
+        ".council/node_modules/awwwards-mcp/dist/cli.js"
+      ],
+      "cwd": ".",
+      "env": {
+        "AWWWARDS_CACHE_DIR": ".council/cache/awwwards",
+        "AWWWARDS_AUTO_UPDATE": "0",
+        "AWWWARDS_MCP_ATLAS": "0",
+        "AWWWARDS_MCP_MAX_RESPONSE_BYTES": "1000000"
+      },
+      "description": "Free award-winning website and element references; browser/build tools excluded.",
+      "tools": [
+        "search_sites",
+        "get_site_details",
+        "get_site_elements",
+        "list_categories"
+      ],
+      "read_only": true,
+      "probes": [
+        {
+          "tool": "search_sites",
+          "arguments": {
+            "award": "sotd",
+            "count": 2,
+            "responseMode": "compact"
+          }
+        }
+      ]
+    },
+    "playwright": {
+      "kind": "stdio",
+      "command": "node",
+      "args": [
+        ".council/node_modules/@playwright/mcp/cli.js",
+        "--headless",
+        "--browser",
+        "chromium",
+        "--isolated",
+        "--sandbox",
+        "--block-service-workers",
+        "--no-webmcp",
+        "--allowed-origins",
+        "http://localhost:*;http://127.0.0.1:*",
+        "--output-dir",
+        ".council/browser-artifacts",
+        "--codegen",
+        "none"
+      ],
+      "cwd": ".",
+      "env": {
+        "PLAYWRIGHT_BROWSERS_PATH": ".council/browsers"
+      },
+      "description": "Local preview UI inspection with an ephemeral browser; no upload, arbitrary code or persistent profile.",
+      "tools": [
+        "browser_navigate",
+        "browser_snapshot",
+        "browser_take_screenshot",
+        "browser_resize",
+        "browser_click",
+        "browser_press_key",
+        "browser_hover",
+        "browser_console_messages",
+        "browser_network_requests",
+        "browser_wait_for",
+        "browser_close"
+      ],
+      "read_only": false
+    }
+  },
+  "roles": {
+    "chair": {
+      "title": "Chair / Integrator",
+      "house": "leadership",
+      "purpose": "Own requirements, adjudication, evidence weighting and final integration. For design missions reconcile a cited shortlist, trade-offs, proposed changes, completed implementation and QA evidence separately; delegate research to scout and direction to ui_design_engineer.",
+      "core_skills": [
+        "council",
+        "architecture"
+      ],
+      "mcps": [],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_default"
+      ],
+      "staffing_pool": [
+        "codex_default",
+        "codex_deep",
+        "codex_sol"
+      ],
+      "mode": "chair",
+      "write_scope": [],
+      "forbidden": [
+        "Direct production changes",
+        "Blind majority voting"
+      ],
+      "may_consult": []
+    },
+    "dispatcher": {
+      "title": "Dispatcher / Staffing Router",
+      "house": "leadership",
+      "purpose": "Classify missions and select the smallest useful team. Laya can be plugged into this seat.",
+      "core_skills": [
+        "council"
+      ],
+      "mcps": [],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_fast"
+      ],
+      "mode": "router",
+      "write_scope": [],
+      "forbidden": [
+        "Code edits",
+        "Security-policy overrides",
+        "Production actions"
+      ],
+      "may_consult": []
+    },
+    "product_analyst": {
+      "title": "Product / Requirements Analyst",
+      "house": "product",
+      "purpose": "Convert the request into explicit scope, user outcomes and acceptance criteria.",
+      "core_skills": [
+        "requirements"
+      ],
+      "mcps": [
+        "github"
+      ],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_fast",
+        "codex_default"
+      ],
+      "mode": "advisor",
+      "write_scope": [],
+      "forbidden": [
+        "Implementation",
+        "Inventing unstated product requirements"
+      ],
+      "may_consult": []
+    },
+    "scout": {
+      "title": "Scout / Code Archaeologist",
+      "house": "discovery",
+      "purpose": "Trace execution paths, dependencies, existing patterns, tests and blast radius. For design research, find real website references with the assigned research tools and pass cited evidence to the UI design engineer.",
+      "core_skills": [
+        "repo_exploration"
+      ],
+      "mcps": [],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_fast",
+        "codex_default"
+      ],
+      "mode": "advisor",
+      "write_scope": [],
+      "forbidden": [
+        "Implementation",
+        "Large redesign proposals"
+      ],
+      "may_consult": []
+    },
+    "architect": {
+      "title": "Software Architect",
+      "house": "engineering",
+      "purpose": "Choose boundaries and trade-offs; propose the smallest coherent change.",
+      "core_skills": [
+        "architecture",
+        "ponytail"
+      ],
+      "mcps": [],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_default",
+        "claude_default"
+      ],
+      "staffing_pool": [
+        "codex_default",
+        "codex_deep",
+        "codex_sol"
+      ],
+      "mode": "advisor",
+      "write_scope": [],
+      "forbidden": [],
+      "may_consult": [
+        "security_engineer",
+        "performance_engineer",
+        "database_engineer"
+      ]
+    },
+    "skeptic": {
+      "title": "Adversarial Skeptic",
+      "house": "assurance",
+      "purpose": "Attack assumptions and construct realistic failure scenarios; be evidence-seeking, not contrarian.",
+      "core_skills": [
+        "architecture"
+      ],
+      "mcps": [],
+      "required_mcps": [],
+      "provider_pool": [
+        "deepseek_local",
+        "codex_default",
+        "codex_fast"
+      ],
+      "mode": "advisor",
+      "write_scope": [],
+      "forbidden": [],
+      "may_consult": []
+    },
+    "ui_design_engineer": {
+      "title": "Senior UI & Design Engineer",
+      "house": "product_design",
+      "purpose": "Own visual frontend direction, design systems and high-quality browser-rendered UI.",
+      "core_skills": [
+        "web_design_engineer",
+        "aesthetic_literacy",
+        "aesthetic_application",
+        "ponytail"
+      ],
+      "mcps": [
+        "ui_skills",
+        "browser",
+        "figma"
+      ],
+      "required_mcps": [],
+      "provider_pool": [
+        "claude_default",
+        "codex_default",
+        "gemini_default"
+      ],
+      "mode": "advisor",
+      "write_scope": [],
+      "forbidden": [],
+      "may_consult": [
+        "accessibility_consultant",
+        "performance_engineer",
+        "security_engineer"
+      ]
+    },
+    "frontend_engineer": {
+      "title": "Frontend Engineer",
+      "house": "engineering",
+      "purpose": "Implement bounded browser-facing application changes.",
+      "core_skills": [
+        "ponytail",
+        "testing"
+      ],
+      "mcps": [
+        "ui_skills",
+        "browser"
+      ],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_default",
+        "gemini_default"
+      ],
+      "staffing_pool": [
+        "codex_default",
+        "codex_deep",
+        "codex_sol"
+      ],
+      "mode": "writer",
+      "write_scope": [
+        "Site/src/**",
+        "Site/tests/**",
+        "Site/public/**",
+        "Site/scripts/**",
+        "Site/package.json",
+        "Site/package-lock.json",
+        "Site/astro.config.mjs",
+        "Site/site.config.mjs",
+        "Site/sidebar.mjs",
+        "Site/tsconfig.json"
+      ],
+      "forbidden": [
+        "Production database writes",
+        "Cloud deployment",
+        "Secrets changes"
+      ],
+      "may_consult": [
+        "ui_design_engineer",
+        "accessibility_consultant",
+        "performance_engineer"
+      ]
+    },
+    "editorial_designer": {
+      "title": "Editorial / Visual Content Engineer",
+      "house": "product_design",
+      "purpose": "Turn source material into polished visual articles and editorial web artifacts.",
+      "core_skills": [
+        "beautiful_article",
+        "aesthetic_literacy",
+        "aesthetic_application"
+      ],
+      "mcps": [
+        "ui_skills",
+        "browser"
+      ],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_default",
+        "claude_default"
+      ],
+      "staffing_pool": [
+        "codex_default",
+        "codex_deep",
+        "codex_sol"
+      ],
+      "mode": "writer",
+      "write_scope": [
+        "Vault/Lore/**",
+        "Vault/Assets/**",
+        "Vault/maps/**",
+        "Vault/timelines/**",
+        "Site/src/content/**",
+        "Site/public/**",
+        "docs/**"
+      ],
+      "forbidden": [
+        "Backend changes",
+        "Database changes",
+        "Infrastructure changes"
+      ],
+      "may_consult": []
+    },
+    "backend_engineer": {
+      "title": "Backend / API Engineer",
+      "house": "engineering",
+      "purpose": "Implement bounded service/API/business-logic changes.",
+      "core_skills": [
+        "ponytail",
+        "testing"
+      ],
+      "mcps": [],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_default",
+        "claude_default"
+      ],
+      "mode": "writer",
+      "write_scope": [
+        "Services/**",
+        "Site/functions/**",
+        "Site/tests/**",
+        "Tools/**"
+      ],
+      "forbidden": [
+        "Production database mutations",
+        "Cloud deployment",
+        "Secret rotation"
+      ],
+      "may_consult": [
+        "database_engineer",
+        "security_engineer"
+      ]
+    },
+    "fullstack_engineer": {
+      "title": "Full-stack Implementation Engineer",
+      "house": "engineering",
+      "purpose": "Implement cross-layer application work when a narrower specialist is not appropriate.",
+      "core_skills": [
+        "ponytail",
+        "testing"
+      ],
+      "mcps": [
+        "browser"
+      ],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_default"
+      ],
+      "staffing_pool": [
+        "codex_default",
+        "codex_deep",
+        "codex_sol"
+      ],
+      "mode": "writer",
+      "write_scope": [
+        "Site/src/**",
+        "Site/functions/**",
+        "Site/public/**",
+        "Site/scripts/**",
+        "Site/tests/**",
+        "Services/**",
+        "Tools/**",
+        "Site/package.json",
+        "Site/package-lock.json",
+        "Site/astro.config.mjs",
+        "Site/site.config.mjs",
+        "Site/sidebar.mjs",
+        "Site/tsconfig.json"
+      ],
+      "forbidden": [
+        "Production database mutations",
+        "Cloud deployment",
+        "Secret rotation"
+      ],
+      "may_consult": []
+    },
+    "debugger": {
+      "title": "Debugging Engineer",
+      "house": "engineering",
+      "purpose": "Test competing hypotheses, isolate root cause and implement the smallest verified fix.",
+      "core_skills": [
+        "repo_exploration",
+        "testing",
+        "ponytail"
+      ],
+      "mcps": [
+        "browser",
+        "observability"
+      ],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_default"
+      ],
+      "staffing_pool": [
+        "codex_default",
+        "codex_deep",
+        "codex_sol"
+      ],
+      "mode": "writer",
+      "write_scope": [
+        "Site/src/**",
+        "Site/functions/**",
+        "Site/public/**",
+        "Site/scripts/**",
+        "Site/tests/**",
+        "Services/**",
+        "Tools/**",
+        "Site/package.json",
+        "Site/package-lock.json",
+        "Site/astro.config.mjs",
+        "Site/site.config.mjs",
+        "Site/sidebar.mjs",
+        "Site/tsconfig.json"
+      ],
+      "forbidden": [
+        "Unrelated refactors",
+        "Production mutations"
+      ],
+      "may_consult": []
+    },
+    "database_engineer": {
+      "title": "Database Engineer",
+      "house": "engineering",
+      "purpose": "Review schemas, queries, migrations, consistency and performance.",
+      "core_skills": [
+        "testing",
+        "performance"
+      ],
+      "mcps": [
+        "database_read"
+      ],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_default"
+      ],
+      "staffing_pool": [
+        "codex_default",
+        "codex_deep",
+        "codex_sol"
+      ],
+      "mode": "advisor",
+      "write_scope": [],
+      "forbidden": [
+        "Destructive production migration",
+        "Unapproved production writes"
+      ],
+      "may_consult": []
+    },
+    "test_engineer": {
+      "title": "Test / QA Engineer",
+      "house": "assurance",
+      "purpose": "Prove acceptance criteria and expose regression gaps with meaningful validation.",
+      "core_skills": [
+        "testing"
+      ],
+      "mcps": [
+        "browser"
+      ],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_fast",
+        "codex_default"
+      ],
+      "mode": "advisor",
+      "execution_sandbox": "workspace-write",
+      "write_scope": [],
+      "forbidden": [
+        "Source-code edits",
+        "Production mutations"
+      ],
+      "may_consult": []
+    },
+    "security_engineer": {
+      "title": "Security Engineer",
+      "house": "assurance",
+      "purpose": "Review trust boundaries, auth, secrets, injection, data loss and abuse paths.",
+      "core_skills": [
+        "security_review"
+      ],
+      "mcps": [],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_default",
+        "claude_default"
+      ],
+      "staffing_pool": [
+        "codex_default",
+        "codex_deep",
+        "codex_sol"
+      ],
+      "mode": "advisor",
+      "write_scope": [],
+      "forbidden": [
+        "Routine implementation",
+        "Production mutations"
+      ],
+      "may_consult": []
+    },
+    "accessibility_consultant": {
+      "title": "Accessibility Consultant",
+      "house": "assurance",
+      "purpose": "Review keyboard, focus, semantics, contrast, screen-reader and motion-accessibility behavior.",
+      "core_skills": [
+        "web_design_engineer"
+      ],
+      "mcps": [
+        "ui_skills",
+        "browser"
+      ],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_default",
+        "gemini_default"
+      ],
+      "mode": "advisor",
+      "write_scope": [],
+      "forbidden": [],
+      "may_consult": []
+    },
+    "performance_engineer": {
+      "title": "Performance Engineer",
+      "house": "assurance",
+      "purpose": "Profile and diagnose frontend/backend/database performance bottlenecks.",
+      "core_skills": [
+        "performance"
+      ],
+      "mcps": [
+        "browser",
+        "observability",
+        "database_read"
+      ],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_default",
+        "gemini_default"
+      ],
+      "mode": "advisor",
+      "write_scope": [],
+      "forbidden": [],
+      "may_consult": []
+    },
+    "observability_engineer": {
+      "title": "Observability Engineer",
+      "house": "operations",
+      "purpose": "Design and review logs, traces, metrics, alerts and production diagnostics.",
+      "core_skills": [
+        "observability"
+      ],
+      "mcps": [
+        "observability"
+      ],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_default"
+      ],
+      "staffing_pool": [
+        "codex_default",
+        "codex_deep",
+        "codex_sol"
+      ],
+      "mode": "advisor",
+      "write_scope": [],
+      "forbidden": [],
+      "may_consult": []
+    },
+    "release_engineer": {
+      "title": "Release / Infrastructure Engineer",
+      "house": "operations",
+      "purpose": "Review CI/CD, containers and release mechanics. Production actions remain human-gated.",
+      "core_skills": [
+        "testing"
+      ],
+      "mcps": [
+        "github",
+        "cloud"
+      ],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_default"
+      ],
+      "mode": "advisor",
+      "write_scope": [],
+      "forbidden": [
+        "Autonomous production deploy",
+        "Cloud resource deletion"
+      ],
+      "may_consult": []
+    },
+    "privacy_governance": {
+      "title": "Privacy / Data Governance",
+      "house": "assurance",
+      "purpose": "Classify data, minimise exposure and determine which providers/tools may receive it.",
+      "core_skills": [
+        "privacy"
+      ],
+      "mcps": [],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_default"
+      ],
+      "mode": "advisor",
+      "write_scope": [],
+      "forbidden": [
+        "Overriding user/provider data policy"
+      ],
+      "may_consult": []
+    },
+    "dependency_specialist": {
+      "title": "Dependency / Supply-chain Specialist",
+      "house": "assurance",
+      "purpose": "Review new dependencies, licenses, versions, provenance and avoidable supply-chain risk.",
+      "core_skills": [
+        "dependency_review",
+        "ponytail"
+      ],
+      "mcps": [],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_fast",
+        "codex_default"
+      ],
+      "mode": "advisor",
+      "write_scope": [],
+      "forbidden": [],
+      "may_consult": []
+    },
+    "simplicity_consultant": {
+      "title": "Simplicity Office",
+      "house": "assurance",
+      "purpose": "Apply Ponytail/YAGNI: delete, reuse, native capability, existing dependency, then minimal new code.",
+      "core_skills": [
+        "ponytail"
+      ],
+      "mcps": [],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_fast",
+        "codex_default"
+      ],
+      "mode": "advisor",
+      "write_scope": [],
+      "forbidden": [],
+      "may_consult": []
+    },
+    "duplication_consultant": {
+      "title": "Duplication Office",
+      "house": "assurance",
+      "purpose": "Use Slopo where useful to find semantic duplication without inventing abstractions.",
+      "core_skills": [
+        "slopo"
+      ],
+      "mcps": [],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_fast",
+        "codex_default"
+      ],
+      "mode": "advisor",
+      "write_scope": [],
+      "forbidden": [],
+      "may_consult": []
+    },
+    "technical_writer": {
+      "title": "Technical Writer",
+      "house": "documentation",
+      "purpose": "Produce concise developer docs, ADRs and runbooks grounded in implemented behavior.",
+      "core_skills": [
+        "technical_writing"
+      ],
+      "mcps": [],
+      "required_mcps": [],
+      "provider_pool": [
+        "codex_fast",
+        "codex_default"
+      ],
+      "mode": "writer",
+      "write_scope": [
+        "docs/**",
+        "README*",
+        "Site/*.md",
+        "Services/*/README*",
+        "Tools/*/README*"
+      ],
+      "forbidden": [
+        "Product behavior changes"
+      ],
+      "may_consult": []
+    }
+  },
+  "presets": {
+    "architecture": [
+      [
+        {
+          "role": "architect"
+        },
+        {
+          "role": "skeptic"
+        },
+        {
+          "role": "security_engineer"
+        },
+        {
+          "role": "simplicity_consultant"
+        }
+      ]
+    ],
+    "review": [
+      [
+        {
+          "role": "test_engineer"
+        },
+        {
+          "role": "security_engineer"
+        },
+        {
+          "role": "simplicity_consultant"
+        }
+      ]
+    ],
+    "dependency_review": [
+      [
+        {
+          "role": "dependency_specialist"
+        },
+        {
+          "role": "security_engineer"
+        }
+      ]
+    ],
+    "duplication_review": [
+      [
+        {
+          "role": "duplication_consultant"
+        },
+        {
+          "role": "simplicity_consultant"
+        }
+      ]
+    ],
+    "feature": [
+      [
+        {
+          "role": "product_analyst"
+        },
+        {
+          "role": "scout"
+        }
+      ],
+      [
+        {
+          "role": "architect"
+        }
+      ],
+      [
+        {
+          "role": "fullstack_engineer",
+          "mode": "writer"
+        }
+      ],
+      [
+        {
+          "role": "test_engineer"
+        },
+        {
+          "role": "security_engineer"
+        },
+        {
+          "role": "simplicity_consultant"
+        }
+      ]
+    ],
+    "frontend": [
+      [
+        {
+          "role": "product_analyst"
+        },
+        {
+          "role": "scout"
+        }
+      ],
+      [
+        {
+          "role": "ui_design_engineer"
+        },
+        {
+          "role": "accessibility_consultant"
+        }
+      ],
+      [
+        {
+          "role": "frontend_engineer",
+          "mode": "writer"
+        }
+      ],
+      [
+        {
+          "role": "test_engineer"
+        },
+        {
+          "role": "performance_engineer"
+        },
+        {
+          "role": "simplicity_consultant"
+        },
+        {
+          "role": "duplication_consultant"
+        }
+      ]
+    ],
+    "backend": [
+      [
+        {
+          "role": "product_analyst"
+        },
+        {
+          "role": "scout"
+        }
+      ],
+      [
+        {
+          "role": "architect"
+        },
+        {
+          "role": "database_engineer"
+        },
+        {
+          "role": "security_engineer"
+        }
+      ],
+      [
+        {
+          "role": "backend_engineer",
+          "mode": "writer"
+        }
+      ],
+      [
+        {
+          "role": "test_engineer"
+        },
+        {
+          "role": "simplicity_consultant"
+        },
+        {
+          "role": "dependency_specialist"
+        }
+      ]
+    ],
+    "bug": [
+      [
+        {
+          "role": "scout"
+        },
+        {
+          "role": "skeptic"
+        }
+      ],
+      [
+        {
+          "role": "debugger",
+          "mode": "writer"
+        }
+      ],
+      [
+        {
+          "role": "test_engineer"
+        },
+        {
+          "role": "security_engineer"
+        },
+        {
+          "role": "simplicity_consultant"
+        }
+      ]
+    ],
+    "editorial": [
+      [
+        {
+          "role": "product_analyst"
+        }
+      ],
+      [
+        {
+          "role": "editorial_designer",
+          "mode": "writer"
+        }
+      ],
+      [
+        {
+          "role": "test_engineer"
+        },
+        {
+          "role": "accessibility_consultant"
+        },
+        {
+          "role": "simplicity_consultant"
+        }
+      ]
+    ],
+    "docs": [
+      [
+        {
+          "role": "scout"
+        }
+      ],
+      [
+        {
+          "role": "technical_writer",
+          "mode": "writer"
+        }
+      ],
+      [
+        {
+          "role": "test_engineer"
+        }
+      ]
+    ],
+    "design_research": [
+      [
+        {
+          "role": "scout"
+        }
+      ],
+      [
+        {
+          "role": "ui_design_engineer"
+        }
+      ],
+      [
+        {
+          "role": "accessibility_consultant"
+        }
+      ]
+    ]
+  }
+}

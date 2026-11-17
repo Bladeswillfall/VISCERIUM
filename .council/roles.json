@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "roles": {
+    "chair": {"skills": ["council", "architecture", "laya_decision_support"], "mcps": []},
+    "dispatcher": {"skills": ["council", "laya_decision_support", "caveman"], "mcps": []},
+    "product_analyst": {"skills": ["requirements", "caveman"], "mcps": ["github"]},
+    "scout": {"skills": ["repo_exploration", "caveman", "design_research"], "mcps": ["inspo", "awwwards"]},
+    "architect": {"skills": ["architecture", "ponytail", "caveman"], "mcps": []},
+    "skeptic": {"skills": ["architecture", "caveman"], "mcps": []},
+    "ui_design_engineer": {"skills": ["web_design_engineer", "aesthetic_literacy", "aesthetic_application", "ponytail", "caveman", "frontend_design"], "mcps": ["ui_skills", "browser", "figma"]},
+    "frontend_engineer": {"skills": ["ponytail", "testing", "caveman", "frontend_design"], "mcps": ["ui_skills", "browser"]},
+    "editorial_designer": {"skills": ["beautiful_article", "aesthetic_literacy", "aesthetic_application", "caveman", "frontend_design"], "mcps": ["ui_skills", "browser"]},
+    "backend_engineer": {"skills": ["ponytail", "testing", "caveman"], "mcps": []},
+    "fullstack_engineer": {"skills": ["ponytail", "testing", "caveman"], "mcps": ["browser"]},
+    "debugger": {"skills": ["repo_exploration", "testing", "ponytail", "caveman"], "mcps": ["browser", "observability"]},
+    "database_engineer": {"skills": ["testing", "performance", "caveman"], "mcps": ["database_read"]},
+    "test_engineer": {"skills": ["testing", "browser_testing", "council_telemetry", "caveman", "ui_review"], "mcps": ["playwright"]},
+    "security_engineer": {"skills": ["security_review", "security_scanning", "caveman"], "mcps": []},
+    "accessibility_consultant": {"skills": ["web_design_engineer", "caveman", "ui_review", "browser_testing"], "mcps": ["ui_skills", "browser", "playwright"]},
+    "performance_engineer": {"skills": ["performance", "caveman"], "mcps": ["browser", "observability", "database_read"]},
+    "observability_engineer": {"skills": ["observability", "caveman"], "mcps": ["observability"]},
+    "release_engineer": {"skills": ["testing", "github_release_readonly", "caveman"], "mcps": ["cloud"]},
+    "privacy_governance": {"skills": ["privacy", "caveman"], "mcps": []},
+    "dependency_specialist": {"skills": ["dependency_review", "supply_chain_review", "ponytail", "caveman"], "mcps": []},
+    "simplicity_consultant": {"skills": ["ponytail", "council_telemetry", "caveman"], "mcps": []},
+    "duplication_consultant": {"skills": ["slopo", "caveman"], "mcps": []},
+    "technical_writer": {"skills": ["technical_writing", "caveman"], "mcps": []}
+  }
+}

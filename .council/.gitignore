@@ -1,0 +1,9 @@
+node_modules/
+browsers/
+cache/
+browser-artifacts/
+runs/
+worktrees/
+telemetry/
+backups/
+benchmarks/runs/

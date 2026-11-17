@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "preset",
+    "reason",
+    "risk",
+    "suggested_data_class"
+  ],
+  "properties": {
+    "preset": {
+      "type": "string",
+      "enum": [
+        "architecture",
+        "review",
+        "dependency_review",
+        "duplication_review",
+        "feature",
+        "frontend",
+        "backend",
+        "bug",
+        "editorial",
+        "docs",
+        "design_research"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "risk": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "suggested_data_class": {
+      "type": "string",
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "secret",
+        "customer_pii"
+      ]
+    }
+  }
+}
