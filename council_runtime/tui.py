@@ -611,7 +611,7 @@ def _staffing_review(run_dir: Path) -> bool:
         for task in mission.get("tasks", []):
             provider = assignments.get(task["id"], task.get("staffing_provider", "—"))
             identity = provider_identity(provider, registry, ROOT) if provider in registry["providers"] else {}
-            model = identity_label(identity) if identity else "—"
+            model = "native probes (no model)" if task.get("probe_mcps") else identity_label(identity) if identity else "—"
             print(f"  {task['id']:<4} {task['role']:<27.27} {task['mode']:<8} {model}")
         print("\n[a] add specialist  [r] remove pending  [e] change model  [Enter] approve  [q] cancel")
         action = input("group › ").strip().lower()
@@ -645,6 +645,9 @@ def _staffing_review(run_dir: Path) -> bool:
             task = next((item for item in mission.get("tasks", []) if item["id"] == task_id), None)
             if not task:
                 input("Unknown task. Press Enter…")
+                continue
+            if task.get("probe_mcps"):
+                input("Native probe tasks do not use a model. Press Enter…")
                 continue
             allowed = _staffing_providers(registry["roles"][task["role"]], registry, mission["data_class"], task["mode"] == "writer")
             print("Eligible providers:", ", ".join(allowed))

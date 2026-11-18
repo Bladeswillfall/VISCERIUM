@@ -27,6 +27,9 @@ def apply_role_capabilities(data: dict[str, Any], assignments: dict[str, Any]) -
             details.append("missing roles: " + ", ".join(sorted(missing_roles)))
         raise ValueError("roles.json role mismatch (" + "; ".join(details) + ")")
     for name, role in roles.items():
+        keywords = role.get("routing_keywords", [])
+        if not isinstance(keywords, list) or not all(isinstance(word, str) and word.strip() for word in keywords):
+            raise ValueError(f"Registry '{name}.routing_keywords' must contain non-empty strings")
         assignment = configured[name]
         if not isinstance(assignment, dict):
             raise ValueError(f"roles.json entry for '{name}' must be an object")

@@ -24,10 +24,12 @@ class _ModelSettings:
 
 
 class _Runner:
+    request = None
     output = '{"preset":"feature","reason":"small change","risk":"low","suggested_data_class":"internal"}'
 
     @staticmethod
     def run_sync(agent, task, max_turns):
+        _Runner.request = task
         return types.SimpleNamespace(final_output=_Runner.output)
 
 
@@ -38,8 +40,9 @@ class AgentsSDKRouterTests(unittest.TestCase):
         fake_agents = types.SimpleNamespace(Agent=_Agent, ModelSettings=_ModelSettings, Runner=_Runner)
         config = {"router_model": "cheap", "router_reasoning": "low", "escalation_model": "review", "escalation_reasoning": "high"}
         with patch.dict(os.environ, {"OPENAI_API_KEY": "test"}), patch.dict(sys.modules, {"agents": fake_agents}):
-            decision = route_task("Add a small command", ["feature"], config)
+            decision = route_task("Add a small command", {"feature": "Implement a bounded change"}, config)
         self.assertEqual(decision["preset"], "feature")
+        self.assertIn("Implement a bounded change", _Runner.request)
         self.assertEqual(_Agent.instances[0].kwargs["model"], "review")
         self.assertEqual(_Agent.instances[1].kwargs["model"], "cheap")
         self.assertEqual(_Agent.instances[1].kwargs["handoffs"], [_Agent.instances[0]])

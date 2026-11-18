@@ -498,7 +498,12 @@
         "Direct production changes",
         "Blind majority voting"
       ],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "integration",
+        "adjudication",
+        "acceptance criteria"
+      ]
     },
     "dispatcher": {
       "title": "Dispatcher / Staffing Router",
@@ -519,7 +524,12 @@
         "Security-policy overrides",
         "Production actions"
       ],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "routing",
+        "staffing",
+        "delegation"
+      ]
     },
     "product_analyst": {
       "title": "Product / Requirements Analyst",
@@ -542,7 +552,12 @@
         "Implementation",
         "Inventing unstated product requirements"
       ],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "requirements",
+        "user outcomes",
+        "acceptance criteria"
+      ]
     },
     "scout": {
       "title": "Scout / Code Archaeologist",
@@ -563,7 +578,14 @@
         "Implementation",
         "Large redesign proposals"
       ],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "design research",
+        "inspiration",
+        "references",
+        "production websites",
+        "code archaeology"
+      ]
     },
     "architect": {
       "title": "Software Architect",
@@ -591,6 +613,12 @@
         "security_engineer",
         "performance_engineer",
         "database_engineer"
+      ],
+      "routing_keywords": [
+        "architecture",
+        "boundaries",
+        "migration",
+        "trade offs"
       ]
     },
     "skeptic": {
@@ -610,7 +638,11 @@
       "mode": "advisor",
       "write_scope": [],
       "forbidden": [],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "assumptions",
+        "failure scenarios"
+      ]
     },
     "ui_design_engineer": {
       "title": "Senior UI & Design Engineer",
@@ -640,6 +672,14 @@
         "accessibility_consultant",
         "performance_engineer",
         "security_engineer"
+      ],
+      "routing_keywords": [
+        "visual direction",
+        "design system",
+        "ui",
+        "ux",
+        "typography",
+        "composition"
       ]
     },
     "frontend_engineer": {
@@ -686,6 +726,14 @@
         "ui_design_engineer",
         "accessibility_consultant",
         "performance_engineer"
+      ],
+      "routing_keywords": [
+        "implement",
+        "frontend",
+        "navigation",
+        "components",
+        "astro",
+        "css"
       ]
     },
     "editorial_designer": {
@@ -726,7 +774,12 @@
         "Database changes",
         "Infrastructure changes"
       ],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "editorial",
+        "article",
+        "longform"
+      ]
     },
     "backend_engineer": {
       "title": "Backend / API Engineer",
@@ -757,6 +810,11 @@
       "may_consult": [
         "database_engineer",
         "security_engineer"
+      ],
+      "routing_keywords": [
+        "backend",
+        "api",
+        "business logic"
       ]
     },
     "fullstack_engineer": {
@@ -800,7 +858,11 @@
         "Cloud deployment",
         "Secret rotation"
       ],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "fullstack",
+        "cross layer"
+      ]
     },
     "debugger": {
       "title": "Debugging Engineer",
@@ -844,7 +906,13 @@
         "Unrelated refactors",
         "Production mutations"
       ],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "debug",
+        "regression",
+        "crash",
+        "root cause"
+      ]
     },
     "database_engineer": {
       "title": "Database Engineer",
@@ -872,7 +940,14 @@
         "Destructive production migration",
         "Unapproved production writes"
       ],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "database",
+        "schema",
+        "sql",
+        "query",
+        "migration"
+      ]
     },
     "test_engineer": {
       "title": "Test / QA Engineer",
@@ -896,7 +971,14 @@
         "Source-code edits",
         "Production mutations"
       ],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "verify",
+        "browser",
+        "screenshots",
+        "regression",
+        "ui review"
+      ]
     },
     "security_engineer": {
       "title": "Security Engineer",
@@ -922,7 +1004,13 @@
         "Routine implementation",
         "Production mutations"
       ],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "security",
+        "authentication",
+        "injection",
+        "secrets"
+      ]
     },
     "accessibility_consultant": {
       "title": "Accessibility Consultant",
@@ -943,7 +1031,15 @@
       "mode": "advisor",
       "write_scope": [],
       "forbidden": [],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "accessibility",
+        "keyboard",
+        "focus",
+        "contrast",
+        "responsive",
+        "reduced motion"
+      ]
     },
     "performance_engineer": {
       "title": "Performance Engineer",
@@ -965,7 +1061,13 @@
       "mode": "advisor",
       "write_scope": [],
       "forbidden": [],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "performance",
+        "latency",
+        "profiling",
+        "bottleneck"
+      ]
     },
     "observability_engineer": {
       "title": "Observability Engineer",
@@ -989,7 +1091,14 @@
       "mode": "advisor",
       "write_scope": [],
       "forbidden": [],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "observability",
+        "logs",
+        "traces",
+        "metrics",
+        "alerts"
+      ]
     },
     "release_engineer": {
       "title": "Release / Infrastructure Engineer",
@@ -1012,7 +1121,13 @@
         "Autonomous production deploy",
         "Cloud resource deletion"
       ],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "release",
+        "ci",
+        "cd",
+        "containers"
+      ]
     },
     "privacy_governance": {
       "title": "Privacy / Data Governance",
@@ -1031,7 +1146,12 @@
       "forbidden": [
         "Overriding user/provider data policy"
       ],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "privacy",
+        "personal data",
+        "data classification"
+      ]
     },
     "dependency_specialist": {
       "title": "Dependency / Supply-chain Specialist",
@@ -1050,7 +1170,13 @@
       "mode": "advisor",
       "write_scope": [],
       "forbidden": [],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "dependencies",
+        "license",
+        "sbom",
+        "supply chain"
+      ]
     },
     "simplicity_consultant": {
       "title": "Simplicity Office",
@@ -1068,7 +1194,13 @@
       "mode": "advisor",
       "write_scope": [],
       "forbidden": [],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "simplicity",
+        "yagni",
+        "complexity",
+        "overengineering"
+      ]
     },
     "duplication_consultant": {
       "title": "Duplication Office",
@@ -1086,7 +1218,11 @@
       "mode": "advisor",
       "write_scope": [],
       "forbidden": [],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "duplication",
+        "duplicate code"
+      ]
     },
     "technical_writer": {
       "title": "Technical Writer",
@@ -1112,7 +1248,13 @@
       "forbidden": [
         "Product behavior changes"
       ],
-      "may_consult": []
+      "may_consult": [],
+      "routing_keywords": [
+        "documentation",
+        "readme",
+        "runbook",
+        "adr"
+      ]
     }
   },
   "presets": {
@@ -1356,6 +1498,33 @@
       [
         {
           "role": "accessibility_consultant"
+        }
+      ]
+    ],
+    "capability_check": [
+      [
+        {
+          "role": "scout",
+          "probe_mcps": true
+        },
+        {
+          "role": "accessibility_consultant",
+          "probe_mcps": true
+        }
+      ]
+    ],
+    "ui_review": [
+      [
+        {
+          "role": "ui_design_engineer"
+        },
+        {
+          "role": "accessibility_consultant"
+        }
+      ],
+      [
+        {
+          "role": "test_engineer"
         }
       ]
     ]

@@ -54,6 +54,23 @@ Nothing is automatically merged or applied to your main checkout. Inspect the re
 
 Generic `review` now uses test, security, and simplicity specialists. Explicit dependency and duplication review language routes to two-role `dependency_review` and `duplication_review` presets. This keeps broad audits available without paying for unrelated specialists by default.
 
+## Routing and capability verification
+
+The registry's optional `routing_keywords` lists describe each role's specialisms and synonyms. Edit these alongside its `purpose` in `registry.json`. Tool ownership still comes exclusively from `roles.json`. A keyword never grants a tool, changes a sandbox or authorises implementation.
+
+Routing distinguishes the requested action from its subject. It normalises punctuation such as `UI/UX`, filters workflows against read-only intent and named tool ownership, then nominates up to six eligible candidates using role keywords. Laya receives role purposes, skills, assigned MCPs and writer presence. Configured tools remain runtime unverified. External and SDK routing use the same candidates and validation. Low scores or rejected selections fall back safely. The saved `routing_context` records candidates, matching keywords, required MCPs and rejected decisions.
+
+Read-only visual reviews use `ui_review`: design and accessibility review followed by independent test engineering. Reference research retains `design_research`. Explicit implementation retains the frontend writer gate. Unsupported combinations report a coverage gap instead of enabling tools.
+
+MCP connection checks use `capability_check`, a probe-only preset covering Scout and Accessibility. It selects only owners of the requested MCPs. The coordinator runs the existing native probes, saves standard specialist evidence and synthesises their measured results without model calls. It does not launch a nested doctor inside a specialist sandbox. Verification does not modify global Codex configuration.
+
+```bash
+python council.py run 'Verify access to design MCPs for web/UI/UX' --preset auto --data-class public --plain
+python council.py run 'Verify access to Inspo' --preset auto --data-class public --plain
+```
+
+Invocation, discovery and isolation are reported separately. Playwright discovery remains partial evidence until an independent safe browser interaction test runs. A denied runtime/temp directory produces unverified evidence and a coordinator-environment action. Sensitive-data classes and mock mode never contact MCPs. Normal coordinator runtime writes and network permissions must be available. These checks do not weaken the existing security boundaries.
+
 All non-chair roles use the local `caveman` skill. It keeps required JSON contracts but asks for short, evidence-first findings with no repeated mission or preflight text. The Chair remains deliberately exempt so it can reconcile evidence and explain decisions.
 
 ## Live mission controls

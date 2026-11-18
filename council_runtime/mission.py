@@ -14,7 +14,8 @@ from .usage import run_usage
 from .agents_sdk_router import AgentsSDKRouterError, staff_tasks
 from .laya import LayaError, recommend_staffing
 from .control import pending as pending_controls, resolve as resolve_control
-from .capabilities import required_mcp_errors, evidence_summary
+from .capabilities import required_mcp_errors, evidence_summary, mcp_configured
+from .routing import requested_mcps, validate_preset
 
 def _run_id() -> str:
     return dt.datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + os.urandom(2).hex()
@@ -46,6 +47,7 @@ def build_mission(
     parent_run_id: str | None = None, prior_context: list[dict[str, Any]] | None = None,
     routing: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    validate_preset(task, preset, registry)
     tasks = []
     previous_ids: list[str] = []
     counter = 1
@@ -53,6 +55,9 @@ def build_mission(
         current_ids = []
         for spec in stage:
             role_name = spec["role"]
+            probe_mcps = sorted(set(requested_mcps(task, registry)) & set(registry["roles"][role_name].get("mcps", []))) if spec.get("probe_mcps") else []
+            if spec.get("probe_mcps") and not probe_mcps:
+                continue
             tid = f"T{counter:03d}"
             counter += 1
             mode = spec.get("mode", registry["roles"][role_name].get("mode", "advisor"))
@@ -67,9 +72,12 @@ def build_mission(
                 "worktree": None,
                 "branch": None,
                 "error": None,
+                **({"probe_mcps": probe_mcps} if spec.get("probe_mcps") else {}),
             })
             current_ids.append(tid)
         previous_ids = current_ids
+    if not tasks:
+        raise ValueError("No assigned MCPs match this capability check")
     return {
         "run_id": _run_id(),
         "created_at": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -247,6 +255,8 @@ def set_specialist_provider(run_dir: Path, task_id: str, provider: str, registry
     task = next((item for item in mission["tasks"] if item["id"] == task_id), None)
     if not task or task.get("status") not in {"pending", "awaiting_approval"}:
         raise ValueError("Only a pending specialist can be restaffed.")
+    if task.get("probe_mcps"):
+        raise ValueError("Native probe tasks do not use model staffing.")
     role_cfg = registry["roles"][task["role"]]
     allowed = _staffing_providers(role_cfg, registry, mission["data_class"], require_write=(task["mode"] == "writer"))
     if provider not in allowed:
@@ -261,6 +271,10 @@ def staff_mission(run_dir: Path, registry: dict[str, Any], policies: dict[str, A
     """Persist a bounded per-task provider plan before Council begins work."""
     mission = _load(run_dir / "mission.json")
     if mission.get("staffing"):
+        return mission
+    if all(task.get("probe_mcps") for task in mission["tasks"]):
+        mission["staffing"] = {"source": "native_probes", "reason": "Coordinator probes and deterministic synthesis use no model calls.", "assignments": {}}
+        _save(run_dir / "mission.json", mission)
         return mission
     candidates: list[dict[str, Any]] = []
     fallback: dict[str, str] = {}
@@ -443,6 +457,32 @@ def _run_one(
     mode = task_obj["mode"]
     contract_kind, schema_name = _role_schema(mode)
 
+    if task_obj.get("probe_mcps"):
+        from .probes import probe_role, specialist_result
+        names = task_obj["probe_mcps"]
+        if mode != "advisor" or not set(names) <= set(role_cfg.get("mcps", [])):
+            raise ProviderError("Native probes require an advisory role and its assigned MCPs")
+        start = time.monotonic()
+        report = {"role": role_name, "provider": "native_probe", "skills": {},
+                  "mcps": [{"name": mid, "configured": mcp_configured(registry["mcps"][mid]), "assigned": True,
+                            "discovered": False, "invoked": False, "calls": [], "detail": "Not probed"} for mid in names],
+                  "isolation": "unverified", "isolation_detail": "No runtime inventory", "required_failures": [],
+                  "coverage": {"assigned": len(names), "configured": sum(mcp_configured(registry["mcps"][mid]) for mid in names), "discovered": 0, "invoked": 0}}
+        if force_provider == "mock":
+            report["error"] = "Simulated capability check. No MCP was invoked"
+        elif mission["data_class"] in {"confidential", "secret", "customer_pii"}:
+            report["error"] = "MCPs disabled by data policy"
+        else:
+            scoped_role = {**role_cfg, "mcps": names, "required_mcps": [mid for mid in role_cfg.get("required_mcps", []) if mid in names]}
+            scoped = {**registry, "roles": {**registry["roles"], role_name: scoped_role}}
+            report = probe_role(role_name, scoped, timeout=min(policies["execution"]["timeout_seconds"], 90), cwd=_checkout(mission))
+        path = run_dir / f"{task_obj['id']}-capabilities.json"
+        _save(path, report)
+        result = specialist_result(report, str(path))
+        validate(result, "specialist")
+        return {"status": "complete", "provider": "native_probe", "result": result,
+                "meta": {"duration_s": time.monotonic() - start, "identity": {"provider": "native_probe", "kind": "native_probe", "model": "none (native probe)"}}}
+
     if force_provider != "mock":
         errors = required_mcp_errors(role_cfg, registry, mission["data_class"])
         if errors:
@@ -551,6 +591,7 @@ def _execute_run(
     execute_writers: bool = False, mock_all: bool = False
 ) -> dict[str, Any]:
     mission = _load(run_dir / "mission.json")
+    validate_preset(mission["task"], mission["preset"], registry, [mission["tasks"]])
     if any(task["status"] == "failed" for task in mission["tasks"]):
         # Failed/partial edits are preserved for inspection, never replayed on resume.
         mission["status"] = "failed"
@@ -688,6 +729,22 @@ def _chair_synthesis(run_dir: Path, registry: dict[str, Any], policies: dict[str
         if p.exists():
             outputs.append({"task_id": t["id"], **_load(p)})
     outputs.extend({"kind": "user_directive", "message": directive.get("message", "")} for directive in mission.get("directives", []))
+    if all(task.get("probe_mcps") for task in mission["tasks"]):
+        results = [output["result"] for output in outputs if "result" in output]
+        blockers = [result["recommendation"] for result in results if result["blocking"]]
+        risks = [risk for result in results for risk in result["risks"]]
+        obj = {"decision": "Native capability checks finished. See per-tool invocation and discovery evidence.",
+               "rationale": "Connections were checked by the coordinator under the assigned role restrictions. No model reviewed its own sandbox or inferred global registration requirements.",
+               "accepted_findings": [result["recommendation"] for result in results],
+               "rejected_findings": [], "blockers": blockers,
+               "next_actions": list(dict.fromkeys([action for result in results for action in result["next_actions"]] + risks)),
+               "confidence": 100, "status": "needs_human" if blockers else "partial" if risks else "complete"}
+        validate(obj, "chair")
+        _save(run_dir / "chair.json", {"provider": "native_probe", "result": obj, "meta": {"identity": {"provider": "native_probe", "model": "none (native probe)"}}})
+        mission["status"] = obj["status"]
+        _save(run_dir / "mission.json", mission)
+        event(run_dir, "chair_complete", provider="native_probe", status=obj["status"])
+        return obj
     prompt = build_prompt(role_name, role_cfg, registry, mission["task"], outputs, "chair", mission["data_class"])
     prompt = _handoff_prompt(prompt, mission, cwd)
     providers = ["mock"] if mock_all else select_provider(role_cfg, registry, mission["data_class"], require_write=False)
@@ -742,6 +799,9 @@ def render_report(run_dir: Path) -> str:
         "| Task | Role | Mode | Status | Model | Provider | Branch |",
         "|---|---|---|---|---|---|---|",
     ]
+    routing_context = (mission.get("routing") or {}).get("routing_context")
+    if routing_context:
+        lines[8:8] = [f"**Routing evidence:** `{json.dumps(routing_context, ensure_ascii=False)}`", ""]
     for t in mission["tasks"]:
         op = run_dir / "outputs" / f"{t['id']}.json"
         output = _load(op) if op.exists() else {}

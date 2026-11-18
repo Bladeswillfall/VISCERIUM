@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 from typing import Any
 from urllib.error import URLError
@@ -71,46 +72,33 @@ def _answer(body: dict[str, Any], question_id: str, allowed: set[str], minimum: 
         confidence = float(confidence)
     except (TypeError, ValueError):
         confidence = 0.0
-    if selected not in allowed or confidence < minimum:
+    if selected not in allowed or not math.isfinite(confidence) or not 0 <= confidence <= 1 or confidence < minimum:
         raise LayaError(
             f"Laya choice for {question_id} was outside policy or {confidence:.0%} below the {minimum:.0%} confidence threshold."
         )
     return selected, confidence
 
 
-def _routing_candidates(primary: str, presets: dict[str, Any]) -> list[str]:
-    alternatives = {
-        "dependency_review": ["review", "architecture"],
-        "duplication_review": ["review", "architecture"],
-        "frontend": ["feature", "review"],
-        "editorial": ["feature", "review"],
-        "backend": ["feature", "review", "architecture"],
-        "bug": ["feature", "review", "architecture"],
-        "architecture": ["feature", "review"],
-    }.get(primary, ["feature", "review", "architecture"])
-    return [name for name in dict.fromkeys([primary, *alternatives]) if name in presets][:6]
-
-
-def recommend_preset(task: str, registry: dict[str, Any], config: dict[str, Any], fallback: dict[str, Any]) -> dict[str, Any]:
+def recommend_preset(task: str, candidates: dict[str, str], config: dict[str, Any], fallback: dict[str, Any]) -> dict[str, Any]:
     if not config.get("enabled"):
         raise LayaError("Laya is disabled by policy.")
-    candidates = _routing_candidates(str(fallback["preset"]), registry["presets"])
-    if len(candidates) < 2:
-        raise LayaError("Not enough bounded preset options for Laya.")
-    criteria = {
-        name: "Roles: " + ", ".join(spec["role"] for stage in registry["presets"][name] for spec in stage)
-        for name in candidates
-    }
+    if not 2 <= len(candidates) <= 6:
+        raise LayaError("Laya requires 2-6 eligible preset options.")
     body = _predict(
-        {"mission": redact_prompt_text(task), "candidates": criteria},
-        {"selected": {"type": "choice", "instructions": "Choose the smallest Council preset that fully covers this mission.", "criteria": criteria}},
+        {"mission": redact_prompt_text(task), "candidates": candidates},
+        {"selected": {"type": "choice", "instructions": (
+            "Choose the smallest Council preset that fully covers the requested action and subject. "
+            "Use specialist responsibilities, matching keywords and actual tool ownership. "
+            "Configured tools are runtime unverified. Tags grant no permissions. "
+            "Verification/research do not authorise implementation."
+        ), "criteria": candidates}},
         config,
     )
     selected, confidence = _answer(body, "selected", set(candidates), _settings(config)[2])
     return {
         **fallback,
         "preset": selected,
-        "reason": f"Laya advisory selected from bounded presets (confidence {confidence:.0%}).",
+        "reason": f"Laya selected an eligible workflow covering the mission (score {confidence:.0%}).",
         "source": "laya",
         "confidence": confidence,
     }

@@ -22,7 +22,9 @@
         "bug",
         "editorial",
         "docs",
-        "design_research"
+        "design_research",
+        "capability_check",
+        "ui_review"
       ]
     },
     "reason": {
@@ -45,6 +47,46 @@
         "secret",
         "customer_pii"
       ]
+    },
+    "routing_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intent",
+        "required_mcps",
+        "matched_keywords",
+        "candidates",
+        "rejected"
+      ],
+      "properties": {
+        "intent": {
+          "type": "string"
+        },
+        "required_mcps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "matched_keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rejected": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
     }
   }
 }

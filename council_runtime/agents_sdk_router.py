@@ -12,7 +12,7 @@ class AgentsSDKRouterError(RuntimeError):
     """The optional SDK router was unavailable or returned an invalid decision."""
 
 
-def route_task(task: str, presets: list[str], config: dict[str, Any]) -> dict[str, Any]:
+def route_task(task: str, presets: dict[str, str], config: dict[str, Any]) -> dict[str, Any]:
     if not os.environ.get("OPENAI_API_KEY"):
         raise AgentsSDKRouterError("OPENAI_API_KEY is required when Agents SDK routing is enabled.")
     try:
@@ -49,7 +49,8 @@ def route_task(task: str, presets: list[str], config: dict[str, Any]) -> dict[st
         handoffs=[reviewer],
     )
     try:
-        result = Runner.run_sync(router, task, max_turns=int(config.get("max_turns", 2)))
+        request = json.dumps({"mission": task, "candidates": presets}, ensure_ascii=False)
+        result = Runner.run_sync(router, request, max_turns=int(config.get("max_turns", 2)))
         decision = parse_json_object(str(result.final_output))
         validate(decision, "router")
     except (ContractError, ValueError, TypeError) as exc:

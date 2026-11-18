@@ -3,14 +3,19 @@ from __future__ import annotations
 import unittest
 from unittest.mock import patch
 
-from council_runtime.laya import LayaError, recommend_preset, recommend_staffing
-from council_runtime.routing import heuristic, route
+from council_runtime.laya import LayaError, _answer, recommend_preset, recommend_staffing
+from council_runtime.routing import candidate_descriptions, heuristic, route
 
 
 CONFIG = {"enabled": True, "minimum_confidence": 0.6}
 
 
 class LayaTests(unittest.TestCase):
+    def test_invalid_scores_are_rejected(self):
+        for score in ('nan', float('inf'), -1, 1.1, 'invalid'):
+            with self.subTest(score=score), self.assertRaises(LayaError):
+                _answer({'answers': {'selected': {'choice': 'review', 'probabilities': {'review': score}}}}, 'selected', {'review'}, 0.35)
+
     def test_preset_selection_is_bounded_and_records_laya_source(self):
         registry = {
             "presets": {
@@ -21,7 +26,7 @@ class LayaTests(unittest.TestCase):
         }
         response = {"answers": {"selected": {"choice": "frontend", "probabilities": {"frontend": 0.9}}}}
         with patch("council_runtime.laya._predict", return_value=response):
-            decision = recommend_preset("Add a dashboard", registry, CONFIG, heuristic("Add a dashboard"))
+            decision = recommend_preset("Add a dashboard", candidate_descriptions("Add a dashboard", registry, "frontend")[0], CONFIG, heuristic("Add a dashboard"))
         self.assertEqual(decision["preset"], "frontend")
         self.assertEqual(decision["source"], "laya")
 
@@ -30,7 +35,7 @@ class LayaTests(unittest.TestCase):
         response = {"answers": {"selected": {"choice": "outside_pool", "probabilities": {"outside_pool": 1.0}}}}
         with patch("council_runtime.laya._predict", return_value=response):
             with self.assertRaises(LayaError):
-                recommend_preset("Add a dashboard", registry, CONFIG, heuristic("Add a dashboard"))
+                recommend_preset("Add a dashboard", candidate_descriptions("Add a dashboard", registry, "frontend")[0], CONFIG, heuristic("Add a dashboard"))
 
     def test_staffing_uses_only_the_approved_provider_candidates(self):
         candidates = [

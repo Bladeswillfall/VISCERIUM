@@ -182,3 +182,32 @@ def probe_text(report: dict[str, Any]) -> str:
         lines.append("Probe error: " + report["error"])
     lines.extend(report["required_failures"])
     return "\n".join(lines)
+
+
+def specialist_result(report: dict[str, Any], source: str) -> dict[str, Any]:
+    """Translate measured probe states into the existing specialist contract."""
+    evidence, risks, next_actions = [], [], []
+    blocked = bool(report.get("error") or report.get("required_failures") or report["isolation"] != "pass")
+    if report.get("error"):
+        risks.append("Runtime probe incomplete: " + report["error"])
+        next_actions.append(f"Run python council.py doctor --role {report['role']} --probe in a permitted coordinator environment. Do not widen the specialist sandbox or register global MCPs.")
+    for row in report["mcps"]:
+        if report.get("error"):
+            state = "unverified"
+        elif not row["configured"]:
+            state = "unavailable: no concrete server"
+            blocked = True
+        elif row["invoked"]:
+            state = "verified by read-only invocation"
+        elif row["discovered"] and not row["calls"]:
+            state = "discovered only, invocation not exercised"
+            risks.append(row["name"] + ": invocation needs a separate safe interaction test")
+        else:
+            state = "not verified: " + row["detail"]
+            blocked = True
+        evidence.append({"type": "test", "claim": row["name"] + ": " + state, "source": source, "confidence": 100})
+    evidence.append({"type": "test", "claim": "Role tool inventory isolation: " + report["isolation"], "source": source, "confidence": 100})
+    if report["isolation"] != "pass":
+        risks.append(report["isolation_detail"])
+    return {"recommendation": "; ".join(item["claim"] for item in evidence), "evidence": evidence,
+            "risks": risks, "confidence": 100, "assumptions": [], "blocking": blocked, "next_actions": next_actions}
