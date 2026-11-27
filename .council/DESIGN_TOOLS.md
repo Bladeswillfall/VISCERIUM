@@ -2,6 +2,26 @@
 
 The local HERDR implementation is `council.py` and `council_runtime/`. There is no separately named HERDR service or root CLAUDE.md/SKILLS.md in this checkout. AGENTS.md, slop.md, the Council skill, registry, policies and roles are the applicable instructions. Existing application and Obsidian changes were present before this task and were preserved.
 
+## Optional UI SDK capability (2026-11-27)
+
+The official [UI SDK skill](https://github.com/vercel-labs/ui/tree/655c279a07aea370fc2890d3ba564070f204ce4a/packages/core/skills/ui-sdk) is installed once at `.agents/skills/ui-sdk/`, with its eight reference files and Apache-2.0 license. Its [provenance manifest](../.agents/skills/ui-sdk/PROVENANCE.json) records the source commit and SHA-256 for each installed file. This pins guidance, not a runtime package version. UI SDK's [introduction](https://ui-sdk.dev/docs/core/changelog/introducing-ui-sdk) describes its behaviours and beta status.
+
+Council exposes `ui_sdk` through [the local policy](skills/ui-sdk/SKILL.md), which links to that upstream copy. `AGENTS.md` requires the policy before upstream use even when the provider discovers `.agents/skills/ui-sdk` directly. Repository rules and user constraints override upstream automatic installation, framework adapters, global default styles and mandatory agent-ready setup. The existing UI Skills MCP catalogue is a separate capability and is unchanged.
+
+Assignments are in `roles.json`: Chair, Architect, UI Design Engineer, Editorial Designer, Frontend Engineer, Fullstack Engineer, Accessibility Consultant, Test Engineer, Performance Engineer and Dependency Specialist. The policy maps design, engineering and independent review duties onto these existing members. Titles, purposes, write scopes, sandboxes, provider pools, MCP assignments, presets and approval gates retain their existing values.
+
+For this upgrade, no `@ui-sdk/*` runtime package is installed and no production component or migration is changed. Future adoption evaluates native HTML/CSS and existing components first, permits only core/web packages within Astro/Starlight, preserves bespoke styling and progressive enhancement, and uses existing Playwright, Axe, Astro/build and performance checks. WebMCP and public-facing agent controls require explicit approval.
+
+Upstream's official rolling installer is `npx skills@latest add vercel-labs/ui --skill ui-sdk`. This installation used Codex's skill-installer with `--repo vercel-labs/ui --ref 655c279a07aea370fc2890d3ba564070f204ce4a --path packages/core/skills/ui-sdk --dest .agents/skills --method download` to select a reproducible source without adding a CLI dependency or global skill copies. The existing `skills-lock.json` entries are untouched because this installer records provenance separately.
+
+Verification: `python3 -m unittest council_runtime.test_role_capabilities council_runtime.test_design_toolkit council_runtime.test_capabilities` passed 27 tests. Tests resolve the policy and upstream references and generate prompts for all ten assigned members, alongside existing role, routing, writer/QA, MCP and preflight checks. This proves local discovery and prompt wiring. No live model mission or SDK browser implementation was exercised. Application build, Axe, browser and performance runs belong to future implementation acceptance.
+
+The CLI roster also resolves `ui_sdk`. Installed checksums and local policy/reference links passed verification. Comparison with pre-edit snapshots confirmed that registry settings changed only by the new skill entry and role assignments only by adding `ui_sdk`. All 983 pre-existing dirty/untracked files matched their saved hashes. The final audit reread all 1,598 lines of `slop.md` and checked each point against this instruction-only change. No visual surface or interactive control was changed.
+
+Rollout: configuration is read on the next Council invocation, and host skill discovery is available on the next turn. Existing saved missions retain their existing staffing. Isolated writer checkouts start from committed `HEAD`, so these inputs must be committed through the normal review process before a new writer checkout can inherit them. Existing worktrees were not patched. Do not assume an already-running provider has reloaded the policy.
+
+Rollback: remove only `ui_sdk` assignments and its registry entry, the UI SDK paragraph in `AGENTS.md`, this section and the two new UI SDK directories, and revert the UI SDK test changes. Retain all previous capabilities and unrelated local edits. No data migration or runtime rollback is needed. Updating the pinned upstream skill requires reviewing its defaults and refreshing the provenance manifest and discovery checks.
+
 ## Architecture and allocation
 
 `registry.json` defines 24 roles, provider pools, capabilities and staged presets. `roles.json` is the authoritative per-role skill/MCP assignment. Skills resolve through the existing local resolver. Stages pass structured evidence through the predecessor ledger, then Chair reconciles it in the final report. Writer approval, isolated delivery and no automatic merge remain in force.

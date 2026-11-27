@@ -4,18 +4,42 @@ import unittest
 
 from council_runtime.cli import _skill_detected
 from council_runtime.config import apply_role_capabilities, registry
+from council_runtime.capabilities import skill_path, skill_status
+from council_runtime.providers import build_prompt
 
 
 class RoleCapabilitiesTests(unittest.TestCase):
     def test_separate_role_config_drives_skills_and_mcps(self):
         role = registry()["roles"]["frontend_engineer"]
-        self.assertEqual(role["core_skills"], ["ponytail", "testing", "caveman", "frontend_design"])
+        self.assertEqual(role["core_skills"], ["ponytail", "testing", "caveman", "frontend_design", "ui_sdk"])
         self.assertEqual(role["mcps"], ["ui_skills", "browser"])
 
     def test_caveman_is_assigned_to_every_non_chair_role(self):
         roles = registry()["roles"]
         self.assertNotIn("caveman", roles["chair"]["core_skills"])
         self.assertTrue(all("caveman" in role["core_skills"] for name, role in roles.items() if name != "chair"))
+
+    def test_ui_sdk_policy_is_discoverable_in_assigned_role_prompts(self):
+        r = registry()
+        expected = {"chair", "architect", "ui_design_engineer", "frontend_engineer",
+                    "editorial_designer", "fullstack_engineer", "test_engineer",
+                    "accessibility_consultant", "performance_engineer", "dependency_specialist"}
+        self.assertEqual({name for name, role in r["roles"].items() if "ui_sdk" in role["core_skills"]}, expected)
+        cfg = r["skills"]["ui_sdk"]
+        self.assertEqual(skill_status("ui_sdk", cfg)["status"], "installed")
+        path = skill_path("ui_sdk", cfg)
+        upstream = path.parents[3] / ".agents/skills/ui-sdk/SKILL.md"
+        self.assertTrue(upstream.is_file())
+        self.assertIn("../../../.agents/skills/ui-sdk/SKILL.md", path.read_text())
+        self.assertTrue((upstream.parent / "references/web-components.md").is_file())
+        self.assertTrue((upstream.parent / "references/testing.md").is_file())
+        for name in expected:
+            with self.subTest(role=name):
+                role = r["roles"][name]
+                contract = "chair" if name == "chair" else "work" if role["mode"] == "writer" else "specialist"
+                prompt = build_prompt(name, role, r, "Evaluate UI SDK for reader settings", [], contract)
+                self.assertIn("ui_sdk [installed]", prompt)
+                self.assertIn(f"Read all of {path} before use", prompt)
 
     def test_test_engineer_has_concrete_browser_test_skill_and_mcp(self):
         role = registry()["roles"]["test_engineer"]

@@ -16,3 +16,7 @@ Strictly read-only, non-visual Council specialists may read `slop.advisory.md` i
 This preflight applies to **every interaction and every task in the repository**, including tasks that initially appear unrelated to UI or design. It may not be skipped because a task is small, urgent, non-visual, or because the file was read during an earlier session.
 
 The user's specific, unambiguous instruction overrides a conflicting default in `slop.md`. Otherwise, `slop.md` wins.
+
+## Optional UI SDK resource
+
+Before using the installed upstream `ui-sdk` skill, read [VISCERIUM's UI SDK policy](.council/skills/ui-sdk/SKILL.md). It governs adoption, allowed packages, styling, agent-control restrictions and verification. Repository instructions and the user's architectural constraints take precedence over upstream skill defaults. Skill availability alone does not authorise dependency installation or component replacement.

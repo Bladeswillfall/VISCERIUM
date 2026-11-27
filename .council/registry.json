@@ -290,6 +290,13 @@
       "kind": "local",
       "description": "Read-only Impeccable audit guidance; no live editing or agent execution.",
       "path": ".council/skills/ui-review"
+    },
+    "ui_sdk": {
+      "kind": "local",
+      "description": "Optional UI SDK behaviours for VISCERIUM. Read local policy before upstream guidance. Prefer native capabilities, core/web only, no automatic install or agent-control setup.",
+      "path": ".council/skills/ui-sdk",
+      "source": "https://github.com/vercel-labs/ui/tree/655c279a07aea370fc2890d3ba564070f204ce4a/packages/core/skills/ui-sdk",
+      "pinned": "655c279a07aea370fc2890d3ba564070f204ce4a"
     }
   },
   "mcps": {
