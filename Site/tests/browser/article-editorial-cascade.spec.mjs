@@ -160,3 +160,29 @@ test('manual Valenheim indents remain single-depth rather than doubling', async 
   const offset = await authoredIndent.evaluate((element) => Number.parseFloat(getComputedStyle(element).marginLeft));
   expect(offset).toBeCloseTo(36, 0);
 });
+
+test('section icons hang in the desktop gutter and stay inline on mobile', async ({ page }) => {
+  await page.goto(errackUrl, { waitUntil: 'networkidle' });
+  const heading = page.locator('.sl-markdown-content > .sl-heading-wrapper > h2:has(> .codex-heading-icon)').first();
+  await expect(heading).toBeVisible();
+
+  const measure = () => heading.evaluate((h2) => {
+    const icon = h2.querySelector('.codex-heading-icon').getBoundingClientRect();
+    const text = [...h2.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    const label = range.getBoundingClientRect();
+    const box = h2.getBoundingClientRect();
+    return { iconLeft: icon.left, iconRight: icon.right, textLeft: label.left, headingLeft: box.left };
+  });
+
+  const desktop = await measure();
+  expect(desktop.iconLeft).toBeGreaterThanOrEqual(0);
+  expect(desktop.iconRight).toBeLessThan(desktop.headingLeft);
+  expect(desktop.textLeft).toBeCloseTo(desktop.headingLeft, 0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobile = await measure();
+  expect(mobile.iconLeft).toBeGreaterThanOrEqual(mobile.headingLeft - 1);
+  expect(mobile.textLeft).toBeGreaterThan(mobile.iconRight);
+});

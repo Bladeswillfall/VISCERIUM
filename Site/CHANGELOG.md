@@ -27,6 +27,7 @@ The entries from 31 July to 28 September 2026 were reconstructed from merged Git
 
 - Applied consistent title and major-section icons to published lore articles, maps, policies and creator statements. Added a licensed wildlife icon.
 - Centred diamond list markers in the article list gutter and on the first text line.
+- Moved major section icons into the desktop article gutter, with inline icons on narrower screens.
 
 - Retired the broad Ion theme stylesheet, scoped Markdown card styling, and consolidated article headings and navigation styles.
 
