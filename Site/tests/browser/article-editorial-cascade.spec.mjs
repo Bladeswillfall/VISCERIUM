@@ -204,6 +204,7 @@ test('Resonance heading icons use equal slots per level and centre on their head
         return {
           level: heading.tagName,
           title: heading.textContent.trim(),
+          display: style.display,
           width: box.width,
           height: box.height,
           offset: Math.abs((box.top + box.bottom - top - bottom) / 2),
@@ -217,6 +218,7 @@ test('Resonance heading icons use equal slots per level and centre on their head
     }
 
     for (const row of rows) {
+      expect(row.display, row.title).toBe('flex');
       expect(row.height, row.title).toBeGreaterThan(0);
       expect(row.width / row.height, row.title).toBeCloseTo(1.25, 1);
       expect(row.offset, row.title).toBeLessThanOrEqual(1);

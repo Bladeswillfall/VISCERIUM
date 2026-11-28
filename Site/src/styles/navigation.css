@@ -78,12 +78,6 @@
     text-decoration: underline;
   }
 
-  :is(h1, h2, h3, h4, h5, h6):has(> .codex-heading-icon) {
-    display: flex;
-    align-items: center;
-    gap: .42em;
-  }
-
   .sl-markdown-content :is(h1, h2, h3, h4, h5, h6) > .codex-heading-icon,
   .content-panel :is(h1, h2, h3, h4, h5, h6) > .codex-heading-icon {
     color: var(--sl-color-accent-high);
