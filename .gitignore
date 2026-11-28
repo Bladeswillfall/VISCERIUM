@@ -119,3 +119,10 @@ Vault/System/Imports/
 /requirements-council.txt
 /.codex/skills/council/
 /slop.advisory.md
+
+# Local AI agent skills
+/.agents/skills/
+/.claude/skills/
+/.codex/skills/
+/.github/skills/
+/skills-lock.json
