@@ -43,7 +43,7 @@ community_id: dc40efec-9ba1-462c-96ee-580949ea9cfc
 
 A leap-day pressure failure destroyed the experimental lower furnaces beneath Harkworks and opened a persistent Resonant scar.
 
-## What happened
+## [Icon:event] What happened
 
 Boilers ruptured in sequence, but investigators found several pressure vessels crushed inward rather than burst outward.
 

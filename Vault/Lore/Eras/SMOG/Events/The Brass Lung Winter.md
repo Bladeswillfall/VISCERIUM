@@ -51,7 +51,7 @@ community_id: b94c8b67-6e86-494c-9f33-8fadce402983
 
 A four-year respiratory crisis spread through factory cities as coal smoke, metal dust and Resonant contamination combined.
 
-## What happened
+## [Icon:event] What happened
 
 Doctors disagreed whether the illness was chemical, infectious or occult; workers named it for the brass valves fitted to the worst sufferers.
 

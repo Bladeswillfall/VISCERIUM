@@ -44,7 +44,7 @@ community_id: 78779f76-4ece-4eda-87fa-db17e287afe3
 
 A month-long conclave bound rival smith-priests to shared measures for powder, steel and Resonant workmanship.
 
-## What happened
+## [Icon:relationships] What happened
 
 The compact ensured that a barrel, bolt or ward-stone purchased in one stronghold could be repaired in another.
 

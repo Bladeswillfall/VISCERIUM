@@ -43,7 +43,7 @@ community_id: 51dd0a36-ca8a-4cef-811d-ffc9243087f9
 
 The oath-crowning that transformed a ring of fortified valleys into the first recognised Okse Dominion.
 
-## What happened
+## [Icon:faction] What happened
 
 Seven rulers entered Skallfast as peers. Six left as sworn shields beneath Hroth Varn, while the seventh was carried out beneath a woollen shroud.
 

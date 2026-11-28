@@ -48,7 +48,7 @@ community_id: 0a018b40-d600-4c54-a08a-09e0c4285cdb
 
 Lorndale fell during a Resonant assault remembered as both a military victory and a spiritual catastrophe.
 
-## What happened
+## [Icon:weapons-armour] What happened
 
 Witnesses described heat appearing before flame, stone opening like wet flesh and a horn-note sounding inside the teeth.
 

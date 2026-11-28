@@ -45,7 +45,7 @@ community_id: 87cc4b35-4ea6-499d-8761-9bb91ddf5b46
 
 Rumours that missing workers had returned altered spread across the industrial wards and triggered violent inspections.
 
-## What happened
+## [Icon:myrkild] What happened
 
 Some incidents were fraud, some hysteria and some remain unexplained; official reports combined all three to justify emergency powers.
 

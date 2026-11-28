@@ -43,7 +43,7 @@ community_id: ef5d4ee5-167c-4d7b-95ab-9465686a73b2
 
 Seven citadel bells rang together without being struck, drawing thousands into the streets before dawn.
 
-## What happened
+## [Icon:event] What happened
 
 No rope moved and no clapper showed wear, yet the sound carried beyond the outer farms.
 

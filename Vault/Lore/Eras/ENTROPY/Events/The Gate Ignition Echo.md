@@ -45,7 +45,7 @@ community_id: b8d97577-48c4-4fb3-8a72-121822dabf35
 
 Minutes after the GARMIR corridor closed, an identical ignition signature appeared beyond the mapped edge of human space.
 
-## What happened
+## [Icon:event] What happened
 
 The echo's position varied by observer, but all solutions placed it outside the volume humanity believed it could monitor.
 

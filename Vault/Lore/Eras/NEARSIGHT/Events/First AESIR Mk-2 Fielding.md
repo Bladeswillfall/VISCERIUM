@@ -43,7 +43,7 @@ community_id: ac76bebb-5c16-434b-9d40-79cb829db432
 
 The AESIR Mk-2 exoskeleton entered operational service during a live border interception.
 
-## What happened
+## [Icon:weapons-armour] What happened
 
 The suit improved load carriage and recoil control but demanded constant maintenance and exposed operators to severe feedback injuries.
 

@@ -48,7 +48,7 @@ community_id: dca6513b-2b67-4ece-bb06-9307fd96d590
 
 The TCSC formally adopted slow, mutually supporting armoured formations designed to become mobile walls.
 
-## What happened
+## [Icon:weapons-armour] What happened
 
 The doctrine assumed speed was temporary but protection, logistics and fire discipline could be made continuous.
 

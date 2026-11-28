@@ -44,7 +44,7 @@ community_id: cb303f1b-ffc5-4449-981b-a86bd79562a8
 
 Guild laboratories agreed on a reproducible scale for comparing Resonant activity across instruments and cities.
 
-## What happened
+## [Icon:wyrd] What happened
 
 The standard did not explain Resonance; it allowed distant laboratories to agree that the same thing had happened.
 

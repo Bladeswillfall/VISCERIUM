@@ -44,7 +44,7 @@ community_id: e758e39f-5751-44d9-b2ea-da8a1ab3f4c1
 
 Leaked archives revealed that Abberath manifestations had been catalogued, cultivated and suppressed for centuries.
 
-## What happened
+## [Icon:article] What happened
 
 The files were authentic in structure but altered in sequence, leaving open whether the disclosure exposed a programme or enacted one.
 

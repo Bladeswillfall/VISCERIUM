@@ -43,7 +43,7 @@ community_id: 82d18e3b-2a8f-44af-bea0-10ae1967d664
 
 Workers across nine adjoining furnace stacks stopped production at the midday siren.
 
-## What happened
+## [Icon:profession] What happened
 
 Stokers, rail crews, ash haulers and instrument readers stopped together rather than bargaining as separate trades.
 

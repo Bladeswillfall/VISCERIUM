@@ -44,7 +44,7 @@ community_id: 9b2498a8-df6c-4bbf-b11b-1ba8b16d96e9
 
 A deep-range array identified an artificial relay whose geometry matched no human or Myrkild construction.
 
-## What happened
+## [Icon:naranor] What happened
 
 The relay answered observation by changing its internal distances while preserving its external silhouette.
 

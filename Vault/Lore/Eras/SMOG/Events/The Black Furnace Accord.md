@@ -45,7 +45,7 @@ community_id: 45efd982-b296-492b-9ffb-3f1cc45446f7
 
 Industrial states divided the coal basins, railway gauges and munitions markets that would define the SMOG era.
 
-## What happened
+## [Icon:relationships] What happened
 
 Presented as trade policy, the accord's sealed schedules assigned coal, nitrates and rolling stock according to wartime demand.
 

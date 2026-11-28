@@ -45,7 +45,7 @@ community_id: 1b3ed600-f486-4753-9952-d2247f19de26
 
 The GARMIR transit structure opened a stable corridor through folded space for eleven minutes.
 
-## What happened
+## [Icon:transportation] What happened
 
 The corridor remained geometrically stable while every clock aboard the test craft recorded a different duration.
 

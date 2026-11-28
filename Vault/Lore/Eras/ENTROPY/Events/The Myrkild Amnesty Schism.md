@@ -45,7 +45,7 @@ community_id: 05701931-ea75-4489-bc23-7437977da1b1
 
 A proposal to recognise selected Myrkild intelligences as legal persons divided human governments and hunter orders.
 
-## What happened
+## [Icon:myrkild] What happened
 
 Supporters argued that some Myrkild had lived beside humanity for centuries; opponents called personhood another predatory disguise.
 

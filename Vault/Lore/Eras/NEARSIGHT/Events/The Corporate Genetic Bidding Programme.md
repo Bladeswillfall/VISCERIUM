@@ -53,7 +53,7 @@ community_id: 5c4f56bd-ccaf-4096-a998-38b524a9aa3e
 
 States auctioned exclusive enhancement contracts to corporations in exchange for population-scale genetic services.
 
-## What happened
+## [Icon:bar-chart] What happened
 
 Public schedules promised disease resistance; sealed schedules priced aggression, fertility, cognition and military compatibility.
 

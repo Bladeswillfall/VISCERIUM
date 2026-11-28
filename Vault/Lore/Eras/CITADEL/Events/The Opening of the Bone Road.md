@@ -45,7 +45,7 @@ community_id: 5bfdd414-3aa7-44db-be20-c2d8a3cb8213
 
 The first guarded caravan crossed the ossuary causeway linking the Dominion interior to the western salt kingdoms.
 
-## What happened
+## [Icon:transportation] What happened
 
 Armed wayhouses, toll stones and signal fires made the ancient crossing repeatable for the first time.
 

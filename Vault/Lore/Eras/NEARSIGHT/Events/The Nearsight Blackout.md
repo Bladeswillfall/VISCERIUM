@@ -51,7 +51,7 @@ community_id: 71450a4b-11e3-4402-a975-9b6d79434362
 
 A coordinated systems failure blinded military, civic and orbital sensors across multiple continents.
 
-## What happened
+## [Icon:event] What happened
 
 Screens glowed and scanners returned numbers, but independent systems no longer agreed on position, time or identity.
 

@@ -51,7 +51,7 @@ community_id: 9f97dd14-2c98-498d-aed9-ef074eaac03d
 
 A six-year accounting of captives, debts and hereditary bondage conducted across the Verigoth chain-holds.
 
-## What happened
+## [Icon:article] What happened
 
 The surviving ledgers reduce people to brands, kin-lines and expected labour years; their completeness is fiercely disputed.
 

@@ -44,7 +44,7 @@ community_id: 73d810e6-e47a-48de-8b44-1135aabd4d02
 
 Factory owners sealed the ward gates hours after recognising the union, trapping night crews inside and day crews outside.
 
-## What happened
+## [Icon:profession] What happened
 
 The lockout was framed as protection of machinery, although coal continued to enter through guarded service tunnels.
 

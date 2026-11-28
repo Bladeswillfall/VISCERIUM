@@ -53,7 +53,7 @@ community_id: 5846289e-326c-4fa8-b980-8274bd35ca09
 
 A mechanised exclusion cordon sealed the Garmir basin after instrument stations detected a moving subterranean signal.
 
-## What happened
+## [Icon:location] What happened
 
 Movement sensors tracked something beneath roads and foundations, always arriving moments after witnesses heard it overhead.
 

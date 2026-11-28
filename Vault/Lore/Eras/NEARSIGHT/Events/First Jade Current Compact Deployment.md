@@ -44,7 +44,7 @@ community_id: 6448a7c5-2af9-4441-9cbd-7406fa820ca6
 
 The Jade Current Compact deployed a civil-compatible expeditionary force after a coastal infrastructure collapse.
 
-## What happened
+## [Icon:faction] What happened
 
 Modular vehicles and slim exoskeleton crews shifted between engineering, logistics and combat roles without changing the basic fleet.
 

@@ -52,7 +52,7 @@ community_id: 3371c744-49e6-444e-9ebf-02c268486af9
 
 Civilian pathfinder fleets departed Errack in staggered waves to establish redundant human settlements beyond mapped war corridors.
 
-## What happened
+## [Icon:transportation] What happened
 
 The fleets carried factories, gene libraries, civic archives and incompatible constitutions rather than a unified colonial mandate.
 

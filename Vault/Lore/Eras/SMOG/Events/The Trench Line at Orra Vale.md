@@ -52,7 +52,7 @@ community_id: 58df2a8c-1c3d-4725-9825-7f87cacaf849
 
 Three winters of static warfare turned Orra Vale into the model for industrial fortification and generational siege.
 
-## What happened
+## [Icon:weapons-armour] What happened
 
 Concrete galleries, gas locks, listening shafts and Resonant counter-mines transformed the valley into a machine for consuming soldiers.
 

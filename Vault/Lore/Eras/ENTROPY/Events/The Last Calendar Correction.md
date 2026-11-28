@@ -43,7 +43,7 @@ community_id: 9fc3ca08-0ee9-4b9f-a726-9cb3e2e0822d
 
 On a leap intercalary day, the major human polities reconciled their drifting clocks to one civil chronology for the last time.
 
-## What happened
+## [Icon:event] What happened
 
 Relativistic travel, gate transit and altered memory had produced calendars that disagreed on which events had occurred.
 

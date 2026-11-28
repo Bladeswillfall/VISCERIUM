@@ -45,7 +45,7 @@ community_id: a200c28b-0bd2-4fc5-8d73-99e821c183f6
 
 The recovered Kraal Nine core transmitted a reply to a signal no monitoring station had recorded sending.
 
-## What happened
+## [Icon:event] What happened
 
 Three contractors reported hearing their own voices answer from powered-down equipment; the incident log calls it acoustic contamination.
 

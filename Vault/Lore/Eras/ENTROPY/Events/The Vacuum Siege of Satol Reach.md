@@ -52,7 +52,7 @@ community_id: be224405-8220-4d8b-8dd2-6412f2141fc6
 
 Naranor vessels isolated Satol Reach and fought a siege in which distance, momentum and memory became contested terrain.
 
-## What happened
+## [Icon:weapons-armour] What happened
 
 Defenders reported targets arriving before their sensor echoes and casualties remembered by crews who had never met them.
 

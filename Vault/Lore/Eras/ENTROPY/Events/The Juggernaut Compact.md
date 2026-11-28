@@ -44,7 +44,7 @@ community_id: dc65db16-4aec-478e-b915-2dae301d0a7a
 
 Independent fortress-fleets agreed to mutual rescue, ammunition interchange and shared Naranor contact protocols.
 
-## What happened
+## [Icon:relationships] What happened
 
 The compact treated fuel, hull volume and evacuation capacity as political obligations rather than private assets.
 

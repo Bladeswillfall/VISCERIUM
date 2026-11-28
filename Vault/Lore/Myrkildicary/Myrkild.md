@@ -4,6 +4,7 @@ description: Myrkild are symbiotic parasitic microorganisms, otherworldly scourg
 updated: 2026-08-03
 status: published
 type: species
+titleIcon: myrkild
 development_level: stub
 species_kind: Myrkild
 tags:
@@ -114,7 +115,7 @@ Once the Myrkild's shadow has cast itself upon a host, an eerie equilibrium may 
 > 
 > The 7 Nadirs of Sin are simply constructs from an extremely potent strain of their Myrkild species. These entities possess a unique twist upon their telepathic communion, bridging much greater distances to converse with their kin. Beyond mere words, they may also seize control of their brethren, seeing through the eyes of others and forcibly executing their malevolent will.
 
-## The Drowning of Resonance
+## [Icon:wyrd] The Drowning of Resonance
 
 Though the Naranor bend the The Wyrdweave through precise bio-mechanical harmonics, the Myrkild are a fouled and wayward inheritor of that same design principle. They do not shape Resonance with elegance, nor do they wield it as Resonants do by tearing and spending its strands. Rather, the Myrkild emit crude, broken harmonic patterns - dissonant standing interferences that smother, desynchronise and muddy nearby Resonance. These suppressive emissions are often called dead-waves by scholars and chamberwrights. The Naranor’s harmonics are a choir; the Myrkild’s are its rotted echo.
 
@@ -123,7 +124,7 @@ In small concentrations, these dead-waves manifest as little more than unease: m
 It is this same dissonant pressure that gives rise to Harmonic Sinspar. As the Myrkild consume biomass, they reject the silicates, salts, trace metals and calcified residue they cannot assimilate. Where such waste is repeatedly expelled beneath the weight of dead-waves, the mineral burden hardens into foul biocrystalline deposits whose lattices retain that suppressive pattern. Thus Harmonic Sinspar does not arise because a rift is magical in itself, but because places of great Myrkild traffic and feeding are steeped in the drowned harmonics of their presence. In this way, the enemy’s waste becomes a crystal that swallows song.
 
 
-## The means of infection
+## [Icon:myrkild] The means of infection
 
 Myrkild are not known to penetrate healthy, unbroken skin by contact alone, and thus the mere brushing of their biomass does not, in itself, constitute true infestation. For colonisation to occur, the organism must be introduced into the body through a puncture, wound, bite, exposed membrane, inhalation, ingestion, or other breach by which its living matter may take root within the host. As such, contaminated matter remains exceedingly dangerous to handle, yet the greatest peril lies not in touch alone, but in permitting the Myrkild to pass beyond the body’s natural barriers.
 
@@ -198,7 +199,7 @@ Greed Myrkild, in their most basic form - singular microorganisms, spread via co
 The methods of infection all providing unique ways for each strain to start their cycle of: infest, consume, and create. A cycle they will repeat until their victims finally succumb to the growing consciousness within whilst spreading more Myrkild to more unsuspecting victims. The growing consciousness, a being within a being, is a construct awakening inside them that will soon sunder their host, overtaking every aspect of its form and forging something new from its flesh. Something more effective at finding new hosts to infest and combatting the various means to prevent it from doing so.
 
 
-## A deal between kingdoms
+## [Icon:relationships] A deal between kingdoms
 
 The Horndbond, a sinister rite practised in the darkest corners of [[Lore/Degel System/Errack]], introduces a terrifying transformation of the flesh. A new organ, the Kildhornd - a small Myrkild construct, is inserted into the human body, just below and to the side of the heart, beneath the lower ribs.
 

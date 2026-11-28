@@ -52,7 +52,7 @@ community_id: 660f1bb4-9846-49f8-b532-02c8bee59c62
 
 A disputed three-year migration in which Resonant penitents crossed the burned north and returned speaking in borrowed voices.
 
-## What happened
+## [Icon:transportation] What happened
 
 No surviving register agrees on how many pilgrims departed, which road they took, or whether the people who returned were the same people.
 

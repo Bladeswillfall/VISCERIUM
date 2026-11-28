@@ -44,7 +44,7 @@ community_id: 13a8fe54-ec6b-42e1-8edf-ca07b3a6baf2
 
 An RD-76 Dart completed a controlled near-orbital nose-down plunge and recovered under its own power.
 
-## What happened
+## [Icon:transportation] What happened
 
 The craft crossed the sound barrier nose-first, shed heat through sacrificial surfaces and transitioned to powered atmospheric flight.
 

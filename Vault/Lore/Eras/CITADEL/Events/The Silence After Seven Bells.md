@@ -44,7 +44,7 @@ community_id: 12b435a4-3cc4-4b2a-8331-0421101ebe40
 
 On the morning after the bells rang, every child born within Karn Vey was silent until sunset.
 
-## What happened
+## [Icon:event] What happened
 
 Later copies disagree on the number of births and whether the silence lasted until sunset or only until the bells were dismantled.
 
