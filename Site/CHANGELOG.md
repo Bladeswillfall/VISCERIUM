@@ -26,6 +26,8 @@ The entries from 31 July to 28 September 2026 were reconstructed from merged Git
 
 ### Changed in Unreleased
 
+- Standardised Codex heading icon alignment and fixed-width slots by heading level, retaining the desktop article gutter.
+
 - Reduced Atlas tile cache validation work during local builds and serialised concurrent tile generation ([#317](https://github.com/Bladeswillfall/VISCERIUM/pull/317)).
 - Reduced repeated vault scans when assigning continuity entity IDs in Creator Tools ([#317](https://github.com/Bladeswillfall/VISCERIUM/pull/317)).
 - Applied consistent title and major-section icons to published lore articles, maps, policies and creator statements. Added a licensed wildlife icon.

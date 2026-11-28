@@ -378,7 +378,7 @@ body:not(:has(.home-gateway)) .sl-markdown-content h2 > .codex-heading-icon {
 @media (min-width: 72rem) {
   body:has(.codex-page-classifier--article) .sl-markdown-content > h2 > .codex-heading-icon,
   body:has(.codex-page-classifier--article) .sl-markdown-content > .sl-heading-wrapper > h2 > .codex-heading-icon {
-    margin-inline-start: calc(-1em - .52rem);
+    margin-inline-start: calc(-1.25em - .52rem);
   }
 }
 
