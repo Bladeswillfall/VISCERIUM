@@ -3,6 +3,7 @@ title: "The Hollowed Labour Panic"
 description: "Rumours that missing workers had returned altered spread across the industrial wards and triggered violent inspections."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: SMOG
 calendarDate:
@@ -45,14 +46,14 @@ community_id: 87cc4b35-4ea6-499d-8761-9bb91ddf5b46
 
 Rumours that missing workers had returned altered spread across the industrial wards and triggered violent inspections.
 
-## What happened
+## [Icon:myrkild] What happened
 
 Some incidents were fraud, some hysteria and some remain unexplained; official reports combined all three to justify emergency powers.
 
-## Outcome
+## [Icon:status] Outcome
 
 Thousands were detained, branded or expelled without proof.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates an **event** with **standard** importance, **disputed** certainty and **day** date precision.

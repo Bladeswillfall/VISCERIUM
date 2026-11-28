@@ -3,6 +3,7 @@ title: "The Opening of the Bone Road"
 description: "The first guarded caravan crossed the ossuary causeway linking the Dominion interior to the western salt kingdoms."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: CITADEL
 calendarDate:
@@ -45,14 +46,14 @@ community_id: 5bfdd414-3aa7-44db-be20-c2d8a3cb8213
 
 The first guarded caravan crossed the ossuary causeway linking the Dominion interior to the western salt kingdoms.
 
-## What happened
+## [Icon:transportation] What happened
 
 Armed wayhouses, toll stones and signal fires made the ancient crossing repeatable for the first time.
 
-## Outcome
+## [Icon:status] Outcome
 
 Long-distance salt and steel trade became reliable enough to tax.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates an **event** with **standard** importance, **exact** certainty and **day** date precision.

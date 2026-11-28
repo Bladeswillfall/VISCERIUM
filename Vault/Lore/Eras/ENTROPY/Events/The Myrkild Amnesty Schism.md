@@ -3,6 +3,7 @@ title: "The Myrkild Amnesty Schism"
 description: "A proposal to recognise selected Myrkild intelligences as legal persons divided human governments and hunter orders."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: ENTROPY
 calendarDate:
@@ -45,14 +46,14 @@ community_id: 05701931-ea75-4489-bc23-7437977da1b1
 
 A proposal to recognise selected Myrkild intelligences as legal persons divided human governments and hunter orders.
 
-## What happened
+## [Icon:myrkild] What happened
 
 Supporters argued that some Myrkild had lived beside humanity for centuries; opponents called personhood another predatory disguise.
 
-## Outcome
+## [Icon:status] Outcome
 
 No universal amnesty passed, but local recognition regimes emerged.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates an **event** with **minor** importance, **disputed** certainty and **day** date precision.

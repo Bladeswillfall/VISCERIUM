@@ -391,10 +391,6 @@ html[data-codex-desktop-sidebar] .codex-page-sidebar .sl-container {
     font-size: var(--sl-text-md);
   }
 
-  starlight-toc a {
-    padding-inline: calc(1rem * var(--depth)) var(--pad-inline) !important;
-  }
-
   nav[aria-labelledby='starlight__on-this-page--mobile'] a {
     width: 100% !important;
   }

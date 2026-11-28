@@ -17,7 +17,7 @@ test('Errack renders the approved article hierarchy and detail polish', async ({
     const h3Wrapper = document.querySelector('.sl-markdown-content .sl-heading-wrapper.level-h3');
     const h4Wrapper = document.querySelector('.sl-markdown-content .sl-heading-wrapper.level-h4');
     const paragraphAfterH4 = document.querySelector('.sl-markdown-content .sl-heading-wrapper.level-h4 + p');
-    const firstBullet = document.querySelector('.sl-markdown-content ul > li');
+    const firstBullet = document.querySelector('.sl-markdown-content ul:not([class]) > li:not([class])');
     const artCaption = document.querySelector('.codex-sidebar-art-caption');
 
     if (
@@ -41,6 +41,8 @@ test('Errack renders the approved article hierarchy and detail polish', async ({
     const h4WrapperStyle = getComputedStyle(h4Wrapper);
     const paragraphStyle = paragraphAfterH4 instanceof HTMLParagraphElement ? getComputedStyle(paragraphAfterH4) : null;
     const markerStyle = getComputedStyle(firstBullet, '::marker');
+    const bulletStyle = getComputedStyle(firstBullet, '::before');
+    const bulletLineHeight = Number.parseFloat(getComputedStyle(firstBullet).lineHeight);
     const artCaptionStyle = getComputedStyle(artCaption);
 
     return {
@@ -65,6 +67,9 @@ test('Errack renders the approved article hierarchy and detail polish', async ({
       h4WrapperMarginBottom: h4WrapperStyle.marginBottom,
       followingParagraphMarginTop: paragraphStyle?.marginTop ?? null,
       bulletMarkerContent: markerStyle.content,
+      bulletCenter: Number.parseFloat(bulletStyle.top) + Number.parseFloat(bulletStyle.height) / 2,
+      bulletLineCenter: bulletLineHeight / 2,
+      bulletDisplay: getComputedStyle(firstBullet).display,
       artCaptionBackground: artCaptionStyle.backgroundColor,
       artCaptionBorderTopWidth: artCaptionStyle.borderTopWidth,
     };
@@ -91,7 +96,9 @@ test('Errack renders the approved article hierarchy and detail polish', async ({
   expect(result.h3WrapperMarginBottom).toBe('0px');
   expect(result.h4WrapperMarginBottom).toBe('0px');
   expect(result.followingParagraphMarginTop).toBe('0px');
-  expect(result.bulletMarkerContent).toContain('◆');
+  expect(result.bulletMarkerContent).toBe('""');
+  expect(result.bulletDisplay).toBe('list-item');
+  expect(result.bulletCenter).toBeCloseTo(result.bulletLineCenter, 1);
   expect(result.artCaptionBackground).toBe('rgba(0, 0, 0, 0)');
   expect(result.artCaptionBorderTopWidth).toBe('0px');
 });
@@ -152,4 +159,30 @@ test('manual Valenheim indents remain single-depth rather than doubling', async 
   await expect(authoredIndent).not.toHaveAttribute('data-codex-section-indent', /[12]/);
   const offset = await authoredIndent.evaluate((element) => Number.parseFloat(getComputedStyle(element).marginLeft));
   expect(offset).toBeCloseTo(36, 0);
+});
+
+test('section icons hang in the desktop gutter and stay inline on mobile', async ({ page }) => {
+  await page.goto(errackUrl, { waitUntil: 'networkidle' });
+  const heading = page.locator('.sl-markdown-content > .sl-heading-wrapper > h2:has(> .codex-heading-icon)').first();
+  await expect(heading).toBeVisible();
+
+  const measure = () => heading.evaluate((h2) => {
+    const icon = h2.querySelector('.codex-heading-icon').getBoundingClientRect();
+    const text = [...h2.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    const label = range.getBoundingClientRect();
+    const box = h2.getBoundingClientRect();
+    return { iconLeft: icon.left, iconRight: icon.right, textLeft: label.left, headingLeft: box.left };
+  });
+
+  const desktop = await measure();
+  expect(desktop.iconLeft).toBeGreaterThanOrEqual(0);
+  expect(desktop.iconRight).toBeLessThan(desktop.headingLeft);
+  expect(desktop.textLeft).toBeCloseTo(desktop.headingLeft, 0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobile = await measure();
+  expect(mobile.iconLeft).toBeGreaterThanOrEqual(mobile.headingLeft - 1);
+  expect(mobile.textLeft).toBeGreaterThan(mobile.iconRight);
 });

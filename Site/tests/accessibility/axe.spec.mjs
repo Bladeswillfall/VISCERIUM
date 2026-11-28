@@ -155,15 +155,14 @@ test('audited legacy articles expose semantic headings and no dead image wrapper
     expect(filenameAlts, `${path} should not expose filenames as image alternatives`).toEqual([]);
   }
 
-  for (const path of [
-    '/eras/citadel/nations/republic-of-askalia/',
-    '/eras/citadel/nations/kingdom-of-satol/',
+  for (const [path, headings] of [
+    ['/eras/citadel/nations/republic-of-askalia/', ['History', 'Government and politics', 'People and society', 'Trade and industry', 'Defence and security', 'Places of note', 'Wildlife']],
+    ['/eras/citadel/nations/kingdom-of-satol/', ['History', 'People', 'Major Exports', 'Wildlife']],
+    ['/eras/citadel/nations/krass-dominion/', ['History', 'People', 'Major Exports', 'Wildlife', 'Armed forces']],
   ]) {
     await page.goto(`${baseUrl}${path}`, { waitUntil: 'networkidle' });
-    for (const heading of ['History', 'People', 'Major Exports', 'Wildlife']) {
-      const element = page.getByRole('heading', { name: heading, exact: true });
-      await expect(element).toHaveCount(1);
-      expect(await element.evaluate((node) => node.tagName)).toBe('H2');
+    for (const heading of headings) {
+      await expect(page.getByRole('heading', { name: heading, exact: true, level: 2 })).toHaveCount(1);
     }
   }
 });

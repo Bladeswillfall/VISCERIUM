@@ -3,6 +3,7 @@ title: King's Cliff
 description: Capital of the Republic of Askalia and birthplace of the Porters Guild.
 status: published
 type: location
+titleIcon: location
 location_kind: settlement
 era: CITADEL
 faction:

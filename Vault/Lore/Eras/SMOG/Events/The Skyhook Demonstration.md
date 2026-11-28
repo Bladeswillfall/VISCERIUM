@@ -3,6 +3,7 @@ title: "The Skyhook Demonstration"
 description: "An armoured observation gondola climbed above the smog ceiling on a tethered electric cable before a military audience."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: SMOG
 calendarDate:
@@ -44,14 +45,14 @@ community_id: c7c9546f-e1da-4d1d-959f-f9c4d78047f4
 
 An armoured observation gondola climbed above the smog ceiling on a tethered electric cable before a military audience.
 
-## What happened
+## [Icon:transportation] What happened
 
 The date is approximate because the public demonstration and an earlier secret ascent were later merged in official histories.
 
-## Outcome
+## [Icon:status] Outcome
 
 High-altitude observation became practical for artillery spotting and weather study.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates an **event** with **standard** importance, **approximate** certainty and **month** date precision.
