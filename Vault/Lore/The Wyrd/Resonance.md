@@ -71,6 +71,8 @@ Isen Resonants lower the temperature of matter and may subsequently manipulate t
 
 Resonance is often visible before its effects are fully understood. Light bends about the matter being manipulated, drawn into narrow, undulating bands which may extend between a Resonant and the object of their attention. Some are pale and near-translucent, others dark at their core, fringed with brief refractions of violet, crimson, gold and blue. The bands overlap and distort in place; the outline of a thing seen through them may appear to slip, double and settle again. Even after the object has moved, an afterimage of its passage may remain in the air.
 
+![[resonance-trail.webp|alt=A stone with a long, dark and iridescent trail of distorted light.]]
+
 No two Resonants sound quite alike. Some produce thin, sustained wails which rise above the noise of their surroundings. Others are accompanied by deep, warbling tones felt as readily through the chest and feet as they are heard. Beneath these sounds lies a characteristic harmonic particular to the Resonant, comparable in some to the ringing of a bell, in others to the low, sustained note of a bowed instrument.
 
 The sound may outlast the visible manifestation. In the vicinity of a powerful working, loose objects may chatter against one another, floorboards tremble and the vibration be felt in the teeth. A room in which nothing appears to be moving may yet be shaking.
@@ -102,6 +104,8 @@ Weapons, staves, instruments and smaller objects formed from attuned Galdyr may 
 ### Range
 
 The ordinary limits of human Resonance extend to a maximum diameter of 25 metres, centred upon the Resonant. Few practitioners are capable of manipulating matter at the full extent of that range, and the greater the distance between the practitioner and the object, the more demanding its manipulation becomes.
+
+![[resonance-range.webp|500|alt=Diagram showing the range of Resonance.]]
 
 Matter ceases to be under the direct influence of a Resonant once it passes beyond their range. It does not, however, cease to obey the physical laws governing it. A stone set in motion by a Muld Resonant will continue along its course after leaving their influence, as would a stone cast by hand.
 
