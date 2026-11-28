@@ -17,7 +17,7 @@ test('Errack renders the approved article hierarchy and detail polish', async ({
     const h3Wrapper = document.querySelector('.sl-markdown-content .sl-heading-wrapper.level-h3');
     const h4Wrapper = document.querySelector('.sl-markdown-content .sl-heading-wrapper.level-h4');
     const paragraphAfterH4 = document.querySelector('.sl-markdown-content .sl-heading-wrapper.level-h4 + p');
-    const firstBullet = document.querySelector('.sl-markdown-content ul > li');
+    const firstBullet = document.querySelector('.sl-markdown-content ul:not([class]) > li:not([class])');
     const artCaption = document.querySelector('.codex-sidebar-art-caption');
 
     if (
@@ -41,6 +41,8 @@ test('Errack renders the approved article hierarchy and detail polish', async ({
     const h4WrapperStyle = getComputedStyle(h4Wrapper);
     const paragraphStyle = paragraphAfterH4 instanceof HTMLParagraphElement ? getComputedStyle(paragraphAfterH4) : null;
     const markerStyle = getComputedStyle(firstBullet, '::marker');
+    const bulletStyle = getComputedStyle(firstBullet, '::before');
+    const bulletLineHeight = Number.parseFloat(getComputedStyle(firstBullet).lineHeight);
     const artCaptionStyle = getComputedStyle(artCaption);
 
     return {
@@ -65,6 +67,9 @@ test('Errack renders the approved article hierarchy and detail polish', async ({
       h4WrapperMarginBottom: h4WrapperStyle.marginBottom,
       followingParagraphMarginTop: paragraphStyle?.marginTop ?? null,
       bulletMarkerContent: markerStyle.content,
+      bulletCenter: Number.parseFloat(bulletStyle.top) + Number.parseFloat(bulletStyle.height) / 2,
+      bulletLineCenter: bulletLineHeight / 2,
+      bulletDisplay: getComputedStyle(firstBullet).display,
       artCaptionBackground: artCaptionStyle.backgroundColor,
       artCaptionBorderTopWidth: artCaptionStyle.borderTopWidth,
     };
@@ -91,7 +96,9 @@ test('Errack renders the approved article hierarchy and detail polish', async ({
   expect(result.h3WrapperMarginBottom).toBe('0px');
   expect(result.h4WrapperMarginBottom).toBe('0px');
   expect(result.followingParagraphMarginTop).toBe('0px');
-  expect(result.bulletMarkerContent).toContain('◆');
+  expect(result.bulletMarkerContent).toBe('""');
+  expect(result.bulletDisplay).toBe('list-item');
+  expect(result.bulletCenter).toBeCloseTo(result.bulletLineCenter, 1);
   expect(result.artCaptionBackground).toBe('rgba(0, 0, 0, 0)');
   expect(result.artCaptionBorderTopWidth).toBe('0px');
 });

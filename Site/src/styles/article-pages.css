@@ -278,6 +278,35 @@ body:not(:has(.home-gateway)) .sl-markdown-content ul ul > li::marker {
   content: '◇  ';
 }
 
+/* Centre ordinary article diamonds in the existing list gutter and first line box.
+   Keep native list semantics and leave specialised component lists alone. */
+body:has(.codex-page-classifier--article) .sl-markdown-content ul:not([class]) > li:not([class]) {
+  position: relative;
+}
+
+body:has(.codex-page-classifier--article) .sl-markdown-content ul:not([class]) > li:not([class])::marker {
+  content: '';
+}
+
+body:has(.codex-page-classifier--article) .sl-markdown-content ul:not([class]) > li:not([class])::before {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+  inline-size: .36em;
+  block-size: .36em;
+  inset-block-start: calc(.5lh - .18em);
+  inset-inline-start: calc(-.675rem - .18em);
+  color: var(--sl-color-accent-high);
+  border: 1px solid currentColor;
+  background: currentColor;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+body:has(.codex-page-classifier--article) .sl-markdown-content ul ul:not([class]) > li:not([class])::before {
+  background: transparent;
+}
+
 /* Starlight's heading wrapper owns section spacing; headings reset local margins. */
 body:not(:has(.home-gateway)) .sl-markdown-content > .sl-heading-wrapper.level-h2 {
   margin-block: 2.75rem .42rem;
