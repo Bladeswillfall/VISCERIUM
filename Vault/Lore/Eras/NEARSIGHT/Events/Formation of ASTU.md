@@ -7,6 +7,7 @@ imageTitle: ASTU flag
 alt: White eight-pointed star on a dark navy field.
 status: published
 type: event
+titleIcon: event
 stub: true
 era: NEARSIGHT
 calendarDate:
@@ -51,10 +52,10 @@ Several threatened states combined specialist forces into the fast-moving Allied
 
 ASTU was designed around speed, information advantage and local partnerships rather than territorial occupation.
 
-## Outcome
+## [Icon:status] Outcome
 
 A permanent multinational rapid-response command entered service.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates a **milestone** with **landmark** importance, **exact** certainty and **year** date precision.

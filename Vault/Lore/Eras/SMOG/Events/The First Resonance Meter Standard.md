@@ -3,6 +3,7 @@ title: "The First Resonance Meter Standard"
 description: "Guild laboratories agreed on a reproducible scale for comparing Resonant activity across instruments and cities."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: SMOG
 calendarDate:
@@ -48,11 +49,11 @@ Guild laboratories agreed on a reproducible scale for comparing Resonant activit
 
 The standard did not explain Resonance; it allowed distant laboratories to agree that the same thing had happened.
 
-## Outcome
+## [Icon:status] Outcome
 
 Resonance became measurable enough to regulate, insure and weaponise.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates a **milestone** with **standard** importance, **exact** certainty and **month** date precision.
 

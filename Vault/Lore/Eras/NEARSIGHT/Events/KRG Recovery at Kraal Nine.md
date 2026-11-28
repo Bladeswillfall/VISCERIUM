@@ -3,6 +3,7 @@ title: "KRG Recovery at Kraal Nine"
 description: "Karoo Recovery Group contractors extracted a damaged sensor core from a collapsed underground relay."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: NEARSIGHT
 calendarDate:
@@ -49,11 +50,11 @@ Karoo Recovery Group contractors extracted a damaged sensor core from a collapse
 
 The operation used a mixed fleet of salvaged ASTU, TCSC and Compact equipment supported by KRG-built recovery rigs.
 
-## Outcome
+## [Icon:status] Outcome
 
 The core was recovered before state forces reached the site.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates an **event** with **minor** importance, **exact** certainty and **day** date precision.
 

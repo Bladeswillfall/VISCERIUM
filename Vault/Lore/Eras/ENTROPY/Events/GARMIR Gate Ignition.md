@@ -3,6 +3,7 @@ title: "GARMIR Gate Ignition"
 description: "The GARMIR transit structure opened a stable corridor through folded space for eleven minutes."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: ENTROPY
 calendarDate:
@@ -49,11 +50,11 @@ The GARMIR transit structure opened a stable corridor through folded space for e
 
 The corridor remained geometrically stable while every clock aboard the test craft recorded a different duration.
 
-## Outcome
+## [Icon:status] Outcome
 
 Human vessels crossed interstellar distance without conventional transit.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates an **event** with **standard** importance, **exact** certainty and **day** date precision.
 

@@ -3,6 +3,7 @@ title: "The Galdyr Compact"
 description: "A month-long conclave bound rival smith-priests to shared measures for powder, steel and Resonant workmanship."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: CITADEL
 calendarDate:
@@ -48,10 +49,10 @@ A month-long conclave bound rival smith-priests to shared measures for powder, s
 
 The compact ensured that a barrel, bolt or ward-stone purchased in one stronghold could be repaired in another.
 
-## Outcome
+## [Icon:status] Outcome
 
 Weapon and tool standards spread between otherwise hostile citadels.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates a **milestone** with **major** importance, **exact** certainty and **month** date precision.

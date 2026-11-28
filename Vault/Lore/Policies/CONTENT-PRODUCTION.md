@@ -3,6 +3,7 @@ title: Content & Production Statement
 description: VISCERIUM's policy on human-made creative work, AI-assisted tools, responsible use, and accountability.
 status: published
 type: article
+titleIcon: article
 tags:
   - policy
   - authorship
@@ -24,7 +25,7 @@ We use modern software, automation and AI-assisted tools where they are useful, 
 
 This policy defines that boundary.
 
-## Human-made creative work
+## [Icon:edit] Human-made creative work
 Published VISCERIUM creative content is **human-made**.
 
 Its lore, fiction, characters, names, cultures, places, creatures, histories, maps, visual designs, artwork and other creative canon are conceived, written, edited, designed and otherwise crafted by people.
@@ -33,14 +34,14 @@ Its lore, fiction, characters, names, cultures, places, creatures, histories, ma
 
 Human authorship means more than approving or lightly editing a generated result. The finished creative work itself is made by people.
 
-## Supporting human creators
+## [Icon:character] Supporting human creators
 VISCERIUM explicitly supports human creative work.
 
 Where finished creative material is required, we create it ourselves or work with human writers, artists, designers and other creators.
 Generative AI is not used as a substitute for commissioned VISCERIUM artwork, fiction or other published creative material.
 Human creative labour has value. Where appropriate, it should be credited, licensed and compensated accordingly.
 
-## AI-assisted creative support
+## [Icon:relationships] AI-assisted creative support
 AI-assisted tools may be used around the creative process for research, critique, analysis, organisation, comparison, contradiction-finding and testing ideas.
 
 Their output holds no authorship or canon authority.
@@ -48,14 +49,14 @@ Their output holds no authorship or canon authority.
 A suggestion may inform a person's thinking; it does not become VISCERIUM simply because it was generated. 
 **A tool may help us think about VISCERIUM. It does not make VISCERIUM for us.**
 
-## Technical use
+## [Icon:settings] Technical use
 AI-assisted tools may be used in the technical development, operation, security and maintenance of VISCERIUM and the VISCERIUM Codex.
 This includes areas such as software development, debugging, testing, security analysis, accessibility, performance, automation, documentation and internal tooling.
 
 AI-assisted technical output may therefore form part of VISCERIUM's software and infrastructure.
 Such work remains subject to human inspection, testing and acceptance.
 
-## Responsible AI use
+## [Icon:status] Responsible AI use
 AI use within VISCERIUM is a conscious choice, not a default.
 
 We consider whether its use is appropriate for the task and remain mindful of concerns including:
@@ -76,7 +77,7 @@ These positions are not contradictory. Where practical, we favour transparency, 
 
 **The availability of automation does not create an obligation to use it.**
 
-## Accountability
+## [Icon:faction] Accountability
 AI systems cannot establish VISCERIUM canon, approve their own work, exercise authority on behalf of VISCERIUM or assume responsibility for decisions.
 
 Accountability remains with people.
@@ -84,7 +85,7 @@ Accountability remains with people.
 For technical work, this means human review and responsibility.  
 For creative work, the standard is stronger: **the finished creative work remains human-authored.**
 
-## What "human-made" means
+## [Icon:character] What "human-made" means
 When VISCERIUM describes its creative work as **human-made**, we mean that literally.
 - The words were written by people.  
 - The names were chosen by people.  
@@ -100,7 +101,7 @@ This does not mean that every piece of software or technical infrastructure used
 The distinction is deliberate:
 **AI may assist the tools around VISCERIUM. People create VISCERIUM.**
 
-## Brainmade mark
+## [Icon:favorite] Brainmade mark
 Where VISCERIUM displays the third-party [Brainmade mark](https://brainmade.org/), it identifies the human-made creative material covered by this policy.
 
 Brainmade's published guidance permits some AI-assisted process work. VISCERIUM applies the mark under the stricter standard defined above. AI-generated creative material is not present in published VISCERIUM creative content.

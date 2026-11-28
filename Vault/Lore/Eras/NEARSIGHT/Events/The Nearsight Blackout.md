@@ -3,6 +3,7 @@ title: "The Nearsight Blackout"
 description: "A coordinated systems failure blinded military, civic and orbital sensors across multiple continents."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: NEARSIGHT
 calendarDate:
@@ -55,11 +56,11 @@ A coordinated systems failure blinded military, civic and orbital sensors across
 
 Screens glowed and scanners returned numbers, but independent systems no longer agreed on position, time or identity.
 
-## Outcome
+## [Icon:status] Outcome
 
 Civilisation retained machines but lost confidence that its instruments described the same world.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates a **period** with **landmark** importance, **exact** certainty and **day** date precision.
 

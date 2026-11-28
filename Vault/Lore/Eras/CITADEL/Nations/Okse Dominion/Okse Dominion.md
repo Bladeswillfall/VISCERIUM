@@ -212,12 +212,12 @@ The Dominion works best as a hub when its settlements are allowed to disagree wi
 
 **[[Strondverdir]]** — A western-gulf city guarding approaches toward [[Republic of Askal|Askal]], tied inland by a north-south road sheltered beneath the coastal mountains.
 
-## A Country That Bites Back
+## [Icon:fauna] A Country That Bites Back
 The Dominion's wildlife follows the same rule as its people: endure the climate or become somebody else's meal. Thick-furred animals dominate the cold country. Highland cattle graze open slopes. Deer, wolves, bears and foxes haunt the wooded zones, while berries and fungi fill the softer ground beneath the trees. [[Sigdfugl]] hunt overhead. Whales, seals, pike and [[Elvormr]] turn the rivers and sea into their own contested territories.
 
 Mammoths are the most Oksmun answer to the question of what to do with something enormous: tame it, armour the idea in military language and turn the beast into a living battering ram.
 
-## The Character of the Okse
+## [Icon:character] The Character of the Okse
 Strip away the black steel and the oil smoke and the Oksmun are not complicated to understand. **They hate being helpless.**
 
 Everything else follows from how far they are willing to go to avoid it. They build too thick, store too much, train too hard and distrust the useful thing they cannot control. They can be generous inside the hall and merciless beyond it; deeply loyal to family and perfectly capable of benefiting from another family's chains. Their history gives them reasons for both pride and paranoia.
@@ -230,7 +230,7 @@ They took it somewhere harsher.
 
 <!-- viscerium:storyteller:start -->
 
-## Storyteller View
+## [Icon:codex] Storyteller View
 
 ### Recognisable presence
 Darkened steel, angular tower shields, coarse wool and pelts, bone charms and runic adornment make Oksmun military and cultural presence difficult to mistake; rank adds gold, fur and cloth.

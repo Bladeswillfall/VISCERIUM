@@ -3,6 +3,7 @@ title: "The Engimanutur Explosion"
 description: "A leap-day pressure failure destroyed the experimental lower furnaces beneath Harkworks and opened a persistent Resonant scar."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: SMOG
 calendarDate:
@@ -47,10 +48,10 @@ A leap-day pressure failure destroyed the experimental lower furnaces beneath Ha
 
 Boilers ruptured in sequence, but investigators found several pressure vessels crushed inward rather than burst outward.
 
-## Outcome
+## [Icon:status] Outcome
 
 The lower works were sealed and the surrounding district remained uninhabitable.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates an **event** with **major** importance, **exact** certainty and **day** date precision.

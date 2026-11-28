@@ -3,6 +3,7 @@ title: "The Breaking of Lorndale"
 description: "Lorndale fell during a Resonant assault remembered as both a military victory and a spiritual catastrophe."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: CITADEL
 calendarDate:
@@ -52,10 +53,10 @@ Lorndale fell during a Resonant assault remembered as both a military victory an
 
 Witnesses described heat appearing before flame, stone opening like wet flesh and a horn-note sounding inside the teeth.
 
-## Outcome
+## [Icon:status] Outcome
 
 The fortress survived as a ruin, but the surrounding lordship ceased to exist.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates a **milestone** with **landmark** importance, **exact** certainty and **day** date precision.

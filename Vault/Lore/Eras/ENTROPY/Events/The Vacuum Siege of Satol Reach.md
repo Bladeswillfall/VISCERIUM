@@ -3,6 +3,7 @@ title: "The Vacuum Siege of Satol Reach"
 description: "Naranor vessels isolated Satol Reach and fought a siege in which distance, momentum and memory became contested terrain."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: ENTROPY
 calendarDate:
@@ -56,11 +57,11 @@ Naranor vessels isolated Satol Reach and fought a siege in which distance, momen
 
 Defenders reported targets arriving before their sensor echoes and casualties remembered by crews who had never met them.
 
-## Outcome
+## [Icon:status] Outcome
 
 The Reach survived, but three inhabited stations were removed from navigational history.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates a **period** with **major** importance, **exact** certainty and **day** date precision.
 

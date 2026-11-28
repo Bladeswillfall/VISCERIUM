@@ -3,6 +3,7 @@ title: "The Black Furnace Accord"
 description: "Industrial states divided the coal basins, railway gauges and munitions markets that would define the SMOG era."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: SMOG
 calendarDate:
@@ -49,10 +50,10 @@ Industrial states divided the coal basins, railway gauges and munitions markets 
 
 Presented as trade policy, the accord's sealed schedules assigned coal, nitrates and rolling stock according to wartime demand.
 
-## Outcome
+## [Icon:status] Outcome
 
 Shared industrial standards enabled continental-scale mobilisation.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates a **milestone** with **landmark** importance, **exact** certainty and **year** date precision.

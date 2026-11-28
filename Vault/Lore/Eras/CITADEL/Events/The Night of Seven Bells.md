@@ -3,6 +3,7 @@ title: "The Night of Seven Bells"
 description: "Seven citadel bells rang together without being struck, drawing thousands into the streets before dawn."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: CITADEL
 calendarDate:
@@ -47,11 +48,11 @@ Seven citadel bells rang together without being struck, drawing thousands into t
 
 No rope moved and no clapper showed wear, yet the sound carried beyond the outer farms.
 
-## Outcome
+## [Icon:status] Outcome
 
 The city halted trade and opened every shrine until sunrise.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates an **event** with **minor** importance, **exact** certainty and **day** date precision.
 

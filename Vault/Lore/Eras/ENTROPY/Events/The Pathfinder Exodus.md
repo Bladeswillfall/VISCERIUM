@@ -3,6 +3,7 @@ title: "The Pathfinder Exodus"
 description: "Civilian pathfinder fleets departed Errack in staggered waves to establish redundant human settlements beyond mapped war corridors."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: ENTROPY
 calendarDate:
@@ -56,11 +57,11 @@ Civilian pathfinder fleets departed Errack in staggered waves to establish redun
 
 The fleets carried factories, gene libraries, civic archives and incompatible constitutions rather than a unified colonial mandate.
 
-## Outcome
+## [Icon:status] Outcome
 
 Human civilisation became distributed beyond a single planetary system.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates a **period** with **major** importance, **exact** certainty and **year** date precision.
 

@@ -3,6 +3,7 @@ title: "The Hollow Feast of Veyr"
 description: "A legendary winter banquet at which an entire court is said to have eaten, spoken and departed without casting shadows."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: CITADEL
 calendarDate:
@@ -49,11 +50,11 @@ A legendary winter banquet at which an entire court is said to have eaten, spoke
 
 Some songs call the guests ancestors, others demons, and others travellers wearing the dead as clothing.
 
-## Outcome
+## [Icon:status] Outcome
 
 House Veyr vanished from reliable records within a generation.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates an **event** with **major** importance, **legendary** certainty and **day** date precision.
 

@@ -25,7 +25,7 @@ The entries from 31 July to 28 September 2026 were reconstructed from merged Git
 
 ### Changed in Unreleased
 
-- Added semantic icons to selected published lore article headings using the existing Codex icon library.
+- Applied consistent title and major-section icons to published lore articles, maps, policies and creator statements. Added a licensed wildlife icon.
 
 - Retired the broad Ion theme stylesheet, scoped Markdown card styling, and consolidated article headings and navigation styles.
 

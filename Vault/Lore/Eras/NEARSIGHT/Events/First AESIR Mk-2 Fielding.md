@@ -3,6 +3,7 @@ title: "First AESIR Mk-2 Fielding"
 description: "The AESIR Mk-2 exoskeleton entered operational service during a live border interception."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: NEARSIGHT
 calendarDate:
@@ -47,10 +48,10 @@ The AESIR Mk-2 exoskeleton entered operational service during a live border inte
 
 The suit improved load carriage and recoil control but demanded constant maintenance and exposed operators to severe feedback injuries.
 
-## Outcome
+## [Icon:status] Outcome
 
 Powered infantry moved from experimental detachments into regular doctrine.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates an **event** with **major** importance, **exact** certainty and **month** date precision.

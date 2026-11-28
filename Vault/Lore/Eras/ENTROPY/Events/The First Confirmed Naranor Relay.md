@@ -3,6 +3,7 @@ title: "The First Confirmed Naranor Relay"
 description: "A deep-range array identified an artificial relay whose geometry matched no human or Myrkild construction."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: ENTROPY
 calendarDate:
@@ -48,10 +49,10 @@ A deep-range array identified an artificial relay whose geometry matched no huma
 
 The relay answered observation by changing its internal distances while preserving its external silhouette.
 
-## Outcome
+## [Icon:status] Outcome
 
 The Naranor threat shifted from hypothesis to strategic certainty.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates a **milestone** with **landmark** importance, **exact** certainty and **year** date precision.

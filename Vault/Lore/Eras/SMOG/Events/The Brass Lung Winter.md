@@ -3,6 +3,7 @@ title: "The Brass Lung Winter"
 description: "A four-year respiratory crisis spread through factory cities as coal smoke, metal dust and Resonant contamination combined."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: SMOG
 calendarDate:
@@ -55,11 +56,11 @@ A four-year respiratory crisis spread through factory cities as coal smoke, meta
 
 Doctors disagreed whether the illness was chemical, infectious or occult; workers named it for the brass valves fitted to the worst sufferers.
 
-## Outcome
+## [Icon:status] Outcome
 
 Respirators and municipal air sirens became ordinary features of urban life.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates a **period** with **major** importance, **approximate** certainty and **month** date precision.
 

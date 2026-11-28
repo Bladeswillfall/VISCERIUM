@@ -171,6 +171,8 @@ Font names, reserved font names, copyright notices, and licence files must be pr
 
 ## External marks and assets
 
+The local `Site/public/icons/fauna.svg` is the unmodified [Font Awesome Free 6.7.2 solid paw glyph](https://fontawesome.com/icons/paw?f=classic&s=solid), copyright 2024 Fonticons, Inc., under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Only the local filename changes. The original SVG licence comment is retained.
+
 | Asset | Role in VISCERIUM | Upstream licence |
 | --- | --- | --- |
 | [Brainmade mark](https://brainmade.org/) | Human-authorship mark displayed in the public Codex and referenced by the content-production policy | CC0-1.0 |

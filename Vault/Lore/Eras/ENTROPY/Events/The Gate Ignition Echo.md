@@ -3,6 +3,7 @@ title: "The Gate Ignition Echo"
 description: "Minutes after the GARMIR corridor closed, an identical ignition signature appeared beyond the mapped edge of human space."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: ENTROPY
 calendarDate:
@@ -49,11 +50,11 @@ Minutes after the GARMIR corridor closed, an identical ignition signature appear
 
 The echo's position varied by observer, but all solutions placed it outside the volume humanity believed it could monitor.
 
-## Outcome
+## [Icon:status] Outcome
 
 The second signal was classified and the public ignition record was shortened.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates an **event** with **incidental** importance, **approximate** certainty and **day** date precision.
 

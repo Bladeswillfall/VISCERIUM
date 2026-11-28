@@ -59,7 +59,7 @@ But do not be deceived, for the Myrkild are a diverse species, each race boastin
 Once the Myrkild's shadow has cast itself upon a host, an eerie equilibrium may persist for a fleeting moment, concealing the impending cataclysmic transformation. But in most cases, the changes occur with breathtaking speed, obliterating any trace of the host's original form in a matter of days.
 
 
-## The manifestation of Demons
+## [Icon:codex] The manifestation of Demons
 
 *Species, Strains and Constructs - What is a Myrkild?*
 
@@ -129,7 +129,7 @@ It is this same dissonant pressure that gives rise to Harmonic Sinspar. As the M
 Myrkild are not known to penetrate healthy, unbroken skin by contact alone, and thus the mere brushing of their biomass does not, in itself, constitute true infestation. For colonisation to occur, the organism must be introduced into the body through a puncture, wound, bite, exposed membrane, inhalation, ingestion, or other breach by which its living matter may take root within the host. As such, contaminated matter remains exceedingly dangerous to handle, yet the greatest peril lies not in touch alone, but in permitting the Myrkild to pass beyond the body’s natural barriers.
 
 
-## The metamorphosis of biomaterial
+## [Icon:myrkild] The metamorphosis of biomaterial
 
 Once infested by true Myrkild, the clock of an inescapable fate begins to tick. No form of biomatter is immune, and though infection takes its time to unveil its malevolence, each species, and strain carries its own manner of symptom presentation within its host. If lucky, that simply means a quick death and consumption, to be reduced to nourishment for the Myrkild. For those less fortunate to feel the prolonged bane of infection, they bare manifestations such as:
 

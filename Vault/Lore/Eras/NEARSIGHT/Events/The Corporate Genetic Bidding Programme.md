@@ -3,6 +3,7 @@ title: "The Corporate Genetic Bidding Programme"
 description: "States auctioned exclusive enhancement contracts to corporations in exchange for population-scale genetic services."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: NEARSIGHT
 calendarDate:
@@ -57,11 +58,11 @@ States auctioned exclusive enhancement contracts to corporations in exchange for
 
 Public schedules promised disease resistance; sealed schedules priced aggression, fertility, cognition and military compatibility.
 
-## Outcome
+## [Icon:status] Outcome
 
 Genetic traits became strategic assets allocated through corporate concessions.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates a **period** with **major** importance, **disputed** certainty and **month** date precision.
 

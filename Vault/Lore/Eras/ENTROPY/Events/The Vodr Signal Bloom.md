@@ -3,6 +3,7 @@ title: "The Vodr Signal Bloom"
 description: "A dormant Vodr artefact emitted a system-wide pattern interpreted as message, map and biological instruction."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: ENTROPY
 calendarDate:
@@ -48,10 +49,10 @@ A dormant Vodr artefact emitted a system-wide pattern interpreted as message, ma
 
 Instrument records exist, but the claim that the signal altered living memory rests on testimony gathered generations later.
 
-## Outcome
+## [Icon:status] Outcome
 
 Several populations began dreaming the same impossible coastline.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates an **event** with **standard** importance, **legendary** certainty and **month** date precision.
