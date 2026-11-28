@@ -31,6 +31,7 @@ import_source: worldanvil
 import_source_type: Law
 import_source_file: Law-Resonance-433.md
 word_count: 2161
+community_id: 222bd750-16e3-4e86-9afc-2bf6e36e8204
 ---
 All things resonate. There are vibrations which pass through the earth, through water, through flesh and bone, and others which the human body cannot ordinarily perceive. Those capable of attuning themselves to the Wyrdweave and, through it, altering the matter of the physical world are known as *Resonants*.
 

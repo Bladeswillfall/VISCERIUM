@@ -86,14 +86,6 @@
       "runtimePath": "Vault/.obsidian/plugins/viscerium-timelines"
     },
     {
-      "id": "viscerium-creator-tools",
-      "name": "VISCERIUM Creator Tools",
-      "testedVersion": "0.5.0",
-      "source": "first-party",
-      "sourcePath": "Tools/obsidian-viscerium-creator-tools",
-      "runtimePath": "Vault/.obsidian/plugins/viscerium-creator-tools"
-    },
-    {
       "id": "viscerium-layout-tools",
       "name": "VISCERIUM Layout Tools",
       "testedVersion": "0.2.0",
@@ -163,13 +155,6 @@
       "sharedSettings": "Vault/.obsidian/plugins/dataview/data.json"
     },
     {
-      "id": "obsidian-git",
-      "name": "Git",
-      "testedVersion": "2.38.6",
-      "source": "obsidian-community",
-      "sharedSettings": "Vault/.obsidian/plugins/obsidian-git/data.json"
-    },
-    {
       "id": "obsidian-importer",
       "name": "Importer",
       "testedVersion": "1.8.12",
@@ -198,6 +183,14 @@
       "source": "obsidian-community",
       "sharedSettings": null,
       "note": "Optional visual navigation for daily notes. Chronicle remains canonical for periodic-note creation and review."
+    },
+    {
+      "id": "viscerium-creator-tools",
+      "name": "VISCERIUM Creator Tools",
+      "testedVersion": "0.5.0",
+      "source": "first-party",
+      "sourcePath": "Tools/obsidian-viscerium-creator-tools",
+      "runtimePath": "Vault/.obsidian/plugins/viscerium-creator-tools"
     }
   ]
 }
