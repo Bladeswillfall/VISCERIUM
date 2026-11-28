@@ -355,7 +355,7 @@ def _inspector_lines(run_dir: Path, row: dict[str, Any], ev: dict[str, Any], wid
 
 def render_dashboard(
     run_dir: Path, worker_pid: int | None = None, tick: int = 0,
-    selected: int = 0, inspector: bool = True
+    selected: int = 0, inspector: bool = True, worker_exit_code: int | None = None
 ) -> str:
     width, height = _term_size()
     mission = _load_json(run_dir / "mission.json", {}) or {}
@@ -363,6 +363,7 @@ def render_dashboard(
     task_ev, chair_ev = _event_state(events)
     tasks = mission.get("tasks", [])
     rows = _task_rows(mission)
+    worker_failed = worker_exit_code is not None and worker_exit_code != 0
     selected = max(0, min(selected, len(rows) - 1))
     now = time.time()
 
@@ -383,7 +384,7 @@ def render_dashboard(
         _color(title, BOLD + CYAN), _color(border, GRAY),
         f"Run     {_color(mission.get('run_id', run_dir.name), BOLD)}",
         f"Preset  {_color(mission.get('preset', '?'), MAGENTA)}    Data  {mission.get('data_class', '?')}",
-        f"Status  {_color(mission.get('status', '?'), CYAN)}{rss_text}",
+        f"Status  {_color('failed' if worker_failed else mission.get('status', '?'), CYAN)}{rss_text}",
         f"Mission {_short(mission.get('task', ''), width - 8)}", "",
         f"Progress [{_color(bar, BLUE)}] {done_units}/{total_units}", "",
         _color("Specialists", BOLD),
@@ -445,7 +446,13 @@ def render_dashboard(
     lines += ["", _color(border, GRAY)]
     status = mission.get("status")
     controls = pending_controls(run_dir)
-    if status == "paused":
+    if worker_failed or mission.get("error"):
+        detail = mission.get("error") or f"Worker exited with code {worker_exit_code}"
+        lines.append(_color(_short(detail, width), RED))
+        lines.append("Log: logs/orchestrator.log (inside this run)")
+        lines.append("Enter returns from the failed worker." if worker_failed else
+                     "↑/↓ select · i inspector · Enter results · q exits watch")
+    elif status == "paused":
         lines.append(_color("Paused safely after the active stage. Resume when ready.", YELLOW))
     elif status == "awaiting_approval":
         lines.append(_color("Writer gate reached. ↑/↓ or click a specialist to inspect · Enter continue to approval prompt.", YELLOW))
@@ -460,8 +467,8 @@ def render_dashboard(
         header_keep = 10 + len(tasks) + 1
         if inspector and len(lines) > height - 1:
             # Preserve header/roster/footer and truncate inspector middle.
-            footer = lines[-2:]
-            lines = lines[:header_keep] + lines[header_keep: max(header_keep, height - 3)] + footer
+            footer = lines[-4:] if worker_failed or mission.get("error") else lines[-2:]
+            lines = lines[:header_keep] + lines[header_keep: max(header_keep, height - 1 - len(footer))] + footer
     return "\n".join(lines)
 
 
@@ -568,7 +575,7 @@ def _mark_force_stopped(run_dir: Path) -> None:
         pass
 
 
-def _multiline_prompt(label: str) -> str:
+def _multiline_prompt(label: str, terminator: str = "") -> str:
     """Read a paste-friendly message while the dashboard is in cbreak mode."""
     if not sys.stdin.isatty():
         return ""
@@ -576,14 +583,15 @@ def _multiline_prompt(label: str) -> str:
     old = termios.tcgetattr(fd)
     cooked = termios.tcgetattr(fd)
     cooked[3] |= termios.ICANON | termios.ECHO
-    sys.stdout.write(SHOW_CURSOR + "\n" + label + " (blank line submits)\n")
+    instruction = f"{terminator} on its own submits; Ctrl-C cancels" if terminator else "blank line submits"
+    sys.stdout.write(SHOW_CURSOR + "\n" + label + f" ({instruction})\n")
     sys.stdout.flush()
     try:
         termios.tcsetattr(fd, termios.TCSADRAIN, cooked)
         lines = []
         while True:
             line = input("> ")
-            if not line.strip():
+            if line.strip() == terminator:
                 break
             lines.append(line)
         return "\n".join(lines).strip()
@@ -591,7 +599,7 @@ def _multiline_prompt(label: str) -> str:
         return ""
     finally:
         termios.tcsetattr(fd, termios.TCSADRAIN, old)
-        sys.stdout.write(HIDE_CURSOR)
+        sys.stdout.write(SHOW_CURSOR if old[3] & termios.ICANON else HIDE_CURSOR)
         sys.stdout.flush()
 
 
@@ -694,7 +702,8 @@ def watch_process(run_dir: Path, proc: subprocess.Popen, refresh: float = 0.20) 
                 mission = _load_json(run_dir / "mission.json", {}) or {}
                 count = len(mission.get("tasks", [])) + 1
                 selected = max(0, min(selected, max(0, count - 1)))
-                _draw_frame(render_dashboard(run_dir, proc.pid if not finished else None, tick, selected, inspector))
+                _draw_frame(render_dashboard(run_dir, proc.pid if not finished else None, tick, selected, inspector,
+                                             worker_exit_code=proc.returncode if finished else None))
 
                 key = _read_input()
                 if isinstance(key, MouseEvent):
@@ -779,9 +788,20 @@ def _result_document(run_dir: Path, width: int) -> list[str]:
     ]
     if mission.get("parent_run_id"):
         lines.append(f"Continues {mission.get('parent_run_id')}")
+    if mission.get("error"):
+        lines += _wrap_lines(f"Execution error: {mission['error']}", width)
     if mission.get("integration"):
         lines += _wrap_lines(f"Edited checkout: {mission['integration']['worktree']}", width)
         lines += _wrap_lines(f"Delivered HEAD: {mission['integration']['head']} (not merged)", width)
+        paths = set()
+        for task in mission.get("tasks", []):
+            delivery = task.get("delivery") or {}
+            if delivery.get("commit"):
+                paths.update(item["path"] for item in delivery["files"] if item["status"] != "D")
+        for path in sorted(paths):
+            target = Path(mission["integration"]["worktree"]) / path
+            if target.is_file():
+                lines += _wrap_lines(f"Delivered file: {target}", width)
     chair_probe = _load_json(run_dir / "CHAIR-capabilities.json", {})
     if chair_probe:
         from .probes import probe_text
@@ -942,13 +962,18 @@ def _continue_mission(parent_run_dir: Path) -> int:
     parent = _load_json(parent_run_dir / "mission.json", {}) or {}
     print(_color("Continue Council mission", BOLD + CYAN))
     print(f"From {parent.get('run_id', parent_run_dir.name)}")
+    print("Previous Council findings are included automatically.")
     try:
-        followup = input("Follow-up › ").strip()
+        followup = _multiline_prompt("Follow-up", terminator=".")
     except EOFError:
         return 0
     if not followup:
         return 0
-    decision = route(followup, r, p, parent.get("data_class", "internal"))
+    try:
+        decision = route(followup, r, p, parent.get("data_class", "internal"))
+    except ValueError as exc:
+        print(str(exc))
+        return 0
     preset = decision["preset"]
     print(f"Route: {_color(preset, MAGENTA)}  risk={decision.get('risk')} — {decision.get('reason')}")
     try:
@@ -996,8 +1021,7 @@ def run_live(run_dir: Path, execute_writers: bool = False, mock: bool = False, a
             if action == "continue":
                 return _continue_mission(run_dir)
             if action == "dashboard":
-                watch_existing(run_dir)
-                continue
+                return watch_existing(run_dir)
             break
     elif code == 0:
         _chair_summary(run_dir)
@@ -1008,28 +1032,40 @@ def watch_existing(run_dir: Path, refresh: float = 0.35) -> int:
     tick = 0; selected = 0; inspector = True
     sys.stdout.write(HIDE_CURSOR); sys.stdout.flush()
     try:
-        with _interactive_terminal():
-            _clear()
-            while True:
-                mission = _load_json(run_dir / "mission.json", {}) or {}
-                count = len(mission.get("tasks", [])) + 1
-                selected = max(0, min(selected, max(0, count - 1)))
-                _draw_frame(render_dashboard(run_dir, None, tick, selected, inspector))
-                key = _read_input()
-                if isinstance(key, MouseEvent):
-                    action = _dashboard_mouse_action(key, count)
-                    if action:
-                        if action[0] == "up": selected = (selected - 1) % max(1, count)
-                        elif action[0] == "down": selected = (selected + 1) % max(1, count)
-                        elif action[0] == "select": selected, inspector = int(action[1]), True
-                        elif action[0] == "toggle": selected, inspector = int(action[1]), not inspector
-                    key = None
-                if key == "up": selected = (selected - 1) % max(1, count)
-                elif key == "down": selected = (selected + 1) % max(1, count)
-                elif key in {"i", "enter"}: inspector = not inspector
-                elif key in {"q", "esc"}: break
-                tick += 1; time.sleep(refresh)
-        return 0
+        while True:
+            open_results = False
+            with _interactive_terminal():
+                _clear()
+                while True:
+                    mission = _load_json(run_dir / "mission.json", {}) or {}
+                    count = len(mission.get("tasks", [])) + 1
+                    selected = max(0, min(selected, max(0, count - 1)))
+                    _draw_frame(render_dashboard(run_dir, None, tick, selected, inspector))
+                    key = _read_input()
+                    if isinstance(key, MouseEvent):
+                        action = _dashboard_mouse_action(key, count)
+                        if action:
+                            if action[0] == "up": selected = (selected - 1) % max(1, count)
+                            elif action[0] == "down": selected = (selected + 1) % max(1, count)
+                            elif action[0] == "select": selected, inspector = int(action[1]), True
+                            elif action[0] == "toggle": selected, inspector = int(action[1]), not inspector
+                        key = None
+                    if key == "up": selected = (selected - 1) % max(1, count)
+                    elif key == "down": selected = (selected + 1) % max(1, count)
+                    elif key == "enter" and mission.get("status") in {"complete", "blocked", "partial", "needs_human", "failed", "interrupted"}:
+                        open_results = True
+                        break
+                    elif key in {"i", "enter"}: inspector = not inspector
+                    elif key in {"q", "esc"}: break
+                    tick += 1; time.sleep(refresh)
+            if not open_results:
+                return 0
+            sys.stdout.write(SHOW_CURSOR); sys.stdout.flush()
+            action = results_view(run_dir)
+            if action == "continue":
+                return _continue_mission(run_dir)
+            if action != "dashboard":
+                return 0
     except KeyboardInterrupt: return 130
     finally:
         sys.stdout.write(SHOW_CURSOR); sys.stdout.flush()
@@ -1062,9 +1098,14 @@ def menu() -> int:
         choice = input("council › ").strip().lower()
         if choice in {"q", "quit", "exit"}: return 0
         if choice == "1":
-            task = input("Mission › ").strip()
+            task = _multiline_prompt("Mission", terminator=".")
             if not task: continue
-            decision = route(task, r, p); preset = decision["preset"]
+            try:
+                decision = route(task, r, p)
+            except ValueError as exc:
+                input(f"{exc} Press Enter to return to Council…")
+                continue
+            preset = decision["preset"]
             print(f"Route: {_color(preset, MAGENTA)}  risk={decision.get('risk')}  — {decision.get('reason')}")
             answer = input("Run this council? [Y/n] ").strip().lower()
             if answer not in {"n", "no"}:

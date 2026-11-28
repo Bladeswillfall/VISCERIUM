@@ -48,6 +48,21 @@ def head(root: Path) -> str:
     return proc.stdout.strip()
 
 
+def prepare_site(root: Path, log_path: Path, timeout: int) -> None:
+    site = root / "Site"
+    if not (site / "package-lock.json").is_file():
+        return
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    with log_path.open("w", encoding="utf-8") as log:
+        os.chmod(log_path, 0o600)
+        result = subprocess.run(
+            ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"], cwd=site,
+            stdout=log, stderr=subprocess.STDOUT, timeout=timeout, check=False,
+        )
+    if result.returncode:
+        raise WorktreeError(f"Site dependency setup failed (exit {result.returncode}); see {log_path}")
+
+
 def _snapshot(root: Path, base: str, index: Path) -> tuple[str, list[dict], bytes]:
     # A private index captures staged, unstaged and new files without trusting or
     # modifying the provider's staging choices. Ignored outputs are not deliverables.

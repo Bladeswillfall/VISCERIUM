@@ -11,7 +11,7 @@ from council_runtime.providers import build_prompt
 class RoleCapabilitiesTests(unittest.TestCase):
     def test_separate_role_config_drives_skills_and_mcps(self):
         role = registry()["roles"]["frontend_engineer"]
-        self.assertEqual(role["core_skills"], ["ponytail", "testing", "caveman", "frontend_design", "ui_sdk"])
+        self.assertEqual(role["core_skills"], ["ponytail", "testing", "caveman", "frontend_design", "ui_sdk", "shadcn_lint"])
         self.assertEqual(role["mcps"], ["ui_skills", "browser"])
 
     def test_caveman_is_assigned_to_every_non_chair_role(self):
@@ -40,6 +40,27 @@ class RoleCapabilitiesTests(unittest.TestCase):
                 prompt = build_prompt(name, role, r, "Evaluate UI SDK for reader settings", [], contract)
                 self.assertIn("ui_sdk [installed]", prompt)
                 self.assertIn(f"Read all of {path} before use", prompt)
+
+    def test_shadcn_lint_is_discoverable_only_in_assigned_role_prompts(self):
+        r = registry()
+        expected = {"chair", "architect", "ui_design_engineer", "frontend_engineer",
+                    "editorial_designer", "fullstack_engineer", "test_engineer",
+                    "accessibility_consultant", "dependency_specialist"}
+        cfg = r["skills"]["shadcn_lint"]
+        self.assertEqual(skill_status("shadcn_lint", cfg)["status"], "installed")
+        path = skill_path("shadcn_lint", cfg)
+        self.assertEqual(path.name, "SKILL.md")
+        self.assertTrue((path.parent / "references/upstream.md").is_file())
+        for name, role in r["roles"].items():
+            with self.subTest(role=name):
+                self.assertEqual("shadcn_lint" in role["core_skills"], name in expected)
+                contract = "chair" if name == "chair" else "work" if role["mode"] == "writer" else "specialist"
+                prompt = build_prompt(name, role, r, "Review site component styling", [], contract)
+                if name in expected:
+                    self.assertIn("shadcn_lint [installed]", prompt)
+                    self.assertIn(f"Read all of {path} before use", prompt)
+                else:
+                    self.assertNotIn("shadcn_lint [installed]", prompt)
 
     def test_test_engineer_has_concrete_browser_test_skill_and_mcp(self):
         role = registry()["roles"]["test_engineer"]

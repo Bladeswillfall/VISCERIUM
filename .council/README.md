@@ -36,6 +36,8 @@ Writer execution needs explicit approval (`--execute-writers`). The first approv
 
 All writers in a run execute sequentially in that checkout, including writers placed in the same stage. Each writer sees earlier delivered changes. Subsequent specialists, QA, Chair control decisions and final Chair synthesis use the same cumulative checkout. Advisory stages before the first writer still inspect the main checkout. An OS file lock prevents two workers from executing the same run concurrently.
 
+Before an approved Site writer starts, Council installs the checkout's existing lockfile with `npm ci --ignore-scripts --no-audit --no-fund`. Setup output is saved to `logs/checkout-setup.log`. Installation failures stop before provider execution. Read-only and mock runs do not install dependencies. Site builds still use the repository's content-generation pipeline before Astro validation.
+
 Council uses a private Git index to capture staged, unstaged and new non-ignored files, plus deletions and binary changes. It compares these paths with the writer's `changed_files` and configured scope. Hidden/settings paths, credentials/key files, governance rules, symlink/submodule changes and generated dependency/build paths cannot be delivered by ordinary writers. Scope checks happen after execution. They are delivery gates, not hard filesystem isolation. Ignored outputs and writes outside the checkout are not captured. Use a managed sandbox/container when hard isolation is required.
 
 A successful delivery creates a Council-owned commit on the isolated integration branch and records:
@@ -62,6 +64,8 @@ Routing distinguishes the requested action from its subject. It normalises punct
 
 Read-only visual reviews use `ui_review`: design and accessibility review followed by independent test engineering. Reference research retains `design_research`. Explicit implementation retains the frontend writer gate. Unsupported combinations report a coverage gap instead of enabling tools.
 
+Implementation requests, including instructions to use a skill to fix code, require a writer stage. Mentioning later PR review does not make the implementation read-only. Explicit no-edit restrictions still take precedence.
+
 MCP connection checks use `capability_check`, a probe-only preset covering Scout and Accessibility. It selects only owners of the requested MCPs. The coordinator runs the existing native probes, saves standard specialist evidence and synthesises their measured results without model calls. It does not launch a nested doctor inside a specialist sandbox. Verification does not modify global Codex configuration.
 
 ```bash
@@ -74,6 +78,8 @@ Invocation, discovery and isolation are reported separately. Playwright discover
 All non-chair roles use the local `caveman` skill. It keeps required JSON contracts but asks for short, evidence-first findings with no repeated mission or preflight text. The Chair remains deliberately exempt so it can reconcile evidence and explain decisions.
 
 ## Live mission controls
+
+New missions and follow-ups accept multiple paragraphs. Submit with a line containing only `.`. Ctrl-C cancels. Follow-ups already include previous Council findings, so there is no need to paste the earlier report.
 
 Interactive runs now stop at a **Council group review** before any provider starts. Review the proposed specialists and model tiers, then approve, add, remove, or restaff pending specialists. An explicit user choice is applied directly at this pre-work gate.
 

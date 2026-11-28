@@ -291,6 +291,13 @@
       "description": "Read-only Impeccable audit guidance; no live editing or agent execution.",
       "path": ".council/skills/ui-review"
     },
+    "shadcn_lint": {
+      "kind": "local",
+      "description": "Apply shadcn lint design-system guidance to site building and UI review. Manual review for current Astro/CSS. Executable Tailwind lint needs verified compatibility and installed tooling.",
+      "path": ".council/skills/shadcn-lint",
+      "source": "https://github.com/shadcn-ui/lint",
+      "pinned": "529de36e185297a46ed5ef7049eb2965272d102e"
+    },
     "ui_sdk": {
       "kind": "local",
       "description": "Optional UI SDK behaviours for VISCERIUM. Read local policy before upstream guidance. Prefer native capabilities, core/web only, no automatic install or agent-control setup.",

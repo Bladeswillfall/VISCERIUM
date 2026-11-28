@@ -48,7 +48,7 @@ Vault/.obsidian/plugins/*/*
 !Vault/.obsidian/plugins/mysnippets-plugin/data.json
 !Vault/.obsidian/plugins/iconic/data.json
 !Vault/.obsidian/plugins/zoom-map/data.json
-!Vault/.obsidian/plugins/table-editor-obsidian/data.json
+!Vault/.obsidian/plugins/table-editor/data.json
 !Vault/.obsidian/plugins/chronos/data.json
 !Vault/.obsidian/plugins/dataview/data.json
 !Vault/.obsidian/plugins/obsidian-git/data.json
@@ -102,3 +102,11 @@ Vault/.trash/
 Vault/Assets/Unpublished/
 Vault/Archive/
 Vault/System/Imports/
+
+# Local Council state may contain prompts, provider logs and worktrees.
+.council-venv/
+.council/runs/
+.council/worktrees/
+.council/telemetry/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/

@@ -10,7 +10,6 @@
   "daily-activity",
   "journal-bases",
   "viscerium-timelines",
-  "viscerium-creator-tools",
   "viscerium-layout-tools",
   "viscerium-image-tools",
   "viscerium-journal-tools",
@@ -20,9 +19,9 @@
   "table-editor-obsidian",
   "chronos",
   "dataview",
-  "obsidian-git",
   "obsidian-importer",
   "obsidian-style-settings",
   "harper",
-  "calendar"
+  "calendar",
+  "viscerium-creator-tools"
 ]

@@ -12,18 +12,120 @@ from council_runtime.contracts import validate
 from council_runtime.laya import LayaError, recommend_preset
 from council_runtime.mission import (build_mission, chair_synthesis, create_run,
                                      execute_run, render_report, set_specialist_provider, staff_mission)
-from council_runtime.routing import candidate_descriptions, heuristic, route
+from council_runtime.routing import candidate_descriptions, heuristic, route, validate_task
 
 
 BRIEF = 'verify access to design mcps for web/ui/ux as recently provided in herdr upgrade via codex.'
+HTML_BRIEF = (
+    "Pull the latest version of the site from Github repo, review the site's homepage, "
+    "and produce a new homepage design. The new homepage is a demo file that should be "
+    "contained to a single .html file that you will provide me with. "
+    "Do not change anything on the repo itself of the files you download, "
+    "treat them as read-only and craft your own homepage version."
+)
+IMPLEMENTATION_FOLLOWUP = (
+    'Download the latest pr from the Github, setup a team and use the new UI SDK skill '
+    'to fix our accessability, design etc... push that PR to Github but do not merge it. '
+    'I will review it from the PR. context of previous mission: CHAIR DECISION'
+)
 
 
 class RoutingTests(unittest.TestCase):
+    def test_corrected_followup_reaches_writer_approval_before_downstream_qa(self):
+        with tempfile.TemporaryDirectory() as temp, \
+                patch('council_runtime.mission.runs_dir', return_value=Path(temp)), \
+                patch('council_runtime.mission._run_one', return_value={'status': 'complete'}) as advisor:
+            rd = create_run(IMPLEMENTATION_FOLLOWUP, 'frontend', 'internal', self.r)
+            mission = execute_run(rd, self.r, self.p)
+        self.assertEqual(mission['status'], 'awaiting_approval')
+        self.assertTrue(any(t['mode'] == 'writer' and t['status'] == 'awaiting_approval' for t in mission['tasks']))
+        self.assertTrue(any(t['role'] == 'test_engineer' and t['status'] == 'pending' for t in mission['tasks']))
+        self.assertTrue(all(call.args[2]['mode'] == 'advisor' for call in advisor.call_args_list))
+
+    def test_implementation_followup_requires_writer_even_when_review_is_mentioned(self):
+        self.p['laya']['enabled'] = True
+        bad = {**heuristic(IMPLEMENTATION_FOLLOWUP), 'preset': 'ui_review'}
+        with patch('council_runtime.routing.recommend_preset', return_value=bad):
+            decision = route(IMPLEMENTATION_FOLLOWUP, self.r, self.p)
+        self.assertEqual(decision['preset'], 'frontend')
+        self.assertEqual(decision['routing_context']['intent'], 'implementation')
+        self.assertNotIn('ui_review', decision['routing_context']['candidates'])
+        self.assertNotIn('review', decision['routing_context']['candidates'])
+        self.assertTrue(any('requires a writer' in item for item in decision['routing_context']['rejected']))
+        mission = build_mission(IMPLEMENTATION_FOLLOWUP, decision['preset'], 'internal', self.r)
+        self.assertTrue(any(t['mode'] == 'writer' for t in mission['tasks']))
+        with self.assertRaisesRegex(ValueError, 'requires a writer'):
+            build_mission(IMPLEMENTATION_FOLLOWUP, 'ui_review', 'internal', self.r)
+
+    def test_advice_and_explicit_no_write_requests_stay_advisory(self):
+        for task in (
+            'Compare typography references and propose how to fix navigation.',
+            'Review UI and recommend how to use the UI SDK to fix keyboard focus.',
+            'Use the UI SDK to fix keyboard focus. Do not modify files.',
+            'Improve UI navigation. Do not make any code changes.',
+            'Review UI. Do not use the UI SDK to fix the website.',
+        ):
+            with self.subTest(task=task):
+                decision = route(task, self.r, self.p)
+                self.assertEqual(decision['routing_context']['intent'], 'advisory')
+                self.assertNotIn('frontend', decision['routing_context']['candidates'])
+
+    def test_cli_rejects_directory_command_with_actionable_message(self):
+        from council_runtime.cli import main
+        with patch('sys.argv', ['council', 'run', 'cd /tmp', '--plain']), \
+                patch('council_runtime.cli.staff_mission') as staff:
+            with self.assertRaisesRegex(SystemExit, 'A directory change is not a Council mission'):
+                main()
+        staff.assert_not_called()
+
+    def test_directory_commands_are_rejected_before_routing_or_creation(self):
+        invalid = ('', '  ', 'cd', 'cd /home/fall/Projects/VISCERIUM',
+                   'cd "a directory"', 'cd -- /tmp', 'cd $HOME')
+        with tempfile.TemporaryDirectory() as temp, \
+                patch('council_runtime.mission.runs_dir', return_value=Path(temp)), \
+                patch('council_runtime.routing.recommend_preset') as laya, \
+                patch('council_runtime.routing.route_task') as sdk:
+            for task in invalid:
+                with self.subTest(task=task):
+                    with self.assertRaisesRegex(ValueError, 'task Council should carry out'):
+                        route(task, self.r, self.p)
+                    with self.assertRaisesRegex(ValueError, 'task Council should carry out'):
+                        create_run(task, 'feature', 'internal', self.r)
+            self.assertEqual(list(Path(temp).iterdir()), [])
+        laya.assert_not_called()
+        sdk.assert_not_called()
+
+    def test_command_context_and_natural_language_remain_valid(self):
+        for task in ('cd /tmp && review the code', 'cd /tmp\nFix the bug',
+                     "Fix the user's menu", 'Review cd behavior', 'cd /tmp;pwd'):
+            with self.subTest(task=task):
+                validate_task(task)
+
     def setUp(self):
         self.r = registry()
         self.p = policies()
         self.p['laya']['enabled'] = False
         self.p['routing']['agents_sdk']['enabled'] = False
+
+    def test_standalone_html_preserves_sources_but_requires_a_writer(self):
+        decision = route(HTML_BRIEF, self.r, self.p)
+        self.assertEqual(decision['preset'], 'frontend')
+        self.assertEqual(decision['routing_context']['intent'], 'implementation')
+        self.assertNotIn('ui_review', decision['routing_context']['candidates'])
+        with self.assertRaisesRegex(ValueError, 'requires a writer'):
+            build_mission(HTML_BRIEF, 'ui_review', 'internal', self.r)
+
+    def test_negated_html_creation_does_not_authorise_a_writer(self):
+        for task in (
+            'Review the homepage. Do not create a standalone HTML file.',
+            'Review the homepage and do not produce a single HTML file.',
+            'Review the standalone HTML file. Do not change any code.',
+            'Review the homepage and produce design notes. Do not create a single HTML file.',
+        ):
+            with self.subTest(task=task):
+                decision = route(task, self.r, self.p)
+                self.assertEqual(decision['routing_context']['intent'], 'advisory')
+                self.assertNotIn('frontend', decision['routing_context']['candidates'])
 
     def test_intent_regressions_and_no_writer_leak(self):
         cases = [
@@ -196,6 +298,9 @@ class NativeWorkflowTests(unittest.TestCase):
         with patch('council_runtime.probes.probe_role') as probe, self.assertRaisesRegex(ValueError,'tool owners'):
             execute_run(rd,self.r,self.p)
         probe.assert_not_called()
+        failed=json.loads(path.read_text())
+        self.assertEqual(failed['status'], 'failed')
+        self.assertIn('tool owners', failed['error'])
 
     def test_native_probe_group_review_disables_model_changes(self):
         import io

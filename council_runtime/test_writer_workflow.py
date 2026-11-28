@@ -12,7 +12,9 @@ from unittest.mock import patch
 from council_runtime.mission import build_mission, execute_run, chair_synthesis, render_report
 from council_runtime.providers import ProviderError, _mock
 from council_runtime.test_controls import _registry, _policies
-from council_runtime.worktrees import capture, create, head, assert_unchanged, WorktreeError
+from council_runtime.worktrees import capture, create, head, assert_unchanged, prepare_site, WorktreeError
+from council_runtime.test_routing import HTML_BRIEF
+from council_runtime.mission import STANDALONE_HTML_PATH
 
 
 def git(root: Path, *args: str) -> str:
@@ -32,6 +34,57 @@ def work_result(paths: list[str], status: str = "pass") -> dict:
 
 
 class WriterWorkflowTests(unittest.TestCase):
+    def test_site_dependencies_are_prepared_before_writer_execution(self):
+        self.plan()
+        self.registry['providers']['mock']['supports_write'] = True
+        seen = []
+        def prepare(*args):
+            seen.append('setup')
+        def provider(*args, **kwargs):
+            self.assertTrue(seen)
+            return self.deliver(*args, **kwargs)
+        with patch('council_runtime.mission.prepare_site', side_effect=prepare) as setup, \
+                patch('council_runtime.mission.invoke', side_effect=provider):
+            mission = execute_run(self.run, self.registry, self.policy, execute_writers=True)
+        self.assertEqual(mission['status'], 'specialists_complete')
+        setup.assert_called_once_with(Path(mission['integration']['worktree']),
+                                      self.run / 'logs/checkout-setup.log',
+                                      self.policy['execution']['timeout_seconds'])
+
+    def test_setup_failure_stops_before_writer_and_preserves_checkout(self):
+        self.plan()
+        with patch('council_runtime.mission.prepare_site', side_effect=WorktreeError('Dependency setup failed')), \
+                patch('council_runtime.mission.invoke') as provider:
+            mission = execute_run(self.run, self.registry, self.policy, execute_writers=True)
+        provider.assert_not_called()
+        self.assertEqual(mission['status'], 'failed')
+        self.assertIn('Dependency setup failed', mission['tasks'][0]['error'])
+        self.assertEqual(mission['tasks'][1]['status'], 'pending')
+        self.assertTrue(Path(mission['integration']['worktree']).is_dir())
+
+    def test_unapproved_writers_do_not_install_dependencies(self):
+        self.plan()
+        with patch('council_runtime.mission.prepare_site') as setup:
+            mission = execute_run(self.run, self.registry, self.policy)
+        setup.assert_not_called()
+        self.assertEqual(mission['status'], 'awaiting_approval')
+
+    def test_site_setup_uses_lockfile_and_disables_lifecycle_scripts(self):
+        from unittest.mock import Mock
+        site = self.root / 'Site'
+        log = self.run / 'logs/setup.log'
+        with patch('council_runtime.worktrees.subprocess.run', return_value=Mock(returncode=0)) as run:
+            prepare_site(self.root, log, 30)
+            run.assert_not_called()
+            (site / 'package-lock.json').write_text('{}')
+            prepare_site(self.root, log, 30)
+        self.assertEqual(run.call_args.args[0], ['npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund'])
+        self.assertEqual(run.call_args.kwargs['cwd'], site)
+        self.assertEqual(log.stat().st_mode & 0o777, 0o600)
+        with patch('council_runtime.worktrees.subprocess.run', return_value=Mock(returncode=1)), \
+                self.assertRaisesRegex(WorktreeError, 'Site dependency setup failed'):
+            prepare_site(self.root, log, 30)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="council-writer-test-")
         self.addCleanup(self.temp.cleanup)
@@ -80,6 +133,49 @@ class WriterWorkflowTests(unittest.TestCase):
             return work_result(["Site/src/file.txt"]), {"duration_s": 0}
         return _mock(role, kind), {"duration_s": 0}
 
+    def test_standalone_html_is_delivered_without_modifying_source(self):
+        mission = self.plan()
+        mission['task'] = HTML_BRIEF
+        (self.run / 'mission.json').write_text(json.dumps(mission))
+        def provider(*args, **kwargs):
+            role, cfg, prompt, cwd = args[1], args[2], args[4], args[5]
+            self.assertIn(STANDALONE_HTML_PATH, prompt)
+            if role == 'writer':
+                self.assertEqual(cfg['write_scope'], [STANDALONE_HTML_PATH])
+                target = cwd / STANDALONE_HTML_PATH
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text('<!doctype html><title>Demo</title>')
+                return work_result([STANDALONE_HTML_PATH]), {'duration_s': 0}
+            self.assertTrue((cwd / STANDALONE_HTML_PATH).exists())
+            return _mock(role, args[7]), {'duration_s': 0}
+        result = self.execute(provider)
+        self.assertEqual(result['status'], 'specialists_complete')
+        self.assertFalse((self.root / STANDALONE_HTML_PATH).exists())
+        self.assertEqual((self.root / 'Site/src/file.txt').read_text(), 'before\n')
+
+    def test_standalone_html_rejects_source_changes_and_existing_output(self):
+        for existing in (False, True):
+            with self.subTest(existing=existing):
+                if existing:
+                    target = self.root / STANDALONE_HTML_PATH
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_text('existing user file')
+                    git(self.root, 'add', STANDALONE_HTML_PATH)
+                    git(self.root, 'commit', '-qm', 'existing output')
+                mission = self.plan()
+                mission['task'] = HTML_BRIEF
+                (self.run / 'mission.json').write_text(json.dumps(mission))
+                def provider(*args, **kwargs):
+                    path = STANDALONE_HTML_PATH if existing else 'Site/src/file.txt'
+                    (args[5] / path).write_text('must not be delivered')
+                    return work_result([path]), {'duration_s': 0}
+                result = self.execute(provider)
+                self.assertEqual(result['status'], 'failed')
+                self.assertNotIn('commit', result['tasks'][0]['delivery'])
+                if existing:
+                    self.assertIn('existing files are read-only', result['tasks'][0]['error'])
+                    self.assertEqual((self.root / STANDALONE_HTML_PATH).read_text(), 'existing user file')
+
     def test_writer_review_and_chair_use_actual_tree_and_artifacts(self):
         self.plan()
         # Main dirty/untracked files must not leak into the writer snapshot.
@@ -116,6 +212,8 @@ class WriterWorkflowTests(unittest.TestCase):
         self.assertEqual(Path(delivery["manifest"]).stat().st_mode & 0o777, 0o600)
         from council_runtime.tui import _result_document
         terminal = "\n".join(_result_document(self.run, 120))
+        self.assertIn(str(Path(mission['integration']['worktree']) / 'Site/src/file.txt'),
+                      ''.join(_result_document(self.run, 200)))
         self.assertIn(delivery["manifest"], terminal)
         self.assertIn("not merged", terminal)
         narrow = _result_document(self.run, 80)
@@ -171,6 +269,8 @@ class WriterWorkflowTests(unittest.TestCase):
                 self.assertIsNone(chair_synthesis(self.run, self.registry, self.policy, mock_all=True))
                 report = render_report(self.run)
                 self.assertIn("Delivery error:", report)
+                from council_runtime.tui import _result_document
+                self.assertNotIn('Delivered file:', '\n'.join(_result_document(self.run, 120)))
                 table_rows = [i for i, line in enumerate(report.splitlines()) if re.match(r"^\| T\d+ \|", line)]
                 self.assertEqual(table_rows, list(range(table_rows[0], table_rows[-1] + 1)))
 

@@ -2,6 +2,20 @@
 
 The local HERDR implementation is `council.py` and `council_runtime/`. There is no separately named HERDR service or root CLAUDE.md/SKILLS.md in this checkout. AGENTS.md, slop.md, the Council skill, registry, policies and roles are the applicable instructions. Existing application and Obsidian changes were present before this task and were preserved.
 
+## shadcn lint skill (2026-11-28)
+
+Council exposes `shadcn_lint` through [the local skill](skills/shadcn-lint/SKILL.md). Its six rule families guide component ownership, tokens and styling review when building or reviewing Site UI. [Upstream references](skills/shadcn-lint/references/upstream.md) pin shadcn-ui/lint commit `529de36e185297a46ed5ef7049eb2965272d102e` (`@shadcn/lint` 0.2.5, MIT), including setup, rule semantics and coverage limits. This is locally authored guidance. No upstream executable is installed.
+
+Assignments in `roles.json` cover Chair, Architect, UI Design Engineer, Frontend Engineer, Editorial Designer, Fullstack Engineer, Test Engineer, Accessibility Consultant and Dependency Specialist. Existing role scopes, MCPs, providers, sandboxes, presets and writer gates still apply. The current Astro/Starlight Site uses native CSS without Tailwind v4, so specialists use manual review and label it accordingly. Upstream recognizes `class:list` in shared JSX tests, but full `.astro` coverage is unverified and plain CSS declarations are outside its rules. Scoped Astro styles, dynamic positioning, data colors and justified bespoke geometry remain valid.
+
+Executable lint is conditional on a compatible target and installed tooling. Future installation/configuration needs a scoped implementation task. Upstream setup leaves rule choices to the user. Reviewers cannot install dependencies, enable example rules or apply autofixes through this skill. No Site packages, styles, components or lint configuration changed.
+
+Verification: `python -B -m unittest council_runtime.test_role_capabilities council_runtime.test_design_toolkit council_runtime.test_capabilities` passed 28 tests. These check skill discovery and prompt wiring across assigned and unassigned roles alongside existing routing, writer/QA and capability tests. The bundled skill validator could not run because PyYAML is absent in both default and Council Python environments. Separate local checks cover this skill's simple frontmatter, reference links and configuration scope. No live model mission, shadcn lint execution, Site build or browser audit ran for this instruction-only change.
+
+Final audit reread all 1,598 lines of `slop.md` and checked each point against this change. No visual surface or interactive control changed. The skill retains repository design precedence, bespoke styling, independent accessibility/browser evidence and honest reporting of checks that ran.
+
+Council loads the assignments on its next invocation. Writer checkouts start from committed `HEAD`, so commit the reviewed skill/configuration/test changes before expecting a new isolated writer to inherit them. Existing running providers and saved worktrees do not reload these files automatically. Rollback removes the `shadcn_lint` registry entry and nine assignments, this section, the skill directory and its test changes. No application migration is needed.
+
 ## Optional UI SDK capability (2026-11-27)
 
 The official [UI SDK skill](https://github.com/vercel-labs/ui/tree/655c279a07aea370fc2890d3ba564070f204ce4a/packages/core/skills/ui-sdk) is installed once at `.agents/skills/ui-sdk/`, with its eight reference files and Apache-2.0 license. Its [provenance manifest](../.agents/skills/ui-sdk/PROVENANCE.json) records the source commit and SHA-256 for each installed file. This pins guidance, not a runtime package version. UI SDK's [introduction](https://ui-sdk.dev/docs/core/changelog/introducing-ui-sdk) describes its behaviours and beta status.

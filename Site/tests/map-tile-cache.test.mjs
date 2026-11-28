@@ -46,6 +46,27 @@ test('Atlas cache reuses complete output', async (t) => {
   assert.notEqual(updated.cacheDir, initial.cacheDir);
 });
 
+test('Atlas cache serializes concurrent generation', async (t) => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'atlas-cache-lock-'));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const source = path.join(root, 'source.webp');
+  await fs.writeFile(source, 'source image');
+  let generations = 0;
+  const options = {
+    siteRoot: root, mapId: 'test', source, sharp: { versions: { sharp: 'test' } },
+    generatorFile: fileURLToPath(new URL('../scripts/generate-map-tiles.mjs', import.meta.url)),
+    generate: async (directory) => {
+      generations += 1;
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      await fs.mkdir(directory, { recursive: true });
+      await fs.writeFile(path.join(directory, '0.webp'), 'tile');
+    },
+  };
+  const results = await Promise.all([prepareCachedTiles(options), prepareCachedTiles(options)]);
+  assert.equal(generations, 1);
+  assert.deepEqual(results.map((result) => result.count), [1, 1]);
+});
+
 test('Atlas definition key changes when map membership or frontmatter changes', () => {
   const map = {
     relativePath: 'Eras/CITADEL/Atlas.md',

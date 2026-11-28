@@ -409,4 +409,7 @@ def main():
         from .tui import menu
         return menu()
     args = build_parser().parse_args()
-    return args.func(args)
+    try:
+        return args.func(args)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from None

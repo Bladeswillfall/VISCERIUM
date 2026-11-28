@@ -17,6 +17,21 @@ from .providers import redact_prompt_text
 _VISUAL = r"\b(design|navigation|typography|motion|frontend|ui|ux|layout|branding|browser|accessibility|responsive)\b"
 
 
+def validate_task(task: str) -> None:
+    if not task.strip():
+        raise ValueError("Describe the task Council should carry out.")
+    try:
+        lexer = shlex.shlex(task, posix=True, punctuation_chars=True)
+        lexer.whitespace_split = True
+        words = list(lexer)
+    except ValueError:
+        return  # Natural-language briefs need not have balanced shell quotes.
+    if words and words[0] == "cd" and (
+        len(words) <= 2 or (len(words) == 3 and words[1] == "--")
+    ):
+        raise ValueError("A directory change is not a Council mission. Describe the task Council should carry out.")
+
+
 def _normalise(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
 
@@ -26,7 +41,20 @@ def _mentions(text: str, phrase: str) -> bool:
 
 
 def _implementation(task: str) -> bool:
-    return bool(re.search(r"(?:^|[.!?]\s*|\b(?:and|then)\s+)(?:please\s+)?(?:implement|build|redesign|fix|change|update|improve|install|configure)\b", task, re.I))
+    action = r"(?:implement|build|redesign|fix|change|update|improve|install|configure)\b"
+    return standalone_html_request(task) or bool(re.search(
+        r"(?:^|[.!?;,]\s*|\b(?:and|then)\s+)(?:please\s+)?"
+        r"(?:" + action + r"|(?:use|apply)\b[^.!?;\n]*?\bto\s+" + action + r")", task, re.I))
+
+
+def standalone_html_request(task: str) -> bool:
+    output = False
+    for sentence in re.split(r"(?<=[.!?])\s+|\n", task):
+        match = re.search(r"\b(single|standalone|stand-alone|self-contained|separate)\s+(?:\.?html\s+file|html\s+demo)\b", sentence, re.I)
+        if match and not re.search(r"\b(do not|don't|never|without|no)\b", sentence[:match.start()], re.I):
+            output = True
+    creation = re.search(r"(?:^|[.!?]\s*|,\s*|\b(?:and|then)\s+)(?:please\s+)?(?:create|produce|craft|write|build|generate)\b", task, re.I)
+    return bool(output and creation)
 
 
 def capability_check(task: str, registry: dict[str, Any] | None = None) -> bool:
@@ -46,7 +74,7 @@ def read_only_request(task: str) -> bool:
     forbidden = re.search(r"\b(do not|don't|without|no)\s+(?:(?:make|any|source|website|application|code)\s+)*(modify|modifying|edit|editing|implement|implementation|changes?)\b", task, re.I)
     advisory = re.search(r"\b(review|audit|assess|evaluate|research|compare|verify|check|test|probe|inspect|recommend|propose)\b", task, re.I)
     planning = re.search(r"\b(architecture|boundaries|trade.?offs?|migration plan|design decision)\b", task, re.I)
-    return bool(forbidden or capability_check(task) or ((advisory or planning) and not _implementation(task)))
+    return bool((forbidden and not standalone_html_request(task)) or capability_check(task) or ((advisory or planning) and not _implementation(task)))
 
 
 def requested_mcps(task: str, registry: dict[str, Any]) -> list[str]:
@@ -73,6 +101,10 @@ def preset_errors(task: str, preset: str, registry: dict[str, Any], stages=None)
     writers = any(spec.get("mode", roles.get(spec["role"], {}).get("mode", "advisor")) == "writer" for spec in specs)
     if read_only_request(task) and writers:
         errors.append("Read-only request cannot include writer stages")
+    if standalone_html_request(task) and not writers:
+        errors.append("Standalone HTML output requires a writer stage")
+    elif _implementation(task) and not read_only_request(task) and not writers:
+        errors.append("Implementation request requires a writer stage")
     native = bool(specs) and all(spec.get("probe_mcps") for spec in specs)
     if capability_check(task, registry) != native:
         if capability_check(task, registry):
@@ -87,6 +119,7 @@ def preset_errors(task: str, preset: str, registry: dict[str, Any], stages=None)
 
 
 def validate_preset(task: str, preset: str, registry: dict[str, Any], stages=None) -> None:
+    validate_task(task)
     errors = preset_errors(task, preset, registry, stages)
     if errors:
         raise ValueError(f"Preset '{preset}' cannot cover this request: " + ". ".join(errors))
@@ -127,6 +160,8 @@ def heuristic(task: str, registry: dict[str, Any] | None = None) -> dict[str, An
     t = _normalise(task)
     if capability_check(task, registry):
         preset, reason = "capability_check", "Verify assigned MCPs through coordinator probes, no writer stages."
+    elif standalone_html_request(task):
+        preset, reason = "frontend", "Create a standalone HTML demo while preserving source files."
     elif design_research(task):
         preset, reason = "design_research", "Read-only design reference research, no writer stages."
     elif any(x in t for x in ["dependency review", "license audit", "sbom", "supply chain"]):
@@ -156,6 +191,7 @@ def heuristic(task: str, registry: dict[str, Any] | None = None) -> dict[str, An
 
 
 def route(task: str, registry: dict[str, Any], policies: dict[str, Any], data_class: str = "internal") -> dict[str, Any]:
+    validate_task(task)
     fallback = heuristic(task, registry)
     candidates, keywords = candidate_descriptions(task, registry, fallback["preset"])
     if not candidates:

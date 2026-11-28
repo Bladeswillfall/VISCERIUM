@@ -5,17 +5,19 @@ from pathlib import Path
 from typing import Any
 from .config import ROOT, runs_dir, schema_path
 from .contracts import validate
-from .providers import select_provider, build_prompt, invoke, ProviderError, staffing_providers as _staffing_providers
+from .providers import select_provider, build_prompt, invoke, ProviderError, redact_prompt_text, staffing_providers as _staffing_providers
 from .model_info import provider_identity
 from .telemetry import event
 from .worktrees import (create as create_worktree, assert_unchanged, head,
-                        capture, commit_delivery, save_manifest)
+                        capture, commit_delivery, save_manifest, prepare_site)
 from .usage import run_usage
 from .agents_sdk_router import AgentsSDKRouterError, staff_tasks
 from .laya import LayaError, recommend_staffing
 from .control import pending as pending_controls, resolve as resolve_control
 from .capabilities import required_mcp_errors, evidence_summary, mcp_configured
-from .routing import requested_mcps, validate_preset
+from .routing import requested_mcps, standalone_html_request, validate_preset
+
+STANDALONE_HTML_PATH = "Site/public/council-demo.html"
 
 def _run_id() -> str:
     return dt.datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + os.urandom(2).hex()
@@ -206,6 +208,8 @@ def add_specialist(
         raise ValueError(f"'{role}' is not an eligible specialist role.")
     role_cfg = registry["roles"][role]
     mode = role_cfg.get("mode", "advisor")
+    validate_preset(mission["task"], mission["preset"], registry,
+                    [mission["tasks"] + [{"role": role, "mode": mode}]])
     providers = _staffing_providers(role_cfg, registry, mission["data_class"], require_write=(mode == "writer"))
     if not providers:
         raise ProviderError(f"No eligible provider for added role '{role}'.")
@@ -429,10 +433,15 @@ def _apply_controls(
                 continue
             if decision.get("action") == "add":
                 completed_ids = [task["id"] for task in mission["tasks"] if task.get("status") == "complete"]
-                added = add_specialist(
-                    run_dir, str(decision["role"]), registry, policies, stage=current_stage + 1,
-                    depends_on=completed_ids, requested_by="chair",
-                )
+                try:
+                    added = add_specialist(
+                        run_dir, str(decision["role"]), registry, policies, stage=current_stage + 1,
+                        depends_on=completed_ids, requested_by="chair",
+                    )
+                except (ValueError, ProviderError) as exc:
+                    resolve_control(run_dir, control_id, "rejected", reason=str(exc))
+                    event(run_dir, "specialist_request_rejected", control_id=control_id, reason=str(exc))
+                    continue
                 mission = _load(run_dir / "mission.json")
                 resolve_control(run_dir, control_id, "approved", task_id=added["id"], role=added["role"])
             else:
@@ -455,6 +464,9 @@ def _run_one(
     role_name = task_obj["role"]
     role_cfg = registry["roles"][role_name]
     mode = task_obj["mode"]
+    standalone = standalone_html_request(mission["task"])
+    if mode == "writer" and standalone:
+        role_cfg = {**role_cfg, "write_scope": [STANDALONE_HTML_PATH]}
     contract_kind, schema_name = _role_schema(mode)
 
     if task_obj.get("probe_mcps"):
@@ -515,6 +527,12 @@ def _run_one(
     context = _dependency_outputs(run_dir, task_obj, mission)
     prompt = build_prompt(role_name, role_cfg, registry, mission["task"], context, contract_kind, mission["data_class"])
     prompt = _handoff_prompt(prompt, mission, cwd)
+    if standalone:
+        prompt += (f"\n\nSTANDALONE OUTPUT: {STANDALONE_HTML_PATH}\n"
+                   "The requested demo is one new HTML file in the isolated checkout. "
+                   "All existing source and downloaded reference files must remain unchanged. "
+                   "Embed CSS and JavaScript in that file. Downstream QA must inspect it after delivery. "
+                   "Do not merge or deploy it.")
     attempts = []
     timeout = policies["execution"]["timeout_seconds"]
     retries = policies["execution"]["retries_per_provider"]
@@ -543,6 +561,9 @@ def _run_one(
                 if mode == "writer":
                     delivery = capture(cwd, integration["head"], role_cfg.get("write_scope", []),
                                        run_dir / "artifacts" / task_obj["id"], obj)
+                    if standalone and any(item["status"] != "A" for item in delivery["files"]):
+                        delivery["errors"].append("Standalone output must be a new file; existing files are read-only.")
+                        save_manifest(delivery)
                     if delivery["errors"]:
                         raise ProviderError("; ".join(delivery["errors"]))
                     commit_delivery(cwd, delivery, task_obj["id"], branch)
@@ -591,7 +612,14 @@ def _execute_run(
     execute_writers: bool = False, mock_all: bool = False
 ) -> dict[str, Any]:
     mission = _load(run_dir / "mission.json")
-    validate_preset(mission["task"], mission["preset"], registry, [mission["tasks"]])
+    try:
+        validate_preset(mission["task"], mission["preset"], registry, [mission["tasks"]])
+    except ValueError as exc:
+        mission["status"] = "failed"
+        mission["error"] = redact_prompt_text(str(exc))
+        _save(run_dir / "mission.json", mission)
+        event(run_dir, "mission_failed", error=mission["error"])
+        raise
     if any(task["status"] == "failed" for task in mission["tasks"]):
         # Failed/partial edits are preserved for inspection, never replayed on resume.
         mission["status"] = "failed"
@@ -604,6 +632,7 @@ def _execute_run(
                 task["error"] = None
                 event(run_dir, "task_requeued", task_id=task["id"], role=task["role"])
     mission["status"] = "running"
+    mission.pop("error", None)
     _save(run_dir / "mission.json", mission)
 
     max_workers = policies["execution"]["max_parallel"]
@@ -646,6 +675,12 @@ def _execute_run(
                     mission["integration"] = {"worktree": str(path), "branch": branch,
                                               "base": head(path), "head": head(path)}
                     _save(run_dir / "mission.json", mission)
+                    if not mock_all and any(scope.startswith("Site/") for scope in
+                            registry["roles"][ready[0]["role"]].get("write_scope", [])):
+                        event(run_dir, "checkout_setup_start", task_id=ready[0]["id"])
+                        prepare_site(path, run_dir / "logs" / "checkout-setup.log",
+                                     policies["execution"]["timeout_seconds"])
+                        event(run_dir, "checkout_setup_complete", task_id=ready[0]["id"])
                 except Exception as exc:
                     ready[0]["status"] = "failed"
                     ready[0]["error"] = str(exc)
@@ -800,6 +835,8 @@ def render_report(run_dir: Path) -> str:
         "|---|---|---|---|---|---|---|",
     ]
     routing_context = (mission.get("routing") or {}).get("routing_context")
+    if mission.get("error"):
+        lines[8:8] = [f"**Execution error:** {mission['error']}", ""]
     if routing_context:
         lines[8:8] = [f"**Routing evidence:** `{json.dumps(routing_context, ensure_ascii=False)}`", ""]
     for t in mission["tasks"]:
