@@ -48,7 +48,7 @@ Vault/.obsidian/plugins/*/*
 !Vault/.obsidian/plugins/mysnippets-plugin/data.json
 !Vault/.obsidian/plugins/iconic/data.json
 !Vault/.obsidian/plugins/zoom-map/data.json
-!Vault/.obsidian/plugins/table-editor/data.json
+!Vault/.obsidian/plugins/table-editor-obsidian/data.json
 !Vault/.obsidian/plugins/chronos/data.json
 !Vault/.obsidian/plugins/dataview/data.json
 !Vault/.obsidian/plugins/obsidian-git/data.json
@@ -103,11 +103,6 @@ Vault/Assets/Unpublished/
 Vault/Archive/
 Vault/System/Imports/
 
-# Local Council state may contain prompts, provider logs and worktrees.
-.council-venv/
-.council/runs/
-.council/worktrees/
-.council/telemetry/
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
 
@@ -117,7 +112,6 @@ Vault/System/Imports/
 /council_runtime/
 /council.py
 /requirements-council.txt
-/.codex/skills/council/
 /slop.advisory.md
 
 # Local AI agent skills
@@ -126,3 +120,6 @@ Vault/System/Imports/
 /.codex/skills/
 /.github/skills/
 /skills-lock.json
+
+# Device-local vault backup snapshots
+/Vault/.easy-git-backup/
