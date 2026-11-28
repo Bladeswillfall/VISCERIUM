@@ -110,3 +110,12 @@ Vault/System/Imports/
 .council/telemetry/
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+
+# Local Council development tooling
+/.council/
+/.council-venv/
+/council_runtime/
+/council.py
+/requirements-council.txt
+/.codex/skills/council/
+/slop.advisory.md
