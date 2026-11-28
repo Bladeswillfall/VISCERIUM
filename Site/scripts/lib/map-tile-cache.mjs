@@ -45,6 +45,73 @@ async function cachedCount(cacheDir) {
   }
 }
 
+function ownerIsAlive(pid) {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    if (error.code === 'ESRCH') return false;
+    if (error.code === 'EPERM') return true;
+    throw error;
+  }
+}
+
+async function removeEmptyLock(lock) {
+  try {
+    await fs.rmdir(lock);
+  } catch (error) {
+    if (!['ENOENT', 'ENOTEMPTY', 'EEXIST'].includes(error.code)) throw error;
+  }
+}
+
+async function releaseLock(owner) {
+  await fs.rm(owner, { recursive: true, force: true });
+  await removeEmptyLock(path.dirname(owner));
+}
+
+async function reclaimLock(lock) {
+  let owners;
+  try {
+    owners = await fs.readdir(lock);
+  } catch (error) {
+    if (error.code === 'ENOENT') return;
+    throw error;
+  }
+  for (const owner of owners) {
+    const match = /^(\d+)-[a-zA-Z0-9]+$/.exec(owner);
+    // ponytail: This is a local cache. PID reuse can delay recovery until the
+    // reused PID exits. Use an OS-backed lock if shared-host locking is needed.
+    if (match && !ownerIsAlive(Number(match[1]))) await releaseLock(path.join(lock, owner));
+  }
+  if (!owners.length) await removeEmptyLock(lock);
+}
+
+async function acquireLock(cacheDir) {
+  // Keep active work outside the directory that the generator prunes.
+  const root = path.join(path.dirname(path.dirname(cacheDir)), 'map-tile-locks');
+  await fs.mkdir(root, { recursive: true });
+  const lock = path.join(root, `${path.basename(cacheDir)}.lock`);
+  const candidate = await fs.mkdtemp(path.join(root, `${process.pid}-`));
+  const owner = path.basename(candidate);
+  try {
+    // Publish a nonempty directory atomically, so a lock always has an owner.
+    await fs.mkdir(path.join(candidate, owner));
+    for (let attempt = 0; attempt < 600; attempt += 1) {
+      try {
+        await fs.rename(candidate, lock);
+        return path.join(lock, owner);
+      } catch (error) {
+        if (!['EEXIST', 'ENOTEMPTY', 'EPERM'].includes(error.code)) throw error;
+        await reclaimLock(lock);
+        await sleep(50);
+      }
+    }
+    throw new Error(`Timed out waiting for map tile cache lock: ${lock}`);
+  } finally {
+    await fs.rm(candidate, { recursive: true, force: true });
+  }
+}
+
 export async function prepareCachedTiles({ siteRoot, mapId, source, sharp, generatorFile, generate }) {
   const root = path.join(siteRoot, 'node_modules', '.astro', 'viscerium', 'map-tiles');
   await fs.mkdir(root, { recursive: true });
@@ -59,39 +126,24 @@ export async function prepareCachedTiles({ siteRoot, mapId, source, sharp, gener
   let regenerated = false;
 
   if (!count) {
-    const lock = `${cacheDir}.lock`;
-    let acquired = false;
-    for (let attempt = 0; attempt < 600; attempt += 1) {
-      try {
-        await fs.mkdir(lock);
-        acquired = true;
-        break;
-      } catch (error) {
-        if (error.code !== 'EEXIST') throw error;
-        await sleep(50);
-      }
-    }
-    if (!acquired) throw new Error(`Timed out waiting for map tile cache lock: ${lock}`);
+    const owner = await acquireLock(cacheDir);
     try {
       count = await cachedCount(cacheDir);
       if (!count) {
-        const temporary = await fs.mkdtemp(path.join(root, `${mapId}-staging-`));
-        try {
-          const tiles = path.join(temporary, 'tiles');
-          await generate(tiles);
-          const entries = await tileEntries(tiles);
-          await fs.writeFile(path.join(temporary, 'manifest.json'),
-            `${JSON.stringify({ version: CACHE_VERSION, tiles: entries })}\n`, 'utf8');
-          await fs.rm(cacheDir, { recursive: true, force: true });
-          await fs.rename(temporary, cacheDir);
-          count = entries.length;
-          regenerated = true;
-        } finally {
-          await fs.rm(temporary, { recursive: true, force: true });
-        }
+        const temporary = path.join(owner, 'staging');
+        await fs.mkdir(temporary);
+        const tiles = path.join(temporary, 'tiles');
+        await generate(tiles);
+        const entries = await tileEntries(tiles);
+        await fs.writeFile(path.join(temporary, 'manifest.json'),
+          `${JSON.stringify({ version: CACHE_VERSION, tiles: entries })}\n`, 'utf8');
+        await fs.rm(cacheDir, { recursive: true, force: true });
+        await fs.rename(temporary, cacheDir);
+        count = entries.length;
+        regenerated = true;
       }
     } finally {
-      await fs.rmdir(lock);
+      await releaseLock(owner);
     }
   }
 
