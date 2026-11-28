@@ -1,5 +1,5 @@
 {
-  "lastVersion": "4.0.11",
+  "lastVersion": "4.1.14",
   "aestheticStyle": "default",
   "positionStyle": "top",
   "menuCommands": [
@@ -870,7 +870,7 @@
   "cMenuVisibility": true,
   "cMenuBottomValue": 4.25,
   "cMenuNumRows": 12,
-  "cMenuWidth": 610,
+  "cMenuWidth": 130,
   "cMenuFontColor": "#2DC26B",
   "cMenuBackgroundColor": "#d3f8b6",
   "autohide": false,
@@ -923,6 +923,7 @@
   "useCurrentLineForRegex": false,
   "ai": {
     "enabled": false,
+    "showAIContextMenu": true,
     "consentAccepted": false,
     "onboardingShown": true,
     "providerMode": "pkmer-first",

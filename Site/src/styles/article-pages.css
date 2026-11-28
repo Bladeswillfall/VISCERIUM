@@ -234,6 +234,20 @@
   Starlight's content-flow styles are layered, so these unlayered rules
   establish the final contract for ordinary long-form articles.
 */
+/* Icon headings need a real row. Starlight's later content layer otherwise
+   makes wrapped headings inline for its anchor links. Keep H2's own gap below. */
+:is(h1, h2, h3, h4, h5, h6):has(> .codex-heading-icon) {
+  display: flex;
+  align-items: center;
+  gap: .42em;
+}
+
+/* Keep Starlight's sibling permalink beside the subsection, not on a new line. */
+.sl-heading-wrapper:has(> :is(h3, h4, h5, h6) > .codex-heading-icon) {
+  display: flex;
+  align-items: center;
+}
+
 /* Article heading hierarchy. H2 uses the line below, never a notch. */
 .sl-markdown-content:not(:has(.home-gateway)) h1 {
   margin-block: 3.5rem 1.25rem;
@@ -378,7 +392,7 @@ body:not(:has(.home-gateway)) .sl-markdown-content h2 > .codex-heading-icon {
 @media (min-width: 72rem) {
   body:has(.codex-page-classifier--article) .sl-markdown-content > h2 > .codex-heading-icon,
   body:has(.codex-page-classifier--article) .sl-markdown-content > .sl-heading-wrapper > h2 > .codex-heading-icon {
-    margin-inline-start: calc(-1em - .52rem);
+    margin-inline-start: calc(-1.25em - .52rem);
   }
 }
 

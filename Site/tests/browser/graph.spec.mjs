@@ -328,6 +328,16 @@ test('World Graph leaves room for disconnected groups of different sizes', async
 });
 
 test('World Graph restores Obsidian-like hover and keyboard exploration', async ({ page }) => {
+  // Keep hit-target geometry independent of the changing Codex graph.
+  await page.route('**/sitegraph/sitemap.json', (route) => route.fulfill({
+    json: {
+      nodes: [
+        { id: 'start', title: 'Start Here', kind: 'page', href: '/start-here/' },
+        { id: 'citadel', title: 'Citadel', kind: 'page', href: '/eras/citadel/' },
+      ],
+      edges: [{ kind: 'link', source: 'start', target: 'citadel' }],
+    },
+  }));
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(`${preview}/graph/`, { waitUntil: 'domcontentloaded' });
 
@@ -336,6 +346,14 @@ test('World Graph restores Obsidian-like hover and keyboard exploration', async 
   const details = graph.locator('[data-world-graph-details]');
 
   await expect(graph).toHaveAttribute('data-world-graph-ready', 'true');
+  // Put both nodes at known positions and measure the pointer halo in CSS pixels.
+  await canvasHost.evaluate((host) => {
+    const cy = host._cyreg.cy;
+    cy.getElementById('start').position({ x: 0, y: 0 });
+    cy.getElementById('citadel').position({ x: 100, y: 0 });
+    cy.zoom(1);
+    cy.center(cy.getElementById('start'));
+  });
   const hovered = await hoverConnectedNode(page, graph, canvasHost);
   expect(hovered).not.toBeNull();
   const centre = hovered;
@@ -343,34 +361,14 @@ test('World Graph restores Obsidian-like hover and keyboard exploration', async 
   await expect(graph).toHaveAttribute('data-world-graph-context', 'pointer');
   expect(Number(await graph.getAttribute('data-world-graph-neighbour-count'))).toBeGreaterThan(0);
 
-  const zoom = Number(await graph.getAttribute('data-world-graph-zoom'));
-  const visibleActiveRadius = 10 * zoom;
-  let retainedExpandedTarget = false;
-  for (const distance of [21, 20, 19, 18]) {
-    if (distance <= visibleActiveRadius + 1) continue;
-    const diagonal = distance / Math.SQRT2;
-    for (const [dx, dy] of [
-      [distance, 0],
-      [-distance, 0],
-      [0, distance],
-      [0, -distance],
-      [diagonal, diagonal],
-      [-diagonal, diagonal],
-      [diagonal, -diagonal],
-      [-diagonal, -diagonal],
-    ]) {
-      await page.mouse.move(centre.x + dx, centre.y + dy);
-      if (
-        await graph.getAttribute('data-world-graph-context') === 'pointer'
-        && await graph.getAttribute('data-world-graph-active-id') === hovered.id
-      ) {
-        retainedExpandedTarget = true;
-        break;
-      }
-    }
-    if (retainedExpandedTarget) break;
-  }
-  expect(retainedExpandedTarget).toBe(true);
+  // Outside the visible 20px node, but inside its expanded pointer target.
+  await page.mouse.move(centre.x - 20, centre.y);
+  await expect(graph).toHaveAttribute('data-world-graph-context', 'pointer');
+  await expect(graph).toHaveAttribute('data-world-graph-active-id', hovered.id);
+
+  // Outside the expanded target, the pointer context must clear.
+  await page.mouse.move(centre.x - 30, centre.y);
+  await expect(graph).not.toHaveAttribute('data-world-graph-context', 'pointer');
 
   await page.mouse.move(2, 2);
   await expect(graph).not.toHaveAttribute('data-world-graph-context', 'pointer');
