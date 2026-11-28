@@ -9,10 +9,10 @@ sidebar:
       fields:
         - label: Demonym
           value: Krassian
-          href: '[[Krassian]]'
+          href: "[[Krassian]]"
         - label: Sister Nation
           value: Okse Dominion
-          href: '[[Okse Dominion]]'
+          href: "[[Okse Dominion]]"
         - label: Rulers (current)
           value: Kónungsdóttir - Lilja Ulfrikdottir
         - label: Rulers (deceased)
@@ -29,7 +29,7 @@ image: Krass-Dominion-flag.webp
 headerImage: Krass-Dominion-flag.webp
 imageTitle: Krass Dominion flag
 alt: A tapered cream banner with black lattice, a dark red stripe and green bands at the hoist.
-updated:
+updated: 2026-10-15
 status: published
 type: faction
 titleIcon: faction
@@ -40,13 +40,14 @@ tags:
   - Krass
   - CITADEL
   - Factions
-import_source: worldanvil
 import_source_type: Organization
 import_source_file: Organization-Krass Dominion-9da.md
 import_issues:
   - relationship-review
   - missing-inline-assets
 community_id: c3144040-6bfb-425e-98a9-4ce579882fa5
+word_count: 1598
+capital: "[[Kemsvall]]"
 ---
 > The bone chimes rattle softly, hanging from the overgrown gnarled branches of a lone oak tree. Streams of colourful cloth wave in the gentle winds, bound to its branches, signaling the border of the Krass Dominion.  
 > The highland expanse stretches out into the overcast daylight, grand forests lay but a short distance away each hiding secrets within, whilst the feint smokestacks of broochs and sod-roofed outposts dot the vast, grassy plains.

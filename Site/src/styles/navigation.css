@@ -31,9 +31,17 @@
     gap: .42em;
   }
 
+  /* A fixed icon slot, scaled by the heading's font size, like fa-fw. */
+  :is(.codex-title-icon, .codex-heading-icon) {
+    flex: 0 0 auto;
+    inline-size: 1.25em;
+    block-size: 1em;
+    align-self: center;
+  }
+
   .codex-title-icon {
     color: var(--sl-color-accent-high);
-    font-size: .78em;
+    font-size: .8em;
   }
 
   .codex-breadcrumbs {
@@ -72,10 +80,8 @@
 
   .sl-markdown-content :is(h1, h2, h3, h4, h5, h6) > .codex-heading-icon,
   .content-panel :is(h1, h2, h3, h4, h5, h6) > .codex-heading-icon {
-    margin-inline-end: .42em;
     color: var(--sl-color-accent-high);
     font-size: .8em;
-    vertical-align: .02em;
   }
 
   .sl-markdown-content :is(h3, h4, h5, h6) > .codex-heading-icon,
