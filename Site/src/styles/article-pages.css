@@ -242,6 +242,12 @@
   gap: .42em;
 }
 
+/* Keep Starlight's sibling permalink beside the subsection, not on a new line. */
+.sl-heading-wrapper:has(> :is(h3, h4, h5, h6) > .codex-heading-icon) {
+  display: flex;
+  align-items: center;
+}
+
 /* Article heading hierarchy. H2 uses the line below, never a notch. */
 .sl-markdown-content:not(:has(.home-gateway)) h1 {
   margin-block: 3.5rem 1.25rem;

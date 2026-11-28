@@ -201,10 +201,16 @@ test('Resonance heading icons use equal slots per level and centre on their head
         const style = getComputedStyle(heading);
         const top = row.top + parseFloat(style.borderTopWidth) + parseFloat(style.paddingTop);
         const bottom = row.bottom - parseFloat(style.borderBottomWidth) - parseFloat(style.paddingBottom);
+        const wrapper = heading.parentElement;
+        const anchor = wrapper.matches('.sl-heading-wrapper')
+          ? wrapper.querySelector(':scope > .sl-anchor-link')?.getBoundingClientRect()
+          : null;
+        const paragraph = wrapper.nextElementSibling;
         return {
           level: heading.tagName,
           title: heading.textContent.trim(),
-          display: style.display,
+          anchorOverlap: anchor ? Math.min(row.bottom, anchor.bottom) - Math.max(row.top, anchor.top) : null,
+          paragraphGap: anchor && paragraph?.matches('p') ? paragraph.getBoundingClientRect().top - row.bottom : null,
           width: box.width,
           height: box.height,
           offset: Math.abs((box.top + box.bottom - top - bottom) / 2),
@@ -218,10 +224,13 @@ test('Resonance heading icons use equal slots per level and centre on their head
     }
 
     for (const row of rows) {
-      expect(row.display, row.title).toBe('flex');
       expect(row.height, row.title).toBeGreaterThan(0);
       expect(row.width / row.height, row.title).toBeCloseTo(1.25, 1);
       expect(row.offset, row.title).toBeLessThanOrEqual(1);
+      if (['H3', 'H4'].includes(row.level)) {
+        expect(row.anchorOverlap, row.title).toBeGreaterThan(0);
+        if (row.paragraphGap !== null) expect(row.paragraphGap, row.title).toBeLessThanOrEqual(8);
+      }
       const peers = rows.filter((peer) => peer.level === row.level);
       for (const peer of peers) expect(row.width, row.title).toBeCloseTo(peer.width, 0);
     }
