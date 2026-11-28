@@ -11,11 +11,11 @@ sidebar:
           value: 25m (82ft) diameter, centred on Resonant
         - label: Variants
           value:
-            - Vindr
-            - Bylga
-            - Muld
-            - Svar
-            - Isen
+            - "[[Lore/The Wyrd/Vindr|Vindr]]"
+            - "[[Lore/The Wyrd/Bylga|Bylga]]"
+            - "[[Lore/The Wyrd/Muld|Muld]]"
+            - "[[Lore/The Wyrd/Svar|Svar]]"
+            - "[[Lore/The Wyrd/Isen|Isen]]"
 title: Resonance
 description: The manipulation of matter through attunement to the Wyrdweave, and the toll it exacts upon those capable of it.
 updated: 2026-11-28
@@ -48,25 +48,25 @@ Human Resonance is divided into five variants. Three are concerned with the phys
 
 #### [Icon:wind] Vindr
 
-Vindr Resonants manipulate matter in its gaseous state. They may move the air within a room, redirect a draught or disturb a bank of smoke by acting upon the gases which carry it. Gases offer comparatively little resistance to manipulation, though their tendency to disperse presents difficulties of its own.
+[[Lore/The Wyrd/Vindr|Vindr Resonants]] manipulate matter in its gaseous state. They may move the air within a room, redirect a draught or disturb a bank of smoke by acting upon the gases which carry it. Gases offer comparatively little resistance to manipulation, though their tendency to disperse presents difficulties of its own.
 
 #### [Icon:liquid] Bylga
 
-Bylga Resonants manipulate liquids. Water, oil and molten metal are all susceptible to Bylga Resonance whilst they remain in a liquid state. The ease with which they may be moved varies considerably. A measure of mercury is a more demanding undertaking than an equivalent volume of oil.
+[[Lore/The Wyrd/Bylga|Bylga Resonants]] manipulate liquids. Water, oil and molten metal are all susceptible to Bylga Resonance whilst they remain in a liquid state. The ease with which they may be moved varies considerably. A measure of mercury is a more demanding undertaking than an equivalent volume of oil.
 
 #### [Icon:solid] Muld
 
-Muld Resonants manipulate solid matter, from loose soil and timber to stone, metal and bone. They may move an object bodily, fracture it or alter its shape. The uses of Muld Resonance extend from the setting of bones to the shaping of iron, though the ability to manipulate a material does not confer knowledge of how best to work it.
+[[Lore/The Wyrd/Muld|Muld Resonants]] manipulate solid matter, from loose soil and timber to stone, metal and bone. They may move an object bodily, fracture it or alter its shape. The uses of Muld Resonance extend from the setting of bones to the shaping of iron, though the ability to manipulate a material does not confer knowledge of how best to work it.
 
 ### [Icon:temperature] Temperature
 
 #### [Icon:heat] Svar
 
-Svaric Resonants raise the temperature of matter and may subsequently manipulate the matter they have heated. They do not summon fire; they introduce heat. Whether that heat gives rise to flame depends upon what is present to burn. A stone may be brought to a semi-molten state and then moved, or a billet of iron held at a working temperature without the aid of a furnace.
+[[Lore/The Wyrd/Svar|Svaric Resonants]] raise the temperature of matter and may subsequently manipulate the matter they have heated. They do not summon fire; they introduce heat. Whether that heat gives rise to flame depends upon what is present to burn. A stone may be brought to a semi-molten state and then moved, or a billet of iron held at a working temperature without the aid of a furnace.
 
 #### [Icon:cold] Isen
 
-Isen Resonants lower the temperature of matter and may subsequently manipulate the matter they have cooled. As with Svar, their influence is not confined to a single physical state. Water may be cooled until it freezes, but the change of state has not created anything that was not already there.
+[[Lore/The Wyrd/Isen|Isen Resonants]] lower the temperature of matter and may subsequently manipulate the matter they have cooled. As with Svar, their influence is not confined to a single physical state. Water may be cooled until it freezes, but the change of state has not created anything that was not already there.
 
 ## [Icon:visibility] Manifestation
 
@@ -172,5 +172,5 @@ Among those who survive, some develop an insatiable desire for further exposure 
 
 Two short works of fiction depict the practice and effects of Resonance:
 
-- [[Drafts/WorldAnvil Import/Plot-Tale of a Vindr Resonant-dbb|Tale of a Vindr Resonant]] — a depiction of its destructive potential.
-- [[Drafts/WorldAnvil Import/Plot-Tale of a Muld Resonant-921|Tale of a Muld Resonant]] — a depiction of its application with decisive force.
+- [[Lore/The Wyrd/Tale of a Vindr Resonant|Tale of a Vindr Resonant]] — a depiction of its destructive potential.
+- [[Lore/The Wyrd/Tale of a Muld Resonant|Tale of a Muld Resonant]] — a depiction of its application with decisive force.
