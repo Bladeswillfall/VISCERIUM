@@ -59,6 +59,8 @@ The entries from 31 July to 28 September 2026 were reconstructed from merged Git
 
 ### Fixed in Unreleased
 
+- Fixed the Resonance article sidebar to display its five variants as individual article links ([#318](https://github.com/Bladeswillfall/VISCERIUM/pull/318)).
+
 - Recovered abandoned Atlas tile cache locks after interrupted builds and improved the Resonance range diagram contrast in light mode ([#317](https://github.com/Bladeswillfall/VISCERIUM/pull/317)).
 
 - Made dedicated timeline canvases respond to browser height and removed duplicate timeline page headings ([#314](https://github.com/Bladeswillfall/VISCERIUM/pull/314)).
