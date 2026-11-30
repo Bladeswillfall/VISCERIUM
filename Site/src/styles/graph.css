@@ -359,8 +359,16 @@
 }
 
 /* The vivid era bases need darker variants on the light Index surfaces. */
+:root[data-theme='light'] .world-graph .index-era-marker[data-era="citadel"] {
+  background: #a42a3f;
+}
+
 :root[data-theme='light'] .world-graph .index-era-marker[data-era="smog"] {
   background: #606200;
+}
+
+:root[data-theme='light'] .world-graph .index-era-marker[data-era="nearsight"] {
+  background: #943368;
 }
 
 :root[data-theme='light'] .world-graph .index-era-marker[data-era="entropy"] {
