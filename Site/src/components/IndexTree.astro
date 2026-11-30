@@ -27,7 +27,7 @@ const children = (childrenById.get(parentId) ?? [])
     <li>
       <a class="index-tree__row" href={byId.get(parentId)?.href} aria-description={byId.get(parentId)?.eras?.join(", ") || "General lore"}>
         <LocalIcon name="article" />
-        <Fragment set:html={renderIndexEraMarkers(byId.get(parentId)?.eras)} />
+        <span class="index-tree__era-markers"><Fragment set:html={renderIndexEraMarkers(byId.get(parentId)?.eras)} /></span>
         <span>Read {byId.get(parentId)?.title}</span>
       </a>
     </li>
@@ -39,7 +39,7 @@ const children = (childrenById.get(parentId) ?? [])
           <summary class="index-tree__row" aria-description={node.eras?.join(", ") || "General lore"}>
             <span class="index-tree__caret" aria-hidden="true"></span>
             <LocalIcon name="folder" />
-            <Fragment set:html={renderIndexEraMarkers(node.eras)} />
+            <span class="index-tree__era-markers"><Fragment set:html={renderIndexEraMarkers(node.eras)} /></span>
             <span>{node.title}</span>
           </summary>
           <Astro.self tree={tree} parentId={node.id} />
@@ -47,7 +47,7 @@ const children = (childrenById.get(parentId) ?? [])
       ) : (
         <a class="index-tree__row" href={node.href} aria-description={node.eras?.join(", ") || "General lore"}>
           <LocalIcon name="article" />
-          <Fragment set:html={renderIndexEraMarkers(node.eras)} />
+          <span class="index-tree__era-markers"><Fragment set:html={renderIndexEraMarkers(node.eras)} /></span>
           <span>{node.title}</span>
         </a>
       )}

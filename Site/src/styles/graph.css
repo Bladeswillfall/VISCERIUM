@@ -216,6 +216,7 @@
 .world-graph__tree details[open]::details-content { display: contents; }
 
 .world-graph__tree .index-tree__row {
+  position: relative;
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -244,6 +245,26 @@
 .world-graph__tree summary.index-tree__row { list-style: none; cursor: pointer; }
 .world-graph__tree a.index-tree__row { cursor: pointer; }
 .world-graph__tree summary.index-tree__row::-webkit-details-marker { display: none; }
+.world-graph__tree summary.index-tree__row::marker { content: ''; }
+
+/* The tree supplies its own caret, not the global markdown disclosure arrow. */
+.world-graph__tree summary.index-tree__row::before,
+.world-graph__tree summary.index-tree__row::after {
+  content: none;
+  display: none;
+}
+
+.world-graph__tree .index-tree__era-markers {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: .45rem;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  padding-inline: .2rem;
+  background: var(--world-graph-canvas);
+}
 
 .world-graph__tree .index-tree__caret {
   flex: 0 0 .45rem;

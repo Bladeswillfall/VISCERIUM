@@ -578,6 +578,12 @@ test('Index tree opens and closes branches directly and retains article navigati
   await expect(article).toBeVisible();
   await expect(article).toHaveAttribute('href', '/eras/citadel/');
   await expect(article.locator('[data-era="citadel"]')).toBeVisible();
+  for (const row of [citadel, article]) {
+    const marker = await row.locator('[data-era="citadel"]').boundingBox();
+    const box = await row.boundingBox();
+    expect(Math.abs(marker.y + marker.height / 2 - box.y)).toBeLessThanOrEqual(2);
+    expect(marker.x - box.x).toBeLessThan(16);
+  }
   const parentBox = await citadel.boundingBox();
   const articleBox = await article.boundingBox();
   expect(articleBox.x).toBeGreaterThan(parentBox.x + parentBox.width);
