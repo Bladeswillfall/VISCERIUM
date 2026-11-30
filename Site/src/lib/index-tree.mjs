@@ -1,4 +1,5 @@
 import { sidebarFallbackLabel, sidebarGroupDefinition } from '../config/sidebar-taxonomy.mjs';
+import { eraFromPath } from './era-context.mjs';
 
 export const INDEX_TREE_ROOT = 'tree:root';
 
@@ -27,9 +28,10 @@ export function buildIndexTree(pages, sections = new Map()) {
     }
     const parent = parentSegments.length ? '/' + parentSegments.join('/') + '/' : INDEX_TREE_ROOT;
     add(parent);
+    const pathEra = eraFromPath(route);
     nodes.set(route, page
-      ? { id: route, title: page.title, kind: 'page', href: page.href }
-      : { id: route, title: branchTitle(segments), kind: 'branch' });
+      ? { id: route, title: page.title, kind: 'page', href: page.href, eras: page.eras ?? [] }
+      : { id: route, title: branchTitle(segments), kind: 'branch', eras: pathEra ? [pathEra] : [] });
     edges.push({ source: parent, target: route, kind: 'branch' });
   }
 

@@ -2,8 +2,9 @@
 import { INDEX_TREE_ROOT } from '../lib/index-tree.mjs';
 import { sidebarGroupRank } from '../config/sidebar-taxonomy.mjs';
 import LocalIcon from './LocalIcon.astro';
+import { renderIndexEraMarkers } from '../lib/alphabetical-index.mjs';
 
-type Node = { id: string; title: string; kind: string; href?: string };
+type Node = { id: string; title: string; kind: string; href?: string; eras?: string[] };
 type Tree = { nodes: Node[]; edges: { source: string; target: string }[] };
 interface Props {
   tree: Tree;
@@ -24,8 +25,9 @@ const children = (childrenById.get(parentId) ?? [])
 <ul class="index-tree__list" aria-label={parentId === INDEX_TREE_ROOT ? 'VISCERIUM hierarchy' : undefined}>
   {byId.get(parentId)?.href && (
     <li>
-      <a class="index-tree__row" href={byId.get(parentId)?.href}>
+      <a class="index-tree__row" href={byId.get(parentId)?.href} aria-description={byId.get(parentId)?.eras?.join(", ") || "General lore"}>
         <LocalIcon name="article" />
+        <Fragment set:html={renderIndexEraMarkers(byId.get(parentId)?.eras)} />
         <span>Read {byId.get(parentId)?.title}</span>
       </a>
     </li>
@@ -34,16 +36,18 @@ const children = (childrenById.get(parentId) ?? [])
     <li>
       {childrenById.has(node.id) ? (
         <details>
-          <summary class="index-tree__row">
+          <summary class="index-tree__row" aria-description={node.eras?.join(", ") || "General lore"}>
             <span class="index-tree__caret" aria-hidden="true"></span>
             <LocalIcon name="folder" />
+            <Fragment set:html={renderIndexEraMarkers(node.eras)} />
             <span>{node.title}</span>
           </summary>
           <Astro.self tree={tree} parentId={node.id} />
         </details>
       ) : (
-        <a class="index-tree__row" href={node.href}>
+        <a class="index-tree__row" href={node.href} aria-description={node.eras?.join(", ") || "General lore"}>
           <LocalIcon name="article" />
+          <Fragment set:html={renderIndexEraMarkers(node.eras)} />
           <span>{node.title}</span>
         </a>
       )}

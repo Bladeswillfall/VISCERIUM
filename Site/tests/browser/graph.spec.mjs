@@ -563,9 +563,12 @@ test('Index tree opens and closes branches directly and retains article navigati
   await expect(citadel).toBeHidden();
   await eras.click();
   await expect(citadel).toBeVisible();
+  await expect(citadel).toHaveCSS('text-wrap-mode', 'nowrap');
+  await expect(citadel.locator('[data-era="citadel"]')).toBeVisible();
   await citadel.click();
   await expect(article).toBeVisible();
   await expect(article).toHaveAttribute('href', '/eras/citadel/');
+  await expect(article.locator('[data-era="citadel"]')).toBeVisible();
   const parentBox = await citadel.boundingBox();
   const articleBox = await article.boundingBox();
   expect(articleBox.x).toBeGreaterThan(parentBox.x + parentBox.width);
@@ -596,6 +599,8 @@ test('alphabetical Index works without JavaScript', async ({ browser }) => {
     const alphabetical = page.locator('.world-graph__index .codex-alpha-index');
     await expect(alphabetical.getByRole('link', { name: 'CITADEL', exact: true })).toHaveAttribute('href', '/eras/citadel/');
     await expect(alphabetical.getByRole('link', { name: 'CITADEL', exact: true })).toBeVisible();
+    await expect(alphabetical.getByRole('link', { name: 'CITADEL', exact: true }).locator('[data-era="citadel"]')).toBeVisible();
+    await expect(alphabetical.locator('.codex-alpha-index__description').first()).toHaveCSS('text-wrap-style', 'balance');
   } finally {
     await context.close();
   }

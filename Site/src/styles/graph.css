@@ -197,7 +197,7 @@
 
 .world-graph__tree .index-tree__list details {
   display: grid;
-  grid-template-columns: var(--tree-node-width) max-content;
+  grid-template-columns: max-content max-content;
   align-items: center;
   inline-size: max-content;
   margin: 0;
@@ -206,7 +206,7 @@
   background: none;
 }
 
-.world-graph__tree details:not([open]) { grid-template-columns: var(--tree-node-width); }
+.world-graph__tree details:not([open]) { grid-template-columns: max-content; }
 .world-graph__tree details[open]::details-content { display: contents; }
 
 .world-graph__tree .index-tree__row {
@@ -214,7 +214,8 @@
   display: flex;
   align-items: center;
   gap: .45rem;
-  inline-size: var(--tree-node-width);
+  inline-size: max-content;
+  min-inline-size: var(--tree-node-width);
   min-block-size: 2.75rem;
   margin: 0;
   padding: .45rem .6rem;
@@ -224,7 +225,7 @@
   color: var(--world-graph-text);
   font-size: .875rem;
   line-height: 1.3;
-  overflow-wrap: anywhere;
+  text-wrap: nowrap;
   text-decoration: none;
 }
 
@@ -272,6 +273,76 @@
 
 .world-graph__index .codex-alpha-index__line {
   flex-wrap: wrap;
+}
+
+.world-graph__index .codex-alpha-index__item,
+.world-graph__index .codex-alpha-index__link > span:last-child,
+.world-graph__index .codex-alpha-index__description {
+  text-wrap: balance;
+}
+
+.world-graph__index .codex-alpha-index__link::before {
+  content: none;
+}
+
+.world-graph__era-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1.2rem;
+  list-style: none;
+  margin: 0;
+  padding: .25rem .8rem;
+  color: var(--world-graph-text);
+  font: .8rem/1.4 var(--vc-font-ui, system-ui, sans-serif);
+}
+
+.world-graph__era-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin: 0;
+}
+
+.world-graph .index-era-marker {
+  display: inline-block;
+  flex: 0 0 .65rem;
+  inline-size: .65rem;
+  block-size: .65rem;
+  align-self: center;
+  background: currentColor;
+}
+
+.world-graph .index-era-marker[data-era="citadel"] {
+  background: var(--era-e1-base);
+}
+
+.world-graph .index-era-marker[data-era="smog"] {
+  background: var(--era-e2-base);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.world-graph .index-era-marker[data-era="nearsight"] {
+  background: var(--era-e3-base);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.world-graph .index-era-marker[data-era="entropy"] {
+  background: var(--era-e4-base);
+  border-radius: 50%;
+}
+
+.world-graph .index-era-marker[data-era="universal"] {
+  box-sizing: border-box;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.world-graph .index-era-marker[data-era="general"] {
+  box-sizing: border-box;
+  border: 1px solid currentColor;
+  background: transparent;
+  transform: rotate(45deg) scale(.8);
 }
 
 .main-frame:has(.world-graph) main > .content-panel:has(.world-graph) {

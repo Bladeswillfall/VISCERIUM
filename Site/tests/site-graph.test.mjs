@@ -110,6 +110,8 @@ test('Index includes authored category and era pages, but not generated navigati
     ['/eras/citadel/', '/eras/citadel/isolated/', '/the-wyrd/']);
   assert.ok(graph.tree.edges.some((edge) => edge.source === '/eras/citadel/nations/' && edge.target === '/eras/citadel/isolated/'));
   assert.ok(graph.tree.nodes.some((node) => node.id === '/eras/' && node.kind === 'branch' && !node.href));
+  assert.deepEqual(graph.nodes.find((node) => node.id === '/eras/citadel/isolated/').eras, ['CITADEL']);
+  assert.deepEqual(graph.tree.nodes.find((node) => node.id === '/eras/citadel/nations/').eras, ['CITADEL']);
 });
 
 test('authored category eligibility ignores headings, comments and navigation-only links', () => {
@@ -118,3 +120,11 @@ test('authored category eligibility ignores headings, comments and navigation-on
   assert.equal(hasAuthoredIndexContent('import EraPrimer from "./EraPrimer.astro";\n<EraPrimer primer={{}} />'), true);
 });
 
+
+test('Index keeps all declared eras for articles outside an era folder', () => {
+  const graph = buildSiteGraph([{ id: 'history', data: {
+    title: 'History', status: 'published', type: 'article', era: ['SMOG', 'ENTROPY'],
+  } }]);
+  assert.deepEqual(graph.nodes[0].eras, ['SMOG', 'ENTROPY']);
+  assert.deepEqual(graph.tree.nodes.find((node) => node.id === '/history/').eras, ['SMOG', 'ENTROPY']);
+});

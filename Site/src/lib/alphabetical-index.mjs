@@ -1,4 +1,5 @@
 import { escapeHtml, slugToRoute } from './codex-paths.mjs';
+import { normaliseEra } from './era-context.mjs';
 
 const leadingArticlePattern = /^(?:the|an|a)\s+/i;
 
@@ -42,7 +43,14 @@ function groupedAlphabetically(items) {
     }));
 }
 
-export function renderAlphabeticalIndex(items, { idPrefix, kind, renderMeta, renderDescription }) {
+export function renderIndexEraMarkers(eras = []) {
+  const values = [...new Set(eras.map(normaliseEra).filter(Boolean))];
+  return (values.length ? values : ['General']).map((era) =>
+    `<span class="index-era-marker" data-era="${era.toLowerCase()}" aria-hidden="true" title="${era === 'General' ? 'General lore' : era}"></span>`
+  ).join('');
+}
+
+export function renderAlphabeticalIndex(items, { idPrefix, kind, renderMeta, renderDescription, showEraMarkers = false }) {
   const groups = groupedAlphabetically(items);
   if (groups.length === 0) return '';
 
@@ -61,9 +69,14 @@ export function renderAlphabeticalIndex(items, { idPrefix, kind, renderMeta, ren
     for (const item of group.items) {
       const meta = renderMeta?.(item);
       const description = renderDescription?.(item);
+      const markers = showEraMarkers ? renderIndexEraMarkers(item.eras) : '';
+      const eraDescription = showEraMarkers
+        ? ` aria-description="${escapeHtml(item.eras?.join(', ') || 'General lore')}"`
+        : '';
+      const title = showEraMarkers ? `<span>${escapeHtml(item.title)}</span>` : escapeHtml(item.title);
       lines.push(
         '<li class="codex-alpha-index__item">',
-        `<div class="codex-alpha-index__line"><a class="codex-alpha-index__link" href="${escapeHtml(slugToRoute(item.slug))}">${escapeHtml(item.title)}</a>${meta ? `<span class="codex-alpha-index__meta">${escapeHtml(meta)}</span>` : ''}</div>`,
+        `<div class="codex-alpha-index__line"><a class="codex-alpha-index__link" href="${escapeHtml(slugToRoute(item.slug))}"${eraDescription}>${markers}${title}</a>${meta ? `<span class="codex-alpha-index__meta">${escapeHtml(meta)}</span>` : ''}</div>`,
         description ? `<p class="codex-alpha-index__description">${escapeHtml(description)}</p>` : '',
         '</li>',
       );

@@ -5,6 +5,7 @@ import {
 } from './codex-paths.mjs';
 import { countReadableWords, isReadingTimeArticle } from './reading-time.ts';
 import { buildIndexTree } from './index-tree.mjs';
+import { eraFromPath, normaliseEra } from './era-context.mjs';
 import { inferEraSidebarSection } from '../config/sidebar-taxonomy.mjs';
 
 function routeForEntry(entry) {
@@ -36,6 +37,13 @@ function isIndexEntry(entry) {
   const type = String(data.type ?? '').toLowerCase();
   if (type === 'category' || type === 'era') return data.indexContent === true;
   return isReadingTimeArticle(data, entry.id);
+}
+
+function indexEras(data, route) {
+  const values = Array.isArray(data.era) ? data.era : [data.era];
+  const eras = [...new Set(values.map(normaliseEra).filter(Boolean))];
+  const pathEra = eraFromPath(route);
+  return eras.length ? eras : pathEra ? [pathEra] : [];
 }
 
 export function buildSiteGraph(entries) {
@@ -73,11 +81,15 @@ export function buildSiteGraph(entries) {
     }
   }
 
-  const nodes = pages.map(({ entry, id, title, tags }) => ({
-    id, title, href: id, tags, kind: 'page',
-    ...(entry.data?.type ? { type: entry.data.type } : {}),
-    ...(entry.data?.description ? { description: entry.data.description } : {}),
-  }));
+  const nodes = pages.map(({ entry, id, title, tags }) => {
+    const eras = indexEras(entry.data ?? {}, id);
+    return {
+      id, title, href: id, tags, kind: 'page',
+      ...(entry.data?.type ? { type: entry.data.type } : {}),
+      ...(entry.data?.description ? { description: entry.data.description } : {}),
+      ...(eras.length ? { eras } : {}),
+    };
+  });
   const sections = new Map(pages.map(({ id, entry }) => [id, inferEraSidebarSection(entry.data)?.key]));
   return { nodes, edges: [...edges.values()], tree: buildIndexTree(nodes, sections) };
 }

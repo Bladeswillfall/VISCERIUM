@@ -2,7 +2,8 @@
 import '../styles/graph.css';
 import IndexTree from './IndexTree.astro';
 import { INDEX_TREE_ROOT } from '../lib/index-tree.mjs';
-import { renderAlphabeticalIndex } from '../lib/alphabetical-index.mjs';
+import { renderAlphabeticalIndex, renderIndexEraMarkers } from '../lib/alphabetical-index.mjs';
+import { HISTORICAL_ERAS } from '../lib/era-context.mjs';
 
 type WorldGraphNode = {
   id: string;
@@ -11,6 +12,7 @@ type WorldGraphNode = {
   href: string;
   type?: string;
   description?: string;
+  eras?: string[];
   [key: string]: unknown;
 };
 
@@ -24,7 +26,7 @@ type WorldGraphEdge = {
 type WorldGraphData = {
   nodes: WorldGraphNode[];
   edges: WorldGraphEdge[];
-  tree: { nodes: { id: string; title: string; kind: string; href?: string }[]; edges: WorldGraphEdge[] };
+  tree: { nodes: { id: string; title: string; kind: string; href?: string; eras?: string[] }[]; edges: WorldGraphEdge[] };
 };
 
 const { graph } = Astro.props as { graph: WorldGraphData };
@@ -32,6 +34,7 @@ const pages = graph.nodes.filter((node) => node.kind === 'page');
 const alphabeticalIndex = renderAlphabeticalIndex(pages.map((page) => ({ ...page, slug: page.href })), {
   idPrefix: 'world-index',
   kind: 'pages',
+  showEraMarkers: true,
   renderMeta: (page: WorldGraphNode) => page.type && page.type !== 'article' ? page.type : '',
   renderDescription: (page: WorldGraphNode) => page.description,
 });
@@ -50,6 +53,14 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       <button type="button" data-world-graph-reset disabled>Reset view</button>
     </div>
   </div>
+  <ul class="world-graph__era-legend" aria-label="Era markers">
+    {[...HISTORICAL_ERAS, 'Universal', 'General'].map((era) => (
+      <li>
+        <Fragment set:html={renderIndexEraMarkers([era])} />
+        <span>{era === 'General' ? 'General lore' : era}</span>
+      </li>
+    ))}
+  </ul>
   <div class="world-graph__frame" data-world-graph-network>
     <div
       class="world-graph__canvas"
