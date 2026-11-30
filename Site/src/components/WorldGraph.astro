@@ -1,6 +1,7 @@
 ---
 import '../styles/graph.css';
 import IndexTree from './IndexTree.astro';
+import LocalIcon from './LocalIcon.astro';
 import { INDEX_TREE_ROOT } from '../lib/index-tree.mjs';
 import { renderAlphabeticalIndex, renderIndexEraMarkers } from '../lib/alphabetical-index.mjs';
 import { HISTORICAL_ERAS } from '../lib/era-context.mjs';
@@ -46,10 +47,14 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     <p><strong>{pages.length}</strong> published entries. <a href="#alphabetical-index">Jump to alphabetical index</a>.</p>
     <div class="world-graph__controls">
       <label for="world-graph-mode">View</label>
-      <select id="world-graph-mode" data-world-graph-mode disabled>
-        <option value="network">Network</option>
-        <option value="tree">Tree</option>
-      </select>
+      <div class="world-graph__mode">
+        <span class="world-graph__mode-icon" data-mode-icon="network" aria-hidden="true"><LocalIcon name="relationships" /></span>
+        <span class="world-graph__mode-icon" data-mode-icon="tree" aria-hidden="true"><LocalIcon name="folder" /></span>
+        <select id="world-graph-mode" data-world-graph-mode disabled>
+          <option value="network">Network</option>
+          <option value="tree">Tree</option>
+        </select>
+      </div>
       <button type="button" data-world-graph-reset disabled>Reset view</button>
     </div>
   </div>

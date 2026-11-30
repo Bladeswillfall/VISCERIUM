@@ -568,7 +568,13 @@ test('Index tree opens and closes branches directly and retains article navigati
   const canvas = graph.locator('[data-world-graph-canvas]');
   const mode = graph.getByLabel('View', { exact: true });
   await expect(mode).toBeEnabled();
+  const networkIcon = graph.locator('[data-mode-icon="network"]');
+  const treeIcon = graph.locator('[data-mode-icon="tree"]');
+  await expect(networkIcon).toBeVisible();
+  await expect(treeIcon).toBeHidden();
   await mode.selectOption('tree');
+  await expect(networkIcon).toBeHidden();
+  await expect(treeIcon).toBeVisible();
   const tree = graph.locator('[data-world-graph-tree]');
   const eras = tree.locator('summary').filter({ hasText: /^Eras$/ });
   const citadel = tree.locator('summary').filter({ hasText: /^CITADEL$/ });
@@ -604,6 +610,8 @@ test('Index tree opens and closes branches directly and retains article navigati
   await graph.getByRole('button', { name: 'Reset view' }).click();
   await expect(citadel).toBeHidden();
   await mode.selectOption('network');
+  await expect(networkIcon).toBeVisible();
+  await expect(treeIcon).toBeHidden();
   await expect(canvas).toBeVisible();
   await expect(graph.locator('[data-world-graph-status]')).toHaveText(readyStatus);
 });
