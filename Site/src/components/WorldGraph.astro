@@ -1,11 +1,14 @@
 ---
 import '../styles/graph.css';
+import { renderAlphabeticalIndex } from '../lib/alphabetical-index.mjs';
 
 type WorldGraphNode = {
   id: string;
   kind: string;
   title: string;
   href: string;
+  type?: string;
+  description?: string;
   [key: string]: unknown;
 };
 
@@ -23,25 +26,26 @@ type WorldGraphData = {
 
 const { graph } = Astro.props as { graph: WorldGraphData };
 const pages = graph.nodes.filter((node) => node.kind === 'page');
-const pageById = new Map(pages.map((page) => [page.id, page]));
-const relationships = graph.edges
-  .flatMap((edge) => {
-    if (edge.kind !== 'link') return [];
-    const source = pageById.get(edge.source);
-    const target = pageById.get(edge.target);
-    return source && target ? [{ source, target }] : [];
-  })
-  .sort((left, right) => (
-    left.source.title.localeCompare(right.source.title)
-    || left.target.title.localeCompare(right.target.title)
-  ));
+const alphabeticalIndex = renderAlphabeticalIndex(pages.map((page) => ({ ...page, slug: page.href })), {
+  idPrefix: 'world-index',
+  kind: 'pages',
+  renderMeta: (page: WorldGraphNode) => page.type && page.type !== 'article' ? page.type : '',
+  renderDescription: (page: WorldGraphNode) => page.description,
+});
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 ---
 
 <section class="world-graph" data-world-graph data-graph-url={`${base}sitegraph/sitemap.json`}>
-  <div class="world-graph__toolbar" role="group" aria-label="World Graph controls">
-    <p><strong>{pages.length}</strong> public pages connected by internal links.</p>
-    <button type="button" data-world-graph-reset disabled>Reset view</button>
+  <div class="world-graph__toolbar" role="group" aria-label="Index graph controls">
+    <p><strong>{pages.length}</strong> published entries. <a href="#alphabetical-index">Jump to alphabetical index</a>.</p>
+    <div class="world-graph__controls">
+      <label for="world-graph-mode">View</label>
+      <select id="world-graph-mode" data-world-graph-mode disabled>
+        <option value="network">Network</option>
+        <option value="tree">Tree</option>
+      </select>
+      <button type="button" data-world-graph-reset disabled>Reset view</button>
+    </div>
   </div>
   <div class="world-graph__frame">
     <div
@@ -57,26 +61,19 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     </aside>
   </div>
   <p class="world-graph__status" data-world-graph-status role="status">Loading interactive graph…</p>
-  <details class="world-graph__fallback" data-world-graph-fallback open>
-    <summary>Browse the graph as text</summary>
-    <p>This text view lists the same public pages and internal links as the canvas.</p>
-    <h2 class="world-graph__fallback-heading">{pages.length} public pages</h2>
-    <ul class="world-graph__fallback-list">
-      {pages.map((page) => <li data-world-graph-page><a href={page.href}>{page.title}</a></li>)}
-    </ul>
-    <h2 class="world-graph__fallback-heading">{relationships.length} internal links</h2>
-    <ul class="world-graph__fallback-list world-graph__fallback-list--connections">
-      {relationships.map(({ source, target }) => (
-        <li data-world-graph-connection>
-          <a href={source.href}>{source.title}</a> links to <a href={target.href}>{target.title}</a>
-        </li>
-      ))}
-    </ul>
-  </details>
+  <section class="world-graph__index" aria-labelledby="alphabetical-index">
+    <h2 id="alphabetical-index">Alphabetical index</h2>
+    <p>Browse every published entry in the Index.</p>
+    <Fragment set:html={alphabeticalIndex} />
+  </section>
 </section>
 
 <script>
   import cytoscape from 'cytoscape';
+  import dagre from 'cytoscape-dagre';
+  import { INDEX_TREE_ROOT, visibleIndexTree } from '../lib/index-tree.mjs';
+
+  cytoscape.use(dagre);
 
   const instances = new WeakMap<HTMLElement, () => void>();
   const interactionClasses = 'is-active is-neighbour is-context is-muted';
@@ -206,6 +203,20 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         },
       },
       {
+        selector: 'node[?tree]',
+        style: {
+          ...labelStyle(root, 12),
+          'text-valign': 'center',
+          'text-halign': 'right',
+          'text-margin-x': 8,
+          'text-margin-y': 0,
+        },
+      },
+      {
+        selector: 'node[kind = "branch"]',
+        style: { shape: 'rectangle', 'background-opacity': .2, 'border-width': 1, 'border-color': colour(root, '--world-graph-text') },
+      },
+      {
         selector: 'node.is-muted',
         style: { opacity: .12 },
       },
@@ -217,6 +228,10 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
           opacity: Number(getComputedStyle(root).getPropertyValue('--world-graph-edge-opacity')),
           'curve-style': 'haystack',
         },
+      },
+      {
+        selector: 'edge[kind = "branch"]',
+        style: { 'curve-style': 'bezier' },
       },
       {
         selector: 'edge.is-context',
@@ -288,12 +303,12 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     const canvas = root.querySelector('[data-world-graph-canvas]');
     const reset = root.querySelector<HTMLButtonElement>('[data-world-graph-reset]');
     const status = root.querySelector<HTMLElement>('[data-world-graph-status]');
-    const fallback = root.querySelector<HTMLDetailsElement>('[data-world-graph-fallback]');
+    const mode = root.querySelector<HTMLSelectElement>('[data-world-graph-mode]');
     if (!(canvas instanceof HTMLElement) || !root.getAttribute('data-graph-url')) return;
 
     try {
       const response = await fetch(root.getAttribute('data-graph-url')!, { signal: AbortSignal.timeout(10_000) });
-      if (!response.ok) throw new Error(`World Graph data returned ${response.status}.`);
+      if (!response.ok) throw new Error(`Index graph data returned ${response.status}.`);
       const graph = await response.json();
       if (!root.isConnected) return;
 
@@ -302,33 +317,39 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       const pageEdges = graph.edges.filter((edge: any) => (
         edge.kind === 'link' && pageIds.has(edge.source) && pageIds.has(edge.target)
       ));
+      const networkElements = [
+        ...pageNodes.map((node: any) => ({ data: node })),
+        ...pageEdges.map((edge: any, index: number) => ({ data: { id: `edge:${index}`, ...edge } })),
+      ];
+      const networkLayout = {
+        name: 'cose',
+        animate: false,
+        randomize: true,
+        padding: 48,
+        nodeRepulsion: 9_000,
+        nodeOverlap: 40,
+        idealEdgeLength: 90,
+        gravity: .18,
+      };
       const cy = cytoscape({
         container: canvas,
-        elements: [
-          ...pageNodes.map((node: any) => ({ data: node })),
-          ...pageEdges.map((edge: any, index: number) => ({ data: { id: `edge:${index}`, ...edge } })),
-        ],
+        elements: networkElements,
         style: styles(root),
         minZoom: .12,
         maxZoom: 3.5,
         wheelSensitivity,
         boxSelectionEnabled: false,
-        layout: {
-          name: 'cose',
-          animate: false,
-          randomize: true,
-          padding: 48,
-          nodeRepulsion: 9_000,
-          nodeOverlap: 40,
-          idealEdgeLength: 90,
-          gravity: .18,
-        },
+        layout: networkLayout,
       });
       arrangeDisconnectedComponents(cy);
 
-      const orderedNodes = cy.nodes().toArray().sort((left: any, right: any) => (
+      const sortNodes = () => cy.nodes().toArray().sort((left: any, right: any) => (
         String(left.data('title')).localeCompare(String(right.data('title')))
       ));
+      let orderedNodes = sortNodes();
+      const expanded = new Set([INDEX_TREE_ROOT]);
+      const branchIds = new Set<string>((graph.tree?.edges ?? []).map((edge: any) => edge.source));
+      const isTree = () => mode?.value === 'tree';
       let selectedNode: any = null;
       let keyboardNode: any = null;
       let pointerNode: any = null;
@@ -381,6 +402,39 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         canvas.style.cursor = 'pointer';
         applyContext(cy, root, node, 'pointer');
       };
+      function renderTree() {
+        const visible = visibleIndexTree(graph.tree, expanded);
+        cy.elements().remove();
+        cy.add([
+          ...visible.nodes.map((node: any) => ({ data: { ...node, tree: true } })),
+          ...visible.edges.map((edge: any, index: number) => ({ data: { id: `branch-edge:${index}`, ...edge } })),
+        ]);
+        cy.layout({ name: 'dagre', rankDir: 'LR', rankSep: 180, nodeSep: 34, padding: 48,
+          nodeDimensionsIncludeLabels: true, animate: false } as cytoscape.LayoutOptions).run();
+        orderedNodes = sortNodes();
+      }
+
+      function inspectNode(node: any) {
+        showDetails(root, node);
+        if (!isTree() || !branchIds.has(node.id())) return;
+        const details = root.querySelector('[data-world-graph-details]');
+        const toggle = document.createElement('button');
+        const id = node.id();
+        const open = expanded.has(id);
+        toggle.type = 'button';
+        toggle.textContent = open ? 'Collapse branch' : 'Expand branch';
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.addEventListener('click', () => {
+          if (open) expanded.delete(id);
+          else expanded.add(id);
+          handleReset();
+          renderTree();
+          selectNode(cy.getElementById(id), 'selected');
+          (details?.querySelector('button') as HTMLButtonElement | null)?.focus();
+        });
+        details?.append(toggle);
+      }
+
       const selectNode = (node: any, source: string) => {
         cy.nodes().unselect();
         node.select();
@@ -388,7 +442,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         keyboardNode = node;
         pointerNode = null;
         applyContext(cy, root, node, source);
-        showDetails(root, node);
+        inspectNode(node);
         setStatus(`Selected ${node.data('title')}. Use Reset view to clear the selection.`);
       };
       const moveKeyboard = (nextIndex: number) => {
@@ -399,7 +453,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         keyboardNode = orderedNodes[wrappedIndex];
         pointerNode = null;
         applyContext(cy, root, keyboardNode, 'keyboard');
-        showDetails(root, keyboardNode);
+        inspectNode(keyboardNode);
         setStatus(`${keyboardNode.data('title')}. Use arrow keys to move, Enter to select, or Escape to reset.`);
       };
       const currentKeyboardIndex = () => (
@@ -418,6 +472,32 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         cy.fit(undefined, 48);
         setZoomState();
         setStatus(readyStatus);
+      };
+      const resetView = () => {
+        handleReset();
+        if (isTree()) {
+          expanded.clear();
+          expanded.add(INDEX_TREE_ROOT);
+          renderTree();
+          setZoomState();
+          setStatus('Tree view. Select a branch to expand or collapse it.');
+        }
+      };
+      const switchMode = () => {
+        handleReset();
+        if (isTree()) {
+          expanded.clear();
+          expanded.add(INDEX_TREE_ROOT);
+          renderTree();
+        } else {
+          cy.elements().remove();
+          cy.add(networkElements);
+          cy.layout(networkLayout).run();
+          arrangeDisconnectedComponents(cy);
+          orderedNodes = sortNodes();
+        }
+        setZoomState();
+        setStatus(isTree() ? 'Tree view. Select a branch to expand or collapse it.' : readyStatus);
       };
       const handleKeydown = (event: KeyboardEvent) => {
         if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -439,14 +519,14 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
           if (keyboardNode) selectNode(keyboardNode, 'selected');
         } else if (event.key === 'Escape') {
           event.preventDefault();
-          handleReset();
+          resetView();
         }
       };
       const handleFocus = () => {
         if (!orderedNodes.length) return;
         if (!keyboardNode) keyboardNode = selectedNode ?? orderedNodes[0];
         applyContext(cy, root, keyboardNode, selectedNode?.id() === keyboardNode.id() ? 'selected' : 'keyboard');
-        showDetails(root, keyboardNode);
+        inspectNode(keyboardNode);
         setStatus(`${keyboardNode.data('title')}. Use arrow keys to move, Enter to select, or Escape to reset.`);
       };
 
@@ -668,7 +748,8 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 
       const controller = new AbortController();
       const { signal } = controller;
-      reset?.addEventListener('click', handleReset, { signal });
+      reset?.addEventListener('click', resetView, { signal });
+      mode?.addEventListener('change', switchMode, { signal });
       root.addEventListener('wheel', handleWheel, { signal, passive: false, capture: true });
       root.addEventListener('touchstart', handleTouchStart, { signal, passive: false, capture: true });
       root.addEventListener('touchmove', handleTouchMove, { signal, passive: false, capture: true });
@@ -687,7 +768,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       canvas.setAttribute('aria-busy', 'false');
       root.setAttribute('data-world-graph-ready', 'true');
       setStatus(readyStatus);
-      if (fallback) fallback.open = false;
+      if (mode && graph.tree) mode.disabled = false;
 
       const resizeObserver = new ResizeObserver(() => cy.resize());
       resizeObserver.observe(canvas);
@@ -703,7 +784,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     } catch (error) {
       console.error(error);
       canvas.setAttribute('aria-busy', 'false');
-      if (status) status.textContent = 'The interactive graph is unavailable. Use the text view below.';
+      if (status) status.textContent = 'The interactive graph is unavailable. Use the alphabetical index below.';
     }
   }
 

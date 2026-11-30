@@ -42,9 +42,7 @@
 
 .world-graph__toolbar button:focus-visible,
 .world-graph__canvas:focus-visible,
-.world-graph__details a:focus-visible,
-.world-graph__fallback a:focus-visible,
-.world-graph__fallback summary:focus-visible {
+.world-graph__details a:focus-visible {
   outline: 3px solid var(--world-graph-selected);
   outline-offset: 3px;
 }
@@ -103,62 +101,44 @@
   font-size: .82rem;
 }
 
-.world-graph__fallback {
-  padding: .7rem .85rem;
-  color: var(--world-graph-text);
-  background: var(--world-graph-surface);
+.world-graph__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
 }
 
-.world-graph__fallback summary {
+.world-graph__toolbar select,
+.world-graph__details button {
   min-block-size: 2.75rem;
-  align-content: center;
-  font-weight: 700;
+  padding-inline: .75rem;
+  border: 1px solid var(--world-graph-border);
+  border-radius: 0;
+  background: var(--world-graph-canvas);
+  color: var(--world-graph-text);
+  font: 700 .85rem/1 var(--vc-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
 
-.world-graph__fallback > p {
-  max-inline-size: 70ch;
-  color: var(--world-graph-muted);
+.world-graph__details button {
+  display: block;
+  margin-block-start: 1rem;
 }
 
-.world-graph__fallback-heading {
-  position: static !important;
-  display: block !important;
-  margin: 1.25rem 0 .5rem !important;
-  padding: 0 !important;
-  border: 0 !important;
-  color: var(--world-graph-text);
-  font-family: var(--vc-font-ui, system-ui, sans-serif) !important;
-  font-size: 1rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0 !important;
-  line-height: 1.3 !important;
-  text-transform: none !important;
+.world-graph__toolbar select:focus-visible,
+.world-graph__details button:focus-visible,
+.world-graph__toolbar a:focus-visible,
+.world-graph__index a:focus-visible {
+  outline: 3px solid var(--world-graph-selected);
+  outline-offset: 3px;
 }
 
-.world-graph__fallback-heading::before,
-.world-graph__fallback-heading::after {
-  content: none !important;
-  display: none !important;
+.world-graph__index {
+  padding-inline: clamp(1rem, 2vw, 1.5rem);
 }
 
-.world-graph__fallback-list {
-  columns: 3 15rem;
-  margin-block-end: 0;
-  padding-inline-start: 1.25rem;
-}
-
-.world-graph__fallback-list--connections {
-  columns: 2 24rem;
-}
-
-.world-graph__fallback li {
-  break-inside: avoid;
-  margin-block: .3rem;
-}
-
-.world-graph__fallback a {
-  color: inherit;
+.world-graph__index .codex-alpha-index__line {
+  flex-wrap: wrap;
 }
 
 .main-frame:has(.world-graph) main > .content-panel:has(.world-graph) {
