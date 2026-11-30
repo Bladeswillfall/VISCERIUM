@@ -8,10 +8,9 @@ type Tree = { nodes: Node[]; edges: { source: string; target: string }[] };
 interface Props {
   tree: Tree;
   parentId: string;
-  depth?: number;
 }
 
-const { tree, parentId, depth = 0 } = Astro.props;
+const { tree, parentId } = Astro.props;
 const byId = new Map(tree.nodes.map((node) => [node.id, node]));
 const childrenById = Map.groupBy(tree.edges, (edge) => edge.source);
 const context = parentId === INDEX_TREE_ROOT ? 'root'
@@ -22,8 +21,15 @@ const children = (childrenById.get(parentId) ?? [])
   .map((edge) => byId.get(edge.target)!)
   .sort((left, right) => rank(left) - rank(right) || left.title.localeCompare(right.title));
 ---
-{depth === 0 && <p class="index-tree__root"><LocalIcon name="folder" /> VISCERIUM</p>}
-<ul class="index-tree__list" aria-label={depth === 0 ? 'VISCERIUM hierarchy' : undefined}>
+<ul class="index-tree__list" aria-label={parentId === INDEX_TREE_ROOT ? 'VISCERIUM hierarchy' : undefined}>
+  {byId.get(parentId)?.href && (
+    <li>
+      <a class="index-tree__row" href={byId.get(parentId)?.href}>
+        <LocalIcon name="article" />
+        <span>Read {byId.get(parentId)?.title}</span>
+      </a>
+    </li>
+  )}
   {children.map((node) => (
     <li>
       {childrenById.has(node.id) ? (
@@ -33,16 +39,10 @@ const children = (childrenById.get(parentId) ?? [])
             <LocalIcon name="folder" />
             <span>{node.title}</span>
           </summary>
-          {node.href && (
-            <a class="index-tree__overview index-tree__row" href={node.href}>
-              <LocalIcon name="article" />
-              <span>Read {node.title}</span>
-            </a>
-          )}
-          <Astro.self tree={tree} parentId={node.id} depth={depth + 1} />
+          <Astro.self tree={tree} parentId={node.id} />
         </details>
       ) : (
-        <a class="index-tree__row index-tree__leaf" href={node.href}>
+        <a class="index-tree__row" href={node.href}>
           <LocalIcon name="article" />
           <span>{node.title}</span>
         </a>

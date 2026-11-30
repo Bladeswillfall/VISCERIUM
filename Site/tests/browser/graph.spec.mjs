@@ -566,6 +566,9 @@ test('Index tree opens and closes branches directly and retains article navigati
   await citadel.click();
   await expect(article).toBeVisible();
   await expect(article).toHaveAttribute('href', '/eras/citadel/');
+  const parentBox = await citadel.boundingBox();
+  const articleBox = await article.boundingBox();
+  expect(articleBox.x).toBeGreaterThan(parentBox.x + parentBox.width);
   await citadel.press('Enter');
   await expect(article).toBeHidden();
   await expect(citadel).toBeFocused();

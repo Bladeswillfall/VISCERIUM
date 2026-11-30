@@ -132,70 +132,111 @@
 }
 
 .world-graph__tree {
+  --tree-node-width: 10.5rem;
+  --tree-gap: 1.75rem;
+  --tree-line: var(--world-graph-edge);
+  min-inline-size: 0;
+  max-block-size: min(40rem, 70dvh);
+  overflow: auto;
   padding: clamp(.75rem, 2vw, 1.5rem);
   background: var(--world-graph-canvas);
+  border: 1px solid var(--world-graph-border);
   color: var(--world-graph-text);
   font-family: var(--vc-font-ui, system-ui, sans-serif);
 }
 
-.world-graph__tree .index-tree__root {
+.world-graph__tree .index-tree__diagram {
   display: flex;
   align-items: center;
-  gap: .6rem;
-  margin: 0 0 .4rem;
-  padding: .4rem .65rem;
-  font-family: var(--vc-font-display, serif);
-  font-size: 1.15rem;
-  font-weight: 600;
+  inline-size: max-content;
 }
 
 .world-graph__tree .index-tree__list {
-  --tree-indent: clamp(.8rem, 2vw, 1.35rem);
-  list-style: none;
+  position: relative;
+  display: grid;
+  justify-items: start;
+  inline-size: max-content;
   margin: 0;
-  padding: 0;
-  max-inline-size: 62rem;
+  padding: 0 0 0 var(--tree-gap);
+  list-style: none;
 }
 
-.world-graph__tree .index-tree__list .index-tree__list {
-  margin-inline-start: var(--tree-indent);
-  padding-inline-start: .6rem;
-  border-inline-start: 1px solid var(--world-graph-border);
+.world-graph__tree .index-tree__list li {
+  position: relative;
+  margin: 0;
+  padding: .25rem 0;
+  list-style: none;
 }
 
-.world-graph__tree .index-tree__list li,
+/* Each sibling group shares a vertical trunk, with short horizontal leads. */
+.world-graph__tree .index-tree__list::before,
+.world-graph__tree .index-tree__list > li::before,
+.world-graph__tree .index-tree__list > li::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  background: var(--tree-line);
+}
+
+.world-graph__tree .index-tree__list::before,
+.world-graph__tree .index-tree__list > li::before {
+  top: 50%;
+  inline-size: calc(var(--tree-gap) / 2);
+  block-size: 1px;
+}
+
+.world-graph__tree .index-tree__list::before { inset-inline-start: 0; }
+.world-graph__tree .index-tree__list > li::before { inset-inline-end: 100%; }
+.world-graph__tree .index-tree__list > li::after {
+  inset-inline-start: calc(var(--tree-gap) / -2);
+  inset-block: 0;
+  inline-size: 1px;
+}
+.world-graph__tree .index-tree__list > li:first-child::after { inset-block-start: 50%; }
+.world-graph__tree .index-tree__list > li:last-child::after { inset-block-end: 50%; }
+
 .world-graph__tree .index-tree__list details {
+  display: grid;
+  grid-template-columns: var(--tree-node-width) max-content;
+  align-items: center;
+  inline-size: max-content;
   margin: 0;
   padding: 0;
   border: 0;
   background: none;
 }
 
+.world-graph__tree details:not([open]) { grid-template-columns: var(--tree-node-width); }
+.world-graph__tree details[open]::details-content { display: contents; }
+
 .world-graph__tree .index-tree__row {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: .6rem;
-  min-block-size: 2.5rem;
+  gap: .45rem;
+  inline-size: var(--tree-node-width);
+  min-block-size: 2.75rem;
   margin: 0;
-  padding: .45rem .65rem;
-  border: 0;
+  padding: .45rem .6rem;
+  border: 1px solid var(--world-graph-border);
   border-radius: 0;
+  background: var(--world-graph-surface);
   color: var(--world-graph-text);
-  font-size: .95rem;
+  font-size: .875rem;
   line-height: 1.3;
   overflow-wrap: anywhere;
   text-decoration: none;
-  cursor: pointer;
 }
 
+.world-graph__tree .index-tree__root,
 .world-graph__tree summary.index-tree__row {
-  list-style: none;
   font-weight: 650;
+  border-color: var(--world-graph-text);
 }
 
-.world-graph__tree summary.index-tree__row::-webkit-details-marker {
-  display: none;
-}
+.world-graph__tree summary.index-tree__row { list-style: none; cursor: pointer; }
+.world-graph__tree a.index-tree__row { cursor: pointer; }
+.world-graph__tree summary.index-tree__row::-webkit-details-marker { display: none; }
 
 .world-graph__tree .index-tree__caret {
   flex: 0 0 .45rem;
@@ -204,46 +245,25 @@
   border-block-start: 1.5px solid currentColor;
   border-inline-end: 1.5px solid currentColor;
   transform: rotate(45deg);
-  margin-inline-end: .25rem;
+  margin-inline-end: .2rem;
 }
 
-.world-graph__tree details[open] > summary .index-tree__caret {
-  transform: rotate(135deg);
-}
-
-.world-graph__tree .index-tree__row :is(svg, .local-icon, .codex-icon),
-.world-graph__tree .index-tree__root :is(svg, .local-icon, .codex-icon) {
+.world-graph__tree details[open] > summary .index-tree__caret { transform: rotate(135deg); }
+.world-graph__tree .index-tree__row :is(svg, .local-icon, .codex-icon) {
   flex-shrink: 0;
   inline-size: 1rem;
   block-size: 1rem;
 }
 
-.world-graph__tree .index-tree__leaf {
-  padding-inline-start: 1.95rem;
-}
-
-.world-graph__tree .index-tree__overview {
-  margin-inline-start: var(--tree-indent);
-  padding-inline-start: 1.3rem;
-  color: var(--world-graph-text);
-  text-decoration: underline;
-  text-underline-offset: .18em;
-}
-
-.world-graph__tree .index-tree__row:hover,
+.world-graph__tree .index-tree__row:not(.index-tree__root):hover,
 .world-graph__tree details[open] > summary {
-  background: color-mix(in srgb, var(--world-graph-text) 8%, transparent);
+  background: color-mix(in srgb, var(--world-graph-text) 10%, var(--world-graph-surface));
 }
 
-.world-graph__tree .index-tree__row:focus-visible {
+.world-graph__tree .index-tree__row:focus-visible,
+.world-graph__tree:focus-visible {
   outline: 2px solid var(--world-graph-selected);
   outline-offset: -2px;
-}
-
-@media (max-width: 48rem) {
-  .world-graph__tree .index-tree__row {
-    min-block-size: 2.75rem;
-  }
 }
 
 .world-graph__index {

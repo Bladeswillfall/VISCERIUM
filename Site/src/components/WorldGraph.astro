@@ -63,8 +63,11 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       <p>Select a page to inspect it.</p>
     </aside>
   </div>
-  <div class="world-graph__tree" data-world-graph-tree hidden>
-    <IndexTree tree={graph.tree} parentId={INDEX_TREE_ROOT} />
+  <div class="world-graph__tree" data-world-graph-tree role="region" aria-label="Folder hierarchy diagram" tabindex="0" hidden>
+    <div class="index-tree__diagram">
+      <p class="index-tree__root index-tree__row">VISCERIUM</p>
+      <IndexTree tree={graph.tree} parentId={INDEX_TREE_ROOT} />
+    </div>
   </div>
   <p class="world-graph__status" data-world-graph-status role="status">Loading interactive graph…</p>
   <section class="world-graph__index" aria-labelledby="alphabetical-index">
@@ -424,6 +427,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       const resetView = () => {
         if (mode?.value === 'tree') {
           tree?.querySelectorAll('details[open]').forEach((branch) => branch.removeAttribute('open'));
+          tree?.scrollTo(0, 0);
         } else {
           handleReset();
         }
@@ -434,7 +438,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         network.hidden = showTree;
         tree.hidden = !showTree;
         if (showTree) {
-          setStatus('Select a branch to expand or collapse it. Select an article to read it.');
+          setStatus('Select a node to expand or collapse its branches. Scroll to explore the hierarchy.');
         } else {
           cy.resize();
           handleReset();
