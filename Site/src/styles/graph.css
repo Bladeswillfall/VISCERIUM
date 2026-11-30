@@ -358,6 +358,15 @@
   border-radius: 50%;
 }
 
+/* The vivid era bases need darker variants on the light Index surfaces. */
+:root[data-theme='light'] .world-graph .index-era-marker[data-era="smog"] {
+  background: #4b5700;
+}
+
+:root[data-theme='light'] .world-graph .index-era-marker[data-era="entropy"] {
+  background: #005e56;
+}
+
 .world-graph .index-era-marker[data-era="universal"] {
   box-sizing: border-box;
   border: 1.5px solid currentColor;
