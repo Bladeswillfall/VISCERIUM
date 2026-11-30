@@ -199,12 +199,35 @@ async function inspectGraph(page, viewport, theme) {
   await expect(details.getByRole('link')).toHaveAttribute('href', /^\//);
   const eraNodes = await canvasHost.evaluate((element) => {
     const cy = element._cyreg.cy;
+    const raster = document.createElement('canvas');
+    raster.width = raster.height = 1;
+    const context = raster.getContext('2d');
+    const pixels = (value) => {
+      context.clearRect(0, 0, 1, 1);
+      context.fillStyle = '#000';
+      context.fillStyle = value;
+      context.fillRect(0, 0, 1, 1);
+      return [...context.getImageData(0, 0, 1, 1).data];
+    };
     return ['CITADEL', 'SMOG', 'NEARSIGHT', 'ENTROPY'].map((era) => {
-      const node = cy.nodes().filter((item) => item.data('eras')?.length === 1 && item.data('eras')[0] === era).first();
-      return node.style('shape');
+      const nodes = cy.nodes().filter((item) => item.data('eras')?.length === 1 && item.data('eras')[0] === era);
+      const marker = element.closest('.world-graph').querySelector(`.world-graph__era-legend [data-era="${era.toLowerCase()}"]`);
+      const expected = pixels(getComputedStyle(marker).backgroundColor);
+      return {
+        shape: nodes.first().style('shape'),
+        matchesLegend: nodes.every((node) => pixels(node.style('background-color')).every((channel, index) => Math.abs(channel - expected[index]) <= 1)),
+        visibleInContext: nodes.every((node) => Number(node.style('opacity')) >= .6),
+      };
     });
   });
-  expect(eraNodes).toEqual(['rectangle', 'triangle', 'diamond', 'ellipse']);
+  expect(eraNodes).toEqual(['rectangle', 'triangle', 'diamond', 'ellipse'].map((shape) => ({
+    shape, matchesLegend: true, visibleInContext: true,
+  })));
+  const labelSize = await canvasHost.evaluate((element) => {
+    const node = element._cyreg.cy.nodes('.is-active').first();
+    return Number.parseFloat(node.style('font-size')) / node.width();
+  });
+  expect(labelSize).toBeGreaterThan(1);
   await reset.click();
   await expect(details).toHaveText('Select a page to inspect it.');
   await expect(graph.locator('[data-world-graph-status]')).toHaveText(readyStatus);
