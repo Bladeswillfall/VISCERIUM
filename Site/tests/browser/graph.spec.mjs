@@ -195,7 +195,16 @@ async function inspectGraph(page, viewport, theme) {
   await page.keyboard.press('Enter');
   await expect(graph).toHaveAttribute('data-world-graph-context', 'selected');
   await expect(details.getByRole('heading')).toBeVisible();
+  await expect(details.locator('.index-era-marker').first()).toBeVisible();
   await expect(details.getByRole('link')).toHaveAttribute('href', /^\//);
+  const eraNodes = await canvasHost.evaluate((element) => {
+    const cy = element._cyreg.cy;
+    return ['CITADEL', 'SMOG', 'NEARSIGHT', 'ENTROPY'].map((era) => {
+      const node = cy.nodes().filter((item) => item.data('eras')?.length === 1 && item.data('eras')[0] === era).first();
+      return node.style('shape');
+    });
+  });
+  expect(eraNodes).toEqual(['rectangle', 'triangle', 'diamond', 'ellipse']);
   await reset.click();
   await expect(details).toHaveText('Select a page to inspect it.');
   await expect(graph.locator('[data-world-graph-status]')).toHaveText(readyStatus);
@@ -572,6 +581,9 @@ test('Index tree opens and closes branches directly and retains article navigati
   const parentBox = await citadel.boundingBox();
   const articleBox = await article.boundingBox();
   expect(articleBox.x).toBeGreaterThan(parentBox.x + parentBox.width);
+  // Expanded content determines height; only wide diagrams need internal scrolling.
+  const height = await tree.evaluate((element) => ({ client: element.clientHeight, scroll: element.scrollHeight }));
+  expect(height.scroll).toBeLessThanOrEqual(height.client + 1);
   await citadel.press('Enter');
   await expect(article).toBeHidden();
   await expect(citadel).toBeFocused();

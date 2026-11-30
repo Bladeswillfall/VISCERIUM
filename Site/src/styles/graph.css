@@ -89,6 +89,13 @@
   font-weight: 500;
 }
 
+.world-graph__details-era {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+}
+
 .world-graph__details a {
   color: var(--world-graph-text);
   font-weight: 700;
@@ -136,8 +143,7 @@
   --tree-gap: 1.75rem;
   --tree-line: var(--world-graph-edge);
   min-inline-size: 0;
-  max-block-size: min(40rem, 70dvh);
-  overflow: auto;
+  overflow-x: auto;
   padding: clamp(.75rem, 2vw, 1.5rem);
   background: var(--world-graph-canvas);
   border: 1px solid var(--world-graph-border);

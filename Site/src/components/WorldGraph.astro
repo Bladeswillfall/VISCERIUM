@@ -90,6 +90,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 
 <script>
   import cytoscape from 'cytoscape';
+  import { renderIndexEraMarkers } from '../lib/alphabetical-index.mjs';
   const instances = new WeakMap<HTMLElement, () => void>();
   const interactionClasses = 'is-active is-neighbour is-context is-muted';
   const readyStatus = 'Interactive graph ready. Use pointer or arrow keys to explore pages.';
@@ -182,6 +183,33 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
   }
 
   function styles(root: HTMLElement): cytoscape.StylesheetJson {
+    const ink = colour(root, '--world-graph-text');
+    const canvas = colour(root, '--world-graph-canvas');
+    const eraColours = {
+      CITADEL: colour(root, '--era-e1-base'),
+      SMOG: colour(root, '--era-e2-base'),
+      NEARSIGHT: colour(root, '--era-e3-base'),
+      ENTROPY: colour(root, '--era-e4-base'),
+    };
+    // Native Cytoscape shapes match the legend. Multi-era pages keep every
+    // marker inside one node so the relationship graph remains unchanged.
+    const multiEraImage = (node: cytoscape.NodeSingular) => {
+      const eras: string[] = node.data('eras');
+      const symbols = eras.map((era, index) => {
+        const fill = eraColours[era as keyof typeof eraColours];
+        const shape = era === 'CITADEL' ? '<rect x="1" y="1" width="12" height="12"/>'
+          : era === 'SMOG' ? '<path d="M7 1 L13 13 H1 Z"/>'
+          : era === 'NEARSIGHT' ? '<path d="M7 1 L13 7 L7 13 L1 7 Z"/>'
+          : era === 'ENTROPY' ? '<circle cx="7" cy="7" r="6"/>'
+          : '<circle cx="7" cy="7" r="5.5" fill="none" stroke-width="1.5"/>';
+        return `<g transform="translate(${index * 16} 0)" fill="${fill ?? ink}" stroke="${fill ? 'none' : ink}">${shape}</g>`;
+      }).join('');
+      const width = eras.length * 16 - 2;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="14" viewBox="0 0 ${width} 14">${symbols}</svg>`,
+      );
+    };
+
     return [
       {
         selector: 'node',
@@ -210,12 +238,50 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
           width: 20,
           height: 20,
           opacity: 1,
-          'background-color': colour(root, '--world-graph-selected'),
-          'border-color': colour(root, '--world-graph-text'),
+          'border-color': colour(root, '--world-graph-selected'),
           'border-width': 2,
           'z-index': 10,
           ...labelStyle(root, 10),
         },
+      },
+      {
+        selector: 'node[eraMarker = "CITADEL"]',
+        style: { shape: 'rectangle', 'background-color': eraColours.CITADEL },
+      },
+      {
+        selector: 'node[eraMarker = "SMOG"]',
+        style: { shape: 'triangle', 'background-color': eraColours.SMOG },
+      },
+      {
+        selector: 'node[eraMarker = "NEARSIGHT"]',
+        style: { shape: 'diamond', 'background-color': eraColours.NEARSIGHT },
+      },
+      {
+        selector: 'node[eraMarker = "ENTROPY"]',
+        style: { shape: 'ellipse', 'background-color': eraColours.ENTROPY },
+      },
+      {
+        selector: 'node[eraMarker = "Universal"], node[eraMarker = "General"]',
+        style: { 'background-color': canvas, 'border-color': ink, 'border-width': 1.5 },
+      },
+      {
+        selector: 'node[eraMarker = "General"]',
+        style: { shape: 'diamond' },
+      },
+      {
+        selector: 'node[eraMarker = "multiple"]',
+        style: {
+          shape: 'rectangle',
+          width: (node: cytoscape.NodeSingular) => node.data('eras').length * 16,
+          'background-color': canvas,
+          'background-image': multiEraImage,
+          'background-fit': 'contain',
+          'background-clip': 'none',
+        },
+      },
+      {
+        selector: 'node.is-active, node:selected',
+        style: { 'border-color': colour(root, '--world-graph-selected'), 'border-width': 2 },
       },
       {
         selector: 'node.is-muted',
@@ -260,6 +326,11 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
     const title = document.createElement('h2');
     title.textContent = data.title;
     content.append(title);
+    const eras = document.createElement('p');
+    eras.className = 'world-graph__details-era';
+    eras.innerHTML = renderIndexEraMarkers(data.eras);
+    eras.append(document.createTextNode(data.eras?.join(', ') || 'General lore'));
+    content.append(eras);
     if (data.tags?.length) {
       const tags = document.createElement('p');
       tags.textContent = data.tags.map((tag: string) => `#${tag}`).join(', ');
@@ -317,7 +388,10 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         edge.kind === 'link' && pageIds.has(edge.source) && pageIds.has(edge.target)
       ));
       const networkElements = [
-        ...pageNodes.map((node: any) => ({ data: node })),
+        ...pageNodes.map((node: any) => ({ data: {
+          ...node,
+          eraMarker: node.eras?.length > 1 ? 'multiple' : node.eras?.[0] ?? 'General',
+        } })),
         ...pageEdges.map((edge: any, index: number) => ({ data: { id: `edge:${index}`, ...edge } })),
       ];
       const networkLayout = {
