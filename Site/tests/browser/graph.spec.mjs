@@ -537,57 +537,45 @@ test('World Graph releases DOM listeners on a page swap and remounts once', asyn
   expect(errors).toEqual([]);
 });
 
-test('World Graph keeps the text view when interactive data fails', async ({ page }) => {
+test('Index keeps alphabetical browsing when graph data fails', async ({ page }) => {
   await page.route('**/sitegraph/sitemap.json', (route) => route.abort());
   await page.goto(`${preview}/index/`, { waitUntil: 'domcontentloaded' });
   const graph = page.locator('[data-world-graph]');
   await expect(graph.locator('[data-world-graph-status]')).toHaveText(
-    'The interactive graph is unavailable. Use the text view below.',
+    'The interactive graph is unavailable. Use the alphabetical index below.',
   );
-  await expect(graph.locator('[data-world-graph-fallback]')).toHaveAttribute('open', '');
-  await expect(graph.locator('[data-world-graph-page]').first()).toBeVisible();
-  await expect(graph.locator('[data-world-graph-connection]').first()).toBeVisible();
+  await expect(graph.locator('.codex-alpha-index a').first()).toBeVisible();
   await expect(graph.getByRole('button', { name: 'Reset view' })).toBeDisabled();
 });
 
-test('World Graph exposes pages and relationships without JavaScript', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  await page.goto(`${preview}/index/`, { waitUntil: 'domcontentloaded' });
-
-  const fallback = page.locator('[data-world-graph-fallback]');
-  const firstConnection = fallback.locator('[data-world-graph-connection]').first();
-  await expect(fallback).toHaveAttribute('open', '');
-  await expect(fallback.locator('[data-world-graph-page]').first()).toBeVisible();
-  await expect(firstConnection).toBeVisible();
-  await expect(firstConnection.locator('a')).toHaveCount(2);
-
-  await context.close();
-});
-
-test('Index switches to the hierarchy, expands and collapses a branch, and resets', async ({ page }) => {
+test('Index tree opens and closes branches directly and retains article navigation', async ({ page }) => {
   await page.goto(`${preview}/index/`);
   const graph = page.locator('[data-world-graph]');
   const canvas = graph.locator('[data-world-graph-canvas]');
   const mode = graph.getByLabel('View', { exact: true });
   await expect(mode).toBeEnabled();
   await mode.selectOption('tree');
-  await canvas.focus();
-  const details = graph.locator('[data-world-graph-details]');
-  const nodes = await page.evaluate(async () => (await (await fetch('/sitegraph/sitemap.json')).json()).tree.nodes);
-  const branchTitle = nodes.find((node) => node.id === '/eras/').title;
-  for (let i = 0; i < nodes.length; i++) {
-    if (await details.getByRole('heading', { name: branchTitle, exact: true }).count()) break;
-    await canvas.press('ArrowRight');
-  }
-  await expect(details.getByRole('heading', { name: branchTitle, exact: true })).toBeVisible();
-  await details.getByRole('button', { name: 'Expand branch' }).click();
-  await expect(details.getByRole('button', { name: 'Collapse branch' })).toBeVisible();
-  await details.getByRole('button', { name: 'Collapse branch' }).click();
-  await expect(details.getByRole('button', { name: 'Expand branch' })).toBeVisible();
+  const tree = graph.locator('[data-world-graph-tree]');
+  const eras = tree.locator('summary').filter({ hasText: /^Eras$/ });
+  const citadel = tree.locator('summary').filter({ hasText: /^CITADEL$/ });
+  const article = tree.getByRole('link', { name: 'Read CITADEL', exact: true });
+  await expect(canvas).toBeHidden();
+  await expect(citadel).toBeHidden();
+  await eras.click();
+  await expect(citadel).toBeVisible();
+  await citadel.click();
+  await expect(article).toBeVisible();
+  await expect(article).toHaveAttribute('href', '/eras/citadel/');
+  await citadel.press('Enter');
+  await expect(article).toBeHidden();
+  await expect(citadel).toBeFocused();
+  await eras.click();
+  await expect(citadel).toBeHidden();
+  await eras.click();
   await graph.getByRole('button', { name: 'Reset view' }).click();
-  await expect(details).toHaveText('Select a page to inspect it.');
+  await expect(citadel).toBeHidden();
   await mode.selectOption('network');
+  await expect(canvas).toBeVisible();
   await expect(graph.locator('[data-world-graph-status]')).toHaveText(readyStatus);
 });
 

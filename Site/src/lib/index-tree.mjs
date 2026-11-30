@@ -37,15 +37,3 @@ export function buildIndexTree(pages, sections = new Map()) {
   return { nodes: [...nodes.values()], edges };
 }
 
-export function visibleIndexTree(tree, expanded) {
-  const visible = new Set([INDEX_TREE_ROOT]);
-  const children = Map.groupBy(tree.edges, (edge) => edge.source);
-  for (const id of visible) {
-    if (!expanded.has(id)) continue;
-    for (const edge of children.get(id) ?? []) visible.add(edge.target);
-  }
-  return {
-    nodes: tree.nodes.filter((node) => visible.has(node.id)),
-    edges: tree.edges.filter((edge) => visible.has(edge.source) && visible.has(edge.target)),
-  };
-}
