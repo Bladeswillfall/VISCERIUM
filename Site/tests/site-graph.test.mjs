@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildSiteGraph, hasAuthoredIndexContent } from '../src/lib/site-graph.mjs';
+import { INDEX_TREE_ROOT, visibleIndexTree } from '../src/lib/index-tree.mjs';
 
 test('builds compact page and link graph data while keeping tags as page metadata', () => {
   const graph = buildSiteGraph([
@@ -116,4 +117,19 @@ test('authored category eligibility ignores headings, comments and navigation-on
   assert.equal(hasAuthoredIndexContent('# Title\n<!-- comment -->\n- [Page](/page/)'), false);
   assert.equal(hasAuthoredIndexContent('A short piece of lore.'), true);
   assert.equal(hasAuthoredIndexContent('import EraPrimer from "./EraPrimer.astro";\n<EraPrimer primer={{}} />'), true);
+});
+
+test('tree expansion reveals children without exposing collapsed descendants', () => {
+  const graph = buildSiteGraph([
+    { id: 'eras/citadel', data: { status: 'published', type: 'era', indexContent: true } },
+    { id: 'eras/citadel/events/arrival', data: { status: 'published', type: 'event' } },
+  ]);
+  const expanded = new Set([INDEX_TREE_ROOT, '/eras/']);
+  assert.deepEqual(visibleIndexTree(graph.tree, expanded).nodes.map((node) => node.id),
+    [INDEX_TREE_ROOT, '/eras/', '/eras/citadel/']);
+  expanded.add('/eras/citadel/');
+  expanded.add('/eras/citadel/events/');
+  assert.ok(visibleIndexTree(graph.tree, expanded).nodes.some((node) => node.id === '/eras/citadel/events/arrival/'));
+  expanded.delete('/eras/');
+  assert.deepEqual(visibleIndexTree(graph.tree, expanded).nodes.map((node) => node.id), [INDEX_TREE_ROOT, '/eras/']);
 });
