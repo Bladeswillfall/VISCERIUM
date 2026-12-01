@@ -135,3 +135,28 @@ test('linked polygon regions preserve geometry, layer visibility and preview set
   assert.match(warnings[0], /published note/);
   assert.match(warnings[1], /invalid polygon/);
 });
+
+test('Atlas symbols derive from lore and semantic layers, not authoring icon colour', () => {
+  const records = [
+    record('maps/world.md', { type: 'map', mapId: 'world', title: 'World', era: 'CITADEL' }),
+    record('places/capital.md', { type: 'location', title: 'Capital City', location_kind: 'settlement',
+      sidebar: { meta: [{ label: 'Type', value: 'Capital' }] } }),
+    record('places/port.md', { type: 'location', title: 'Harbour', location_kind: 'settlement' }),
+    record('places/fort.md', { type: 'location', title: 'Fort', map: { id: 'world', marker: 'military', minZoom: 1 } }),
+  ];
+  const { world } = compileMapData(records, { pluginSources: { world: {
+    layers: [{ id: 'settlements', name: 'civilisation/settlements' }, { id: 'ports', name: 'civilisation/ports', visible: false }],
+    markers: [
+      { link: 'Capital City', x: .5, y: .5, layer: 'settlements', iconKey: 'pinRed' },
+      { link: 'Harbour', x: .6, y: .4, layer: 'ports', iconKey: 'pinRed' },
+      { link: 'Fort', x: .7, y: .3, layer: 'settlements', iconKey: 'pinRed' },
+    ],
+  } } });
+  assert.equal(world.era, 'CITADEL');
+  const byTitle = Object.fromEntries(world.markers.map((marker) => [marker.title, marker]));
+  assert.equal(byTitle['Capital City'].marker, 'capital');
+  assert.equal(byTitle.Harbour.marker, 'port');
+  assert.equal(byTitle.Harbour.layerVisible, false);
+  assert.equal(byTitle.Fort.marker, 'military');
+  assert.equal(byTitle.Fort.minZoom, 1);
+});
