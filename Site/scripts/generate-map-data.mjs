@@ -126,6 +126,42 @@ function markerForRecord(record, mapId, pluginMarker, pluginSource) {
   };
 }
 
+function polygonForRecord(record, drawing, source) {
+  const vertices = Array.isArray(drawing.polygon) ? drawing.polygon : [];
+  // TTRPG Maps drawings use normalised image coordinates, not pixel units.
+  if (vertices.length < 3 || vertices.some((point) =>
+    !Number.isFinite(point?.x) || !Number.isFinite(point?.y)
+    || point.x < 0 || point.x > 1 || point.y < 0 || point.y > 1
+  )) return null;
+  if (new Set(vertices.map(({ x, y }) => `${x},${y}`)).size < 3) return null;
+  const style = drawing.style ?? {};
+  const layer = (Array.isArray(source.drawLayers) ? source.drawLayers : [])
+    .find((entry) => entry?.id === drawing.layerId);
+  const color = (value, fallback) => /^#[0-9a-f]{6}$/i.test(String(value)) ? value : fallback;
+  const { data } = record;
+  const id = record.relativePath.replace(/\.(md|mdx)$/i, '');
+  return {
+    id: String(drawing.id ?? id),
+    title: data.title,
+    description: data.description,
+    type: data.type,
+    era: data.era,
+    faction: data.faction,
+    region: data.region,
+    page: pageForRecord(record, id),
+    childMapId: data.type === 'map' ? data.mapId : undefined,
+    layer: String(layer?.name ?? 'Borders').trim() || 'Borders',
+    layerVisible: layer?.visible !== false,
+    points: vertices.map(({ x, y }) => ({ x: x * 100, y: y * 100 })),
+    strokeColor: color(style.strokeColor, '#a33c3c'),
+    strokeWidth: Math.max(0, Math.min(12, asFiniteNumber(style.strokeWidth) ?? 2)),
+    fillColor: color(style.fillColor, '#a33c3c'),
+    fillOpacity: Math.max(0, Math.min(1, asFiniteNumber(style.fillOpacity) ?? 0.15)),
+    invisible: style.regionInvisible === true,
+    hoverPreview: style.regionHoverPreview === true,
+  };
+}
+
 function resolvePluginRecord(recordIndex, link) {
   const key = normaliseLinkKey(link);
   const matches = key ? recordIndex.get(key) ?? [] : [];
@@ -213,6 +249,24 @@ export function compileMapData(records, { pluginSources = {}, warnings = [] } = 
 
       seenRecords.add(recordKey);
       maps[mapId].markers.push(marker);
+    }
+
+    // Only article-linked regions are public; authoring-only shapes stay private.
+    for (const drawing of Array.isArray(source?.drawings) ? source.drawings : []) {
+      if (drawing?.kind !== 'polygon' || drawing.visible === false) continue;
+      const link = drawing.style?.regionLink;
+      if (!link) continue;
+      const { matches } = resolvePluginRecord(recordIndex, link);
+      if (matches.length !== 1) {
+        warnings.push(`TTRPG map ${mapId} region link "${link}" does not resolve uniquely to a published note.`);
+        continue;
+      }
+      const region = polygonForRecord(matches[0], drawing, source);
+      if (!region) {
+        warnings.push(`TTRPG map ${mapId} region "${link}" has invalid polygon coordinates.`);
+        continue;
+      }
+      (maps[mapId].regions ??= []).push(region);
     }
   }
 
