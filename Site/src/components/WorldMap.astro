@@ -587,8 +587,8 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
       const icon = L.divIcon({
         className: `atlas-marker atlas-marker--${markerKind}`,
         html: `<span class="atlas-marker__core" aria-hidden="true">${glyph}</span>`,
-        iconSize: [22, 22],
-        iconAnchor: [11, 11],
+        iconSize: [34, 34],
+        iconAnchor: [17, 17],
         popupAnchor: [0, -12],
       });
 
@@ -598,7 +598,9 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
         alt: marker.title || messages.markerLabel,
         keyboard: true,
       });
-      leafletMarker.bindTooltip(marker.title || '', {
+      const markerLabel = document.createElement('span');
+      markerLabel.textContent = marker.title || '';
+      leafletMarker.bindTooltip(markerLabel, {
         direction: 'top',
         offset: [0, -10],
         opacity: 0.96,
@@ -611,6 +613,24 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
         if (!mobileQuery.matches) return;
         leafletMarker.closePopup();
         openInspector(marker);
+      });
+      // Enlarge the hit target without moving the authored map position.
+      leafletMarker.on('add', () => {
+        const element = leafletMarker.getElement();
+        const core = element?.querySelector<HTMLElement>('.atlas-marker__core');
+        if (!element || !core || element.dataset.atlasMagnetBound) return;
+        element.dataset.atlasMagnetBound = 'true';
+        element.addEventListener('pointermove', (event) => {
+          if (event.pointerType !== 'mouse' || reducedMotion.matches || event.buttons) return;
+          const box = element.getBoundingClientRect();
+          const clamp = (value: number) => Math.max(-2.5, Math.min(2.5, value * 0.16));
+          core.style.setProperty('--atlas-magnet-x', `${clamp(event.clientX - box.left - box.width / 2)}px`);
+          core.style.setProperty('--atlas-magnet-y', `${clamp(event.clientY - box.top - box.height / 2)}px`);
+        });
+        element.addEventListener('pointerleave', () => {
+          core.style.removeProperty('--atlas-magnet-x');
+          core.style.removeProperty('--atlas-magnet-y');
+        });
       });
       group.addLayer(leafletMarker);
       markerRecords.push({ marker, leafletMarker, group, latLng, layers });
@@ -647,18 +667,42 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
         const title = document.createElement('strong');
         title.textContent = region.title || messages.untitledLocation;
         preview.append(title);
-        if (region.description) {
-          const description = document.createElement('p');
-          description.textContent = region.description;
-          preview.append(description);
-        }
-        polygon.bindTooltip(preview, { sticky: true, opacity: 0.96, direction: 'top' });
+        polygon.bindTooltip(preview, {
+          sticky: true, opacity: 0.96, direction: 'top',
+          offset: [0, -8], className: 'atlas-region-tooltip',
+        });
       }
       const activate = () => polygon.setStyle(activeStyle);
       const deactivate = () => polygon.setStyle(normalStyle);
-      polygon.on('mouseover', () => { if (region.hoverPreview) activate(); });
-      polygon.on('mouseout', deactivate);
-      polygon.on('click', (event: L.LeafletMouseEvent) => {
+      // A transparent, screen-space boundary halo makes near misses forgiving.
+      // It sits below the actual region and marker panes; no geometry is shifted.
+      const halo = L.polygon(points, {
+        color: region.strokeColor, weight: Math.max(12, region.strokeWidth),
+        opacity: 0, fill: false, interactive: true, bubblingMouseEvents: false,
+        className: 'atlas-region-hit',
+      });
+      const isRegionTarget = (target: EventTarget | null) =>
+        target === polygon.getElement() || target === halo.getElement();
+      const hover = (event: L.LeafletMouseEvent) => {
+        if (!region.hoverPreview || (event.originalEvent as MouseEvent)?.buttons) return;
+        activate();
+        if (event.target === halo) polygon.openTooltip(event.latlng);
+      };
+      const leave = (event: L.LeafletMouseEvent) => {
+        if (isRegionTarget(event.originalEvent?.relatedTarget ?? null)) return;
+        deactivate();
+        polygon.closeTooltip();
+      };
+      polygon.on('mouseover', hover);
+      halo.on('mouseover', hover);
+      polygon.on('mouseout', leave);
+      halo.on('mouseout', leave);
+      halo.on('mousemove', (event: L.LeafletMouseEvent) => {
+        if (!region.hoverPreview || (event.originalEvent as MouseEvent)?.buttons) return;
+        if (!polygon.isTooltipOpen()) polygon.openTooltip(event.latlng);
+        polygon.getTooltip()?.setLatLng(event.latlng);
+      });
+      const openRegion = (event: L.LeafletMouseEvent) => {
         polygon.closeTooltip();
         if (mobileQuery.matches) {
           openInspector(region);
@@ -668,7 +712,10 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
           .setLatLng(event.latlng)
           .setContent(createMarkerDetails(region, messages))
           .openOn(atlas);
-      });
+      };
+      polygon.on('click', openRegion);
+      halo.on('click', openRegion);
+      polygon.on('remove', () => { deactivate(); polygon.closeTooltip(); });
       polygon.on('add', () => {
         const element = polygon.getElement();
         if (!element) return;
@@ -685,6 +732,7 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
           openInspector(region);
         });
       });
+      group.addLayer(halo);
       group.addLayer(polygon);
     }
 
