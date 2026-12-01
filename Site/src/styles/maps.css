@@ -287,6 +287,8 @@
 }
 
 .atlas-marker {
+  display: grid;
+  place-items: center;
   border: 0;
   background: transparent;
 }
@@ -305,12 +307,12 @@
   font-weight: 800;
   line-height: 1;
   box-shadow: 0 .18rem .45rem color-mix(in oklch, var(--codex-shadow-color) 58%, transparent);
-  transition: transform 120ms ease, box-shadow 120ms ease;
+  transition: transform 160ms cubic-bezier(.2,.7,.2,1), box-shadow 160ms ease;
 }
 
 .atlas-marker:hover .atlas-marker__core,
 .atlas-marker:focus .atlas-marker__core {
-  transform: scale(1.18);
+  transform: translate(var(--atlas-magnet-x, 0px), var(--atlas-magnet-y, 0px)) scale(1.12);
   box-shadow: 0 .25rem .8rem color-mix(in oklch, var(--codex-shadow-color) 70%, transparent);
 }
 
@@ -451,7 +453,36 @@
   }
 }
 
-/* Region previews reuse the Atlas article-popup design. */
-.atlas-region { cursor: pointer; }
-.atlas .atlas-region-preview { max-width: min(18rem, 65vw); white-space: normal; }
-.atlas-region-preview p { margin: .25rem 0 0; line-height: 1.4; }
+/* Compact hover labels; reserve descriptions for deliberate selection. */
+.atlas-region,
+.atlas-region-hit { cursor: pointer; }
+.atlas-region-hit.leaflet-interactive { pointer-events: stroke; }
+.atlas-region {
+  transition: fill-opacity 160ms ease, stroke-opacity 160ms ease, stroke-width 160ms ease;
+}
+.atlas .atlas-region-tooltip {
+  padding: .2rem .45rem;
+  max-width: min(14rem, 65vw);
+  white-space: normal;
+  font-size: .75rem;
+  line-height: 1.25;
+}
+.atlas .atlas-region-tooltip .atlas-region-preview { margin: 0; }
+.atlas .leaflet-tooltip > *,
+.atlas .leaflet-popup-content > *,
+.atlas [data-atlas-inspector-content] > * {
+  animation: atlas-detail-enter 150ms cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes atlas-detail-enter {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-region,
+  .atlas-marker__core { transition: none; }
+  .atlas-marker:hover .atlas-marker__core,
+  .atlas-marker:focus .atlas-marker__core { transform: none; }
+  .atlas .leaflet-tooltip > *,
+  .atlas .leaflet-popup-content > *,
+  .atlas [data-atlas-inspector-content] > * { animation: none; }
+}
