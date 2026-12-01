@@ -489,17 +489,14 @@ body:not(:has(.home-gateway)) .codex-sidebar-art-caption {
 
 /* Generic Markdown media safety.
    Constrains remote images and Obsidian-resolved assets to the article lane. */
-.sl-markdown-content img,
-.sl-markdown-content picture,
-.sl-markdown-content video,
-.sl-markdown-content canvas,
-.sl-markdown-content svg {
+.sl-markdown-content :is(img, picture, video, canvas, svg):not(.atlas__canvas *) {
   display: block;
   max-width: 100%;
   height: auto;
 }
 
-.sl-markdown-content img {
+/* Leaflet owns raster and vector geometry inside the Atlas canvas. */
+.sl-markdown-content img:not(.atlas__canvas *) {
   margin-block: 1rem;
   border-radius: var(--codex-radius);
 }
