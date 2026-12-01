@@ -160,3 +160,11 @@ test('Atlas symbols derive from lore and semantic layers, not authoring icon col
   assert.equal(byTitle.Fort.marker, 'military');
   assert.equal(byTitle.Fort.minZoom, 1);
 });
+
+test('Atlas infers distinct medieval landmark classes', () => {
+  const kinds = ['hamlet', 'village', 'town', 'city', 'bridge', 'tower', 'keep', 'castle', 'shrine', 'mill', 'mine'];
+  const records = [record('maps/world.md', {type: 'map', mapId: 'world', title: 'World', era: 'CITADEL'}),
+    ...kinds.map(kind => record('places/'+kind+'.md', {type:'location',title:kind,settlement_scale:kind}))];
+  const {world} = compileMapData(records, {pluginSources:{world:{markers:kinds.map(kind=>({link:kind,x:.5,y:.5}))}}});
+  assert.deepEqual(world.markers.map(marker=>marker.marker).sort(), [...kinds].sort());
+});
