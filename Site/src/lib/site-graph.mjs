@@ -22,7 +22,7 @@ function generatedRoute(value) {
 // Run before generated category navigation is appended to the authored body.
 export function hasAuthoredIndexContent(content) {
   const body = String(content ?? '')
-    .replace(/<!--[^]*?-->/g, '')
+    .replace(/<!--[^]*?-->/g, ' ')
     .replace(/^\s*#{1,6}\s+.*$/gm, '')
     .replace(/^\s*(?:[-*+]\s+)?\[[^\]]+\]\([^)]*\)\s*$/gm, '');
   return /<EraPrimer\b/.test(body) || countReadableWords(body) > 0;

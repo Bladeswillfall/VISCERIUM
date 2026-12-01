@@ -116,6 +116,7 @@ test('Index includes authored category and era pages, but not generated navigati
 
 test('authored category eligibility ignores headings, comments and navigation-only links', () => {
   assert.equal(hasAuthoredIndexContent('# Title\n<!-- comment -->\n- [Page](/page/)'), false);
+  assert.equal(hasAuthoredIndexContent('<Era<!-- comment -->Primer />'), false);
   assert.equal(hasAuthoredIndexContent('A short piece of lore.'), true);
   assert.equal(hasAuthoredIndexContent('import EraPrimer from "./EraPrimer.astro";\n<EraPrimer primer={{}} />'), true);
 });
