@@ -93,3 +93,45 @@ test('TTRPG Maps marker sources load only from safe vault-relative paths', async
   assert.equal(unsafe.pluginSources.unsafe, undefined);
   assert.match(unsafe.warnings[0], /unsafe/);
 });
+
+test('linked polygon regions preserve geometry, layer visibility and preview settings', () => {
+  const records = [
+    record('maps/world.md', { type: 'map', mapId: 'world', title: 'World' }),
+    record('nations/okse.md', {
+      sourcePath: 'Lore/Nations/Okse Dominion.md', title: 'Okse Dominion',
+      type: 'nation', description: 'A northern dominion.',
+    }),
+  ];
+  const polygon = [{ x: 0.2, y: 0.3 }, { x: 0.4, y: 0.3 }, { x: 0.4, y: 0.6 }];
+  const drawing = {
+    id: 'border', kind: 'polygon', layerId: 'borders', visible: true, polygon,
+    style: { regionLink: 'Okse Dominion', regionInvisible: true, regionHoverPreview: true,
+      strokeColor: '#ff0000', strokeWidth: 2, fillColor: '#ff0000', fillOpacity: 0.15 },
+  };
+  const warnings = [];
+  const maps = compileMapData(records, { warnings, pluginSources: { world: {
+    drawLayers: [{ id: 'borders', name: 'Borders', visible: false }],
+    drawings: [
+      drawing,
+      { ...drawing, id: 'hidden', visible: false },
+      { ...drawing, id: 'unlinked', style: {} },
+      { ...drawing, id: 'missing', style: { regionLink: 'Unpublished' } },
+      { ...drawing, id: 'bad', polygon: [{ x: -1, y: 0 }, ...polygon] },
+    ],
+  } } });
+  assert.equal(maps.world.regions.length, 1);
+  const [region] = maps.world.regions;
+  assert.equal(region.title, 'Okse Dominion');
+  assert.equal(region.description, 'A northern dominion.');
+  assert.equal(region.page, '/nations/okse/');
+  assert.deepEqual(region.points, [{ x: 20, y: 30 }, { x: 40, y: 30 }, { x: 40, y: 60 }]);
+  assert.equal(region.layer, 'Borders');
+  assert.equal(region.layerVisible, false);
+  assert.equal(region.invisible, true);
+  assert.equal(region.hoverPreview, true);
+  assert.equal(region.strokeColor, '#ff0000');
+  assert.equal(region.fillOpacity, 0.15);
+  assert.equal(warnings.length, 2);
+  assert.match(warnings[0], /published note/);
+  assert.match(warnings[1], /invalid polygon/);
+});
