@@ -77,7 +77,7 @@ test('footer hides empty metadata but preserves article edit links', async ({ pa
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 900 });
 
-    for (const path of ['/maps/', '/graph/', '/support/', '/404.html']) {
+    for (const path of ['/maps/', '/index/', '/support/', '/404.html']) {
       await page.goto(`http://127.0.0.1:4321${path}`, { waitUntil: 'domcontentloaded' });
       await expect(footerMeta).toHaveCount(1);
       expect(await footerMeta.locator('*').count()).toBe(0);

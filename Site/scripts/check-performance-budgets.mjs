@@ -80,7 +80,7 @@ function check(label, actual, limit) {
 const timelineRenderer = await findAsset('Timeline dataset is malformed.', 'js');
 const graphEntry = await findAsset('Interactive graph ready.', 'js');
 const graphJavascript = await javascriptClosure([graphEntry]);
-const graphRoute = await routeFiles('/graph/');
+const graphRoute = await routeFiles('/index/');
 graphRoute.add(path.join(distRoot, 'sitegraph', 'sitemap.json'));
 const articleRoute = await routeFiles('/degel-system/errack/');
 const articleAssets = new Set([...articleRoute].filter((file) => !file.endsWith('.html')));
@@ -130,8 +130,8 @@ await printBreakdown('Representative article linked assets', articleAssets);
 
 check('Timeline renderer raw', await sizeFiles([timelineRenderer]), 650_000);
 check('Timeline renderer Brotli', await sizeFiles([timelineRenderer], 'brotli'), 225_000);
-check('World Graph route JavaScript raw', await sizeFiles(graphJavascript), 500_000);
-check('World Graph linked resources gzip', await sizeFiles(graphRoute, 'gzip'), 250_000);
+check('Index route JavaScript raw', await sizeFiles(graphJavascript), 500_000);
+check('Index linked resources gzip', await sizeFiles(graphRoute, 'gzip'), 250_000);
 console.log(`Global CSS gzip: ${(await sizeFiles(globalCss, 'gzip') / 1000).toFixed(1)} KB`);
 check('Representative article linked resources gzip', await sizeFiles(articleAssets, 'gzip'), 65_000);
 console.log(`Homepage render-blocking stylesheets: ${homepageBlockingStylesheets.length} / 1`);

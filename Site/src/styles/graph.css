@@ -42,9 +42,7 @@
 
 .world-graph__toolbar button:focus-visible,
 .world-graph__canvas:focus-visible,
-.world-graph__details a:focus-visible,
-.world-graph__fallback a:focus-visible,
-.world-graph__fallback summary:focus-visible {
+.world-graph__details a:focus-visible {
   outline: 3px solid var(--world-graph-selected);
   outline-offset: 3px;
 }
@@ -91,6 +89,13 @@
   font-weight: 500;
 }
 
+.world-graph__details-era {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+}
+
 .world-graph__details a {
   color: var(--world-graph-text);
   font-weight: 700;
@@ -103,62 +108,319 @@
   font-size: .82rem;
 }
 
-.world-graph__fallback {
-  padding: .7rem .85rem;
-  color: var(--world-graph-text);
-  background: var(--world-graph-surface);
+.world-graph__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
 }
 
-.world-graph__fallback summary {
+.world-graph__toolbar select {
   min-block-size: 2.75rem;
-  align-content: center;
-  font-weight: 700;
+  padding-inline: .75rem;
+  border: 1px solid var(--world-graph-border);
+  border-radius: 0;
+  background: var(--world-graph-canvas);
+  color: var(--world-graph-text);
+  font: 700 .85rem/1 var(--vc-font-ui, system-ui, sans-serif);
   cursor: pointer;
 }
 
-.world-graph__fallback > p {
-  max-inline-size: 70ch;
-  color: var(--world-graph-muted);
-}
-
-.world-graph__fallback-heading {
-  position: static !important;
-  display: block !important;
-  margin: 1.25rem 0 .5rem !important;
-  padding: 0 !important;
-  border: 0 !important;
+.world-graph__mode {
+  position: relative;
   color: var(--world-graph-text);
-  font-family: var(--vc-font-ui, system-ui, sans-serif) !important;
-  font-size: 1rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0 !important;
-  line-height: 1.3 !important;
-  text-transform: none !important;
 }
 
-.world-graph__fallback-heading::before,
-.world-graph__fallback-heading::after {
-  content: none !important;
+.world-graph__mode select {
+  padding-inline-start: 2.25rem;
+  border-color: var(--world-graph-text);
+}
+
+.world-graph__mode-icon {
+  position: absolute;
+  inset-inline-start: .75rem;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.world-graph__mode-icon .codex-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.world-graph__mode-icon[data-mode-icon="tree"],
+.world-graph__mode:has(option[value="tree"]:checked) .world-graph__mode-icon[data-mode-icon="network"] {
+  display: none;
+}
+
+.world-graph__mode:has(option[value="tree"]:checked) .world-graph__mode-icon[data-mode-icon="tree"] {
+  display: flex;
+}
+
+.world-graph__toolbar select:focus-visible,
+.world-graph__toolbar a:focus-visible,
+.world-graph__index a:focus-visible {
+  outline: 3px solid var(--world-graph-selected);
+  outline-offset: 3px;
+}
+
+.world-graph__frame[hidden],
+.world-graph__tree[hidden] {
   display: none !important;
 }
 
-.world-graph__fallback-list {
-  columns: 3 15rem;
-  margin-block-end: 0;
-  padding-inline-start: 1.25rem;
+.world-graph__tree {
+  --tree-node-width: 10.5rem;
+  --tree-gap: 1.75rem;
+  --tree-line: var(--world-graph-edge);
+  min-inline-size: 0;
+  overflow-x: auto;
+  padding: clamp(.75rem, 2vw, 1.5rem);
+  background: var(--world-graph-canvas);
+  border: 1px solid var(--world-graph-border);
+  color: var(--world-graph-text);
+  font-family: var(--vc-font-ui, system-ui, sans-serif);
 }
 
-.world-graph__fallback-list--connections {
-  columns: 2 24rem;
+.world-graph__tree .index-tree__diagram {
+  display: flex;
+  align-items: center;
+  inline-size: max-content;
 }
 
-.world-graph__fallback li {
-  break-inside: avoid;
-  margin-block: .3rem;
+.world-graph__tree .index-tree__list {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  inline-size: max-content;
+  margin: 0;
+  padding: 0 0 0 var(--tree-gap);
+  list-style: none;
 }
 
-.world-graph__fallback a {
-  color: inherit;
+.world-graph__tree .index-tree__list li {
+  position: relative;
+  margin: 0;
+  padding: .25rem 0;
+  list-style: none;
+}
+
+/* Each sibling group shares a vertical trunk, with short horizontal leads. */
+.world-graph__tree .index-tree__list::before,
+.world-graph__tree .index-tree__list > li::before,
+.world-graph__tree .index-tree__list > li::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  background: var(--tree-line);
+}
+
+.world-graph__tree .index-tree__list::before,
+.world-graph__tree .index-tree__list > li::before {
+  top: 50%;
+  inline-size: calc(var(--tree-gap) / 2);
+  block-size: 1px;
+}
+
+.world-graph__tree .index-tree__list::before { inset-inline-start: 0; }
+.world-graph__tree .index-tree__list > li::before { inset-inline-end: 100%; }
+.world-graph__tree .index-tree__list > li::after {
+  inset-inline-start: calc(var(--tree-gap) / -2);
+  inset-block: 0;
+  inline-size: 1px;
+}
+.world-graph__tree .index-tree__list > li:first-child::after { inset-block-start: 50%; }
+.world-graph__tree .index-tree__list > li:last-child::after { inset-block-end: 50%; }
+
+.world-graph__tree .index-tree__list details {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  align-items: center;
+  inline-size: max-content;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.world-graph__tree details:not([open]) { grid-template-columns: max-content; }
+.world-graph__tree details[open]::details-content { display: contents; }
+
+.world-graph__tree .index-tree__row {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  inline-size: max-content;
+  min-inline-size: var(--tree-node-width);
+  min-block-size: 2.75rem;
+  margin: 0;
+  padding: .45rem .6rem;
+  border: 1px solid var(--world-graph-border);
+  border-radius: 0;
+  background: var(--world-graph-surface);
+  color: var(--world-graph-text);
+  font-size: .875rem;
+  line-height: 1.3;
+  text-wrap: nowrap;
+  text-decoration: none;
+}
+
+.world-graph__tree .index-tree__root,
+.world-graph__tree summary.index-tree__row {
+  font-weight: 650;
+  border-color: var(--world-graph-text);
+}
+
+.world-graph__tree summary.index-tree__row { list-style: none; cursor: pointer; }
+.world-graph__tree a.index-tree__row { cursor: pointer; }
+.world-graph__tree summary.index-tree__row::-webkit-details-marker { display: none; }
+.world-graph__tree summary.index-tree__row::marker { content: ''; }
+
+/* The tree supplies its own caret, not the global markdown disclosure arrow. */
+.world-graph__tree summary.index-tree__row::before,
+.world-graph__tree summary.index-tree__row::after {
+  content: none;
+  display: none;
+}
+
+.world-graph__tree .index-tree__era-markers {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: .45rem;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  padding-inline: .2rem;
+  background: var(--world-graph-canvas);
+}
+
+.world-graph__tree .index-tree__caret {
+  flex: 0 0 .45rem;
+  inline-size: .45rem;
+  block-size: .45rem;
+  border-block-start: 1.5px solid currentColor;
+  border-inline-end: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  margin-inline-end: .2rem;
+}
+
+.world-graph__tree details[open] > summary .index-tree__caret { transform: rotate(135deg); }
+.world-graph__tree .index-tree__row :is(svg, .local-icon, .codex-icon) {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.world-graph__tree .index-tree__row:not(.index-tree__root):hover,
+.world-graph__tree details[open] > summary {
+  background: color-mix(in srgb, var(--world-graph-text) 10%, var(--world-graph-surface));
+}
+
+.world-graph__tree .index-tree__row:focus-visible,
+.world-graph__tree:focus-visible {
+  outline: 2px solid var(--world-graph-selected);
+  outline-offset: -2px;
+}
+
+.world-graph__index {
+  padding-inline: clamp(1rem, 2vw, 1.5rem);
+}
+
+.world-graph__index .codex-alpha-index__line {
+  flex-wrap: wrap;
+}
+
+.world-graph__index .codex-alpha-index__item,
+.world-graph__index .codex-alpha-index__link > span:last-child,
+.world-graph__index .codex-alpha-index__description {
+  text-wrap: balance;
+}
+
+.world-graph__index .codex-alpha-index__link::before {
+  content: none;
+}
+
+.world-graph__era-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1.2rem;
+  list-style: none;
+  margin: 0;
+  padding: .25rem .8rem;
+  color: var(--world-graph-text);
+  font: .8rem/1.4 var(--vc-font-ui, system-ui, sans-serif);
+}
+
+.world-graph__era-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin: 0;
+}
+
+.world-graph .index-era-marker {
+  display: inline-block;
+  flex: 0 0 .65rem;
+  inline-size: .65rem;
+  block-size: .65rem;
+  align-self: center;
+  background: currentColor;
+}
+
+.world-graph .index-era-marker[data-era="citadel"] {
+  background: var(--era-e1-base);
+}
+
+.world-graph .index-era-marker[data-era="smog"] {
+  background: var(--era-e2-base);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.world-graph .index-era-marker[data-era="nearsight"] {
+  background: var(--era-e3-base);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.world-graph .index-era-marker[data-era="entropy"] {
+  background: var(--era-e4-base);
+  border-radius: 50%;
+}
+
+/* The vivid era bases need darker variants on the light Index surfaces. */
+:root[data-theme='light'] .world-graph .index-era-marker[data-era="citadel"] {
+  background: #a42a3f;
+}
+
+:root[data-theme='light'] .world-graph .index-era-marker[data-era="smog"] {
+  background: #606200;
+}
+
+:root[data-theme='light'] .world-graph .index-era-marker[data-era="nearsight"] {
+  background: #943368;
+}
+
+:root[data-theme='light'] .world-graph .index-era-marker[data-era="entropy"] {
+  background: #005e56;
+}
+
+.world-graph .index-era-marker[data-era="universal"] {
+  box-sizing: border-box;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.world-graph .index-era-marker[data-era="general"] {
+  box-sizing: border-box;
+  border: 1px solid currentColor;
+  background: transparent;
+  transform: rotate(45deg) scale(.8);
 }
 
 .main-frame:has(.world-graph) main > .content-panel:has(.world-graph) {

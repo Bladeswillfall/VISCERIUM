@@ -164,3 +164,22 @@ test('era landing pages that own category-shaped routes retain category navigati
     await rm(docsDir, { recursive: true, force: true });
   }
 });
+
+test('an authored category keeps its content when category navigation is generated', async () => {
+  const docsDir = await mkdtemp(path.join(os.tmpdir(), 'viscerium-authored-category-'));
+  try {
+    await mkdir(path.join(docsDir, 'nations'), { recursive: true });
+    const categoryPath = path.join(docsDir, 'nations', 'index.md');
+    await writeFile(categoryPath, fixture({ title: 'Nations', slug: 'nations', type: 'category' })
+      .replace('type: category', 'type: category\nsourcePath: Nations.md') + '\nNations share a common history.\n');
+    await writeFile(path.join(docsDir, 'nations', 'okse.md'), fixture({ title: 'Okse', slug: 'nations/okse', type: 'faction' }));
+    await execFileAsync(process.execPath, ['scripts/generate-category-pages.mjs'], {
+      cwd: process.cwd(), env: { ...process.env, VISCERIUM_DOCS_DIR: docsDir },
+    });
+    const output = await readFile(categoryPath, 'utf8');
+    assert.match(output, /Nations share a common history\./);
+    assert.match(output, /href="\/nations\/okse\/">Okse<\/a>/);
+  } finally {
+    await rm(docsDir, { recursive: true, force: true });
+  }
+});

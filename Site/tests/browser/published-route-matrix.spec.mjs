@@ -4,7 +4,7 @@ const routes = [
   ['/degel-system/errack/', '.codex-page-title'],
   ['/maps/', '.atlas-index'],
   ['/relationships/', '.relationship-page'],
-  ['/graph/', '.world-graph'],
+  ['/index/', '.world-graph'],
   ['/calendar/', '.calendar-module'],
   ['/eras/citadel/events/', '.codex-alpha-index'],
   ['/support/', '.support-page'],

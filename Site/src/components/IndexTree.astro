@@ -1,0 +1,56 @@
+---
+import { INDEX_TREE_ROOT } from '../lib/index-tree.mjs';
+import { sidebarGroupRank } from '../config/sidebar-taxonomy.mjs';
+import LocalIcon from './LocalIcon.astro';
+import { renderIndexEraMarkers } from '../lib/alphabetical-index.mjs';
+
+type Node = { id: string; title: string; kind: string; href?: string; eras?: string[] };
+type Tree = { nodes: Node[]; edges: { source: string; target: string }[] };
+interface Props {
+  tree: Tree;
+  parentId: string;
+}
+
+const { tree, parentId } = Astro.props;
+const byId = new Map(tree.nodes.map((node) => [node.id, node]));
+const childrenById = Map.groupBy(tree.edges, (edge) => edge.source);
+const context = parentId === INDEX_TREE_ROOT ? 'root'
+  : parentId === '/eras/' ? 'eras'
+  : /^\/eras\/[^/]+\/$/.test(parentId) ? 'era' : 'default';
+const rank = (node: Node) => sidebarGroupRank(node.id.split('/').filter(Boolean).at(-1), context);
+const children = (childrenById.get(parentId) ?? [])
+  .map((edge) => byId.get(edge.target)!)
+  .sort((left, right) => rank(left) - rank(right) || left.title.localeCompare(right.title));
+---
+<ul class="index-tree__list" aria-label={parentId === INDEX_TREE_ROOT ? 'VISCERIUM hierarchy' : undefined}>
+  {byId.get(parentId)?.href && (
+    <li>
+      <a class="index-tree__row" href={byId.get(parentId)?.href} aria-description={byId.get(parentId)?.eras?.join(", ") || "General lore"}>
+        <LocalIcon name="article" />
+        <span class="index-tree__era-markers"><Fragment set:html={renderIndexEraMarkers(byId.get(parentId)?.eras)} /></span>
+        <span>Read {byId.get(parentId)?.title}</span>
+      </a>
+    </li>
+  )}
+  {children.map((node) => (
+    <li>
+      {childrenById.has(node.id) ? (
+        <details>
+          <summary class="index-tree__row" aria-description={node.eras?.join(", ") || "General lore"}>
+            <span class="index-tree__caret" aria-hidden="true"></span>
+            <LocalIcon name="folder" />
+            <span class="index-tree__era-markers"><Fragment set:html={renderIndexEraMarkers(node.eras)} /></span>
+            <span>{node.title}</span>
+          </summary>
+          <Astro.self tree={tree} parentId={node.id} />
+        </details>
+      ) : (
+        <a class="index-tree__row" href={node.href} aria-description={node.eras?.join(", ") || "General lore"}>
+          <LocalIcon name="article" />
+          <span class="index-tree__era-markers"><Fragment set:html={renderIndexEraMarkers(node.eras)} /></span>
+          <span>{node.title}</span>
+        </a>
+      )}
+    </li>
+  ))}
+</ul>
