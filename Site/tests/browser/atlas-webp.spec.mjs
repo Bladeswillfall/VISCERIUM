@@ -62,13 +62,13 @@ test('Atlas pins and polygon bounds stay registered with raster tiles across LOD
         const level = nativeZoom + data.tiles.zoomOffset;
         const tileSize = data.tiles.tileSize;
         const tile = Array.from(root.querySelectorAll('img.leaflet-tile-loaded')).find((image) => {
-          const match = image.src.match(/\\/(\\d+)\\/(\\d+)\\/(\\d+)\\.webp$/);
+          const match = image.src.match(/\/(\d+)\/(\d+)\/(\d+)\.webp$/);
           return match && Number(match[1]) === level && image.complete && image.naturalWidth === tileSize;
         });
         const pin = root.querySelector('.leaflet-marker-icon[title="Valenheim"]');
         const polygon = root.querySelector('path.atlas-region');
         if (!tile || !pin || !polygon) return null;
-        const [, , row, column] = tile.src.match(/\\/(\\d+)\\/(\\d+)\\/(\\d+)\\.webp$/);
+        const [, , row, column] = tile.src.match(/\/(\d+)\/(\d+)\/(\d+)\.webp$/);
         const tileRect = tile.getBoundingClientRect();
         const pinRect = pin.getBoundingClientRect();
         const polygonRect = polygon.getBoundingClientRect();
