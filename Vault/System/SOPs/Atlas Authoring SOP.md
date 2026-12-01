@@ -158,13 +158,14 @@ Use the most specific stable value:
 
 | Purpose | Values |
 | --- | --- |
-| Settlements | `capital`, `city`, `settlement`, `village` |
-| Conflict and danger | `fortification`, `military`, `battlefield`, `ruin`, `rift`, `myrkild` |
+| Settlements | `capital`, `city`, `town`, `settlement`, `village`, `hamlet` |
+| Conflict and danger | `fortification`, `castle`, `keep`, `tower`, `military`, `battlefield`, `ruin`, `rift`, `myrkild` |
 | Unusual or natural features | `naranor`, `anomaly`, `natural` |
-| Transport and services | `port`, `infrastructure` |
+| Transport and services | `port`, `bridge`, `infrastructure`, `mill`, `mine` |
+| Sacred sites | `shrine` (also `abbey`, `chapel`, `temple`) |
 | Navigation or generic places | `map`, `location` |
 
-Use `location` only when no more specific marker is useful.
+Use `location` only when no more specific marker is useful. CITADEL uses separate unframed ink symbols and SMOG uses physical plotting pins with a common needle-tip anchor. The current CITADEL vectors are provisional original code-drawn symbols, not imported historical artwork; see `Site/src/lib/atlas-historical-markers.mjs`.
 
 ## Place a linked region
 
