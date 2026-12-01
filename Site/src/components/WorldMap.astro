@@ -22,6 +22,18 @@ type AtlasMarker = {
   maxZoom?: number;
 };
 
+type AtlasRegion = AtlasMarker & {
+  id: string;
+  points: { x: number; y: number }[];
+  layerVisible: boolean;
+  strokeColor: string;
+  strokeWidth: number;
+  fillColor: string;
+  fillOpacity: number;
+  invisible: boolean;
+  hoverPreview: boolean;
+};
+
 type AtlasMap = {
   id?: string;
   title?: string;
@@ -29,6 +41,7 @@ type AtlasMap = {
   page?: string;
   image?: string;
   markers?: AtlasMarker[];
+  regions?: AtlasRegion[];
   [key: string]: unknown;
 };
 
@@ -172,7 +185,17 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
       ) : <p>{t('viscerium.map.noMarkers')}</p>}
     </details>
 
-    {map.image && positionedMarkers.length === 0 && (
+    {!!map.regions?.length && (
+      <details class="atlas__marker-index">
+        <summary>Regions ({map.regions.length})</summary>
+        <ul>
+          {map.regions.map((region) => (
+            <li><a href={region.page}>{region.title}</a>{region.description ? <> — {region.description}</> : null}</li>
+          ))}
+        </ul>
+      </details>
+    )}
+    {map.image && positionedMarkers.length === 0 && !map.regions?.length && (
       <p class="atlas__empty-note">{t('viscerium.map.noPositionedMarkers')}</p>
     )}
   </section>
@@ -211,6 +234,18 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
     maxZoom?: number;
   };
 
+  type AtlasRegion = AtlasMarker & {
+    id: string;
+    points: { x: number; y: number }[];
+    layerVisible: boolean;
+    strokeColor: string;
+    strokeWidth: number;
+    fillColor: string;
+    fillOpacity: number;
+    invisible: boolean;
+    hoverPreview: boolean;
+  };
+
   type AtlasMessages = {
     layers: string;
     all: string;
@@ -244,6 +279,7 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
     defaultZoom?: number;
     tiles?: AtlasTiles;
     markers?: AtlasMarker[];
+    regions?: AtlasRegion[];
     _locale?: string;
     _messages: AtlasMessages;
   };
@@ -521,10 +557,11 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
     const layerGroups = new Map<string, L.LayerGroup>();
     const markerRecords: MarkerRecord[] = [];
 
-    const getLayerGroup = (name: string | undefined): L.LayerGroup => {
+    const getLayerGroup = (name: string | undefined, visible = true): L.LayerGroup => {
       const layerName = name || 'locations';
       if (!layerGroups.has(layerName)) {
-        const group = L.layerGroup().addTo(atlas);
+        const group = L.layerGroup();
+        if (visible) group.addTo(atlas);
         layerGroups.set(layerName, group);
       }
       return layerGroups.get(layerName)!;
@@ -577,6 +614,78 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
       });
       group.addLayer(leafletMarker);
       markerRecords.push({ marker, leafletMarker, group, latLng, layers });
+    }
+
+    // Polygon paths live below the pin pane so settlements remain clickable.
+    for (const region of data.regions ?? []) {
+      if (!Array.isArray(region.points) || region.points.length < 3) continue;
+      const points = region.points.map(({ x, y }) => L.latLng(-(y / 100) * height, (x / 100) * width));
+      const layerName = normaliseLayers(region)[0] || 'Borders';
+      const group = getLayerGroup(layerName, region.layerVisible !== false);
+      const normalStyle: L.PathOptions = {
+        color: region.strokeColor,
+        weight: region.strokeWidth,
+        fillColor: region.fillColor,
+        opacity: region.invisible ? 0 : 1,
+        fillOpacity: region.invisible ? 0 : region.fillOpacity,
+        fill: true,
+      };
+      const activeStyle: L.PathOptions = {
+        opacity: 1,
+        weight: Math.max(2, region.strokeWidth),
+        fillOpacity: Math.max(0.15, region.fillOpacity),
+      };
+      const polygon = L.polygon(points, {
+        ...normalStyle,
+        className: 'atlas-region',
+        bubblingMouseEvents: false,
+        interactive: true,
+      });
+      if (region.hoverPreview) {
+        const preview = document.createElement('div');
+        preview.className = 'atlas-region-preview';
+        const title = document.createElement('strong');
+        title.textContent = region.title || messages.untitledLocation;
+        preview.append(title);
+        if (region.description) {
+          const description = document.createElement('p');
+          description.textContent = region.description;
+          preview.append(description);
+        }
+        polygon.bindTooltip(preview, { sticky: true, opacity: 0.96, direction: 'top' });
+      }
+      const activate = () => polygon.setStyle(activeStyle);
+      const deactivate = () => polygon.setStyle(normalStyle);
+      polygon.on('mouseover', () => { if (region.hoverPreview) activate(); });
+      polygon.on('mouseout', deactivate);
+      polygon.on('click', (event: L.LeafletMouseEvent) => {
+        polygon.closeTooltip();
+        if (mobileQuery.matches) {
+          openInspector(region);
+          return;
+        }
+        L.popup({ className: 'atlas-leaflet-popup', maxWidth: 340 })
+          .setLatLng(event.latlng)
+          .setContent(createMarkerDetails(region, messages))
+          .openOn(atlas);
+      });
+      polygon.on('add', () => {
+        const element = polygon.getElement();
+        if (!element) return;
+        element.setAttribute('tabindex', '0');
+        element.setAttribute('role', 'button');
+        element.setAttribute('aria-label', region.title || messages.untitledLocation);
+        element.addEventListener('focus', activate);
+        element.addEventListener('blur', deactivate);
+        element.addEventListener('keydown', (event: Event) => {
+          const key = (event as KeyboardEvent).key;
+          if (key !== 'Enter' && key !== ' ') return;
+          event.preventDefault();
+          event.stopPropagation();
+          openInspector(region);
+        });
+      });
+      group.addLayer(polygon);
     }
 
     if (layerGroups.size > 0) {
