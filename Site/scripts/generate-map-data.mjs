@@ -96,6 +96,34 @@ function coordinateToPercent(value) {
   return undefined;
 }
 
+// Public icon meaning comes from authored lore and semantic layer names, not
+// the arbitrary Obsidian pin colour. Explicit map.marker always wins.
+function markerKind(data, authoredMap, layer) {
+  if (authoredMap.marker) return authoredMap.marker;
+  const meta = Array.isArray(data.sidebar?.meta) ? data.sidebar.meta : [];
+  const label = meta.find((entry) => String(entry?.label).toLowerCase() === 'type')?.value;
+  const hints = [label, data.settlement_scale, layer, data.location_kind, data.type]
+    .map((value) => String(value ?? '').toLowerCase());
+  const rules = [
+    ['capital', /\bcapital\b/],
+    ['rift', /\brifts?\b/],
+    ['anomaly', /\banomal(y|ies)\b|\bnaranor\b/],
+    ['ruin', /\bruins?\b/],
+    ['port', /\bports?\b|harbou?r/],
+    ['fortification', /fortification|\bforts?\b|fortress/],
+    ['military', /military|garrison/],
+    ['battlefield', /battlefield/],
+    ['infrastructure', /infrastructure|industrial/],
+    ['settlement', /settlement|city|town|village/],
+    ['natural', /wilderness|natural/],
+    ['map', /^map$/],
+  ];
+  for (const hint of hints) {
+    for (const [kind, pattern] of rules) if (pattern.test(hint)) return kind;
+  }
+  return data.type || 'location';
+}
+
 function markerForRecord(record, mapId, pluginMarker, pluginSource) {
   const id = record.relativePath.replace(/\.(md|mdx)$/i, '');
   const { data } = record;
@@ -111,7 +139,8 @@ function markerForRecord(record, mapId, pluginMarker, pluginSource) {
     description: data.description,
     x: pluginMarker ? coordinateToPercent(pluginMarker.x) : asFiniteNumber(authoredMap.x),
     y: pluginMarker ? coordinateToPercent(pluginMarker.y) : asFiniteNumber(authoredMap.y),
-    marker: authoredMap.marker || data.type || 'location',
+    marker: markerKind(data, authoredMap, primaryLayer),
+    layerVisible: pluginMarker ? (pluginSource.layers ?? []).find((entry) => entry?.id === pluginMarker.layer)?.visible !== false : true,
     layers: markerLayers,
     layer: markerLayers[0],
     // Plugin zoom values use a different scale model. Public zoom visibility remains note-owned.
@@ -180,6 +209,7 @@ export function compileMapData(records, { pluginSources = {}, warnings = [] } = 
         id: data.mapId,
         title: data.title,
         description: data.description,
+        era: data.era,
         image: data.image,
         width: asFiniteNumber(data.width),
         height: asFiniteNumber(data.height),
