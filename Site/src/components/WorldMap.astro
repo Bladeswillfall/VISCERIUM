@@ -108,7 +108,7 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
 
         <div class="atlas__frame">
           <div
-            class="atlas__canvas"
+            class="atlas__canvas not-content"
             data-atlas-canvas
             role="application"
             aria-label={t('viscerium.map.interactiveLabel', { title: map.title, interpolation: { escapeValue: false } })}
