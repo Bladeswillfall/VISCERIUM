@@ -10,6 +10,8 @@ The entries from 31 July to 28 September 2026 were reconstructed from merged Git
 
 ### Added in Unreleased
 
+- Replaced the World Graph with a public lore Index, offering a relationship network, expandable folder hierarchy and alphabetical list with era identifiers ([#319](https://github.com/Bladeswillfall/VISCERIUM/pull/319)). The former `/graph/` URL redirects to `/index/`.
+
 - Added Resonance, a Universal lore article about attunement to the Wyrdweave, its five variants and their limitations, with two original illustrations by Elias Vail and linked attribution records ([#317](https://github.com/Bladeswillfall/VISCERIUM/pull/317)).
 - Added the Kingdom of Satol flag to its CITADEL nation article and era power card, with a linked artwork attribution page crediting Jake Saunders.
 - Added a Bailey Pittman article preview and image-attribution pages for managed Codex artwork, with automatic Obsidian sidecars and Atlas attribution links ([#161](https://github.com/Bladeswillfall/VISCERIUM/pull/161)).
@@ -60,6 +62,10 @@ The entries from 31 July to 28 September 2026 were reconstructed from merged Git
 - Removed the standalone What's New page and its link from the homepage Recent Articles section; the carousel and public feeds remain available.
 
 ### Fixed in Unreleased
+
+- Prevented cached exploration pages from loading outdated header assets after a rebuild.
+
+- Fixed the Resonance article sidebar to display its five variants as individual article links ([#318](https://github.com/Bladeswillfall/VISCERIUM/pull/318)).
 
 - Recovered abandoned Atlas tile cache locks after interrupted builds and improved the Resonance range diagram contrast in light mode ([#317](https://github.com/Bladeswillfall/VISCERIUM/pull/317)).
 

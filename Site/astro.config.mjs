@@ -184,6 +184,7 @@ const githubSocial = siteConfig.githubRepoUrl
   : [];
 
 const sidebar = [
+  { label: 'Index', link: '/index/' },
   ...(await buildSidebar()),
   {
     label: 'Releases',
@@ -207,6 +208,7 @@ const sidebar = [
 
 export default defineConfig({
   site: siteConfig.site,
+  redirects: { '/graph/': { destination: '/index/', status: 301 } },
   experimental: {
     incrementalBuild: true,
     parallelPrerender: { workers: 2 },

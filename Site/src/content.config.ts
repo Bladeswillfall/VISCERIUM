@@ -246,6 +246,7 @@ export const collections = {
         timelineBlocks: z.record(z.string(), timelineBlockSchema).optional(),
         timelinePage: z.boolean().optional(),
         explorationPage: z.boolean().optional(),
+        indexContent: z.boolean().optional(),
         searchable: z.boolean().optional(),
         created: frontmatterDate.optional(),
         date: frontmatterDate.optional(),

@@ -10,11 +10,9 @@ const datasets = import.meta.glob('../../data/timelines/{super,citadel,smog,near
 });
 
 export function getStaticPaths() {
-  // The eager JSON glob is part of this route's dependency graph, so Astro
-  // invalidates all five timeline pages when any generated timeline changes.
+  // Render the shared Codex shell on every build to keep its asset URLs current.
   return TIMELINE_IDS.map((id) => ({
     params: { id },
-    cacheKey: id,
   }));
 }
 

@@ -9,7 +9,7 @@ const routes = [
   ['start here', '/start-here/'],
   ['article', '/eras/citadel/'],
   ['calendar', '/calendar/'],
-  ['world graph', '/graph/'],
+  ['world graph', '/index/'],
   ['relationships', '/relationships/'],
   ['atlas', '/maps/errack-citadel/'],
   ['Askalia', '/eras/citadel/nations/republic-of-askalia/'],
@@ -21,7 +21,7 @@ const routes = [
 
 const skipTargetRoutes = [
   '/relationships/',
-  '/graph/',
+  '/index/',
   '/maps/errack-citadel/',
   '/eras/citadel/relationships/',
   '/eras/smog/relationships/',

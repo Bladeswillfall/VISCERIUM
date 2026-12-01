@@ -9,13 +9,18 @@ sidebar:
       fields:
         - label: Maximum range
           value: 25m (82ft) diameter, centred on Resonant
-        - label: Variants
-          value:
-            - "[[Lore/The Wyrd/Vindr|Vindr]]"
-            - "[[Lore/The Wyrd/Bylga|Bylga]]"
-            - "[[Lore/The Wyrd/Muld|Muld]]"
-            - "[[Lore/The Wyrd/Svar|Svar]]"
-            - "[[Lore/The Wyrd/Isen|Isen]]"
+    - title: Variants
+      items:
+        - label: Vindr
+          href: "[[Lore/The Wyrd/Vindr|Vindr]]"
+        - label: Bylga
+          href: "[[Lore/The Wyrd/Bylga|Bylga]]"
+        - label: Muld
+          href: "[[Lore/The Wyrd/Muld|Muld]]"
+        - label: Svar
+          href: "[[Lore/The Wyrd/Svar|Svar]]"
+        - label: Isen
+          href: "[[Lore/The Wyrd/Isen|Isen]]"
 title: Resonance
 description: The manipulation of matter through attunement to the Wyrdweave, and the toll it exacts upon those capable of it.
 updated: 2026-11-28

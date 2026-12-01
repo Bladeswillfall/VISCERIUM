@@ -102,14 +102,14 @@ async function inspectGraph(page, viewport, theme) {
     if (request.url().startsWith(`${preview}/`)) firstPartyFailures.push(request.url());
   });
 
-  await page.goto(`${preview}/graph/`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${preview}/index/`, { waitUntil: 'domcontentloaded' });
 
   const graph = page.locator('[data-world-graph]');
   const canvasHost = graph.locator('[data-world-graph-canvas]');
   const canvas = canvasHost.locator('canvas').first();
   const details = graph.locator('[data-world-graph-details]');
   const reset = graph.getByRole('button', { name: 'Reset view' });
-  const fallback = graph.locator('[data-world-graph-fallback]');
+  const alphabetical = graph.locator('.codex-alpha-index');
 
   await expect(graph).toHaveAttribute('data-world-graph-ready', 'true');
   await expect(canvasHost).toHaveAttribute('role', 'application');
@@ -118,13 +118,13 @@ async function inspectGraph(page, viewport, theme) {
   await expect(canvas).toBeVisible();
   await expect(reset).toBeEnabled();
   await expect(graph.locator('[data-world-graph-status]')).toHaveText(readyStatus);
-  await expect(fallback).not.toHaveAttribute('open', '');
-  await expect(fallback.locator('a')).not.toHaveCount(0);
+  await expect(alphabetical).toBeVisible();
+  await expect(alphabetical.locator('a')).not.toHaveCount(0);
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
 
   const controlHeights = await Promise.all([
     reset.evaluate((element) => element.getBoundingClientRect().height),
-    fallback.locator('summary').evaluate((element) => element.getBoundingClientRect().height),
+    graph.getByLabel('View', { exact: true }).evaluate((element) => element.getBoundingClientRect().height),
   ]);
   expect(Math.min(...controlHeights)).toBeGreaterThanOrEqual(44);
 
@@ -137,20 +137,11 @@ async function inspectGraph(page, viewport, theme) {
   expect(graphData.edges.every((edge) => edge.kind === 'link')).toBe(true);
   expect(graphData.nodes.some((node) => String(node.id).startsWith('tag:'))).toBe(false);
 
-  const fallbackSummary = fallback.locator('summary');
-  await fallbackSummary.focus();
-  await page.keyboard.press('Enter');
-  await expect(fallback).toHaveAttribute('open', '');
-  await expect(fallback.locator('[data-world-graph-page]')).toHaveCount(graphData.nodes.length);
-  await expect(fallback.locator('[data-world-graph-connection]')).toHaveCount(graphData.edges.length);
-  const firstConnection = fallback.locator('[data-world-graph-connection]').first();
-  await expect(firstConnection.locator('a')).toHaveCount(2);
-  await firstConnection.locator('a').first().focus();
-  await expect(firstConnection.locator('a').first()).toBeFocused();
-  await expect(fallback.locator('[data-world-graph-connection]').first()).toContainText('links to');
-  await fallbackSummary.focus();
-  await page.keyboard.press(' ');
-  await expect(fallback).not.toHaveAttribute('open', '');
+  const entries = await alphabetical.locator('a').evaluateAll((links) => links.map((link) => link.getAttribute('href')).sort());
+  expect(entries).toEqual(graphData.nodes.map((node) => node.href).sort());
+  await alphabetical.locator('a').first().focus();
+  await expect(alphabetical.locator('a').first()).toBeFocused();
+  await page.evaluate(() => window.scrollTo(0, 0));
 
   const colours = await graph.evaluate((element) => {
     const style = getComputedStyle(element);
@@ -204,7 +195,21 @@ async function inspectGraph(page, viewport, theme) {
   await page.keyboard.press('Enter');
   await expect(graph).toHaveAttribute('data-world-graph-context', 'selected');
   await expect(details.getByRole('heading')).toBeVisible();
+  await expect(details.locator('.index-era-marker').first()).toBeVisible();
   await expect(details.getByRole('link')).toHaveAttribute('href', /^\//);
+  const eraNodes = await canvasHost.evaluate((element) => {
+    const cy = element._cyreg.cy;
+    return ['CITADEL', 'SMOG', 'NEARSIGHT', 'ENTROPY'].map((era) => {
+      const node = cy.nodes().filter((item) => item.data('eras')?.length === 1 && item.data('eras')[0] === era).first();
+      return node.style('shape');
+    });
+  });
+  expect(eraNodes).toEqual(['rectangle', 'triangle', 'diamond', 'ellipse']);
+  const labelSize = await canvasHost.evaluate((element) => {
+    const node = element._cyreg.cy.nodes('.is-active').first();
+    return Number.parseFloat(node.style('font-size')) / node.width();
+  });
+  expect(labelSize).toBeGreaterThan(1);
   await reset.click();
   await expect(details).toHaveText('Select a page to inspect it.');
   await expect(graph.locator('[data-world-graph-status]')).toHaveText(readyStatus);
@@ -316,7 +321,7 @@ test('World Graph leaves room for disconnected groups of different sizes', async
   });
   await page.route('**/sitegraph/sitemap.json', (route) => route.fulfill({ json: { nodes, edges } }));
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto(`${preview}/graph/`);
+  await page.goto(`${preview}/index/`);
   await expect(page.locator('[data-world-graph]')).toHaveAttribute('data-world-graph-ready', 'true');
   const overlaps = await page.locator('[data-world-graph-canvas]').evaluate((host) => {
     const groups = host._cyreg.cy.elements().components().map((component) => component.nodes().boundingBox());
@@ -339,7 +344,7 @@ test('World Graph restores Obsidian-like hover and keyboard exploration', async 
     },
   }));
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto(`${preview}/graph/`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${preview}/index/`, { waitUntil: 'domcontentloaded' });
 
   const graph = page.locator('[data-world-graph]');
   const canvasHost = graph.locator('[data-world-graph-canvas]');
@@ -402,7 +407,7 @@ test('World Graph restores Obsidian-like hover and keyboard exploration', async 
 
 test('World Graph expanded touch target selects a node without becoming background pan', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto(`${preview}/graph/`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${preview}/index/`, { waitUntil: 'domcontentloaded' });
 
   const graph = page.locator('[data-world-graph]');
   const canvasHost = graph.locator('[data-world-graph-canvas]');
@@ -461,7 +466,7 @@ test('World Graph expanded touch target selects a node without becoming backgrou
 
 test('World Graph wheel zoom is responsive, pointer-centred, and bounded', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto(`${preview}/graph/`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${preview}/index/`, { waitUntil: 'domcontentloaded' });
 
   const graph = page.locator('[data-world-graph]');
   const canvasHost = graph.locator('[data-world-graph-canvas]');
@@ -519,7 +524,7 @@ test('World Graph wheel zoom is responsive, pointer-centred, and bounded', async
 test('World Graph releases DOM listeners on a page swap and remounts once', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto(`${preview}/graph/`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${preview}/index/`, { waitUntil: 'domcontentloaded' });
   const graph = page.locator('[data-world-graph]');
   const canvas = graph.locator('[data-world-graph-canvas]');
   await expect(graph).toHaveAttribute('data-world-graph-ready', 'true');
@@ -546,30 +551,88 @@ test('World Graph releases DOM listeners on a page swap and remounts once', asyn
   expect(errors).toEqual([]);
 });
 
-test('World Graph keeps the text view when interactive data fails', async ({ page }) => {
+test('Index keeps alphabetical browsing when graph data fails', async ({ page }) => {
   await page.route('**/sitegraph/sitemap.json', (route) => route.abort());
-  await page.goto(`${preview}/graph/`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${preview}/index/`, { waitUntil: 'domcontentloaded' });
   const graph = page.locator('[data-world-graph]');
   await expect(graph.locator('[data-world-graph-status]')).toHaveText(
-    'The interactive graph is unavailable. Use the text view below.',
+    'The interactive graph is unavailable. Use the alphabetical index below.',
   );
-  await expect(graph.locator('[data-world-graph-fallback]')).toHaveAttribute('open', '');
-  await expect(graph.locator('[data-world-graph-page]').first()).toBeVisible();
-  await expect(graph.locator('[data-world-graph-connection]').first()).toBeVisible();
+  await expect(graph.locator('.codex-alpha-index a').first()).toBeVisible();
   await expect(graph.getByRole('button', { name: 'Reset view' })).toBeDisabled();
 });
 
-test('World Graph exposes pages and relationships without JavaScript', async ({ browser }) => {
+test('Index tree opens and closes branches directly and retains article navigation', async ({ page }) => {
+  await page.goto(`${preview}/index/`);
+  const graph = page.locator('[data-world-graph]');
+  const canvas = graph.locator('[data-world-graph-canvas]');
+  const mode = graph.getByLabel('View', { exact: true });
+  await expect(mode).toBeEnabled();
+  const networkIcon = graph.locator('[data-mode-icon="network"]');
+  const treeIcon = graph.locator('[data-mode-icon="tree"]');
+  await expect(networkIcon).toBeVisible();
+  await expect(treeIcon).toBeHidden();
+  await mode.selectOption('tree');
+  await expect(networkIcon).toBeHidden();
+  await expect(treeIcon).toBeVisible();
+  const tree = graph.locator('[data-world-graph-tree]');
+  const eras = tree.locator('summary').filter({ hasText: /^Eras$/ });
+  const citadel = tree.locator('summary').filter({ hasText: /^CITADEL$/ });
+  const article = tree.getByRole('link', { name: 'Read CITADEL', exact: true });
+  await expect(canvas).toBeHidden();
+  await expect(citadel).toBeHidden();
+  await eras.click();
+  await expect(citadel).toBeVisible();
+  await expect(citadel).toHaveCSS('text-wrap-mode', 'nowrap');
+  await expect(citadel.locator('[data-era="citadel"]')).toBeVisible();
+  await citadel.click();
+  await expect(article).toBeVisible();
+  await expect(article).toHaveAttribute('href', '/eras/citadel/');
+  await expect(article.locator('[data-era="citadel"]')).toBeVisible();
+  for (const row of [citadel, article]) {
+    const marker = await row.locator('[data-era="citadel"]').boundingBox();
+    const box = await row.boundingBox();
+    expect(Math.abs(marker.y + marker.height / 2 - box.y)).toBeLessThanOrEqual(2);
+    expect(marker.x - box.x).toBeLessThan(16);
+  }
+  const parentBox = await citadel.boundingBox();
+  const articleBox = await article.boundingBox();
+  expect(articleBox.x).toBeGreaterThan(parentBox.x + parentBox.width);
+  // Expanded content determines height; only wide diagrams need internal scrolling.
+  const height = await tree.evaluate((element) => ({ client: element.clientHeight, scroll: element.scrollHeight }));
+  expect(height.scroll).toBeLessThanOrEqual(height.client + 1);
+  await citadel.press('Enter');
+  await expect(article).toBeHidden();
+  await expect(citadel).toBeFocused();
+  await eras.click();
+  await expect(citadel).toBeHidden();
+  await eras.click();
+  await graph.getByRole('button', { name: 'Reset view' }).click();
+  await expect(citadel).toBeHidden();
+  await mode.selectOption('network');
+  await expect(networkIcon).toBeVisible();
+  await expect(treeIcon).toBeHidden();
+  await expect(canvas).toBeVisible();
+  await expect(graph.locator('[data-world-graph-status]')).toHaveText(readyStatus);
+});
+
+test('the former graph route redirects to the Index', async ({ page }) => {
+  await page.goto(`${preview}/graph/`);
+  await expect(page).toHaveURL(/\/index\/$/);
+  await expect(page.locator('h1').filter({ hasText: /^Index$/ }).first()).toBeVisible();
+});
+
+test('alphabetical Index works without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  await page.goto(`${preview}/graph/`, { waitUntil: 'domcontentloaded' });
-
-  const fallback = page.locator('[data-world-graph-fallback]');
-  const firstConnection = fallback.locator('[data-world-graph-connection]').first();
-  await expect(fallback).toHaveAttribute('open', '');
-  await expect(fallback.locator('[data-world-graph-page]').first()).toBeVisible();
-  await expect(firstConnection).toBeVisible();
-  await expect(firstConnection.locator('a')).toHaveCount(2);
-
-  await context.close();
+  try {
+    const page = await context.newPage();
+    await page.goto(`${preview}/index/`);
+    const alphabetical = page.locator('.world-graph__index .codex-alpha-index');
+    await expect(alphabetical.getByRole('link', { name: 'CITADEL', exact: true })).toHaveAttribute('href', '/eras/citadel/');
+    await expect(alphabetical.getByRole('link', { name: 'CITADEL', exact: true })).toBeVisible();
+    await expect(alphabetical.getByRole('link', { name: 'CITADEL', exact: true }).locator('[data-era="citadel"]')).toBeVisible();
+    await expect(alphabetical.locator('.codex-alpha-index__description').first()).toHaveCSS('text-wrap-style', 'balance');
+  } finally {
+    await context.close();
+  }
 });
