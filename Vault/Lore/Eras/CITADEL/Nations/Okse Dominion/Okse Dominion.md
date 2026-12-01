@@ -93,7 +93,6 @@ sidebar:
         - label: Juggernauts
           href: "[[Juggernauts]]"
         - Resonants
-      note: All artwork that is not an original creation by Elias Vail will be replaced with either original pieces or commissioned art.
 tags:
   - okse
   - dominion

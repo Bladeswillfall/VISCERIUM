@@ -76,5 +76,3 @@ King - Alger Varnhame
 Religion(s)
 
 [TBD]
-
-_All artwork that isn't an original creation by Elias Vail will be replaced with either original pieces or commissioned art._
