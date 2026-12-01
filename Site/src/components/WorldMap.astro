@@ -214,6 +214,7 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
   import 'leaflet.control.layers.tree';
   import 'leaflet.control.layers.tree/L.Control.Layers.Tree.css';
   import Fuse from 'fuse.js';
+  import { historicalMarker } from '../lib/atlas-historical-markers.mjs';
   import {
     bindExplorationDialog,
     bindExplorationFocus,
@@ -355,6 +356,8 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
     region: 'location', site: 'location', route: 'location',
   };
   function markerIcon(kind: string, era: string) {
+    const historical = historicalMarker(kind, era);
+    if (historical) return historical;
     const key = markerAliases[kind] || kind;
     const glyphs = era === 'citadel' || era === 'generic' ? cartographicGlyphs : tacticalGlyphs;
     const path = Object.hasOwn(glyphs, key) ? glyphs[key] : glyphs.location;
@@ -626,7 +629,8 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
       const group = getLayerGroup(primaryLayer, marker.layerVisible !== false);
       const markerKind = cleanClass(marker.marker || marker.type || 'location');
       const glyph = markerIcon(markerKind, era);
-      const major = ['capital', 'map'].includes(markerKind);
+      const major = ['capital', 'city', 'map'].includes(markerKind);
+      const physicalPin = era === 'smog';
       const latLng = L.latLng(
         -(Number(marker.y) / 100) * height,
         (Number(marker.x) / 100) * width,
@@ -635,9 +639,9 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
       const icon = L.divIcon({
         className: `atlas-marker atlas-marker--${markerKind}${major ? ' atlas-marker--major' : ''}`,
         html: `<span class="atlas-marker__core" aria-hidden="true">${glyph}</span>`,
-        iconSize: [34, 34],
-        iconAnchor: [17, 17],
-        popupAnchor: [0, -12],
+        iconSize: physicalPin ? [38, 54] : [34, 34],
+        iconAnchor: physicalPin ? [19, 42] : [17, 17],
+        popupAnchor: physicalPin ? [0, -42] : [0, -12],
       });
 
       const leafletMarker = L.marker(latLng, {
@@ -650,7 +654,7 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
       markerLabel.textContent = marker.title || '';
       leafletMarker.bindTooltip(markerLabel, {
         direction: 'top',
-        offset: [0, -10],
+        offset: physicalPin ? [0, -42] : [0, -10],
         opacity: 0.96,
       });
       leafletMarker.bindPopup(createMarkerDetails(marker, messages), {
@@ -676,10 +680,12 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
           const clamp = (value: number) => Math.max(-2.5, Math.min(2.5, value * 0.16));
           core.style.setProperty('--atlas-magnet-x', `${clamp(event.clientX - box.left - box.width / 2)}px`);
           core.style.setProperty('--atlas-magnet-y', `${clamp(event.clientY - box.top - box.height / 2)}px`);
+          core.style.setProperty('--atlas-pin-tilt', `${clamp(event.clientX - box.left - box.width / 2)}deg`);
         });
         element.addEventListener('pointerleave', () => {
           core.style.removeProperty('--atlas-magnet-x');
           core.style.removeProperty('--atlas-magnet-y');
+          core.style.removeProperty('--atlas-pin-tilt');
         });
       });
       group.addLayer(leafletMarker);
