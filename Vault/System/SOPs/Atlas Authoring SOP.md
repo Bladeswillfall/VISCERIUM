@@ -27,7 +27,10 @@ The plugin is the authoring surface. Markdown notes and map assets remain portab
 | Map title, description, era and public image | Map note frontmatter |
 | Marker position and primary authoring layer | TTRPG Maps `.markers.json` sidecar |
 | Marker title, description, era, faction, region and article route | Linked Markdown note |
-| Public marker type and public zoom visibility | Linked note `map:` block |
+| Public marker type | Linked note `map.marker`; otherwise published lore metadata and primary semantic layer |
+| Public zoom visibility | Linked note `map.minZoom` and `map.maxZoom` |
+| Polygon geometry and linked region styling | TTRPG Maps sidecar `drawings` and `drawLayers` |
+| Cartographic overlay and icon theme | Codex renderer; map era and reader preference |
 | Secondary semantic layers | Linked note `map.layer` values after the primary layer |
 | Public search, popups, nested-map links and mobile behaviour | Generated Codex Atlas |
 
@@ -149,19 +152,28 @@ The build resolves the plugin link to the published note. It does not publish un
 
 ## Marker meaning
 
-The plugin icon is an authoring convenience. The public marker shape comes from the linked note's semantic `map.marker` value.
+The plugin icon is an authoring convenience. The public marker shape comes from the linked note's semantic `map.marker` value when supplied; otherwise the build infers a suitable symbol from published lore metadata and the primary semantic layer. The map's era supplies the visual theme, independently of the Obsidian pin colour.
 
 Use the most specific stable value:
 
 | Purpose | Values |
 | --- | --- |
-| Settlements | `capital`, `city`, `settlement`, `village` |
-| Conflict and danger | `fortification`, `military`, `battlefield`, `ruin`, `rift`, `myrkild` |
+| Settlements | `capital`, `city`, `town`, `settlement`, `village`, `hamlet` |
+| Conflict and danger | `fortification`, `castle`, `keep`, `tower`, `military`, `battlefield`, `ruin`, `rift`, `myrkild` |
 | Unusual or natural features | `naranor`, `anomaly`, `natural` |
-| Transport and services | `port`, `infrastructure` |
+| Transport and services | `port`, `bridge`, `infrastructure`, `mill`, `mine` |
+| Sacred sites | `shrine` (also `abbey`, `chapel`, `temple`) |
 | Navigation or generic places | `map`, `location` |
 
-Use `location` only when no more specific marker is useful.
+Use `location` only when no more specific marker is useful. CITADEL uses separate unframed ink symbols and SMOG uses physical plotting pins with a common needle-tip anchor. The current CITADEL vectors are provisional original code-drawn symbols, not imported historical artwork; see `Site/src/lib/atlas-historical-markers.mjs`.
+
+## Place a linked region
+
+Draw a polygon on the map using the plugin's drawing tools. Assign a drawing layer (for example, Borders), set its region link to the canonical published note, and choose the authored stroke and fill. Enable region hover previews if a name tooltip is wanted. The build imports linked polygons; unpublished, unlinked and explicitly hidden drawings are not published.
+
+## Artwork and cartographic overlay
+
+By default, the public Atlas shows the artwork without added symbols or boundaries. Hover, keyboard focus or selection reveals individual hotspots. The Cartographic overlay control reveals era-themed markers and borders on enabled layers, and remembers the reader's choice locally. Public zoom limits remain note-owned; small symbols reduce in size at broad scale, with capitals and nested maps emphasised. The source artwork and sidecar coordinates remain unchanged.
 
 ## Layers
 

@@ -24,8 +24,9 @@ test('mobile Atlas prioritises the map and uses native exploration controls', as
   expect(frameBox?.y ?? 999).toBeLessThan(260);
   await expect(atlas.locator('.atlas__toolbar')).toBeHidden();
   await expect(atlas.locator('.atlas__surface-controls')).toBeVisible();
-  await expect(atlas.locator('.leaflet-control-layers')).toHaveCount(0);
-  await expect(atlas.locator('.atlas__empty-note')).toContainText('no positioned markers have been published yet');
+  await expect(atlas.locator('.leaflet-control-layers')).toBeVisible();
+  await expect(atlas.locator('.atlas__empty-note')).toHaveCount(0);
+  await expect(atlas.getByRole('button', { name: 'Okse Dominion', exact: true })).toHaveCount(1);
 
   await atlas.getByRole('button', { name: 'Search map' }).click();
   const mobileSearch = page.locator('#atlas-errack-citadel-mobile-search');
@@ -50,8 +51,9 @@ test('landscape phone keeps Atlas inspection compact while preserving the map wo
   await expect(atlas.locator('[data-atlas-canvas]')).toBeVisible();
   await expect(atlas.locator('.atlas__toolbar')).toBeVisible();
 
-  await expect(atlas.locator('.leaflet-control-layers')).toHaveCount(0);
-  await expect(atlas.locator('.atlas__empty-note')).toContainText('no positioned markers have been published yet');
+  await expect(atlas.locator('.leaflet-control-layers')).toBeVisible();
+  await expect(atlas.locator('.atlas__empty-note')).toHaveCount(0);
+  await expect(atlas.getByRole('button', { name: 'Okse Dominion', exact: true })).toHaveCount(1);
 
   const search = atlas.locator('.atlas__toolbar').getByRole('searchbox', { name: 'Find a place' });
   await search.fill('unpublished place');

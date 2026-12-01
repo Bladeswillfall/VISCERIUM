@@ -20,6 +20,19 @@ type AtlasMarker = {
   y?: number;
   minZoom?: number;
   maxZoom?: number;
+  layerVisible?: boolean;
+};
+
+type AtlasRegion = AtlasMarker & {
+  id: string;
+  points: { x: number; y: number }[];
+  layerVisible: boolean;
+  strokeColor: string;
+  strokeWidth: number;
+  fillColor: string;
+  fillOpacity: number;
+  invisible: boolean;
+  hoverPreview: boolean;
 };
 
 type AtlasMap = {
@@ -29,6 +42,7 @@ type AtlasMap = {
   page?: string;
   image?: string;
   markers?: AtlasMarker[];
+  regions?: AtlasRegion[];
   [key: string]: unknown;
 };
 
@@ -56,6 +70,7 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
   <section
     class="atlas"
     data-atlas
+    data-atlas-overlay="false"
     data-focus-enter-label={t('viscerium.common.enterFocusMode')}
     data-focus-exit-label={t('viscerium.common.exitFocusMode')}
     data-focus-enter-text={t('viscerium.common.focus')}
@@ -95,11 +110,16 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
 
         <div class="atlas__frame">
           <div
-            class="atlas__canvas"
+            class="atlas__canvas not-content"
             data-atlas-canvas
             role="application"
             aria-label={t('viscerium.map.interactiveLabel', { title: map.title, interpolation: { escapeValue: false } })}
           ></div>
+
+          <button type="button" class="atlas__overlay-toggle not-content" data-atlas-overlay-toggle aria-pressed="false" disabled>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5-9-5Z M3 12l9 5 9-5 M3 16l9 5 9-5" stroke-linejoin="round"/></svg>
+            <span>{t('viscerium.map.cartographicOverlay')}</span>
+          </button>
 
           <div class="exploration-surface-controls atlas__surface-controls" role="group" aria-label={t('viscerium.map.mobileControls')}>
             <button
@@ -172,7 +192,17 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
       ) : <p>{t('viscerium.map.noMarkers')}</p>}
     </details>
 
-    {map.image && positionedMarkers.length === 0 && (
+    {!!map.regions?.length && (
+      <details class="atlas__marker-index">
+        <summary>Regions ({map.regions.length})</summary>
+        <ul>
+          {map.regions.map((region) => (
+            <li><a href={region.page}>{region.title}</a>{region.description ? <> — {region.description}</> : null}</li>
+          ))}
+        </ul>
+      </details>
+    )}
+    {map.image && positionedMarkers.length === 0 && !map.regions?.length && (
       <p class="atlas__empty-note">{t('viscerium.map.noPositionedMarkers')}</p>
     )}
   </section>
@@ -184,6 +214,7 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
   import 'leaflet.control.layers.tree';
   import 'leaflet.control.layers.tree/L.Control.Layers.Tree.css';
   import Fuse from 'fuse.js';
+  import { historicalMarker } from '../lib/atlas-historical-markers.mjs';
   import {
     bindExplorationDialog,
     bindExplorationFocus,
@@ -209,6 +240,19 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
     y?: number;
     minZoom?: number;
     maxZoom?: number;
+    layerVisible?: boolean;
+  };
+
+  type AtlasRegion = AtlasMarker & {
+    id: string;
+    points: { x: number; y: number }[];
+    layerVisible: boolean;
+    strokeColor: string;
+    strokeWidth: number;
+    fillColor: string;
+    fillOpacity: number;
+    invisible: boolean;
+    hoverPreview: boolean;
   };
 
   type AtlasMessages = {
@@ -237,6 +281,8 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
   type AtlasPayload = {
     image: string;
     title?: string;
+    id?: string;
+    era?: string | string[];
     width?: number;
     height?: number;
     minZoom?: number;
@@ -244,6 +290,7 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
     defaultZoom?: number;
     tiles?: AtlasTiles;
     markers?: AtlasMarker[];
+    regions?: AtlasRegion[];
     _locale?: string;
     _messages: AtlasMessages;
   };
@@ -272,26 +319,50 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
     layers: string;
   };
 
-  const markerGlyphs: Record<string, string> = {
-    capital: '◆',
-    city: '●',
-    settlement: '●',
-    town: '●',
-    village: '•',
-    location: '•',
-    map: '▣',
-    fortification: '▲',
-    military: '▲',
-    battlefield: '✦',
-    ruin: '◇',
-    rift: '✹',
-    myrkild: '✹',
-    naranor: '⬡',
-    anomaly: '⬡',
-    port: '◆',
-    infrastructure: '■',
-    natural: '△',
+  // Fixed SVG paths only; authored strings are never interpolated into SVG markup.
+  const cartographicGlyphs: Record<string, string> = {
+    capital: 'M3 20V7h4v4h3V4h4v7h3V7h4v13H3Zm7 0v-5h4v5',
+    settlement: 'M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6',
+    fortification: 'M3 4h5v4h8V4h5v16H3V4Zm0 8h18M10 20v-5h4v5',
+    military: 'M3 5h18v14H3zM3 5l18 14M21 5 3 19',
+    port: 'M12 3v17M8 6h8M4 13v3q0 4 8 5 8-1 8-5v-3M2 15l2-2 2 2m12 0 2-2 2 2',
+    ruin: 'M3 20V6l5 3 3-5 3 8 7-4v12H3Zm6 0 3-6 3 6',
+    infrastructure: 'M3 20V11l6-4v5l6-4v4l6-4v12H3Zm4-4h2m6 0h2',
+    battlefield: 'M4 4l16 16M20 4 4 20M4 4h5M4 4v5M20 4h-5M20 4v5',
+    rift: 'M13 2 8 9l5 3-6 10 11-12-6-3 1-5Z',
+    anomaly: 'M12 3 21 8v8l-9 5-9-5V8zM12 8v5m0 3v1',
+    natural: 'M2 20 9 7l4 7 3-5 6 11H2Z',
+    map: 'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',
+    location: 'M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8Z',
   };
+  const tacticalGlyphs: Record<string, string> = {
+    capital: 'M4 4h16v16H4zM8 8h8v8H8z',
+    settlement: 'M12 4l8 8-8 8-8-8zM12 10v4',
+    fortification: 'M3 6h18v12H3zM3 6l18 12M21 6 3 18',
+    military: 'M3 6h18v12H3zM8 12h8',
+    port: 'M12 3v13M5 9l7-6 7 6M3 20h18',
+    ruin: 'M3 20 12 4l9 16H3zm6-8 6 6m0-6-6 6',
+    infrastructure: 'M4 4h6v6H4zM14 14h6v6h-6zM10 10l4 4',
+    battlefield: 'M12 2v20M2 12h20M5 5l14 14M19 5 5 19',
+    rift: cartographicGlyphs.rift,
+    anomaly: 'M12 3 21 12 12 21 3 12zM12 8v5m0 3v1',
+    natural: cartographicGlyphs.natural,
+    map: cartographicGlyphs.map,
+    location: 'M12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10Z',
+  };
+  const markerAliases: Record<string, string> = {
+    city: 'settlement', town: 'settlement', village: 'settlement',
+    myrkild: 'rift', naranor: 'anomaly', wilderness: 'natural',
+    region: 'location', site: 'location', route: 'location',
+  };
+  function markerIcon(kind: string, era: string) {
+    const historical = historicalMarker(kind, era);
+    if (historical) return historical;
+    const key = markerAliases[kind] || kind;
+    const glyphs = era === 'citadel' || era === 'generic' ? cartographicGlyphs : tacticalGlyphs;
+    const path = Object.hasOwn(glyphs, key) ? glyphs[key] : glyphs.location;
+    return `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+  }
 
   function cleanClass(value: unknown) {
     return String(value ?? 'location').toLowerCase().replace(/[^a-z0-9_-]+/g, '-');
@@ -439,6 +510,21 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
     }
     const locale = data._locale || document.documentElement.lang;
     const messages = data._messages;
+    const eraCandidates = [...(Array.isArray(data.era) ? data.era : [data.era]), ...(data.id || '').split('-')];
+    const era = eraCandidates.map((value) => String(value ?? '').toLowerCase())
+      .find((value) => ['citadel', 'smog', 'nearsight', 'entropy'].includes(value)) ?? 'generic';
+    root.dataset.atlasEra = era;
+    const overlayKey = 'viscerium.atlas.cartographic-overlay';
+    let overlayEnabled = false;
+    try { overlayEnabled = localStorage.getItem(overlayKey) === 'true'; } catch { /* optional preference */ }
+    const overlayToggle = root.querySelector<HTMLButtonElement>('[data-atlas-overlay-toggle]');
+    const regionRefresh: (() => void)[] = [];
+    const syncOverlay = () => {
+      root.dataset.atlasOverlay = String(overlayEnabled);
+      overlayToggle?.setAttribute('aria-pressed', String(overlayEnabled));
+      regionRefresh.forEach((refresh) => refresh());
+    };
+    syncOverlay();
 
     const mobileQuery = explorationMobileQuery();
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -468,6 +554,22 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
       maxZoom: 8,
       maxBounds: bounds.pad(0.15),
       maxBoundsViscosity: 0.9,
+    });
+
+    // A popup near an outer edge can need more room than the normal
+    // geographic pan clamp permits. Temporarily relax that clamp only when
+    // Leaflet needs to auto-pan a popup; restore it on close.
+    const normalPanBounds = bounds.pad(0.15);
+    let popupPanUnclamped = false;
+    atlas.on('autopanstart', () => {
+      if (popupPanUnclamped) return;
+      popupPanUnclamped = true;
+      atlas.setMaxBounds(L.latLngBounds([]));
+    });
+    atlas.on('popupclose', () => {
+      if (!popupPanUnclamped) return;
+      popupPanUnclamped = false;
+      atlas.setMaxBounds(normalPanBounds);
     });
 
     if (
@@ -521,10 +623,11 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
     const layerGroups = new Map<string, L.LayerGroup>();
     const markerRecords: MarkerRecord[] = [];
 
-    const getLayerGroup = (name: string | undefined): L.LayerGroup => {
+    const getLayerGroup = (name: string | undefined, visible = true): L.LayerGroup => {
       const layerName = name || 'locations';
       if (!layerGroups.has(layerName)) {
-        const group = L.layerGroup().addTo(atlas);
+        const group = L.layerGroup();
+        if (visible) group.addTo(atlas);
         layerGroups.set(layerName, group);
       }
       return layerGroups.get(layerName)!;
@@ -539,20 +642,22 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
     for (const marker of validMarkers) {
       const layers = normaliseLayers(marker);
       const primaryLayer = layers[0] || 'locations';
-      const group = getLayerGroup(primaryLayer);
+      const group = getLayerGroup(primaryLayer, marker.layerVisible !== false);
       const markerKind = cleanClass(marker.marker || marker.type || 'location');
-      const glyph = markerGlyphs[markerKind] || markerGlyphs.location;
+      const glyph = markerIcon(markerKind, era);
+      const major = ['capital', 'city', 'map'].includes(markerKind);
+      const physicalPin = era === 'smog';
       const latLng = L.latLng(
         -(Number(marker.y) / 100) * height,
         (Number(marker.x) / 100) * width,
       );
 
       const icon = L.divIcon({
-        className: `atlas-marker atlas-marker--${markerKind}`,
+        className: `atlas-marker atlas-marker--${markerKind}${major ? ' atlas-marker--major' : ''}`,
         html: `<span class="atlas-marker__core" aria-hidden="true">${glyph}</span>`,
-        iconSize: [22, 22],
-        iconAnchor: [11, 11],
-        popupAnchor: [0, -12],
+        iconSize: physicalPin ? [38, 54] : [34, 34],
+        iconAnchor: physicalPin ? [19, 42] : [17, 17],
+        popupAnchor: physicalPin ? [0, -42] : [0, -12],
       });
 
       const leafletMarker = L.marker(latLng, {
@@ -561,23 +666,175 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
         alt: marker.title || messages.markerLabel,
         keyboard: true,
       });
-      leafletMarker.bindTooltip(marker.title || '', {
+      const markerLabel = document.createElement('span');
+      markerLabel.textContent = marker.title || '';
+      leafletMarker.bindTooltip(markerLabel, {
         direction: 'top',
-        offset: [0, -10],
+        offset: physicalPin ? [0, -42] : [0, -10],
         opacity: 0.96,
       });
       leafletMarker.bindPopup(createMarkerDetails(marker, messages), {
         className: 'atlas-leaflet-popup',
         maxWidth: 320,
+        maxHeight: Math.max(100, Math.min(320, canvas.clientHeight - 100)),
+        autoPanPadding: L.point(24, 24),
       });
+      leafletMarker.on('popupopen', () => leafletMarker.getElement()?.classList.add('is-selected'));
+      leafletMarker.on('popupclose', () => leafletMarker.getElement()?.classList.remove('is-selected'));
       leafletMarker.on('click', () => {
         if (!mobileQuery.matches) return;
         leafletMarker.closePopup();
         openInspector(marker);
       });
+      // Enlarge the hit target without moving the authored map position.
+      leafletMarker.on('add', () => {
+        const element = leafletMarker.getElement();
+        const core = element?.querySelector<HTMLElement>('.atlas-marker__core');
+        if (!element || !core || element.dataset.atlasMagnetBound) return;
+        element.dataset.atlasMagnetBound = 'true';
+        element.addEventListener('pointermove', (event) => {
+          if (event.pointerType !== 'mouse' || reducedMotion.matches || event.buttons) return;
+          const box = element.getBoundingClientRect();
+          const clamp = (value: number) => Math.max(-2.5, Math.min(2.5, value * 0.16));
+          core.style.setProperty('--atlas-magnet-x', `${clamp(event.clientX - box.left - box.width / 2)}px`);
+          core.style.setProperty('--atlas-magnet-y', `${clamp(event.clientY - box.top - box.height / 2)}px`);
+          core.style.setProperty('--atlas-pin-tilt', `${clamp(event.clientX - box.left - box.width / 2)}deg`);
+        });
+        element.addEventListener('pointerleave', () => {
+          core.style.removeProperty('--atlas-magnet-x');
+          core.style.removeProperty('--atlas-magnet-y');
+          core.style.removeProperty('--atlas-pin-tilt');
+        });
+      });
       group.addLayer(leafletMarker);
       markerRecords.push({ marker, leafletMarker, group, latLng, layers });
     }
+
+    // Polygon paths live below the pin pane so settlements remain clickable.
+    for (const region of data.regions ?? []) {
+      if (!Array.isArray(region.points) || region.points.length < 3) continue;
+      const points = region.points.map(({ x, y }) => L.latLng(-(y / 100) * height, (x / 100) * width));
+      const layerName = normaliseLayers(region)[0] || 'Borders';
+      const group = getLayerGroup(layerName, region.layerVisible !== false);
+      const normalStyle: L.PathOptions = {
+        color: region.strokeColor,
+        weight: region.strokeWidth,
+        fillColor: region.fillColor,
+        opacity: overlayEnabled ? 1 : 0,
+        fillOpacity: overlayEnabled ? region.fillOpacity : 0,
+        fill: true,
+      };
+      const activeStyle: L.PathOptions = {
+        opacity: 1,
+        weight: Math.max(2, region.strokeWidth),
+        fillOpacity: Math.max(0.15, region.fillOpacity),
+      };
+      const polygon = L.polygon(points, {
+        ...normalStyle,
+        className: 'atlas-region',
+        bubblingMouseEvents: false,
+        interactive: true,
+      });
+      if (region.hoverPreview) {
+        const preview = document.createElement('div');
+        preview.className = 'atlas-region-preview';
+        const title = document.createElement('strong');
+        title.textContent = region.title || messages.untitledLocation;
+        preview.append(title);
+        polygon.bindTooltip(preview, {
+          sticky: true, opacity: 0.96, direction: 'top',
+          offset: [0, -8], className: 'atlas-region-tooltip',
+        });
+      }
+      let hovering = false;
+      let focused = false;
+      let selected = false;
+      const refresh = () => polygon.setStyle(hovering || focused || selected ? activeStyle : {
+        ...normalStyle,
+        opacity: overlayEnabled ? 1 : 0,
+        fillOpacity: overlayEnabled ? region.fillOpacity : 0,
+      });
+      regionRefresh.push(refresh);
+      const activate = () => { hovering = true; refresh(); };
+      const deactivate = () => { hovering = false; refresh(); };
+      // A transparent, screen-space boundary halo makes near misses forgiving.
+      // It sits below the actual region and marker panes; no geometry is shifted.
+      const halo = L.polygon(points, {
+        color: region.strokeColor, weight: Math.max(12, region.strokeWidth),
+        opacity: 0, fill: false, interactive: true, bubblingMouseEvents: false,
+        className: 'atlas-region-hit',
+      });
+      const isRegionTarget = (target: EventTarget | null) =>
+        target === polygon.getElement() || target === halo.getElement();
+      const hover = (event: L.LeafletMouseEvent) => {
+        if ((event.originalEvent as MouseEvent)?.buttons) return;
+        activate();
+        if (region.hoverPreview && event.target === halo) polygon.openTooltip(event.latlng);
+      };
+      const leave = (event: L.LeafletMouseEvent) => {
+        if (isRegionTarget(event.originalEvent?.relatedTarget ?? null)) return;
+        deactivate();
+        polygon.closeTooltip();
+      };
+      polygon.on('mouseover', hover);
+      halo.on('mouseover', hover);
+      polygon.on('mouseout', leave);
+      halo.on('mouseout', leave);
+      halo.on('mousemove', (event: L.LeafletMouseEvent) => {
+        if (!region.hoverPreview || (event.originalEvent as MouseEvent)?.buttons) return;
+        if (!polygon.isTooltipOpen()) polygon.openTooltip(event.latlng);
+        polygon.getTooltip()?.setLatLng(event.latlng);
+      });
+      const openRegion = (event: L.LeafletMouseEvent) => {
+        polygon.closeTooltip();
+        if (mobileQuery.matches) {
+          openInspector(region);
+          return;
+        }
+        const popup = L.popup({
+          className: 'atlas-leaflet-popup',
+          maxWidth: 340,
+          maxHeight: Math.max(100, Math.min(320, canvas.clientHeight - 100)),
+          autoPanPadding: L.point(24, 24),
+        })
+          .setLatLng(event.latlng)
+          .setContent(createMarkerDetails(region, messages));
+        popup.on('add', () => { selected = true; refresh(); });
+        popup.on('remove', () => { selected = false; refresh(); });
+        popup.openOn(atlas);
+      };
+      polygon.on('click', openRegion);
+      halo.on('click', openRegion);
+      polygon.on('remove', () => { hovering = false; focused = false; selected = false; refresh(); polygon.closeTooltip(); });
+      polygon.on('add', () => {
+        const element = polygon.getElement();
+        if (!element) return;
+        element.setAttribute('tabindex', '0');
+        element.setAttribute('role', 'button');
+        element.setAttribute('aria-label', region.title || messages.untitledLocation);
+        element.addEventListener('focus', () => { focused = true; refresh(); });
+        element.addEventListener('blur', () => { focused = false; refresh(); });
+        element.addEventListener('keydown', (event: Event) => {
+          const key = (event as KeyboardEvent).key;
+          if (key !== 'Enter' && key !== ' ') return;
+          event.preventDefault();
+          event.stopPropagation();
+          openInspector(region);
+        });
+      });
+      group.addLayer(halo);
+      group.addLayer(polygon);
+    }
+
+    if (overlayToggle) {
+      overlayToggle.disabled = false;
+      overlayToggle.addEventListener('click', () => {
+        overlayEnabled = !overlayEnabled;
+        try { localStorage.setItem(overlayKey, String(overlayEnabled)); } catch { /* optional preference */ }
+        syncOverlay();
+      });
+    }
+    syncOverlay();
 
     if (layerGroups.size > 0) {
       const overlayTree = buildLayerTree(layerGroups, locale, messages);
@@ -600,6 +857,7 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
     const applyZoomVisibility = () => {
       const zoom = atlas.getZoom();
       root.dataset.atlasZoom = String(zoom);
+      root.dataset.atlasOverview = String(zoom < fittedZoom + 0.75);
       for (const record of markerRecords) {
         const visible = withinZoom(record, zoom);
         const present = record.group.hasLayer(record.leafletMarker);

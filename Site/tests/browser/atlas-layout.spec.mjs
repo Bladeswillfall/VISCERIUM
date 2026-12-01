@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.use({ viewport: { width: 1280, height: 900 } });
 
-for (const era of ['citadel', 'smog', 'nearsight']) {
+for (const era of ['smog', 'nearsight']) {
   test(`${era.toUpperCase()} Atlas reports its real empty marker state`, async ({ page }) => {
     await page.goto(`http://127.0.0.1:4321/maps/errack-${era}/`, { waitUntil: 'domcontentloaded' });
 
@@ -87,4 +87,109 @@ test('Atlas cards use a flush, readable and consistently aligned composition', a
     expect(layout.gap).toBeGreaterThanOrEqual(14);
     expect(layout.metaFontSize).toBeGreaterThanOrEqual(10.5);
   }
+});
+
+test('CITADEL Atlas publishes the Valenheim pin and interactive Okse Dominion region', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('http://127.0.0.1:4321/maps/errack-citadel/', { waitUntil: 'domcontentloaded' });
+  const atlas = page.locator('[data-atlas]');
+  await expect(atlas).toHaveAttribute('data-atlas-ready', 'true');
+  await expect(atlas.locator('.atlas__empty-note')).toHaveCount(0);
+  await expect(atlas.locator('.leaflet-marker-icon[title="Valenheim"]')).toHaveCount(1);
+  // Freeze entry motion at its initial frame. Details must be readable even
+  // when an animation never advances (e.g. a throttled or paused browser).
+  await page.addStyleTag({ content: `
+    .atlas .leaflet-tooltip > *,
+    .atlas .leaflet-popup-content > *,
+    .atlas [data-atlas-inspector-content] > * {
+      animation-play-state: paused !important;
+    }
+  ` });
+  const assertReadableAtEntry = async (content) => {
+    await expect(content).toBeVisible();
+    await expect(content).toHaveCSS('opacity', '1');
+    await expect(content).toHaveCSS('animation-play-state', 'paused');
+    await expect(content).toHaveCSS('animation-name', 'atlas-detail-enter');
+  };
+  const region = atlas.getByRole('button', { name: 'Okse Dominion', exact: true });
+  await expect(region).toHaveAttribute('fill-opacity', '0');
+  // Find a hit-testable interior point rather than assuming the bounding-box centre
+  // lies inside an irregular authored polygon.
+  const point = await region.evaluate((path) => {
+    const box = path.getBBox();
+    const matrix = path.getScreenCTM();
+    for (let y = 1; y < 20; y++) {
+      for (let x = 1; x < 20; x++) {
+        const p = new DOMPoint(box.x + box.width * x / 20, box.y + box.height * y / 20);
+        if (!path.isPointInFill(p)) continue;
+        const screen = p.matrixTransform(matrix);
+        if (document.elementFromPoint(screen.x, screen.y) === path) return { x: screen.x, y: screen.y };
+      }
+    }
+    return null;
+  });
+  expect(point).not.toBeNull();
+  await page.mouse.move(point.x, point.y);
+  await expect(region).toHaveAttribute('fill-opacity', '0.15');
+  await expect(atlas.locator('.atlas-region-preview')).toHaveText('Okse Dominion');
+  await assertReadableAtEntry(atlas.locator('.atlas-region-preview'));
+  await expect(atlas.locator('.atlas-region-tooltip')).toBeVisible();
+  await expect(atlas.locator('.atlas-region-hit')).toHaveAttribute('stroke-width', '12');
+  await expect(atlas.locator('.atlas-region-hit')).toHaveAttribute('stroke-opacity', '0');
+  const pin = atlas.locator('.leaflet-marker-icon[title="Valenheim"]');
+  expect((await pin.boundingBox())?.width).toBeGreaterThanOrEqual(34);
+  await page.mouse.click(point.x, point.y);
+  const popup = atlas.locator('.leaflet-popup');
+  await expect(popup.getByRole('heading', { name: 'Okse Dominion' })).toBeVisible();
+  await assertReadableAtEntry(popup.locator('.atlas-popup'));
+  await expect(popup.locator('.atlas-popup p:not(.atlas-popup__meta)')).not.toBeEmpty();
+  await expect(popup.getByRole('link', { name: 'Open article' })).toHaveAttribute('href', /okse-dominion\/$/);
+  await popup.locator('.leaflet-popup-close-button').click();
+  await region.focus();
+  await page.keyboard.press('Enter');
+  const inspector = atlas.getByRole('dialog', { name: /location details/i });
+  await expect(inspector.getByRole('heading', { name: 'Okse Dominion' })).toBeVisible();
+  await assertReadableAtEntry(inspector.locator('.atlas-popup'));
+  await expect(inspector.getByRole('link', { name: 'Open article' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(inspector).toBeHidden();
+});
+
+test('cartographic overlay is opt-in, persists, and respects the Borders layer', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('http://127.0.0.1:4321/maps/errack-citadel/');
+  const atlas = page.locator('[data-atlas]');
+  await expect(atlas).toHaveAttribute('data-atlas-ready', 'true');
+  await expect(atlas).toHaveAttribute('data-atlas-era', 'citadel');
+  const toggle = atlas.getByRole('button', { name: 'Cartographic overlay' });
+  const pin = atlas.locator('.leaflet-marker-icon[title="Valenheim"]');
+  const core = pin.locator('.atlas-marker__core');
+  const region = atlas.locator('path.atlas-region');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await expect(core).toHaveCSS('opacity', '0');
+  await expect(region).toHaveAttribute('fill-opacity', '0');
+  await pin.hover();
+  await expect(core).toHaveCSS('opacity', '1');
+  await toggle.hover();
+  await expect(core).toHaveCSS('opacity', '0');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(core).toHaveCSS('opacity', '1');
+  await expect(core.locator('svg path')).toHaveCount(1);
+  await expect(region).toHaveAttribute('fill-opacity', '0.15');
+  await page.reload();
+  await expect(atlas).toHaveAttribute('data-atlas-ready', 'true');
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(core).toHaveCSS('opacity', '1');
+  const borders = atlas.locator('.leaflet-control-layers').getByRole('checkbox', { name: 'Borders', exact: true });
+  await borders.uncheck();
+  await expect(region).toHaveCount(0);
+  await toggle.click();
+  await toggle.click();
+  await expect(region).toHaveCount(0);
+  await borders.check();
+  await expect(region).toHaveAttribute('fill-opacity', '0.15');
+  await toggle.click();
+  await expect(region).toHaveAttribute('fill-opacity', '0');
+  await expect(core).toHaveCSS('opacity', '0');
 });
