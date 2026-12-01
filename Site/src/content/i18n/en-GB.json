@@ -266,6 +266,7 @@
   "viscerium.map.findPlace": "Find a place",
   "viscerium.map.searchPlaceholder": "Search markers, regions, factions…",
   "viscerium.map.resetView": "Reset view",
+  "viscerium.map.cartographicOverlay": "Cartographic overlay",
   "viscerium.map.interactiveLabel": "Interactive map of {{title}}",
   "viscerium.map.mobileControls": "Mobile Atlas controls",
   "viscerium.map.searchLabel": "Search map",
