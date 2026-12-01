@@ -556,6 +556,22 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
       maxBoundsViscosity: 0.9,
     });
 
+    // A popup near an outer edge can need more room than the normal
+    // geographic pan clamp permits. Temporarily relax that clamp only when
+    // Leaflet needs to auto-pan a popup; restore it on close.
+    const normalPanBounds = bounds.pad(0.15);
+    let popupPanUnclamped = false;
+    atlas.on('autopanstart', () => {
+      if (popupPanUnclamped) return;
+      popupPanUnclamped = true;
+      atlas.setMaxBounds(L.latLngBounds([]));
+    });
+    atlas.on('popupclose', () => {
+      if (!popupPanUnclamped) return;
+      popupPanUnclamped = false;
+      atlas.setMaxBounds(normalPanBounds);
+    });
+
     if (
       tiles?.urlTemplate
       && Number.isFinite(Number(tiles.tileSize))
@@ -660,6 +676,8 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
       leafletMarker.bindPopup(createMarkerDetails(marker, messages), {
         className: 'atlas-leaflet-popup',
         maxWidth: 320,
+        maxHeight: Math.max(100, Math.min(320, canvas.clientHeight - 100)),
+        autoPanPadding: L.point(24, 24),
       });
       leafletMarker.on('popupopen', () => leafletMarker.getElement()?.classList.add('is-selected'));
       leafletMarker.on('popupclose', () => leafletMarker.getElement()?.classList.remove('is-selected'));
@@ -773,7 +791,12 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
           openInspector(region);
           return;
         }
-        const popup = L.popup({ className: 'atlas-leaflet-popup', maxWidth: 340 })
+        const popup = L.popup({
+          className: 'atlas-leaflet-popup',
+          maxWidth: 340,
+          maxHeight: Math.max(100, Math.min(320, canvas.clientHeight - 100)),
+          autoPanPadding: L.point(24, 24),
+        })
           .setLatLng(event.latlng)
           .setContent(createMarkerDetails(region, messages));
         popup.on('add', () => { selected = true; refresh(); });
