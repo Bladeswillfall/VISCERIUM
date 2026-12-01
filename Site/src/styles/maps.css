@@ -333,6 +333,57 @@
 .atlas-marker--anomaly .atlas-marker__core,
 .atlas-marker--naranor .atlas-marker__core { border-style: dashed; }
 
+/* Historical families are illustrations rather than modern badge frames.
+   The physical pin's tip (16,40) remains the geographical anchor. */
+.atlas[data-atlas-era='citadel'] .atlas-marker__core,
+.atlas[data-atlas-era='smog'] .atlas-marker__core {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+.atlas[data-atlas-era='citadel'] .atlas-marker__core {
+  width: 29px;
+  height: 29px;
+  filter: drop-shadow(0 1px 1px #f6e9ca);
+}
+.atlas[data-atlas-era='citadel'] .atlas-marker--major .atlas-marker__core {
+  width: 34px;
+  height: 34px;
+}
+.atlas[data-atlas-era='citadel'] .atlas-marker__core svg {
+  width: 100%;
+  height: 100%;
+  paint-order: stroke fill;
+}
+.atlas[data-atlas-era='smog'] .atlas-marker__core {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 32px;
+  height: 48px;
+  transform-origin: 50% 83.333333%;
+}
+.atlas[data-atlas-era='smog'] .atlas-marker__core svg {
+  width: 100%;
+  height: 100%;
+}
+.atlas[data-atlas-era='smog'][data-atlas-overview='true'] .atlas-marker:not(.atlas-marker--major) .atlas-marker__core {
+  transform: scale(.78);
+}
+.atlas[data-atlas-era='smog'] .atlas-marker:hover .atlas-marker__core,
+.atlas[data-atlas-era='smog'] .atlas-marker:focus .atlas-marker__core,
+.atlas[data-atlas-era='smog'] .atlas-marker.is-selected .atlas-marker__core {
+  transform: rotate(var(--atlas-pin-tilt, 0deg)) scale(1.1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas[data-atlas-era='smog'] .atlas-marker:hover .atlas-marker__core,
+  .atlas[data-atlas-era='smog'] .atlas-marker:focus .atlas-marker__core,
+  .atlas[data-atlas-era='smog'] .atlas-marker.is-selected .atlas-marker__core {
+    transform: none;
+  }
+}
+
 .atlas__overlay-toggle {
   position: absolute;
   top: 5.25rem;
