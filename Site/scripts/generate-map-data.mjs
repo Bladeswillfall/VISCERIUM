@@ -100,6 +100,7 @@ function coordinateToPercent(value) {
 // the arbitrary Obsidian pin colour. Explicit map.marker always wins.
 function markerKind(data, authoredMap, layer) {
   if (authoredMap.marker) return authoredMap.marker;
+  if (data.type === 'map') return 'map';
   const meta = Array.isArray(data.sidebar?.meta) ? data.sidebar.meta : [];
   const label = meta.find((entry) => String(entry?.label).toLowerCase() === 'type')?.value;
   const hints = [label, data.settlement_scale, layer, data.location_kind, data.type]
@@ -118,9 +119,7 @@ function markerKind(data, authoredMap, layer) {
     ['natural', /wilderness|natural/],
     ['map', /^map$/],
   ];
-  for (const hint of hints) {
-    for (const [kind, pattern] of rules) if (pattern.test(hint)) return kind;
-  }
+  for (const [kind, pattern] of rules) if (hints.some((hint) => pattern.test(hint))) return kind;
   return data.type || 'location';
 }
 
@@ -140,7 +139,7 @@ function markerForRecord(record, mapId, pluginMarker, pluginSource) {
     x: pluginMarker ? coordinateToPercent(pluginMarker.x) : asFiniteNumber(authoredMap.x),
     y: pluginMarker ? coordinateToPercent(pluginMarker.y) : asFiniteNumber(authoredMap.y),
     marker: markerKind(data, authoredMap, primaryLayer),
-    layerVisible: pluginMarker ? (pluginSource.layers ?? []).find((entry) => entry?.id === pluginMarker.layer)?.visible !== false : true,
+    layerVisible: pluginMarker ? (Array.isArray(pluginSource?.layers) ? pluginSource.layers : []).find((entry) => entry?.id === pluginMarker.layer)?.visible !== false : true,
     layers: markerLayers,
     layer: markerLayers[0],
     // Plugin zoom values use a different scale model. Public zoom visibility remains note-owned.
