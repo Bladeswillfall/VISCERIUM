@@ -547,9 +547,10 @@
 .atlas [data-atlas-inspector-content] > * {
   animation: atlas-detail-enter 150ms cubic-bezier(.2,.7,.2,1) both;
 }
+/* Details must remain readable even if the entrance animation never advances. */
 @keyframes atlas-detail-enter {
-  from { opacity: 0; transform: translateY(3px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { transform: translateY(3px); }
+  to { transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .atlas-region,
