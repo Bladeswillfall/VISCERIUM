@@ -6,6 +6,16 @@ This file uses [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) so Starl
 
 The entries from 31 July to 1 December 2026 were reconstructed from merged GitHub pull requests. Their dates are **UTC merge dates**, not independently verified production deployment dates. These retrospective version labels group completed work; they do not claim that matching GitHub Releases or deployments occurred on those dates. The original 8 and 10 July entries are retained as authored.
 
+## [Unreleased]
+
+### Added
+
+- Added interactive Atlas regions, article previews and a reader-controlled cartographic overlay with era-themed markers, including tactile SMOG plotting pins and provisional CITADEL ink symbols ([#320](https://github.com/Bladeswillfall/VISCERIUM/pull/320)).
+
+### Fixed
+
+- Kept Atlas map tiles, pins and borders aligned across resolution changes, preserved readable article details throughout entry motion, and allowed popup auto-panning near map edges ([#320](https://github.com/Bladeswillfall/VISCERIUM/pull/320)).
+
 ## [0.20.0] - 2026-12-01
 
 ### Added in 0.20.0
