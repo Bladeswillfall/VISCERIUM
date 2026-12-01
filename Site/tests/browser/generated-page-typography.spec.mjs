@@ -18,11 +18,17 @@ test('release overview uses release-specific heading and date styles', async ({ 
     while (h3 && h3.tagName !== 'H2' && h3.tagName !== 'H3') {
       h3 = h3.nextElementSibling;
     }
-    if (!(h3 instanceof HTMLHeadingElement)) return null;
+    if (!(h3 instanceof HTMLHeadingElement) || h3.tagName !== 'H3') return null;
 
     const date = content.querySelector('time[datetime]');
     if (!(date instanceof HTMLTimeElement)) return null;
-    const firstItem = h3.nextElementSibling?.querySelector('li');
+    const categoryBadges = Array.from(content.querySelectorAll(':scope > h3'), (heading) => {
+      const firstItem = heading.nextElementSibling?.querySelector('li');
+      return {
+        heading: heading.textContent?.trim() ?? '',
+        badgeText: firstItem ? getComputedStyle(firstItem, '::before').content : '',
+      };
+    });
     const h2Style = getComputedStyle(h2);
     const h3Style = getComputedStyle(h3);
     const dateStyle = getComputedStyle(date);
@@ -42,7 +48,6 @@ test('release overview uses release-specific heading and date styles', async ({ 
       expectedAccent,
       gap: h3Rect.top - h2Rect.bottom,
       h2Text: h2.textContent?.trim() ?? '',
-      h3Text: h3.textContent?.trim() ?? '',
       isReleaseContent: content.classList.contains('vc-release-content'),
       dateText: date.textContent.trim(),
       dateTime: date.getAttribute('datetime'),
@@ -51,14 +56,13 @@ test('release overview uses release-specific heading and date styles', async ({ 
       dateFontWeight: dateStyle.fontWeight,
       h3FontSize: h3Style.fontSize,
       h2AfterContent: getComputedStyle(h2, '::after').content,
-      badgeText: firstItem ? getComputedStyle(firstItem, '::before').content : '',
+      categoryBadges,
     };
   });
 
   expect(result).not.toBeNull();
   expect(result.h2Text).toMatch(/\b\d+\.\d+\.\d+\b/);
   expect(result.h2Text).not.toMatch(/Unreleased/i);
-  expect(result.h3Text.toLowerCase()).toMatch(/added|changed|notes/);
   expect(result.isReleaseContent).toBe(true);
   expect(result.dateTime).toMatch(/^\d{4}-\d{2}-\d{2}T/);
   expect(result.dateText).toMatch(/2026/);
@@ -68,8 +72,20 @@ test('release overview uses release-specific heading and date styles', async ({ 
   expect(result.dateFontWeight).toBe('600');
   expect(Number.parseFloat(result.h3FontSize)).toBeLessThan(16);
   expect(result.h2AfterContent).toBe('none');
-  const expectedBadge = /added/i.test(result.h3Text) ? 'ADDED' : /changed/i.test(result.h3Text) ? 'UPDATED' : 'NOTICE';
-  expect(result.badgeText).toContain(expectedBadge);
+  const expectedBadges = {
+    added: 'ADDED',
+    changed: 'UPDATED',
+    fixed: 'FIXED',
+    removed: 'REMOVED',
+    deprecated: 'NOTICE',
+    security: 'NOTICE',
+    notes: 'NOTICE',
+  };
+  for (const { heading, badgeText } of result.categoryBadges) {
+    const category = heading.toLowerCase().split(/\s+/)[0];
+    expect(Object.keys(expectedBadges), heading).toContain(category);
+    expect(badgeText, heading).toContain(expectedBadges[category]);
+  }
   expect(Number.parseFloat(result.h2MarginBottom)).toBeGreaterThanOrEqual(0);
   expect(Number.parseFloat(result.h3MarginTop)).toBeGreaterThan(0);
   expect(result.gap).toBeGreaterThanOrEqual(8);
