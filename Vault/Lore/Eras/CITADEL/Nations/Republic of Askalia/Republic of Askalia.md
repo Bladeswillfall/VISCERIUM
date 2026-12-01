@@ -3,6 +3,7 @@ title: Republic of Askalia
 description: A wealthy mercantile republic where elected senators govern, powerful guilds set the terms of work, and nearly anything can be bought.
 status: published
 type: faction
+titleIcon: faction
 era: CITADEL
 territory: Askalian grasslands, rolling hills, woodlands and coast
 capital: King's Cliff
@@ -105,7 +106,7 @@ There are fortunes to be made in Askalia. There are also people who will spend t
 >
 > — A porter's complaint
 
-## History
+## [Icon:event] History
 
 ### The Kingdom of Askalia
 
@@ -131,7 +132,7 @@ It was possible to remove the king without removing the interests that had prosp
 
 The precise fate of the old Privy Council and its responsibilities following the coup remains less clear. Askalia's transition from monarchy to republic did, however, leave the Senate governing a country whose commercial institutions were already firmly established.
 
-## Government and politics
+## [Icon:faction] Government and politics
 
 ### The Senate
 
@@ -197,7 +198,7 @@ The Porters Guild began with workers in [[Lore/Eras/CITADEL/Nations/Republic of 
 
 Despite their different origins, each guild has an interest in protecting its members and maintaining a place within Askalia's commercial system. That interest does not always extend to people outside the guild.
 
-## People and society
+## [Icon:character] People and society
 
 Askalians are often regarded as enterprising, ambitious people. Commerce is part of everyday life, and the republic has produced some of the wealthiest individuals in Errack.
 
@@ -239,7 +240,7 @@ The practice is widespread enough to constitute one of Askalia's recognised expo
 >
 > — Anonymous Askalian observation
 
-## Trade and industry
+## [Icon:bar-chart] Trade and industry
 
 Askalia's economy is built around commerce, agriculture and specialised industry. Its relatively accessible landscape supports the movement of goods between settlements, while the guilds provide much of the organisation required to produce, transport and sell them.
 
@@ -269,7 +270,7 @@ A purchaser may pay considerably more for a person with useful experience or spe
 
 It is an established and profitable trade, sustained through the buying and selling of people whose labour and expertise are treated as commodities.
 
-## Defence and security
+## [Icon:weapons-armour] Defence and security
 
 Askalia depends upon several organisations to maintain security within its settlements and beyond them.
 
@@ -287,7 +288,7 @@ Hunters and Pathfinders contribute further knowledge of the territories beyond A
 
 Their work is valuable because the routes beyond well-settled areas remain dangerous, regardless of the wealth of the nation from which a traveller departs.
 
-## Places of note
+## [Icon:map] Places of note
 
 ### King's Cliff
 
@@ -301,7 +302,7 @@ Saffronport is one of Askalia's recognised cities.
 
 Its history, industries and relationship with the wider republic remain to be developed.
 
-## Wildlife
+## [Icon:fauna] Wildlife
 
 The grasslands, forests and coastal waters of Askalia support a wide variety of animals.
 
@@ -313,7 +314,7 @@ For those whose livelihoods take them beyond settled areas, familiarity with the
 
 <!-- viscerium:storyteller:start -->
 
-## Storyteller View
+## [Icon:codex] Storyteller View
 
 ### Recognisable presence
 

@@ -26,7 +26,7 @@ export const onRequest = defineRouteMiddleware((context) => {
     });
   }
 
-  if (pageType === 'category') {
+  if (pageType === 'category' || routePath === '/index/') {
     route.head.push({
       tag: 'link',
       attrs: { rel: 'stylesheet', href: categoryIndexStylesheet },

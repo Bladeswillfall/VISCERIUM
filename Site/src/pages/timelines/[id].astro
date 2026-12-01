@@ -10,11 +10,9 @@ const datasets = import.meta.glob('../../data/timelines/{super,citadel,smog,near
 });
 
 export function getStaticPaths() {
-  // The eager JSON glob is part of this route's dependency graph, so Astro
-  // invalidates all five timeline pages when any generated timeline changes.
+  // Render the shared Codex shell on every build to keep its asset URLs current.
   return TIMELINE_IDS.map((id) => ({
     params: { id },
-    cacheKey: id,
   }));
 }
 
@@ -32,9 +30,32 @@ if (!timeline) return Astro.redirect('/timelines/');
 >
   <header class="vc-timeline-page-header">
     <p class="timeline-kicker">Generated chronology</p>
-    <h1>{timeline.title}</h1>
     <p>{timeline.description}</p>
     <p>{timeline.events.length} published event{timeline.events.length === 1 ? '' : 's'}.</p>
   </header>
   <TimelineApp dataset={timeline} />
 </StarlightPage>
+
+<style is:global>
+  /* Dedicated pages can grow without changing the shared Obsidian renderer. */
+  .codex-timeline-page .vc-timeline-app:not(.is-compact) .vc-timeline-canvas,
+  .codex-timeline-page .vc-timeline-skeleton:not(.is-compact) .vc-timeline-skeleton-stage {
+    block-size: 50vh;
+    block-size: 50dvh;
+    min-height: 27rem;
+    max-height: none;
+  }
+
+  /* Override vis-timeline's inline height constraints on dedicated pages. */
+  .codex-timeline-page .vc-timeline-app:not(.is-compact) .vc-timeline-canvas > .vis-timeline {
+    min-block-size: 100% !important;
+    max-block-size: 100% !important;
+  }
+
+  @media (max-width: 38rem) {
+    .codex-timeline-page .vc-timeline-app:not(.is-compact) .vc-timeline-canvas,
+    .codex-timeline-page .vc-timeline-skeleton:not(.is-compact) .vc-timeline-skeleton-stage {
+      min-height: 22rem;
+    }
+  }
+</style>

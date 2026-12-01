@@ -3,6 +3,7 @@ title: The Circle of Trades
 description: Twenty-one Askalian guilds organised into four ranks, with enough collective wealth and influence to trouble the republic's elected Senate.
 status: published
 type: faction
+titleIcon: faction
 era: CITADEL
 faction:
   - Republic of Askalia
@@ -65,7 +66,7 @@ The Circle was established to represent its members, share knowledge and regulat
 
 In Askalia, these are consequential powers.
 
-## Origins and the death of the crown
+## [Icon:event] Origins and the death of the crown
 
 Six Guildmasters are named in surviving accounts of the Circle's founding: **Balthasar Rolland**, Banking; **Fainnear Morgan**, Monster Hunting; **Iomhair Grayriver**, Forgemasters; **Liliana Dusksong**, Carpenters; **Rania Liafiel**, Stonemasons; and **Talan Umber**, Farmers.
 
@@ -75,7 +76,7 @@ During the final years of the Kingdom of Askalia, pressure against [[Lore/Eras/C
 
 The Circle survived the monarchy as an entirely private organisation. Its separation from government has not prevented Guildmasters from influencing senators through private agreements, bribery, blackmail and control of major economic interests.
 
-## Seats and succession
+## [Icon:faction] Seats and succession
 
 Most Guildmasters are elected by members of their own guild. Election grants them a seat within the Circle.
 
@@ -83,7 +84,7 @@ The **Platinum Eye** follows different rules. Its six seats are legacy positions
 
 The Grand Overseer historically exercised superior authority over other Guildmasters, encouraging cooperation and loyalty among the guilds. The position was customarily granted by the nation's ruler. No new Grand Overseer has been chosen since Remonnet's assassination.
 
-## The Platinum Eye
+## [Icon:visibility] The Platinum Eye
 
 ### Banking Guild
 
@@ -113,7 +114,7 @@ Stonemasons formed their guild for much the same reasons as the Carpenters: to p
 
 Farmers formed a guild to give their profession a collective voice in decisions they had struggled to influence individually.
 
-## The Golden Circle
+## [Icon:bar-chart] The Golden Circle
 
 ### Alchemists Guild
 
@@ -135,7 +136,7 @@ Askalian shipwrights first joined forces to fulfil large orders from ambitious n
 
 The arrangement allowed parts of a fleet to be constructed in different places before ships were assembled or brought together for their intended use.
 
-## The Silver Circle
+## [Icon:bar-chart] The Silver Circle
 
 ### Glassworkers Guild
 
@@ -165,7 +166,7 @@ Poorly made arrows caused failures on the battlefield, prompting the founding of
 
 The guild seeks consistent standards in the manufacture of arrows and related equipment.
 
-## The Copper Circle
+## [Icon:bar-chart] The Copper Circle
 
 ### Brewers Guild
 
@@ -203,7 +204,7 @@ The Porters Guild began as an association of workers in [[Lore/Eras/CITADEL/Nati
 
 It subsequently spread to other cities and secured a seat within the Circle. Its origins as a workers' union remain distinct from those of guilds founded by wealthy merchants or established craftspeople.
 
-## A common interest?
+## [Icon:relationships] A common interest?
 
 The Circle gathers professions that depend upon one another, but their needs are not always compatible. The Banking Guild safeguards wealth, the Porters bargain over wages, the Guardsmen regulate paid protection and the Miners seek safer work. Agreement among Guildmasters need not mean agreement among the people they represent.
 
@@ -211,7 +212,7 @@ Their collective influence has nonetheless survived the removal of the king who 
 
 <!-- viscerium:storyteller:start -->
 
-## Storyteller View
+## [Icon:codex] Storyteller View
 
 ### Recognisable presence
 

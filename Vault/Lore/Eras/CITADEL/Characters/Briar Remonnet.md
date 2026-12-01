@@ -3,6 +3,7 @@ title: Briar Remonnet
 description: The last recorded king of Askalia, assassinated by members of the Circle of Trades during the coup that ended the monarchy.
 status: published
 type: character
+titleIcon: character
 era: CITADEL
 stub: true
 development_level: stub
@@ -42,7 +43,7 @@ community_id: 302495ca-97b1-4da5-a11d-5e496936baba
 
 During his reign, the crown appointed members of the Privy Council to advise on military and naval affairs, money, religion, intelligence, law and the royal historical record.
 
-## Assassination
+## [Icon:event] Assassination
 
 Pressure against Remonnet grew among members of the Senate and the trade guilds. The [[Lore/Eras/CITADEL/Nations/Republic of Askalia/Organisations/The Circle of Trades|Circle of Trades]] participated in a coup in which its members assassinated the king.
 

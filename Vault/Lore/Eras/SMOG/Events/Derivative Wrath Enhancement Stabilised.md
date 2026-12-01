@@ -6,6 +6,7 @@ published: 2026-10-02
 updated: 2026-10-02
 status: published
 type: event
+titleIcon: event
 era: SMOG
 headerImage:
 calendarDate:
@@ -46,25 +47,25 @@ related:
 
 %% Working chronology pin. Date is deliberately approximate and remains editable until the wider chronology is reconciled. Do not infer a continuous research programme from neighbouring pins. %%
 
-## Summary
+## [Icon:article] Summary
 
 Purified Wrath derivatives produced measurable gains in physical performance without a living Myrkild colony inside the subject.
 
-## Context and Course
+## [Icon:event] Context and Course
 
 The effect was smaller than living-strain exposure, but the treatment was easier to dose, transport and study.
 
-## Consequences and Memory
+## [Icon:status] Consequences and Memory
 
 This branch remained comparatively legitimate and eventually became one route toward later enhancement and genetic research.
 
-## Related
+## [Icon:relationships] Related
 
 This pin belongs to a local research lineage. Similar work elsewhere may be unknown to its participants and only connected retrospectively by later scholars.
 
 <!-- viscerium:storyteller:start -->
 
-## Storyteller View
+## [Icon:codex] Storyteller View
 
 Treat this as a thread to pull later, not a complete account. Preserve uncertainty around institutions, personnel, locations and exact dates until those stories are developed.
 

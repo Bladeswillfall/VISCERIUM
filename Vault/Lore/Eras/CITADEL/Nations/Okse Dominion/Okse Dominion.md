@@ -3,6 +3,7 @@ title: Okse Dominion
 description: A harsh mountain dominion of the Oksmun, built on endurance, fortification, oil, slave labour, and old Vetruxi blood.
 status: published
 type: faction
+titleIcon: faction
 era: CITADEL
 faction: Okse Dominion
 region: Degel System
@@ -92,7 +93,6 @@ sidebar:
         - label: Juggernauts
           href: "[[Juggernauts]]"
         - Resonants
-      note: All artwork that is not an original creation by Elias Vail will be replaced with either original pieces or commissioned art.
 tags:
   - okse
   - dominion
@@ -121,7 +121,7 @@ They are still fishers, farmers, herders, smiths, sailors and families huddled a
 > 
 > — Common description of the [[Oksmun]]
 
-## A Dominion of Several Weathers
+## [Icon:location] A Dominion of Several Weathers
 There is no single Okse landscape, only several varieties of inconvenience. The highlands rise into tundra and sheer mountain country; elsewhere temperate rainforest crowds the stone, deciduous woodland gives way to conifer, and rivers bind inland settlements to the coast. Snow buries one road while rain turns another to sucking mud. Oksmun have opinions about which is worse. Those opinions are usually loud.
 
 At [[Aldaness]], the Sverd trölla gulf brings foreign crews, salt, seafood and enough trade to soften some of the Dominion's suspicion of outsiders. Music and drink spill around a city still watched by [[Aldaborg fortress]], patrol boats and pyres kept for things that do not stay dead politely. Far inland, [[Hjalliberg]] sits between three mountains where tundra stands within reach of temperate rainforest; game, furs and wood make a different kind of Oksmun wealth. South of [[Lore/Eras/CITADEL/Nations/Okse Dominion/Regions/Halvmaneheimr/Settlements/Valenheim|Valenheim]], [[Vagrvik]] crowds two rivers and the [[Issvatn river|Issvatn]] carries trade north. On the western gulf, [[Strondverdir]] watches the approaches toward [[Republic of Askal|Askal]] from beneath the coastal mountains.
@@ -133,7 +133,7 @@ The Oksmun praise stamina and endurance above almost everything else. That does 
 
 Coarse wool, pelts and oil-darkened leather answer the weather; bone charms and runes answer older fears. Black and gold remain recognisable Oksmun colours, while their architecture favours straight lines, sharp triangles and thick walls. Even a settlement built mostly from wood can carry the Dominion's newer instincts in one black-stone watchtower, a reinforced bridge or a storehouse built as if grain itself might attempt a siege.
 
-## Iron Roots
+## [Icon:event] Iron Roots
 The Dominion began with a family fracture. [[Ralof Gullhyrndr]], golden-horned son of [[Torrad Uxifadir]] and commander of the [[Vetruxi Kingdom]]'s armies, took the militaristic lesson from his father's realm and pushed it further. Fortify. Arm yourself. Do not depend on imported ore or another ruler's goodwill. Whatever comes next, be ready before it arrives.
 
 His younger brother [[Asgrim Torradsson]] chose differently. The [[Krass Dominion]] turned inward, holding tighter to local land, older traditions and a less centralised inheritance of Vetruxi life. To Oksmun eyes, the Krass chose the easier path. To Krassians, the Okse mistook hardship for virtue and then built a government to enforce it.
@@ -142,7 +142,7 @@ History has been rude enough to give both sides ammunition. The Krass preserved 
 
 Both Dominions still refuse the titles of *Kóngr* and *Dróttning* in reverence for Torrad, remembered as the **Ox-Father** and *Kóngr Eilífr*. Blood, history and mutual need keep the sisters close even when their philosophies grind against one another.
 
-## Hard People, Uneven Lives
+## [Icon:character] Hard People, Uneven Lives
 Oksmun culture can look simple from outside: scars, pelts, bone charms, dark steel, thick walls. It is not. A wealthy coastal trader in Aldaness may share a table with foreigners and still hang ancestral charms over the door. A rural household may know little of Valenheim's oil politics but understand exactly which Jarl can demand men, boats or stores. A smith may never own a Thrall and still work iron mined by one.
 
 The Dominion's authority is strongest where survival can be made administrative. Mines, roads, passes, ports, forges and fortresses accumulate overseers, guards and rules because each can be described as necessary. Oksmun are not uniquely obedient people; they are people raised in a culture where preparedness has moral weight. That makes coercion easier to defend when it wears the clothes of duty.
@@ -158,7 +158,7 @@ Thralls and Ambátts work the oil pits, mines and forges, marked by masters who 
 
 Rauthrbak Min is that argument given stone walls. Prison, mine, forge and place of punishment fold together inside the Halvmane Mountains until confinement and production are difficult to separate. Its harsher traditions have attracted people who enjoy suffering for reasons far less defensible than state necessity, but the Dominion does not need every overseer to be a sadist. The machine works perfectly well with men who think they are doing their duty.
 
-## Black Gold
+## [Icon:bar-chart] Black Gold
 Oil arrived in a culture already obsessed with self-sufficiency and found itself immediately useful. It treats weapons and armour against rust, feeds lamps through long winters, supplies industry and powers specialised fire-weapons. In a wetter settlement it keeps metal from rotting. In a forge it extends what can be done. In a harbour it fills barrels where old raiding holds once expected plunder.
 
 The visual change is easy to romanticise: darkened steel, black smoke, steady lamps, longboats heavy with trade. The social change is uglier. Oil pulls labour toward dangerous extraction, deepens the Dominion's appetite for slaves and makes places such as Rauthrbak economically harder to condemn. New deposits promise security, wealth and military advantage, so exploration keeps moving into terrain where the cheapest person to lose is usually the person already in chains.
@@ -176,7 +176,7 @@ The Oksmun did not stop using whale, pork and beef fat. They did what they usual
 
 The contradiction is difficult to miss: the Dominion prides itself on self-sufficiency while depending heavily on imported slave labour to feed the industry that makes that independence possible.
 
-## Power Under Seal
+## [Icon:wyrd] Power Under Seal
 Few Resonants emerge within the Dominion, but those who do are too useful to be left alone. [[Law-Muld-991|Muld]] and [[Law-Svar-a56|Svar]] affinities are the clearest examples.
 
 Muld sorcerers inherited the shadow of older architects and the structural expertise that helped make Oksmun engineering feared and expensive. The state response is brutally consistent: **register them**. A Muld Resonant who refuses — or whose family hides them — can face death. The Dominion admires what their hands can build and distrusts the fact those hands are not made of stone.
@@ -187,7 +187,7 @@ In another culture, [[Resonance]] might mark someone as prophet, witch or wonder
 
 Then somebody arrives with a ledger.
 
-## Behind the Shield
+## [Icon:weapons-armour] Behind the Shield
 Oksmun warfare is easiest to understand by looking at the shield. Broad, angular and brutally practical, it assumes something awful is going to hit it and that the sensible response is to still be standing afterwards.
 
 [[Erlend Nautleif|Kónungsson Erlend Nautleif]] commands a large standing force drawn from a hardy, militaristic population. Darkened steel and severe armour give the army its silhouette; gold, fur and cloth mark status without making rank look delicate. [[Juggernauts]] turn that weight into strategy. Some carry warbows large enough to loose arrows the size of a man's forearm. Others serve as guardians, anchors and shock force. Scarce Resonants are held for threats important enough to justify them and often move with supporting foot soldiers or Juggernaut protection.
@@ -196,7 +196,7 @@ Oil extends the same philosophy into flame. Engineering extends it into fortific
 
 That power carries attitude with it. The Okse can look at the Krass and say, with some historical justification, that softer choices eventually required harder neighbours. The Krass can look back and ask whether a nation that survives by putting chains on other people has confused endurance with righteousness.
 
-## Faces of the Dominion
+## [Icon:map] Faces of the Dominion
 The Dominion works best as a hub when its settlements are allowed to disagree with one another. **Valenheim is not the entire Okse experience; it is the most concentrated expression of it.**
 
 **[[Lore/Eras/CITADEL/Nations/Okse Dominion/Regions/Halvmaneheimr/Settlements/Valenheim|Valenheim]]** — The Dominion's fortified heart, where black stone, river trade, Resonant engineering and industrial growth gather behind the [[Mestrvirki]].
@@ -211,12 +211,12 @@ The Dominion works best as a hub when its settlements are allowed to disagree wi
 
 **[[Strondverdir]]** — A western-gulf city guarding approaches toward [[Republic of Askal|Askal]], tied inland by a north-south road sheltered beneath the coastal mountains.
 
-## A Country That Bites Back
+## [Icon:fauna] A Country That Bites Back
 The Dominion's wildlife follows the same rule as its people: endure the climate or become somebody else's meal. Thick-furred animals dominate the cold country. Highland cattle graze open slopes. Deer, wolves, bears and foxes haunt the wooded zones, while berries and fungi fill the softer ground beneath the trees. [[Sigdfugl]] hunt overhead. Whales, seals, pike and [[Elvormr]] turn the rivers and sea into their own contested territories.
 
 Mammoths are the most Oksmun answer to the question of what to do with something enormous: tame it, armour the idea in military language and turn the beast into a living battering ram.
 
-## The Character of the Okse
+## [Icon:character] The Character of the Okse
 Strip away the black steel and the oil smoke and the Oksmun are not complicated to understand. **They hate being helpless.**
 
 Everything else follows from how far they are willing to go to avoid it. They build too thick, store too much, train too hard and distrust the useful thing they cannot control. They can be generous inside the hall and merciless beyond it; deeply loyal to family and perfectly capable of benefiting from another family's chains. Their history gives them reasons for both pride and paranoia.
@@ -229,7 +229,7 @@ They took it somewhere harsher.
 
 <!-- viscerium:storyteller:start -->
 
-## Storyteller View
+## [Icon:codex] Storyteller View
 
 ### Recognisable presence
 Darkened steel, angular tower shields, coarse wool and pelts, bone charms and runic adornment make Oksmun military and cultural presence difficult to mistake; rank adds gold, fur and cloth.

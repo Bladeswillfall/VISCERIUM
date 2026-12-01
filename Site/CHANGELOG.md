@@ -4,15 +4,57 @@ All notable changes to the VISCERIUM Codex and related creator tools are recorde
 
 This file uses [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) so Starlight Changelogs can generate the `/releases/` pages.
 
-The entries from 31 July to 28 November 2026 were reconstructed from merged GitHub pull requests. Their dates are **UTC merge dates**, not independently verified production deployment dates. These retrospective version labels group completed work; they do not claim that matching GitHub Releases or deployments occurred on those dates. The original 8 and 10 July entries are retained as authored.
+The entries from 31 July to 1 December 2026 were reconstructed from merged GitHub pull requests. Their dates are **UTC merge dates**, not independently verified production deployment dates. These retrospective version labels group completed work; they do not claim that matching GitHub Releases or deployments occurred on those dates. The original 8 and 10 July entries are retained as authored.
+
+## [0.20.0] - 2026-12-01
+
+### Added in 0.20.0
+
+- Added a collapsible file tree to the VISCERIUM Index page. The Tree view follows the published lore folder hierarchy and sidebar order, with links to authored category and era pages ([#319](https://github.com/Bladeswillfall/VISCERIUM/pull/319)).
+- Added a permanent alphabetical index of published lore with era identifiers. It includes unlinked articles and works without JavaScript ([#319](https://github.com/Bladeswillfall/VISCERIUM/pull/319)).
+
+### Changed in 0.20.0
+
+- Replaced the World Graph page with the VISCERIUM Index page at `/index/`. The interactive Network view remains available, and the former `/graph/` URL redirects to the Index ([#319](https://github.com/Bladeswillfall/VISCERIUM/pull/319)).
+- Updated sidebar, footer and 404 navigation to use Index. The Index excludes generated category lists, tag archives, images, maps, calendars, timelines, drafts and administrative pages ([#319](https://github.com/Bladeswillfall/VISCERIUM/pull/319)).
+
+### Removed in 0.20.0
+
+- Removed the outdated artwork replacement disclaimer from the Okse Dominion, Krass Dominion and Kingdom of Satol articles. Artwork attribution and licensing remain unchanged ([#316](https://github.com/Bladeswillfall/VISCERIUM/pull/316)).
+
+### Fixed in 0.20.0
+
+- Prevented cached exploration pages from loading outdated header assets after a rebuild ([#319](https://github.com/Bladeswillfall/VISCERIUM/pull/319)).
+
+## [0.19.3] - 2026-11-29
+
+### Fixed in 0.19.3
+
+- Fixed the Resonance sidebar to display its five variants as individual article links ([#318](https://github.com/Bladeswillfall/VISCERIUM/pull/318)).
 
 ## [0.19.2] - 2026-11-28
+
+### Added in 0.19.2
+
+- Published Resonance, a Universal lore article about attunement to the Wyrdweave, its five variants and their limitations. It includes two illustrations by Elias Vail with linked attribution records ([#317](https://github.com/Bladeswillfall/VISCERIUM/pull/317)).
+
+### Changed in 0.19.2
+
+- Applied consistent title and major-section icons to published lore articles, maps, policies and creator statements. Added a licensed wildlife icon ([#315](https://github.com/Bladeswillfall/VISCERIUM/pull/315)).
+- Centred diamond list markers in the article list gutter and on the first text line ([#315](https://github.com/Bladeswillfall/VISCERIUM/pull/315)).
+- Moved major section icons into the desktop article gutter, with inline icons on narrower screens ([#315](https://github.com/Bladeswillfall/VISCERIUM/pull/315)).
+- Removed the forced desktop table-of-contents link indentation override ([#315](https://github.com/Bladeswillfall/VISCERIUM/pull/315)).
+- Standardised heading icon alignment and fixed-width slots by heading level, retaining the desktop article gutter ([#317](https://github.com/Bladeswillfall/VISCERIUM/pull/317)).
+- Reduced Atlas tile cache validation work during local builds and serialised concurrent tile generation ([#317](https://github.com/Bladeswillfall/VISCERIUM/pull/317)).
+- Reduced repeated vault scans when assigning continuity entity IDs in Creator Tools ([#317](https://github.com/Bladeswillfall/VISCERIUM/pull/317)).
 
 ### Fixed in 0.19.2
 
 - Restored focus after exploration search and mobile inspectors, announced Relationship and Atlas search results, and labelled exploration groups. Respected reduced motion when centring relationship nodes or searching and resetting Atlas ([#312](https://github.com/Bladeswillfall/VISCERIUM/pull/312)).
 - Kept relationship article links visible and keyboard accessible after the graph loads, including in mobile focus mode and after phone rotation. Kept mobile graph controls beside the canvas ([#312](https://github.com/Bladeswillfall/VISCERIUM/pull/312)).
 - Prevented disconnected World Graph groups from overlapping by reserving space for each group's size ([#312](https://github.com/Bladeswillfall/VISCERIUM/pull/312)).
+- Recovered abandoned Atlas tile cache locks after interrupted builds and improved the Resonance range diagram contrast in light mode ([#317](https://github.com/Bladeswillfall/VISCERIUM/pull/317)).
+- Made dedicated timeline canvases respond to browser height and removed duplicate timeline page headings. Article embeds retain their original sizing ([#314](https://github.com/Bladeswillfall/VISCERIUM/pull/314)).
 
 ## [0.19.1] - 2026-11-20
 

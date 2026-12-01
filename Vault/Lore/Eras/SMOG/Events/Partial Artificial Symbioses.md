@@ -6,6 +6,7 @@ published: 2026-10-02
 updated: 2026-10-02
 status: published
 type: event
+titleIcon: event
 era: SMOG
 headerImage:
 calendarDate:
@@ -46,25 +47,25 @@ related:
 
 %% Working chronology pin. Date is deliberately approximate and remains editable until the wider chronology is reconciled. Do not infer a continuous research programme from neighbouring pins. %%
 
-## Summary
+## [Icon:article] Summary
 
 A minority of experimental bonds survived long enough to become persistent biological states.
 
-## Context and Course
+## [Icon:event] Context and Course
 
 Results varied by programme and purpose. Therapeutic work, enhancement, military hybrids and command subjects could all produce different forms of partial stability.
 
-## Consequences and Memory
+## [Icon:status] Consequences and Memory
 
 The existence of long-lived hybrids made the boundary between treatment, enhancement and weapon design increasingly contested.
 
-## Related
+## [Icon:relationships] Related
 
 This pin belongs to a local research lineage. Similar work elsewhere may be unknown to its participants and only connected retrospectively by later scholars.
 
 <!-- viscerium:storyteller:start -->
 
-## Storyteller View
+## [Icon:codex] Storyteller View
 
 Treat this as a thread to pull later, not a complete account. Preserve uncertainty around institutions, personnel, locations and exact dates until those stories are developed.
 

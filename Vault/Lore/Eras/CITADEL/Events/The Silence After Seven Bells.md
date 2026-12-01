@@ -3,6 +3,7 @@ title: "The Silence After Seven Bells"
 description: "On the morning after the bells rang, every child born within Karn Vey was silent until sunset."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: CITADEL
 calendarDate:
@@ -44,15 +45,15 @@ community_id: 12b435a4-3cc4-4b2a-8331-0421101ebe40
 
 On the morning after the bells rang, every child born within Karn Vey was silent until sunset.
 
-## What happened
+## [Icon:event] What happened
 
 Later copies disagree on the number of births and whether the silence lasted until sunset or only until the bells were dismantled.
 
-## Outcome
+## [Icon:status] Outcome
 
 The event was omitted from civic records but preserved in midwives' rolls.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates an **event** with **incidental** importance, **approximate** certainty and **day** date precision.
 

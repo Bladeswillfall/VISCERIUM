@@ -3,6 +3,7 @@ title: "The Nine-Stack Strike"
 description: "Workers across nine adjoining furnace stacks stopped production at the midday siren."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: SMOG
 calendarDate:
@@ -43,15 +44,15 @@ community_id: 82d18e3b-2a8f-44af-bea0-10ae1967d664
 
 Workers across nine adjoining furnace stacks stopped production at the midday siren.
 
-## What happened
+## [Icon:profession] What happened
 
 Stokers, rail crews, ash haulers and instrument readers stopped together rather than bargaining as separate trades.
 
-## Outcome
+## [Icon:status] Outcome
 
 Production ceased for eleven hours and the union won recognition.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates an **event** with **minor** importance, **exact** certainty and **day** date precision.
 

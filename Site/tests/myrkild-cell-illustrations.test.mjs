@@ -10,8 +10,8 @@ const article = readFileSync(path.join(vault, 'Lore/Myrkildicary/Myrkild.md'), '
 const strains = ['Gluttony', 'Envy', 'Sloth', 'Wrath', 'Lust', 'Pride', 'Greed'];
 
 test('each Myrkild strain has exactly one accessible wrapped cell illustration', () => {
-  const start = article.indexOf('## The metamorphosis of biomaterial');
-  const end = article.indexOf('## A deal between kingdoms', start);
+  const start = article.search(/^## (?:\[Icon:[^\]\r\n]+\] )?The metamorphosis of biomaterial$/m);
+  const end = article.search(/^## (?:\[Icon:[^\]\r\n]+\] )?A deal between kingdoms$/m);
   assert.ok(start >= 0 && end > start, 'strain section boundaries must exist');
   const content = article.slice(start, end);
   const embeds = content.match(/!\[\[myrkild-[a-z]+-cell\.webp\|right\|220\|shape\|gap=16\|alt=[^\]]+\]\]/g) ?? [];

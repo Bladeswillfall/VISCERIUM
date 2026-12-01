@@ -3,6 +3,7 @@ title: "The Abberath Disclosure"
 description: "Leaked archives revealed that Abberath manifestations had been catalogued, cultivated and suppressed for centuries."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: ENTROPY
 calendarDate:
@@ -44,14 +45,14 @@ community_id: e758e39f-5751-44d9-b2ea-da8a1ab3f4c1
 
 Leaked archives revealed that Abberath manifestations had been catalogued, cultivated and suppressed for centuries.
 
-## What happened
+## [Icon:article] What happened
 
 The files were authentic in structure but altered in sequence, leaving open whether the disclosure exposed a programme or enacted one.
 
-## Outcome
+## [Icon:status] Outcome
 
 Public understanding of Resonance fractured into incompatible models.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates an **event** with **major** importance, **disputed** certainty and **day** date precision.

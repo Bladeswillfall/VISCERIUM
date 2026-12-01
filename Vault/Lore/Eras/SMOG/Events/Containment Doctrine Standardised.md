@@ -6,6 +6,7 @@ published: 2026-10-02
 updated: 2026-10-02
 status: published
 type: event
+titleIcon: event
 era: SMOG
 headerImage:
 calendarDate:
@@ -46,25 +47,25 @@ related:
 
 %% Working chronology pin. Date is deliberately approximate and remains editable until the wider chronology is reconciled. Do not infer a continuous research programme from neighbouring pins. %%
 
-## Summary
+## [Icon:article] Summary
 
 Some SMOG laboratories combined older quarantine customs with industrial ventilation, sealed surfaces, incineration and specialist handling teams.
 
-## Context and Course
+## [Icon:event] Context and Course
 
 Standards remained regional and institutional. Similar facilities could use different terminology, equipment and thresholds.
 
-## Consequences and Memory
+## [Icon:status] Consequences and Memory
 
 The new procedures made more dangerous research possible while also creating confidence that containment could be engineered.
 
-## Related
+## [Icon:relationships] Related
 
 This pin belongs to a local research lineage. Similar work elsewhere may be unknown to its participants and only connected retrospectively by later scholars.
 
 <!-- viscerium:storyteller:start -->
 
-## Storyteller View
+## [Icon:codex] Storyteller View
 
 Treat this as a thread to pull later, not a complete account. Preserve uncertainty around institutions, personnel, locations and exact dates until those stories are developed.
 

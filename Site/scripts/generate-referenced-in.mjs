@@ -9,6 +9,8 @@ import {
   toPosixPath,
 } from '../src/lib/codex-paths.mjs';
 
+import { hasAuthoredIndexContent } from '../src/lib/site-graph.mjs';
+
 const defaultDocsDir = path.resolve(process.cwd(), 'src/content/docs');
 const markdownExtensions = /\.(md|mdx)$/i;
 
@@ -96,6 +98,9 @@ export async function generateReferencedIn({ docsDir = defaultDocsDir } = {}) {
     const data = { ...record.data };
     delete data.referencedIn;
     delete data.references;
+    if (['category', 'era'].includes(data.type)) {
+      data.indexContent = Boolean(data.sourcePath && hasAuthoredIndexContent(record.content));
+    }
 
     if (referencedBy.length > 0) {
       data.referencedIn = referencedBy;

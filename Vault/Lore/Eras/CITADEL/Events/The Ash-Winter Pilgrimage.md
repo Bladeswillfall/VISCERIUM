@@ -3,6 +3,7 @@ title: "The Ash-Winter Pilgrimage"
 description: "A disputed three-year migration in which Resonant penitents crossed the burned north and returned speaking in borrowed voices."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: CITADEL
 calendarDate:
@@ -52,15 +53,15 @@ community_id: 660f1bb4-9846-49f8-b532-02c8bee59c62
 
 A disputed three-year migration in which Resonant penitents crossed the burned north and returned speaking in borrowed voices.
 
-## What happened
+## [Icon:transportation] What happened
 
 No surviving register agrees on how many pilgrims departed, which road they took, or whether the people who returned were the same people.
 
-## Outcome
+## [Icon:status] Outcome
 
 New Resonant cults spread through the northern keeps.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates a **period** with **major** importance, **disputed** certainty and **month** date precision.
 

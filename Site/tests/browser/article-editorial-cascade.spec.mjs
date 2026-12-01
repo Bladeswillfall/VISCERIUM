@@ -17,7 +17,7 @@ test('Errack renders the approved article hierarchy and detail polish', async ({
     const h3Wrapper = document.querySelector('.sl-markdown-content .sl-heading-wrapper.level-h3');
     const h4Wrapper = document.querySelector('.sl-markdown-content .sl-heading-wrapper.level-h4');
     const paragraphAfterH4 = document.querySelector('.sl-markdown-content .sl-heading-wrapper.level-h4 + p');
-    const firstBullet = document.querySelector('.sl-markdown-content ul > li');
+    const firstBullet = document.querySelector('.sl-markdown-content ul:not([class]) > li:not([class])');
     const artCaption = document.querySelector('.codex-sidebar-art-caption');
 
     if (
@@ -41,6 +41,8 @@ test('Errack renders the approved article hierarchy and detail polish', async ({
     const h4WrapperStyle = getComputedStyle(h4Wrapper);
     const paragraphStyle = paragraphAfterH4 instanceof HTMLParagraphElement ? getComputedStyle(paragraphAfterH4) : null;
     const markerStyle = getComputedStyle(firstBullet, '::marker');
+    const bulletStyle = getComputedStyle(firstBullet, '::before');
+    const bulletLineHeight = Number.parseFloat(getComputedStyle(firstBullet).lineHeight);
     const artCaptionStyle = getComputedStyle(artCaption);
 
     return {
@@ -65,6 +67,9 @@ test('Errack renders the approved article hierarchy and detail polish', async ({
       h4WrapperMarginBottom: h4WrapperStyle.marginBottom,
       followingParagraphMarginTop: paragraphStyle?.marginTop ?? null,
       bulletMarkerContent: markerStyle.content,
+      bulletCenter: Number.parseFloat(bulletStyle.top) + Number.parseFloat(bulletStyle.height) / 2,
+      bulletLineCenter: bulletLineHeight / 2,
+      bulletDisplay: getComputedStyle(firstBullet).display,
       artCaptionBackground: artCaptionStyle.backgroundColor,
       artCaptionBorderTopWidth: artCaptionStyle.borderTopWidth,
     };
@@ -91,7 +96,9 @@ test('Errack renders the approved article hierarchy and detail polish', async ({
   expect(result.h3WrapperMarginBottom).toBe('0px');
   expect(result.h4WrapperMarginBottom).toBe('0px');
   expect(result.followingParagraphMarginTop).toBe('0px');
-  expect(result.bulletMarkerContent).toContain('◆');
+  expect(result.bulletMarkerContent).toBe('""');
+  expect(result.bulletDisplay).toBe('list-item');
+  expect(result.bulletCenter).toBeCloseTo(result.bulletLineCenter, 1);
   expect(result.artCaptionBackground).toBe('rgba(0, 0, 0, 0)');
   expect(result.artCaptionBorderTopWidth).toBe('0px');
 });
@@ -152,4 +159,80 @@ test('manual Valenheim indents remain single-depth rather than doubling', async 
   await expect(authoredIndent).not.toHaveAttribute('data-codex-section-indent', /[12]/);
   const offset = await authoredIndent.evaluate((element) => Number.parseFloat(getComputedStyle(element).marginLeft));
   expect(offset).toBeCloseTo(36, 0);
+});
+
+test('section icons hang in the desktop gutter and stay inline on mobile', async ({ page }) => {
+  await page.goto(errackUrl, { waitUntil: 'networkidle' });
+  const heading = page.locator('.sl-markdown-content > .sl-heading-wrapper > h2:has(> .codex-heading-icon)').first();
+  await expect(heading).toBeVisible();
+
+  const measure = () => heading.evaluate((h2) => {
+    const icon = h2.querySelector('.codex-heading-icon').getBoundingClientRect();
+    const text = [...h2.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    const label = range.getBoundingClientRect();
+    const box = h2.getBoundingClientRect();
+    return { iconLeft: icon.left, iconRight: icon.right, textLeft: label.left, headingLeft: box.left };
+  });
+
+  const desktop = await measure();
+  expect(desktop.iconLeft).toBeGreaterThanOrEqual(0);
+  expect(desktop.iconRight).toBeLessThan(desktop.headingLeft);
+  expect(desktop.textLeft).toBeCloseTo(desktop.headingLeft, 0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobile = await measure();
+  expect(mobile.iconLeft).toBeGreaterThanOrEqual(mobile.headingLeft - 1);
+  expect(mobile.textLeft).toBeGreaterThan(mobile.iconRight);
+});
+
+test('Resonance heading icons use equal slots per level and centre on their heading rows', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4321/the-wyrd/resonance/', { waitUntil: 'networkidle' });
+
+  for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    await page.evaluate(() => document.fonts.ready);
+    const rows = await page.locator('h1#_top > .codex-title-icon, .sl-markdown-content .codex-heading-icon').evaluateAll((icons) =>
+      icons.map((icon) => {
+        const heading = icon.parentElement;
+        const row = heading.getBoundingClientRect();
+        const box = icon.getBoundingClientRect();
+        const style = getComputedStyle(heading);
+        const top = row.top + parseFloat(style.borderTopWidth) + parseFloat(style.paddingTop);
+        const bottom = row.bottom - parseFloat(style.borderBottomWidth) - parseFloat(style.paddingBottom);
+        const wrapper = heading.parentElement;
+        const anchor = wrapper.matches('.sl-heading-wrapper')
+          ? wrapper.querySelector(':scope > .sl-anchor-link')?.getBoundingClientRect()
+          : null;
+        const paragraph = wrapper.nextElementSibling;
+        return {
+          level: heading.tagName,
+          title: heading.textContent.trim(),
+          anchorOverlap: anchor ? Math.min(row.bottom, anchor.bottom) - Math.max(row.top, anchor.top) : null,
+          paragraphGap: anchor && paragraph?.matches('p') ? paragraph.getBoundingClientRect().top - row.bottom : null,
+          width: box.width,
+          height: box.height,
+          offset: Math.abs((box.top + box.bottom - top - bottom) / 2),
+        };
+      })
+    );
+
+    expect(rows.filter((row) => row.level === 'H1')).toHaveLength(1);
+    for (const level of ['H2', 'H3', 'H4']) {
+      expect(rows.filter((row) => row.level === level).length).toBeGreaterThan(1);
+    }
+
+    for (const row of rows) {
+      expect(row.height, row.title).toBeGreaterThan(0);
+      expect(row.width / row.height, row.title).toBeCloseTo(1.25, 1);
+      expect(row.offset, row.title).toBeLessThanOrEqual(1);
+      if (['H3', 'H4'].includes(row.level)) {
+        expect(row.anchorOverlap, row.title).toBeGreaterThan(0);
+        if (row.paragraphGap !== null) expect(row.paragraphGap, row.title).toBeLessThanOrEqual(8);
+      }
+      const peers = rows.filter((peer) => peer.level === row.level);
+      for (const peer of peers) expect(row.width, row.title).toBeCloseTo(peer.width, 0);
+    }
+  }
 });

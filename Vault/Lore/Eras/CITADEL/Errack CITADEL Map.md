@@ -3,6 +3,7 @@ title: Errack — CITADEL
 description: The canonical Atlas map of Errack during the CITADEL era, presented without the non-canon markers used by the exploration demo.
 status: published
 type: map
+titleIcon: map
 era: CITADEL
 mapId: errack-citadel
 image: /assets/maps/Errack-CITADEL.webp
@@ -47,6 +48,6 @@ view:
 ```
 <!-- obsidian-only:end -->
 
-## Map scope
+## [Icon:map] Map scope
 
 This is the era-level map linked from the CITADEL homepage. Regional and settlement maps should be created as separate Atlas maps and linked from this map as nested entries when they are ready.

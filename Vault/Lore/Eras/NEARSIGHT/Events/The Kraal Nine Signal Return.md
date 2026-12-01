@@ -3,6 +3,7 @@ title: "The Kraal Nine Signal Return"
 description: "The recovered Kraal Nine core transmitted a reply to a signal no monitoring station had recorded sending."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: NEARSIGHT
 calendarDate:
@@ -45,15 +46,15 @@ community_id: a200c28b-0bd2-4fc5-8d73-99e821c183f6
 
 The recovered Kraal Nine core transmitted a reply to a signal no monitoring station had recorded sending.
 
-## What happened
+## [Icon:event] What happened
 
 Three contractors reported hearing their own voices answer from powered-down equipment; the incident log calls it acoustic contamination.
 
-## Outcome
+## [Icon:status] Outcome
 
 The core was destroyed and all surviving telemetry became contested evidence.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates an **event** with **incidental** importance, **disputed** certainty and **day** date precision.
 

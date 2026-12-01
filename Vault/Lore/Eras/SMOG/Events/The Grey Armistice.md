@@ -3,6 +3,7 @@ title: "The Grey Armistice"
 description: "The last continental trench fronts fell silent beneath an ash-coloured sky, ending the wars that consumed the late industrial age."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: SMOG
 calendarDate:
@@ -44,14 +45,14 @@ community_id: 1f4e13d8-763f-4b49-b293-ffeb1e242049
 
 The last continental trench fronts fell silent beneath an ash-coloured sky, ending the wars that consumed the late industrial age.
 
-## What happened
+## [Icon:relationships] What happened
 
 The agreement stopped artillery and prisoner transfers but postponed borders, reparations and responsibility for Resonant weapons.
 
-## Outcome
+## [Icon:status] Outcome
 
 Formal war ended, but mobilisation systems and emergency governments remained.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates a **milestone** with **landmark** importance, **exact** certainty and **day** date precision.

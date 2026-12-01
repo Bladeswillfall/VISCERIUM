@@ -66,7 +66,7 @@ test('Okse stores Storyteller guidance in the article footer rather than frontma
   }
 
   assert.match(note.content, /<!-- viscerium:storyteller:start -->/);
-  assert.match(note.content, /^## Storyteller View$/m);
+  assert.match(note.content, /^## (?:\[Icon:[^\]\r\n]+\] )?Storyteller View$/m);
   assert.match(note.content, /^### Current agenda$/m);
   assert.match(note.content, /oil and mineral extraction/i);
   assert.match(note.content, /<!-- viscerium:storyteller:end -->/);

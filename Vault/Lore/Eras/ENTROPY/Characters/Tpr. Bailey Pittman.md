@@ -68,7 +68,7 @@ Her path into Delta Two was not straightforward. Bailey's first military career 
 
 Four years of rehabilitation, training and repeated entrance examinations eventually returned her to military service. The soldier who returned was still Bailey Pittman. She simply had considerably more to carry with her.
 
-## Personality
+## [Icon:character] Personality
 ![[bailey-pittman-fieldwear.webp|right|340|shape|gap=18|alt=Bailey Pittman wearing Delta Two fieldwear and biomechanical prosthetics]]
 
 Bailey is easiest to know while nothing serious is being discussed. Around Delta Two she is energetic, generous and regularly accused of being a bad influence. She likes noise, momentum and other people; sarcasm comes easily, particularly when a conversation drifts too close to something she would rather leave buried.
@@ -106,7 +106,7 @@ It is not quite an act. Bailey genuinely enjoys being loud, reckless and difficu
 >
 > There is an uncomfortable contradiction in this. Bailey is terrified that the power in her artificial limbs might hurt somebody she cares about, yet she fought for years to return to a profession built around violence. To her, these are not opposing impulses. They are the same promise taken too far: if somebody is going to stand between danger and the people around her, Bailey wants it to be her.
 
-## Relationships
+## [Icon:relationships] Relationships
 > [!vc-indent]
 > <span class="vc-layout-indent-marker" aria-hidden="true" hidden></span>
 > ### Delta Two
@@ -138,7 +138,7 @@ It is not quite an act. Bailey genuinely enjoys being loud, reckless and difficu
 > > ##### Tpr. Ilya Artemiy Valerianovich
 > > Designated demolitions specialist, Ilya has an innate ability to make things catch fire or go 'boom' with minimal resources, often using little more than scraps left lying about. Chemistry has always been a passion of Ilya's; now he gets to fight for and defend his team with that same passion.
 
-## History
+## [Icon:event] History
 > [!vc-indent]
 > <span class="vc-layout-indent-marker" aria-hidden="true" hidden></span>
 > ### Personal History
@@ -162,7 +162,7 @@ It is not quite an act. Bailey genuinely enjoys being loud, reckless and difficu
 > >
 > > Joining Delta Squadron, Bailey specialised as a demolitions expert and has held this position for over two years — making her the youngest operator of Delta Two One.
 
-## Equipment
+## [Icon:weapons-armour] Equipment
 > [!vc-indent]
 > <span class="vc-layout-indent-marker" aria-hidden="true" hidden></span>
 >

@@ -3,6 +3,7 @@ title: "The Juggernaut Compact"
 description: "Independent fortress-fleets agreed to mutual rescue, ammunition interchange and shared Naranor contact protocols."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: ENTROPY
 calendarDate:
@@ -44,15 +45,15 @@ community_id: dc65db16-4aec-478e-b915-2dae301d0a7a
 
 Independent fortress-fleets agreed to mutual rescue, ammunition interchange and shared Naranor contact protocols.
 
-## What happened
+## [Icon:relationships] What happened
 
 The compact treated fuel, hull volume and evacuation capacity as political obligations rather than private assets.
 
-## Outcome
+## [Icon:status] Outcome
 
 Mobile polities gained a common doctrine without surrendering sovereignty.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates a **milestone** with **standard** importance, **exact** certainty and **month** date precision.
 

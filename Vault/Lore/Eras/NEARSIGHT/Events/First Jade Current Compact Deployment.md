@@ -3,6 +3,7 @@ title: "First Jade Current Compact Deployment"
 description: "The Jade Current Compact deployed a civil-compatible expeditionary force after a coastal infrastructure collapse."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: NEARSIGHT
 calendarDate:
@@ -44,14 +45,14 @@ community_id: 6448a7c5-2af9-4441-9cbd-7406fa820ca6
 
 The Jade Current Compact deployed a civil-compatible expeditionary force after a coastal infrastructure collapse.
 
-## What happened
+## [Icon:faction] What happened
 
 Modular vehicles and slim exoskeleton crews shifted between engineering, logistics and combat roles without changing the basic fleet.
 
-## Outcome
+## [Icon:status] Outcome
 
 A multinational force restored ports, power and security without assuming formal occupation.
 
-## Timeline role
+## [Icon:event] Timeline role
 
 This entry demonstrates an **event** with **standard** importance, **exact** certainty and **day** date precision.

@@ -1733,12 +1733,12 @@ module.exports = class VisceriumCreatorToolsPlugin extends Plugin {
     }).filter((record) => record.entityId);
   }
 
-  suggestedEntityId(file) {
+  suggestedEntityId(file, records = this.entityIdRecords()) {
     const frontmatter = this.frontmatter(file);
     const existing = String(frontmatter.entity_id ?? '').trim();
     if (existing) return existing;
     const base = slugify(frontmatter.title ?? file.basename);
-    const used = new Set(this.entityIdRecords().map((record) => record.entityId));
+    const used = new Set(records.map((record) => record.entityId));
     if (!used.has(base)) return base;
     for (let code = 97; code <= 122; code += 1) {
       const candidate = `${base}-${String.fromCharCode(code)}`;
@@ -1751,15 +1751,17 @@ module.exports = class VisceriumCreatorToolsPlugin extends Plugin {
 
   async setEntityId(file) {
     const era = normaliseEra(this.frontmatter(file).era);
+    // One prompt can validate on every keystroke. Snapshot records for its lifetime.
+    const records = this.entityIdRecords();
     const value = await new TextPromptModal(this.app, {
       title: 'Continuity entity ID',
       label: 'Stable ID',
-      value: this.suggestedEntityId(file),
+      value: this.suggestedEntityId(file, records),
       placeholder: 'okse-dominion-b',
       validate: (candidate) => {
         if (!candidate) return '';
         if (!ENTITY_ID_PATTERN.test(candidate)) return 'Use lowercase kebab-case only, e.g. okse-dominion-b.';
-        const family = this.entityIdRecords().filter((record) => record.file.path !== file.path && record.entityId === candidate);
+        const family = records.filter((record) => record.file.path !== file.path && record.entityId === candidate);
         const collision = family.find((record) => era && record.era === era);
         if (collision) return `${candidate} already has a ${era} edition at ${collision.file.path}.`;
         if (era === 'Universal' && family.some((record) => record.era && record.era !== 'Universal')) {
