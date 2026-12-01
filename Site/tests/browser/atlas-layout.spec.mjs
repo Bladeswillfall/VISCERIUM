@@ -115,10 +115,16 @@ test('CITADEL Atlas publishes the Valenheim pin and interactive Okse Dominion re
   expect(point).not.toBeNull();
   await page.mouse.move(point.x, point.y);
   await expect(region).toHaveAttribute('fill-opacity', '0.15');
-  await expect(atlas.locator('.atlas-region-preview')).toContainText('Okse Dominion');
+  await expect(atlas.locator('.atlas-region-preview')).toHaveText('Okse Dominion');
+  await expect(atlas.locator('.atlas-region-tooltip')).toBeVisible();
+  await expect(atlas.locator('.atlas-region-hit')).toHaveAttribute('stroke-width', '12');
+  await expect(atlas.locator('.atlas-region-hit')).toHaveAttribute('stroke-opacity', '0');
+  const pin = atlas.locator('.leaflet-marker-icon[title="Valenheim"]');
+  expect((await pin.boundingBox())?.width).toBeGreaterThanOrEqual(34);
   await page.mouse.click(point.x, point.y);
   const popup = atlas.locator('.leaflet-popup');
   await expect(popup.getByRole('heading', { name: 'Okse Dominion' })).toBeVisible();
+  await expect(popup.locator('.atlas-popup p:not(.atlas-popup__meta)')).not.toBeEmpty();
   await expect(popup.getByRole('link', { name: 'Open article' })).toHaveAttribute('href', /okse-dominion\/$/);
   await popup.locator('.leaflet-popup-close-button').click();
   await region.focus();
