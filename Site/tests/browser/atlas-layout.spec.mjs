@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.use({ viewport: { width: 1280, height: 900 } });
 
-for (const era of ['citadel', 'smog', 'nearsight']) {
+for (const era of ['smog', 'nearsight']) {
   test(`${era.toUpperCase()} Atlas reports its real empty marker state`, async ({ page }) => {
     await page.goto(`http://127.0.0.1:4321/maps/errack-${era}/`, { waitUntil: 'domcontentloaded' });
 
@@ -87,4 +87,44 @@ test('Atlas cards use a flush, readable and consistently aligned composition', a
     expect(layout.gap).toBeGreaterThanOrEqual(14);
     expect(layout.metaFontSize).toBeGreaterThanOrEqual(10.5);
   }
+});
+
+test('CITADEL Atlas publishes the Valenheim pin and interactive Okse Dominion region', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4321/maps/errack-citadel/', { waitUntil: 'domcontentloaded' });
+  const atlas = page.locator('[data-atlas]');
+  await expect(atlas).toHaveAttribute('data-atlas-ready', 'true');
+  await expect(atlas.locator('.atlas__empty-note')).toHaveCount(0);
+  await expect(atlas.locator('.leaflet-marker-icon[title="Valenheim"]')).toHaveCount(1);
+  const region = atlas.getByRole('button', { name: 'Okse Dominion', exact: true });
+  await expect(region).toHaveAttribute('fill-opacity', '0');
+  // Find a hit-testable interior point rather than assuming the bounding-box centre
+  // lies inside an irregular authored polygon.
+  const point = await region.evaluate((path) => {
+    const box = path.getBBox();
+    const matrix = path.getScreenCTM();
+    for (let y = 1; y < 20; y++) {
+      for (let x = 1; x < 20; x++) {
+        const p = new DOMPoint(box.x + box.width * x / 20, box.y + box.height * y / 20);
+        if (!path.isPointInFill(p)) continue;
+        const screen = p.matrixTransform(matrix);
+        if (document.elementFromPoint(screen.x, screen.y) === path) return { x: screen.x, y: screen.y };
+      }
+    }
+    return null;
+  });
+  expect(point).not.toBeNull();
+  await page.mouse.move(point.x, point.y);
+  await expect(region).toHaveAttribute('fill-opacity', '0.15');
+  await expect(atlas.locator('.atlas-region-preview')).toContainText('Okse Dominion');
+  await page.mouse.click(point.x, point.y);
+  const popup = atlas.locator('.leaflet-popup');
+  await expect(popup.getByRole('heading', { name: 'Okse Dominion' })).toBeVisible();
+  await expect(popup.getByRole('link', { name: 'Open article' })).toHaveAttribute('href', /okse-dominion\/$/);
+  await popup.locator('.leaflet-popup-close-button').click();
+  await region.focus();
+  await page.keyboard.press('Enter');
+  const inspector = atlas.getByRole('dialog', { name: 'Location details' });
+  await expect(inspector.getByRole('heading', { name: 'Okse Dominion' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(inspector).toBeHidden();
 });
