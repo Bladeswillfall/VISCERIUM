@@ -450,3 +450,8 @@
     max-height: 52dvh;
   }
 }
+
+/* Region previews reuse the Atlas article-popup design. */
+.atlas-region { cursor: pointer; }
+.atlas .atlas-region-preview { max-width: min(18rem, 65vw); white-space: normal; }
+.atlas-region-preview p { margin: .25rem 0 0; line-height: 1.4; }
