@@ -6,6 +6,7 @@ export const readerShortcuts = Object.freeze([
 
 export function readerShortcutFor(event, { enabled, blocked = false } = {}) {
   if (!enabled || blocked || event.defaultPrevented || event.isComposing || event.repeat
-    || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return undefined;
+    || event.ctrlKey || event.metaKey || event.altKey
+    || (event.shiftKey && event.key !== '/')) return undefined;
   return readerShortcuts.find((shortcut) => shortcut.key === event.key);
 }
