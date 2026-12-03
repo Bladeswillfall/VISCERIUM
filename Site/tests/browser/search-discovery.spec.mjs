@@ -10,6 +10,9 @@ test('search filters work on mobile, preserve text and reset', async ({ page }) 
   const category = dialog.getByLabel('Category', { exact: true });
   const type = dialog.getByLabel('Article type', { exact: true });
   const query = dialog.locator('#telescope-search-input');
+  await expect(era).toHaveAccessibleName('Era');
+  await expect(category).toHaveAccessibleName('Category');
+  await expect(type).toHaveAccessibleName('Article type');
   await era.selectOption('CITADEL');
   await expect(dialog).toHaveAttribute('data-search-scope', 'CITADEL');
   await query.fill('Okse');

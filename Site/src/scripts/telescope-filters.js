@@ -13,15 +13,16 @@ export function createTelescopeFilters(dialog, onChange) {
   group.setAttribute('aria-label', 'Search filters');
   group.className = 'codex-search-filters';
   for (const [name, label] of [['era', 'Era'], ['category', 'Category'], ['type', 'Article type']]) {
-    const wrapper = document.createElement('label');
+    const wrapper = document.createElement('div');
     wrapper.className = 'codex-search-facet';
-    const caption = document.createElement('span');
-    caption.textContent = label;
-    wrapper.append(caption);
+    const caption = document.createElement('label');
     const select = document.createElement('select');
+    select.id = `codex-search-facet-${name}`;
     select.dataset.facet = name;
-
-    wrapper.append(select);
+    // Keep option text outside the label so its exact name stays stable.
+    caption.htmlFor = select.id;
+    caption.textContent = label;
+    wrapper.append(caption, select);
     group.append(wrapper);
     select.addEventListener('change', () => onChange(name, select.value));
     if (name === 'era') setOptions(select, eraOptions, 'context');
