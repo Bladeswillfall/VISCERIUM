@@ -97,3 +97,25 @@ for (const [theme, width] of [['light', 390], ['dark', 1280]]) {
     await expect(deck).toHaveCSS('font-family', baseline);
   });
 }
+
+test('default interface uses the bundled Atkinson face and the reading preset remains separate', async ({ page }) => {
+  await page.goto(base + '/');
+  const root = page.locator('html');
+  const settings = page.locator('[data-reader-settings-trigger]');
+  await expect(settings).toHaveCSS('font-family', /Atkinson Hyperlegible Next/);
+  for (const style of ['normal', 'italic']) {
+    const loaded = await page.evaluate(async (style) => {
+      const faces = await document.fonts.load(style + ' 600 16px "Atkinson Hyperlegible Next"');
+      return faces.some((face) => face.status === 'loaded' && face.family.includes('Atkinson Hyperlegible Next'));
+    }, style);
+    expect(loaded).toBe(true);
+  }
+  await settings.click();
+  const toggle = page.getByRole('switch', { name: 'Dyslexia-friendly reading', exact: true });
+  await toggle.focus();
+  await page.keyboard.press('Space');
+  await expect(root).toHaveAttribute('data-dyslexia-reading', '');
+  await expect(settings).toHaveCSS('font-family', /Arial/);
+  await page.keyboard.press('Space');
+  await expect(settings).toHaveCSS('font-family', /Atkinson Hyperlegible Next/);
+});
