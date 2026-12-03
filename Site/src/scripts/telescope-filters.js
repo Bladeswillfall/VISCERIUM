@@ -11,25 +11,34 @@ export function createTelescopeFilters(dialog, onChange) {
   group.dataset.telescopeFilters = '';
   group.setAttribute('role', 'group');
   group.setAttribute('aria-label', 'Search filters');
-  group.style.cssText = 'display:flex;flex-wrap:wrap;gap:.45rem .75rem;padding:.5rem 1rem;align-items:end;';
+  group.className = 'codex-search-filters';
   for (const [name, label] of [['era', 'Era'], ['category', 'Category'], ['type', 'Article type']]) {
     const wrapper = document.createElement('label');
-    wrapper.style.cssText = 'display:grid;gap:.2rem;flex:1 1 8rem;min-width:0;font-size:.8rem;color:var(--sl-color-white);';
-    wrapper.append(label);
+    wrapper.className = 'codex-search-facet';
+    const caption = document.createElement('span');
+    caption.textContent = label;
+    wrapper.append(caption);
     const select = document.createElement('select');
     select.dataset.facet = name;
-    select.style.cssText = 'width:100%;min-width:0;min-height:3rem;font:inherit;color:var(--sl-color-white);background:var(--sl-color-bg);border:1px solid var(--sl-color-gray-4);border-radius:.25rem;padding:.3rem;';
+
     wrapper.append(select);
     group.append(wrapper);
     select.addEventListener('change', () => onChange(name, select.value));
     if (name === 'era') setOptions(select, eraOptions, 'context');
   }
+  const summary = document.createElement('div');
+  summary.className = 'codex-search-filter-summary';
+  const scope = document.createElement('p');
+  scope.className = 'telescope__scope';
+  scope.dataset.telescopeScopeLabel = '';
+  summary.append(scope);
   const reset = document.createElement('button');
   reset.type = 'button';
   reset.textContent = 'Reset filters';
-  reset.style.cssText = 'min-height:3rem;background:transparent;border:0;color:var(--sl-color-accent-high);font:inherit;text-decoration:underline;cursor:pointer;';
+  reset.className = 'codex-search-reset';
   reset.addEventListener('click', () => onChange('reset', ''));
-  group.append(reset);
+  summary.append(reset);
+  group.append(summary);
   dialog.querySelector('.telescope__search-header')?.insertAdjacentElement('afterend', group);
   return group;
 }

@@ -1,0 +1,189 @@
+/* Loaded with Telescope, after its vendor stylesheet. The Codex owns the
+   controls above the results; Telescope retains its list and navigation. */
+#telescope-dialog {
+  --search-panel: var(--codex-page-bg);
+  --search-field: var(--codex-bg-soft);
+  --search-control: var(--codex-surface-raised-color);
+  --search-ink: var(--sl-color-white);
+  --search-muted: var(--codex-text-body);
+  --search-edge: var(--codex-border-strong);
+  --search-focus: var(--sl-color-accent-high);
+  --search-gutter: 1rem;
+}
+:root[data-theme='light'] #telescope-dialog {
+  --search-panel: color-mix(in srgb, var(--codex-palette-page-light) 25%, var(--codex-fixed-light));
+  --search-field: color-mix(in srgb, var(--codex-palette-page-light) 9%, var(--codex-fixed-light));
+  --search-control: color-mix(in srgb, var(--codex-palette-page-light) 18%, var(--codex-fixed-light));
+  --search-edge: var(--codex-border);
+}
+
+#telescope-dialog .telescope__tabs {
+  padding: .45rem 4rem .4rem var(--search-gutter);
+  gap: .35rem;
+  background: var(--search-panel);
+  border: 0;
+  flex-shrink: 0;
+}
+#telescope-dialog .telescope__tab {
+  min-block-size: 44px;
+  margin: 0;
+  padding: .5rem .9rem;
+  border-radius: .35rem;
+  color: var(--search-muted);
+  background: transparent;
+  font-family: var(--sl-font-system);
+  font-weight: 500;
+  transition: none;
+}
+#telescope-dialog .telescope__tab--active {
+  color: var(--search-ink);
+  font-weight: 650;
+  background: var(--search-control);
+}
+#telescope-dialog .telescope__tab:hover,
+#telescope-dialog .telescope__close-button:hover {
+  color: var(--search-ink);
+  background: var(--search-control);
+}
+#telescope-dialog .telescope__close-button {
+  top: .45rem;
+  right: var(--search-gutter);
+  width: 44px;
+  height: 44px;
+  border-radius: .35rem;
+  color: var(--search-muted);
+  transition: none;
+}
+#telescope-dialog .telescope__search-header {
+  position: relative;
+  padding: .25rem var(--search-gutter) .75rem;
+  background: var(--search-panel);
+  flex-shrink: 0;
+}
+#telescope-dialog .telescope__search-header::before {
+  position: absolute;
+  inset-inline-start: calc(var(--search-gutter) + .85rem);
+  inset-block-start: calc(.25rem + 15px);
+  width: 22px;
+  height: 22px;
+  background: var(--search-muted);
+  mask: url('/icons/search.svg') center / contain no-repeat;
+  content: '';
+  pointer-events: none;
+}
+#telescope-dialog .telescope__search-input {
+  box-sizing: border-box;
+  min-block-size: 52px;
+  padding: .7rem .8rem .7rem 2.75rem;
+  border-radius: .35rem;
+  background: var(--search-field);
+  color: var(--search-ink);
+  outline: 1px solid var(--search-edge);
+  outline-offset: -1px;
+  box-shadow: none;
+  font-family: var(--sl-font-system);
+  font-size: 1rem;
+  transition: none;
+}
+#telescope-dialog .telescope__search-input::placeholder {
+  color: var(--search-muted);
+  opacity: 1;
+}
+#telescope-dialog .telescope__search-input:focus {
+  outline: 2px solid var(--search-focus);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+#telescope-dialog .codex-search-filters {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: .15rem .65rem;
+  padding: 0 var(--search-gutter) .2rem;
+  background: var(--search-panel);
+  flex-shrink: 0;
+  font-family: var(--sl-font-system);
+}
+#telescope-dialog .codex-search-facet {
+  display: grid;
+  gap: .25rem;
+  min-width: 0;
+  color: var(--search-muted);
+  font-size: .8rem;
+  line-height: 1.4;
+}
+#telescope-dialog .codex-search-facet select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .35rem .45rem;
+  color: var(--search-ink);
+  background: var(--search-control);
+  border: 1px solid var(--search-edge);
+  border-radius: .35rem;
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+#telescope-dialog .codex-search-filter-summary {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 .75rem;
+  min-width: 0;
+}
+#telescope-dialog .telescope__scope {
+  margin: 0;
+  color: var(--search-muted);
+  font: 400 .8rem/1.4 var(--sl-font-system);
+  letter-spacing: normal;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+#telescope-dialog .codex-search-reset {
+  min-block-size: 44px;
+  padding: .35rem .45rem;
+  margin-inline-start: auto;
+  background: transparent;
+  color: var(--search-ink);
+  border: 0;
+  border-radius: .35rem;
+  font: 500 .8rem/1.4 var(--sl-font-system);
+  cursor: pointer;
+}
+#telescope-dialog .codex-search-reset:hover {
+  background: var(--search-control);
+}
+#telescope-dialog :is(.telescope__tab, .telescope__close-button, .codex-search-reset, .codex-search-facet select):focus-visible {
+  outline: 2px solid var(--search-focus);
+  outline-offset: -2px;
+}
+@media (max-width: 38rem) {
+  #telescope-dialog {
+    --search-gutter: .8rem;
+  }
+  #telescope-dialog .codex-search-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .45rem .55rem;
+  }
+  #telescope-dialog .codex-search-facet:has([data-facet='era']) {
+    grid-column: 1 / -1;
+  }
+  #telescope-dialog .codex-search-facet select {
+    font-size: 1rem;
+  }
+}
+/* On short landscape viewports, let the entire modal scroll rather than
+   trapping results behind the fixed-height header controls. */
+@media (max-height: 460px) {
+  #telescope-dialog .telescope__modal {
+    overflow-y: auto;
+  }
+  #telescope-dialog .telescope__section--active {
+    flex: 0 0 auto;
+  }
+}

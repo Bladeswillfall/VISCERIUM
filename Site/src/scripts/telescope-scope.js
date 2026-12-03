@@ -128,7 +128,7 @@ import { createTelescopeFilters, syncTelescopeFilters } from './telescope-filter
     }
 
     const scope = telescopeScopeLabel(era);
-    label.textContent = `Search scope · ${scope}`;
+    label.textContent = `Search scope: ${scope}`;
     dialog.setAttribute('data-search-scope', era || 'all');
   };
 
@@ -157,11 +157,13 @@ import { createTelescopeFilters, syncTelescopeFilters } from './telescope-filter
         import('starlight-telescope/styles/telescope.css?raw'),
         import('starlight-telescope/libs/modal'),
         import('starlight-telescope/libs/telescope-search'),
+        import('../styles/telescope-header.css?raw'),
       ])
-        .then(([styleModule, modalModule, searchModule]) => {
-          ensureTelescopeStyles(styleModule.default);
+        .then(([styleModule, modalModule, searchModule, headerStyles]) => {
+          ensureTelescopeStyles(`${styleModule.default}\n${headerStyles.default}`);
           if (!document.getElementById('telescope-dialog')) {
             document.body.insertAdjacentHTML('beforeend', modalModule.getModalHTML());
+            document.getElementById('telescope-search-input')?.setAttribute('aria-label', 'Search the Codex');
           }
 
           runtime.controller = new searchModule.default(telescopeConfig);
