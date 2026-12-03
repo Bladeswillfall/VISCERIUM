@@ -1,10 +1,18 @@
-import { filterTelescopePages, telescopeScopeLabel } from '../lib/telescope-scope.mjs';
+import { filterTelescopePages, filterTelescopeFacets, telescopeScopeLabel } from '../lib/telescope-scope.mjs';
+import { createTelescopeFilters, syncTelescopeFilters } from './telescope-filters.js';
 
 (() => {
   const runtime = window.__visceriumTelescopeScope ??= {};
   const root = document.documentElement;
   const historicalEras = ['CITADEL', 'SMOG', 'NEARSIGHT', 'ENTROPY'];
   const metadataUrl = '/telescope-scope.json';
+  const defaultFacets = () => ({ era: 'context', category: '', type: '' });
+  runtime.facets ??= defaultFacets();
+  const changeFacet = (name, value) => {
+    if (name === 'reset') runtime.facets = defaultFacets();
+    else runtime.facets[name] = value;
+    void runtime.apply();
+  };
   const telescopeConfig = {
     shortcut: {
       key: 'k',
@@ -192,19 +200,27 @@ import { filterTelescopePages, telescopeScopeLabel } from '../lib/telescope-scop
       controller.__visceriumAllPages = [...controller.allPages];
     }
 
-    const era = activeEra();
+    const facets = runtime.facets;
+    const era = facets.era === 'context' ? activeEra() : facets.era === 'all' ? null : facets.era;
     const scopedPages = filterTelescopePages(controller.__visceriumAllPages, metadata, era);
-    controller.allPages = scopedPages;
-    controller.filteredPages = [...scopedPages];
+    const filterDialog = document.getElementById('telescope-dialog');
+    if (filterDialog instanceof HTMLDialogElement) {
+      const group = createTelescopeFilters(filterDialog, changeFacet);
+      syncTelescopeFilters(group, scopedPages, metadata, facets);
+    }
+    const filtered = filterTelescopeFacets(scopedPages, metadata, facets);
+    controller.allPages = filtered;
+    controller.filteredPages = [...filtered];
     controller.searchResultsWithMatches = [];
     controller.selectedIndex = 0;
     controller.initializeFuse();
 
     const dialog = document.getElementById('telescope-dialog');
     if (dialog instanceof HTMLDialogElement && dialog.open) {
-      if (typeof controller.renderSearchResults === 'function') controller.renderSearchResults();
-      if (typeof controller.renderRecentResults === 'function') controller.renderRecentResults();
-      if (typeof controller.updateSelectedResult === 'function') controller.updateSelectedResult();
+      const input = dialog.querySelector('#telescope-search-input');
+      if (input instanceof HTMLInputElement && typeof controller.handleSearchInput === 'function') {
+        controller.handleSearchInput({ target: input });
+      }
     }
 
     syncScopeLabel(era);
@@ -230,6 +246,7 @@ import { filterTelescopePages, telescopeScopeLabel } from '../lib/telescope-scop
   runtime.open ??= async () => {
     if (runtime.openPromise) return runtime.openPromise;
 
+    if (!document.getElementById('telescope-dialog')?.open) runtime.facets = defaultFacets();
     setVisibleTriggerReady(false);
     runtime.openPromise = (async () => {
       if (!await runtime.waitUntilReady()) return;

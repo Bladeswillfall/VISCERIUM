@@ -1,4 +1,7 @@
 ---
+import { getCollection } from 'astro:content';
+import { relatedReading } from '../lib/discovery.mjs';
+
 const { starlightRoute, t } = Astro.locals;
 const locale = starlightRoute.lang;
 const data = starlightRoute.entry.data;
@@ -39,6 +42,10 @@ function groupedReferences(entries: ReferenceEntry[]) {
     .sort((left, right) => left.label.localeCompare(right.label, locale));
 }
 
+const related = data.status === 'published' && data.type !== 'category'
+  ? relatedReading(starlightRoute.entry, await getCollection('docs'))
+  : [];
+
 const relations = [
   { key: 'referenced-by', title: 'Referenced by', entries: referencedBy },
   { key: 'references', title: 'References', entries: references },
@@ -47,7 +54,7 @@ const relations = [
   .map((relation) => ({ ...relation, groups: groupedReferences(relation.entries) }));
 ---
 
-{relations.length > 0 && (
+{(relations.length > 0 || related.length > 0) && (
   <section class="codex-referenced-in not-content" aria-label={t('viscerium.references.index')}>
     <span class="codex-referenced-in-bracket-label" aria-hidden="true">{t('viscerium.references.index')}</span>
     <div class="codex-referenced-in-inner">
@@ -78,6 +85,20 @@ const relations = [
           </div>
         </section>
       ))}
+      {related.length > 0 && (
+        <section class="codex-reference-relation" aria-labelledby="codex-related-reading-title">
+          <header class="codex-referenced-in-heading">
+            <h2 id="codex-related-reading-title">Related reading</h2>
+          </header>
+          <div class="codex-referenced-in-group">
+            <ul>
+              {related.map((article) => (
+                <li><a href={article.href}>{article.title}</a>{article.era && <span>{article.era}</span>}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
     </div>
   </section>
 )}

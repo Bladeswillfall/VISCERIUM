@@ -62,3 +62,16 @@ export function filterTelescopePages(pages, metadata = {}, era) {
     return true;
   });
 }
+
+// Facets operate on the era-scoped catalogue before Fuse ranks or limits results.
+export function filterTelescopeFacets(pages, metadata, { category = '', type = '' } = {}) {
+  return pages.filter((page) => {
+    const meta = metadataFor(page, metadata);
+    return (!category || meta?.category === category) && (!type || meta?.type === type);
+  });
+}
+
+export function telescopeFacetOptions(pages, metadata, field) {
+  return [...new Set(pages.map((page) => metadataFor(page, metadata)?.[field]).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+}
