@@ -52,3 +52,8 @@ test('all-era Telescope scope collapses continuity editions to their hub', () =>
   ]);
   assert.equal(telescopeScopeLabel(null), 'All eras');
 });
+
+test('Universal-only Telescope scope excludes historical and unclassified pages', () => {
+  assert.deepEqual(filterTelescopePages(pages, metadata, 'Universal').map((page) => page.path), ['universal/guides/field-signs']);
+  assert.equal(telescopeScopeLabel('Universal'), 'Universal only');
+});

@@ -42,6 +42,7 @@ test('the installed Telescope runtime still exposes the internals used by the sc
   assert.match(search, /private allPages:\s*TelescopePage\[\]/);
   assert.match(search, /private filteredPages:\s*TelescopePage\[\]/);
   assert.match(search, /private initializeFuse\(\):\s*void/);
+  assert.match(search, /private handleSearchInput\(event: Event\):\s*void/);
   assert.match(search, /private renderSearchResults\(\):\s*void/);
   assert.match(search, /private renderRecentResults\(\):\s*void/);
   assert.match(search, /public open\(\):\s*void/);
