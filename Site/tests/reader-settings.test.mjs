@@ -115,3 +115,14 @@ test('accessibility preferences remain optional and initialise before article re
   assert.match(component, /data-reader-shortcuts-toggle/);
   assert.match(component, /Shortcut reference/);
 });
+
+test('reading font preference is defined at the root rather than scoped to articles', () => {
+  const typography = read('../src/styles/typography.css');
+  const styles = read('../src/styles/reader-settings.css');
+  const root = typography.match(/html\[data-dyslexia-reading\]\s*\{([^}]+)\}/)?.[1] ?? '';
+  for (const token of ['body', 'ui', 'display']) {
+    assert.ok(root.includes(`--vc-font-${token}: Arial, Verdana, sans-serif;`));
+  }
+  assert.match(styles, /\.home-era-card__description/);
+  assert.match(styles, /\.record__description/);
+});

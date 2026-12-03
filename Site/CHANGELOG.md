@@ -10,7 +10,7 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Added
 
-- Added an optional dyslexia-friendly reading preset, a keyboard shortcut reference and opt-in single-key navigation. Reader choices stay on the device.
+- Added an optional site-wide dyslexia-friendly reading preset, a keyboard shortcut reference and opt-in single-key navigation. Reader choices stay on the device.
 
 - Added era, category and article-type search filters and automatically generated related reading based on existing lore references, tags and categories. Styled the search controls to match the Codex in both themes.
 

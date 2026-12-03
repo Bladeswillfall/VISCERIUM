@@ -461,15 +461,19 @@ html[data-conceal-sensitive-media] [data-sensitive-media='true']:not([data-sensi
   color: var(--sl-color-gray-2);
 }
 
-/* Change readable article prose, not navigation, maps, code or artifact layouts.
-   The existing body type and theme remain untouched when the preset is off. */
-html[data-dyslexia-reading] .sl-markdown-content.codex-editorial-article {
-  --vc-font-body: Arial, Verdana, sans-serif;
-  font-family: var(--vc-font-body);
+/* Apply the reading rhythm to ordinary prose, not fixed-format artifact
+   facsimiles, data visualisations, code or compact navigation controls.
+   The font tokens themselves apply site-wide (see typography.css). */
+html[data-dyslexia-reading] .sl-markdown-content {
   font-size: max(1rem, var(--sl-text-body));
   line-height: 1.8;
 }
-html[data-dyslexia-reading] .sl-markdown-content.codex-editorial-article :is(p, li, dd, blockquote) {
+
+html[data-dyslexia-reading] :is(
+  .sl-markdown-content :is(p, li, dd, blockquote),
+  .home-gateway :is(.home-hero__deck, .home-era-card__description, .home-lead, .home-body-copy p, .home-route-card p, .home-tech-era > span:last-child),
+  .recent :is(.recent__intro, .record__description)
+):not(:where(.cx-artifact-paper *, pre *, code *)) {
   font-family: var(--vc-font-body);
   line-height: 1.8;
   letter-spacing: .035em;
@@ -478,12 +482,32 @@ html[data-dyslexia-reading] .sl-markdown-content.codex-editorial-article :is(p, 
   text-wrap: wrap;
   hyphens: none;
 }
-html[data-dyslexia-reading] .sl-markdown-content.codex-editorial-article p {
+
+html[data-dyslexia-reading] .sl-markdown-content p:not(:where(.cx-artifact-paper *)) {
   max-inline-size: 65ch;
 }
-html[data-dyslexia-reading] .sl-markdown-content.codex-editorial-article :is(h2, h3, h4, h5, h6) {
+
+html[data-dyslexia-reading] .sl-markdown-content :is(h2, h3, h4, h5, h6):not(:where(.cx-artifact-paper *)) {
   font-family: var(--vc-font-body);
   text-align: start;
   letter-spacing: .015em;
   text-transform: none;
+}
+
+html[data-dyslexia-reading] .home-gateway :is(.home-era-card__description, .home-route-card p, .home-tech-era > span:last-child),
+html[data-dyslexia-reading] .recent .record__description {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+/* A reader must not lose prose because wider glyph spacing takes more lines. */
+html[data-dyslexia-reading] .recent .record__description {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+}
+html[data-dyslexia-reading] .home-gateway .home-hero__deck {
+  max-inline-size: 65ch;
+  text-align: center;
 }

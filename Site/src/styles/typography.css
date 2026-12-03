@@ -1,5 +1,6 @@
 html {
-  --vc-font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --vc-font-brand: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --vc-font-display: var(--vc-font-brand);
   --vc-font-body: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --vc-font-ui: 'IBM Plex Sans', Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --vc-font-signature: 'Nothing You Could Do', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
@@ -12,6 +13,19 @@ html {
   --sl-text-4xl: 2rem;
   --sl-text-3xl: 1.75rem;
   --sl-text-2xl: 1.5rem;
+}
+
+/* Accessibility is a root-level preference, shared by articles, generated
+   pages, the homepage and interface components. Keep code and signatures distinct. */
+html[data-dyslexia-reading] {
+  --vc-font-body: Arial, Verdana, sans-serif;
+  --vc-font-ui: Arial, Verdana, sans-serif;
+  --vc-font-display: Arial, Verdana, sans-serif;
+}
+
+/* The site identity is a wordmark, not running text. */
+html[data-dyslexia-reading] :is(.header .site-title, .home-hero h1, .home-route-card__symbol) {
+  font-family: var(--vc-font-brand);
 }
 
 html,

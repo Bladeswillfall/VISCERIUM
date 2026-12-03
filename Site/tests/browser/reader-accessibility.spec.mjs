@@ -64,3 +64,36 @@ test('optional shortcuts persist, respect active controls and open real navigati
   await page.keyboard.press('i');
   await expect(page).toHaveURL(/\/index\/$/);
 });
+
+for (const [theme, width] of [['light', 390], ['dark', 1280]]) {
+  test(`reading preset covers the homepage and Index in ${theme} mode`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.addInitScript((value) => localStorage.setItem('starlight-theme', value), theme);
+    await page.goto(base + '/');
+    const deck = page.locator('.home-hero__deck');
+    const description = page.locator('.home-era-card__description').first();
+    const recentTitle = page.locator('.recent__title');
+    const brand = page.locator('#home-hero-title');
+    const baseline = await deck.evaluate((node) => getComputedStyle(node).fontFamily);
+    const brandFont = await brand.evaluate((node) => getComputedStyle(node).fontFamily);
+    await page.locator('[data-reader-settings-trigger]').click();
+    const toggle = page.getByRole('switch', { name: 'Dyslexia-friendly reading', exact: true });
+    await toggle.focus();
+    await page.keyboard.press('Space');
+    await expect(toggle).toBeChecked();
+    await expect(deck).toHaveCSS('font-family', /Arial/);
+    await expect(description).toHaveCSS('font-family', /Arial/);
+    await expect(recentTitle).toHaveCSS('font-family', /Arial/);
+    await expect(brand).toHaveCSS('font-family', brandFont);
+    await page.goto(base + '/index/');
+    await expect(page.locator('html')).toHaveAttribute('data-dyslexia-reading', '');
+    await expect(page.locator('h1#_top')).toHaveCSS('font-family', /Arial/);
+    await page.goto(base + '/');
+    await page.locator('[data-reader-settings-trigger]').click();
+    await expect(toggle).toBeChecked();
+    await toggle.focus();
+    await page.keyboard.press('Space');
+    await expect(toggle).not.toBeChecked();
+    await expect(deck).toHaveCSS('font-family', baseline);
+  });
+}
