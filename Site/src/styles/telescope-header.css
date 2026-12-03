@@ -117,7 +117,7 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  min-height: 44px;
+  min-height: 45px;
   padding: .35rem .45rem;
   color: var(--search-ink);
   background: var(--search-control);
@@ -145,7 +145,7 @@
   overflow-wrap: anywhere;
 }
 #telescope-dialog .codex-search-reset {
-  min-block-size: 44px;
+  min-block-size: 45px;
   padding: .35rem .45rem;
   margin-inline-start: auto;
   background: transparent;
