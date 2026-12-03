@@ -513,8 +513,9 @@
 @media (max-width: 62rem) {
   .start-era-band { min-height: 30rem; grid-template-columns: 1fr; }
   .start-era-band__map { position: absolute; inset: 0; }
-  /* Override the generic .sl-markdown-content img height:auto rule. */
-  .start-here-primer .start-era-band__image {
+  /* Outrank the shared Markdown image rules, including their :not() specificity.
+     These maps fill the panel rather than follow an inline image's natural ratio. */
+  .start-here-primer .start-era-band__map > img.start-era-band__image {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -522,6 +523,8 @@
     max-width: none;
     max-height: none;
     aspect-ratio: auto;
+    margin-block: 0;
+    border-radius: 0;
     object-fit: cover;
     mask-image: linear-gradient(to bottom,
       transparent 0%, color-mix(in srgb, var(--codex-palette-oled) 10%, transparent) 2%,

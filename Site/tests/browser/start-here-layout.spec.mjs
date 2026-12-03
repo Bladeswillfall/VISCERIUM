@@ -133,8 +133,8 @@ test('narrow era panels display seamless raster artwork without hiding the copy'
           scrim: getComputedStyle(copyElement).backgroundImage,
         };
       });
-      expect(almostEqual(state.imageWidth, state.width)).toBe(true);
-      expect(almostEqual(state.imageHeight, state.bandHeight)).toBe(true);
+      expect(almostEqual(state.imageWidth, state.width), `${theme} era ${index}: ${JSON.stringify(state)}`).toBe(true);
+      expect(almostEqual(state.imageHeight, state.bandHeight), `${theme} era ${index}: ${JSON.stringify(state)}`).toBe(true);
       expect(state.fit).toBe('cover');
       expect(state.marginTop).toBe('0px');
       expect(state.mask).toContain('linear-gradient');
