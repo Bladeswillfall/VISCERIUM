@@ -29,13 +29,7 @@ At close range, Bylga Resonants are no less deadly. One of their most direct and
   Bylga Resonants can also undermine enemy defences with more subtle tactics. They can weaken fortifications by saturating them with water, infiltrating structural foundations and causing materials to erode and crumble. A seemingly impregnable stone wall might slowly disintegrate as water seeps into its cracks, eventually collapsing under its own weight.   Perhaps the most feared technique in a Bylga Resonant's arsenal is mummification - the ability to draw out all water from a target's body. This method, rarely used due to its horrific nature, involves extracting moisture at a rapid rate, leaving the victim's body desiccated and lifeless. The mere possibility of this ability strikes terror into the hearts of enemies.
 
   Bylga Resonants, with their mastery over liquids, are not just warriors but also tacticians, capable of altering the very landscape of battle to their advantage. Their abilities demand respect and caution, as they can strike with both subtlety and overwhelming force, making them invaluable assets in the art of war. 
-
-
-[Waterbending Umbrella](https://www.deviantart.com/moptop4000/art/Waterbending-Umbrella-849125144) by [moptop4000](https://www.deviantart.com/moptop4000)
-
-
-  
-
+ 
 ## Utility
 
 Bylga Resonants are not only warriors but also invaluable assets in various non-combat roles, leveraging their control over liquids to provide significant benefits in medical, exploratory, and everyday contexts.
