@@ -102,3 +102,16 @@ test('reader settings translations remain valid JSON', () => {
   assert.equal(translations['viscerium.settings.title'], 'Reader settings');
   assert.equal(translations['viscerium.settings.concealSensitive'], 'Conceal sensitive imagery');
 });
+
+test('accessibility preferences remain optional and initialise before article rendering', () => {
+  const component = read('../src/components/ReaderSettings.astro');
+  const script = read('../src/scripts/reader-settings.js');
+  const config = read('../astro.config.mjs');
+  for (const key of ['viscerium-dyslexia-reading', 'viscerium-single-key-shortcuts']) {
+    assert.ok(script.includes(key));
+    assert.ok(config.includes(key));
+  }
+  assert.match(component, /data-reader-dyslexia-toggle/);
+  assert.match(component, /data-reader-shortcuts-toggle/);
+  assert.match(component, /Shortcut reference/);
+});

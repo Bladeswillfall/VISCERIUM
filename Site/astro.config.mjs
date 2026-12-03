@@ -171,6 +171,12 @@ const readerPreferencesHead = [
         if (localStorage.getItem('viscerium-conceal-sensitive-media') === 'true') {
           document.documentElement.setAttribute('data-conceal-sensitive-media', '');
         }
+        if (localStorage.getItem('viscerium-dyslexia-reading') === 'true') {
+          document.documentElement.setAttribute('data-dyslexia-reading', '');
+        }
+        if (localStorage.getItem('viscerium-single-key-shortcuts') === 'true') {
+          document.documentElement.setAttribute('data-reader-shortcuts', '');
+        }
       } catch {}
     `,
   },
