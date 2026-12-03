@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { relatedReading } from '../lib/discovery.mjs';
+import { isRelatedReadingArticle, relatedReading } from '../lib/discovery.mjs';
 
 const { starlightRoute, t } = Astro.locals;
 const locale = starlightRoute.lang;
@@ -42,7 +42,7 @@ function groupedReferences(entries: ReferenceEntry[]) {
     .sort((left, right) => left.label.localeCompare(right.label, locale));
 }
 
-const related = data.status === 'published' && data.type !== 'category'
+const related = isRelatedReadingArticle(starlightRoute.entry)
   ? relatedReading(starlightRoute.entry, await getCollection('docs'))
   : [];
 

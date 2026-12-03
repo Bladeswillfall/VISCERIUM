@@ -15,6 +15,7 @@ test('search filters work on mobile, preserve text and reset', async ({ page }) 
   await query.fill('Okse');
   await category.selectOption('Nations');
   await expect(query).toHaveValue('Okse');
+  await expect(dialog.locator('#telescope-results [data-path]').filter({ hasText: /Okse/i }).first()).toBeVisible();
   expect(await type.locator('option').count()).toBeGreaterThan(1);
   await type.selectOption({ index: 1 });
   await expect(query).toHaveValue('Okse');
@@ -22,6 +23,10 @@ test('search filters work on mobile, preserve text and reset', async ({ page }) 
   await expect(era).toHaveValue('context');
   await expect(category).toHaveValue('');
   await expect(type).toHaveValue('');
+  await era.selectOption('Universal');
+  await expect(dialog).toHaveAttribute('data-search-scope', 'Universal');
+  await dialog.getByRole('button', { name: 'Reset filters' }).click();
+  await expect(era).toHaveValue('context');
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
 });

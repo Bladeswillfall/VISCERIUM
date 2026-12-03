@@ -1,7 +1,7 @@
 import { inferEraSidebarSection, sidebarFallbackLabel, sidebarGroupDefinition } from '../config/sidebar-taxonomy.mjs';
 import { normaliseInternalRoute, slugToRoute } from './codex-paths.mjs';
 import { pageEra, normaliseEra } from './era-context.mjs';
-import { classifyCodexPage } from './page-kind.mjs';
+import { classifyCodexPage, normalisePageSlug } from './page-kind.mjs';
 
 // Use the existing sidebar taxonomy and actual route folders; no new author metadata.
 export function discoveryCategory(data = {}, id = '') {
@@ -28,24 +28,29 @@ function overlap(left, right) {
   return [...left].filter((value) => right.has(value)).length;
 }
 
-function eligible(page) {
+function routeFor(page) {
+  return slugToRoute(normalisePageSlug(page.data.slug ?? page.id) || 'index');
+}
+
+export function isRelatedReadingArticle(page) {
   const data = page.data;
   return data.status === 'published' && !data.draft && data.searchable !== false
     && data.pagefind !== false && !data.stub && data.type !== 'image'
-    && !/^(?:policies|statements|support|contact|releases|attribution|meta-content)(?:\/|$)/.test(page.id)
+    && !/^\/(?:policies|statements|support|contact|releases|attribution|meta-content|entities|images|maps|calendar|timelines|community)(?:\/|$)/i.test(routeFor(page))
+    && !routeFor(page).includes('/tags/')
     && classifyCodexPage(data, page.id).isStandardArticle;
 }
 
 export function relatedReading(source, pages, limit = 4) {
-  if (!eligible(source)) return [];
+  if (!isRelatedReadingArticle(source)) return [];
   const data = source.data;
-  const sourceRoute = slugToRoute(source.id);
+  const sourceRoute = routeFor(source);
   const sourceEra = pageEra(data, source.id);
   const sourceCategory = discoveryCategory(data, source.id);
   const links = referenceRoutes(data);
   const tags = tagSet(data);
-  return pages.filter(eligible).flatMap((page) => {
-    const href = slugToRoute(page.id);
+  return pages.filter(isRelatedReadingArticle).flatMap((page) => {
+    const href = routeFor(page);
     if (href === sourceRoute || links.has(href)) return [];
     if (data.entity_id && data.entity_id === page.data.entity_id) return [];
     const era = pageEra(page.data, page.id);

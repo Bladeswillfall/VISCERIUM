@@ -14,6 +14,7 @@ export function telescopeMetadataKey(value) {
 
 export function telescopeScopeLabel(era) {
   const normalized = normaliseEra(era);
+  if (normalized === 'Universal') return 'Universal only';
   return normalized && normalized !== 'Universal'
     ? `${normalized} + Universal`
     : 'All eras';
@@ -39,6 +40,7 @@ export function filterTelescopePages(pages, metadata = {}, era) {
     const meta = metadataFor(page, metadata);
 
     if (meta?.searchable === false) return false;
+    if (activeEra === 'Universal') return normaliseEra(meta?.era) === 'Universal' && meta?.type !== 'continuity';
 
     if (historicalEra) {
       // When an era is active, hide pages that have no metadata because their era cannot be verified.

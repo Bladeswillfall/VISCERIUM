@@ -1,7 +1,8 @@
 import { telescopeFacetOptions } from '../lib/telescope-scope.mjs';
 
 const eraOptions = [['context', 'Current context'], ['all', 'All eras'],
-  ...['CITADEL', 'SMOG', 'NEARSIGHT', 'ENTROPY'].map((era) => [era, era])];
+  ...['CITADEL', 'SMOG', 'NEARSIGHT', 'ENTROPY'].map((era) => [era, era + ' + Universal']),
+  ['Universal', 'Universal only']];
 
 export function createTelescopeFilters(dialog, onChange) {
   const existing = dialog.querySelector('[data-telescope-filters]');
@@ -17,7 +18,7 @@ export function createTelescopeFilters(dialog, onChange) {
     wrapper.append(label);
     const select = document.createElement('select');
     select.dataset.facet = name;
-    select.style.cssText = 'width:100%;min-width:0;min-height:2.5rem;font:inherit;color:var(--sl-color-white);background:var(--sl-color-bg);border:1px solid var(--sl-color-gray-4);border-radius:.25rem;padding:.3rem;';
+    select.style.cssText = 'width:100%;min-width:0;min-height:3rem;font:inherit;color:var(--sl-color-white);background:var(--sl-color-bg);border:1px solid var(--sl-color-gray-4);border-radius:.25rem;padding:.3rem;';
     wrapper.append(select);
     group.append(wrapper);
     select.addEventListener('change', () => onChange(name, select.value));
@@ -26,17 +27,10 @@ export function createTelescopeFilters(dialog, onChange) {
   const reset = document.createElement('button');
   reset.type = 'button';
   reset.textContent = 'Reset filters';
-  reset.style.cssText = 'min-height:2.5rem;background:transparent;border:0;color:var(--sl-color-accent-high);font:inherit;text-decoration:underline;cursor:pointer;';
+  reset.style.cssText = 'min-height:3rem;background:transparent;border:0;color:var(--sl-color-accent-high);font:inherit;text-decoration:underline;cursor:pointer;';
   reset.addEventListener('click', () => onChange('reset', ''));
   group.append(reset);
   dialog.querySelector('.telescope__search-header')?.insertAdjacentElement('afterend', group);
-  // Keep filters out of the Recent tab, which has its own search behaviour.
-  if (!document.getElementById('codex-telescope-filter-style')) {
-    const style = document.createElement('style');
-    style.id = 'codex-telescope-filter-style';
-    style.textContent = '#telescope-dialog:has(#tab-recent[aria-selected="true"]) [data-telescope-filters]{display:none!important}';
-    document.head.append(style);
-  }
   return group;
 }
 
