@@ -513,13 +513,18 @@
 @media (max-width: 62rem) {
   .start-era-band { min-height: 30rem; grid-template-columns: 1fr; }
   .start-era-band__map { position: absolute; inset: 0; }
-  /* Override the generic .sl-markdown-content img height:auto rule. */
-  .start-here-primer .start-era-band__image {
+  /* Outrank the shared Markdown image rules, including their :not() specificity.
+     These maps fill the panel rather than follow an inline image's natural ratio. */
+  .start-here-primer .start-era-band__map > img.start-era-band__image {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     max-width: none;
+    max-height: none;
+    aspect-ratio: auto;
+    margin-block: 0;
+    border-radius: 0;
     object-fit: cover;
     mask-image: linear-gradient(to bottom,
       transparent 0%, color-mix(in srgb, var(--codex-palette-oled) 10%, transparent) 2%,
@@ -1424,6 +1429,15 @@ body:has(.start-here-primer) .codex-webmentions {
 .start-here-primer .start-era-band:focus-visible .start-map-mark {
   scale: 1.025;
   opacity: .94;
+}
+
+/* Overlaid maps on narrow screens already fill the entire band. Keep their
+   edges stationary during hover/focus, including simulated touch hover. */
+@media (max-width: 62rem) {
+  .start-here-primer .start-era-band:hover .start-era-band__image,
+  .start-here-primer .start-era-band:focus-visible .start-era-band__image {
+    scale: 1;
+  }
 }
 
 .start-here-primer .start-era-band:hover .start-era-band__action,

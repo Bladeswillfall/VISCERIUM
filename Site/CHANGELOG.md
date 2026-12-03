@@ -10,11 +10,17 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Added
 
+- Replaced the default interface sans-serif with self-hosted Atkinson Hyperlegible Next, retaining the separate dyslexia-friendly reading preset and specialist typefaces.
+
+- Added an optional site-wide dyslexia-friendly reading preset, a keyboard shortcut reference and opt-in single-key navigation. Reader choices stay on the device.
+
 - Added era, category and article-type search filters and automatically generated related reading based on existing lore references, tags and categories. Styled the search controls to match the Codex in both themes.
 
 - Added interactive Atlas regions, article previews and a reader-controlled cartographic overlay with era-themed markers, including tactile SMOG plotting pins and provisional CITADEL ink symbols ([#320](https://github.com/Bladeswillfall/VISCERIUM/pull/320)).
 
 ### Fixed
+
+- Stabilised search filter touch-target sizing and narrow Start Here map artwork; updated the CITADEL Atlas navigation check for published markers.
 
 - Kept Atlas map tiles, pins and borders aligned across resolution changes, preserved readable article details throughout entry motion, and allowed popup auto-panning near map edges ([#320](https://github.com/Bladeswillfall/VISCERIUM/pull/320)).
 

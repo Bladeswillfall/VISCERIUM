@@ -102,3 +102,27 @@ test('reader settings translations remain valid JSON', () => {
   assert.equal(translations['viscerium.settings.title'], 'Reader settings');
   assert.equal(translations['viscerium.settings.concealSensitive'], 'Conceal sensitive imagery');
 });
+
+test('accessibility preferences remain optional and initialise before article rendering', () => {
+  const component = read('../src/components/ReaderSettings.astro');
+  const script = read('../src/scripts/reader-settings.js');
+  const config = read('../astro.config.mjs');
+  for (const key of ['viscerium-dyslexia-reading', 'viscerium-single-key-shortcuts']) {
+    assert.ok(script.includes(key));
+    assert.ok(config.includes(key));
+  }
+  assert.match(component, /data-reader-dyslexia-toggle/);
+  assert.match(component, /data-reader-shortcuts-toggle/);
+  assert.match(component, /Shortcut reference/);
+});
+
+test('reading font preference is defined at the root rather than scoped to articles', () => {
+  const typography = read('../src/styles/typography.css');
+  const styles = read('../src/styles/reader-settings.css');
+  const root = typography.match(/html\[data-dyslexia-reading\]\s*\{([^}]+)\}/)?.[1] ?? '';
+  for (const token of ['body', 'ui', 'display']) {
+    assert.ok(root.includes(`--vc-font-${token}: Arial, Verdana, sans-serif;`));
+  }
+  assert.match(styles, /\.home-era-card__description/);
+  assert.match(styles, /\.record__description/);
+});

@@ -1,3 +1,7 @@
+import { installReaderShortcuts } from './reader-shortcuts.js';
+
+const dyslexiaStorageKey = 'viscerium-dyslexia-reading';
+const shortcutsStorageKey = 'viscerium-single-key-shortcuts';
 const sensitiveStorageKey = 'viscerium-conceal-sensitive-media';
 const themeStorageKey = 'starlight-theme';
 
@@ -15,6 +19,25 @@ function writeBooleanPreference(key, value) {
   } catch {
     // Storage can be unavailable in hardened/private browsing contexts.
   }
+}
+
+function bindBooleanToggle(toggle, key, apply, signal) {
+  if (!(toggle instanceof HTMLInputElement)) return;
+  // Respect the live preference when navigating between pages without reloading.
+  toggle.checked = readBooleanPreference(key);
+  apply(toggle.checked);
+  toggle.addEventListener('change', () => {
+    writeBooleanPreference(key, toggle.checked);
+    apply(toggle.checked);
+  }, { signal });
+}
+
+function applyReadingPreference(enabled) {
+  document.documentElement.toggleAttribute('data-dyslexia-reading', enabled);
+}
+
+function applyShortcutPreference(enabled) {
+  document.documentElement.toggleAttribute('data-reader-shortcuts', enabled);
 }
 
 function readThemePreference() {
@@ -242,6 +265,9 @@ class VisceriumReaderSettings extends HTMLElement {
       }, { signal });
     }
 
+    bindBooleanToggle(this.querySelector('[data-reader-dyslexia-toggle]'), dyslexiaStorageKey, applyReadingPreference, signal);
+    bindBooleanToggle(this.querySelector('[data-reader-shortcuts-toggle]'), shortcutsStorageKey, applyShortcutPreference, signal);
+
     if (sensitiveToggle instanceof HTMLInputElement) {
       const conceal = readBooleanPreference(sensitiveStorageKey);
       sensitiveToggle.checked = conceal;
@@ -264,6 +290,9 @@ if (!customElements.get('viscerium-reader-settings')) {
   customElements.define('viscerium-reader-settings', VisceriumReaderSettings);
 }
 
+applyReadingPreference(readBooleanPreference(dyslexiaStorageKey));
+applyShortcutPreference(readBooleanPreference(shortcutsStorageKey));
+installReaderShortcuts();
 applySensitivePreference(readBooleanPreference(sensitiveStorageKey));
 prepareSensitiveMedia();
 document.addEventListener('astro:page-load', prepareSensitiveMedia);

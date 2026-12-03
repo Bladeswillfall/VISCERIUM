@@ -104,6 +104,7 @@ test('era bands load responsive maps from the published assets', async ({ page }
 test('narrow era panels display seamless raster artwork without hiding the copy', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto(startHereUrl, { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => document.fonts.ready);
   for (const theme of ['dark', 'light']) {
     await page.evaluate((value) => { document.documentElement.dataset.theme = value; }, theme);
     const bands = page.locator('.start-era-band').filter({ has: page.locator('.start-era-band__image') });
@@ -114,6 +115,7 @@ test('narrow era panels display seamless raster artwork without hiding the copy'
       const image = band.locator('.start-era-band__image');
       const copy = band.locator('.start-era-band__copy');
       await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((element) => element.complete && element.naturalWidth > 0)).toBe(true);
       const state = await band.evaluate((element) => {
         const imageElement = element.querySelector('.start-era-band__image');
         const copyElement = element.querySelector('.start-era-band__copy');
@@ -131,8 +133,8 @@ test('narrow era panels display seamless raster artwork without hiding the copy'
           scrim: getComputedStyle(copyElement).backgroundImage,
         };
       });
-      expect(almostEqual(state.imageWidth, state.width)).toBe(true);
-      expect(almostEqual(state.imageHeight, state.bandHeight)).toBe(true);
+      expect(almostEqual(state.imageWidth, state.width), `${theme} era ${index}: ${JSON.stringify(state)}`).toBe(true);
+      expect(almostEqual(state.imageHeight, state.bandHeight), `${theme} era ${index}: ${JSON.stringify(state)}`).toBe(true);
       expect(state.fit).toBe('cover');
       expect(state.marginTop).toBe('0px');
       expect(state.mask).toContain('linear-gradient');

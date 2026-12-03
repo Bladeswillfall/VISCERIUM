@@ -161,9 +161,12 @@ The Codex typography uses open font families under the SIL Open Font License 1.1
 | [Cinzel](https://github.com/googlefonts/Cinzel) | Cinzel project authors | OFL-1.1 |
 | [Nothing You Could Do](https://fonts.google.com/specimen/Nothing+You+Could+Do) | Kimberly Geswein / Nothing You Could Do project | OFL-1.1 |
 | [Source Serif 4](https://github.com/adobe-fonts/source-serif) | Adobe and Source Serif project authors | OFL-1.1 |
-| [IBM Plex Sans](https://github.com/IBM/plex) | IBM and IBM Plex project authors | OFL-1.1 |
+| [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next) | Atkinson Hyperlegible Next Project Authors | OFL-1.1 |
+| [IBM Plex Sans](https://github.com/IBM/plex) (specialist ENTROPY artefact typography) | IBM and IBM Plex project authors | OFL-1.1 |
 | [IBM Plex Mono](https://github.com/IBM/plex) | IBM and IBM Plex project authors | OFL-1.1 |
 | Viscerium Reading Serif (derived from [Lora](https://github.com/cyrealtype/Lora-Cyrillic)) | Lora Project Authors | OFL-1.1 |
+
+Atkinson Hyperlegible Next is the default Codex interface face. The two self-hosted variable WOFF2 files in `Site/public/fonts/atkinson-hyperlegible-next/` are unmodified upstream files from [commit `7925f50`](https://github.com/googlefonts/atkinson-hyperlegible-next/tree/7925f50f649b3813257faf2f4c0b381011f434f1). The original licence is retained alongside the files and in [`LICENSES/OFL-1.1-Atkinson-Hyperlegible-Next.txt`](LICENSES/OFL-1.1-Atkinson-Hyperlegible-Next.txt).
 
 `Viscerium Reading Serif` is a VISCERIUM-specific WOFF2 derivative of Lora. The upstream family reserves the name `Lora`, so these modified subsets use a different primary family name. See [`LICENSES/OFL-1.1-Lora.txt`](LICENSES/OFL-1.1-Lora.txt) and [`LICENSES/Viscerium-Reading-Serif-NOTICE.md`](LICENSES/Viscerium-Reading-Serif-NOTICE.md).
 

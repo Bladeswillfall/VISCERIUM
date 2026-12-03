@@ -223,7 +223,9 @@ The main typography layer is `Site/src/styles/typography.css`.
 | --- | --- |
 | Display text, page H1, and site title | `Cinzel` |
 | Body prose | `Source Serif 4` |
-| Interface, metadata, captions, tables, and lower headings | `IBM Plex Sans` |
+| Interface, metadata, captions, tables, and lower headings | `Atkinson Hyperlegible Next` (self-hosted) |
+| Optional dyslexia-friendly reading preset | `Arial`, `Verdana`, sans-serif |
+| Specialist ENTROPY artefact facsimiles | `IBM Plex Sans` |
 | Code and terminal fragments | `IBM Plex Mono` |
 | Mathematical notation | Body text, or `IBM Plex Mono` in code spans and blocks |
 

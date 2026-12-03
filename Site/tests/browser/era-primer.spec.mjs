@@ -163,8 +163,11 @@ test('CITADEL map opens the canonical Atlas entry', async ({ page }) => {
 
   await expect(page).toHaveURL(`${preview}/maps/errack-citadel/`);
   await expect(page.getByRole('heading', { name: 'Errack — CITADEL', level: 1 })).toBeVisible();
-  await expect(page.locator('[data-atlas]')).toBeVisible();
-  await expect(page.locator('.atlas__empty-note')).toContainText('no positioned markers');
+  const atlas = page.locator('[data-atlas]');
+  await expect(atlas).toBeVisible();
+  await expect(atlas).toHaveAttribute('data-atlas-ready', 'true');
+  await expect(atlas.locator('.atlas__empty-note')).toHaveCount(0);
+  await expect(atlas.locator('.leaflet-marker-icon[title="Valenheim"]')).toHaveCount(1);
 });
 
 test('CITADEL power cards use canonical nation links and linked header artwork', async ({ page }) => {
