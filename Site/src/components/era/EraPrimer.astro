@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import '../../styles/era-primer-pages.css';
 import { normaliseInternalRoute, slugToRoute } from '../../lib/codex-paths.mjs';
 import { validateEraPrimerData } from '../../lib/era-primer-data.mjs';
-import { attributionRouteForAsset } from '../../lib/image-attribution.mjs';
+import { attributionRouteForAsset } from '../../lib/image-attribution.ts';
 
 type EraPrimerId = 'citadel' | 'smog' | 'nearsight' | 'entropy';
 type PrimerLink = { label: string; href: string };

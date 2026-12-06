@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { attributionRouteForAsset, attributionSlugForAsset } from '../src/lib/image-attribution.mjs';
+import { attributionRouteForAsset, attributionSlugForAsset } from '../src/lib/image-attribution.ts';
 
 test('image attribution routes are deterministic', () => {
   assert.equal(attributionSlugForAsset('errack.webp'), 'attribution/images/errack-webp');

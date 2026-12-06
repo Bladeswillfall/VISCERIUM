@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import degelSystemMap from '../../data/degel-system-map.mjs';
 import '../../styles/degel-system.css';
-import { attributionRouteForAsset } from '../../lib/image-attribution.mjs';
+import { attributionRouteForAsset } from '../../lib/image-attribution.ts';
 
 const publishedEntries = await getCollection('docs', ({ data }) => (
   data.status === 'published'

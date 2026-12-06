@@ -3,7 +3,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import maps from '../../data/maps.json';
 import imageVariants from '../../data/image-variants.json';
 import '../../styles/maps.css';
-import { attributionRouteForAsset } from '../../lib/image-attribution.mjs';
+import { attributionRouteForAsset } from '../../lib/image-attribution.ts';
 
 type ImagePreview = { url: string; width: number };
 type ImageVariant = { webp?: ImagePreview[] };
