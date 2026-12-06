@@ -1,103 +1,89 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
-import ts from 'typescript';
+import { existsSync } from 'node:fs';
+import { ESLint } from 'eslint';
+import astro from 'eslint-plugin-astro';
+import tsParser from '@typescript-eslint/parser';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { isMainModule } from './script-entry.mjs';
 
 const MAX_COMPLEXITY = 20;
-// ponytail: These ceilings freeze pre-existing plugin debt exposed by moving source under Tools.
-// Lower a ceiling when its hotspot is split. Never raise a ceiling to make a new regression pass.
+// Freeze existing debt; lower ceilings when simplifying a hotspot, never raise them.
 const LEGACY_COMPLEXITY_CEILINGS = new Map([
-  ['Tools/obsidian-viscerium-creator-tools/src/main.js', 24], // ImportReviewView.refresh
-  ['Tools/obsidian-viscerium-image-tools/src/main.js', 22], // renderHeaderImage
-  ['Tools/obsidian-viscerium-layout-tools/src/main.js', 21], // normaliseMalformedRenderedNesting
+  ['Services/comment-gateway/src/server.mjs', 22],
+  ['Services/comment-gateway/src/unicode-policy.mjs', 23],
+  ['Site/scripts/generate-map-data.mjs', 43],
+  ['Site/scripts/integrate-worldanvil-import.mjs', 22],
+  ['Site/scripts/normalise-worldanvil-sidebars.mjs', 23],
+  ['Site/scripts/sync-public-notes.mjs', 28],
+  ['Site/sidebar.mjs', 21],
+  ['Site/src/components/IonSidebarSublist.astro', 30],
+  ['Site/src/components/StorytellerSwitcher.astro', 22],
+  ['Site/src/components/WorldMap.astro', 51],
+  ['Site/src/lib/timeline/compiler.mjs', 30],
+  ['Site/src/lib/timeline/renderer.mjs', 25],
+  ['Site/src/scripts/codex-shell.js', 33],
+  ['Site/tests/browser/sidebar-editorial-hierarchy.spec.mjs', 32],
+  ['Site/tests/browser/timeline-chronicle.spec.mjs', 26],
+  ['Site/tests/browser/timeline-tooltip.spec.mjs', 23],
+  ['Tools/obsidian-viscerium-creator-tools/src/main.js', 24],
+  ['Tools/obsidian-viscerium-image-tools/src/main.js', 22],
+  ['Tools/obsidian-viscerium-layout-tools/src/main.js', 21],
 ]);
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = path.resolve(siteRoot, '..');
-const eslintCli = path.join(siteRoot, 'node_modules', 'eslint', 'bin', 'eslint.js');
 
-function trackedSourceFiles() {
-  const git = spawnSync(
-    'git',
-    ['ls-files', '-z', '--', ':(glob)**/*.js', ':(glob)**/*.mjs', ':(glob)**/*.cjs', ':(glob)**/*.ts'],
-    { cwd: repoRoot, encoding: 'utf8' },
-  );
+const complexityConfig = [
+  ...astro.configs.base,
+  {
+    files: ['**/*.{js,mjs,cjs,ts,astro}'],
+    rules: {
+      complexity: ['error', MAX_COMPLEXITY],
+      'no-debugger': 'error',
+      'no-dupe-args': 'error',
+      'no-duplicate-case': 'error',
+      'no-unreachable': 'error',
+    },
+  },
+  { files: ['**/*.ts'], languageOptions: { parser: tsParser } },
+  {
+    files: ['**/*.astro'],
+    processor: 'astro/client-side-ts',
+    languageOptions: { parserOptions: { parser: tsParser } },
+  },
+  ...[...LEGACY_COMPLEXITY_CEILINGS].map(([file, ceiling]) => ({
+    files: [file, `${file}/**`], rules: { complexity: ['error', ceiling] },
+  })),
+];
+
+export const complexityLinter = new ESLint({
+  cwd: repoRoot, overrideConfigFile: true, overrideConfig: complexityConfig,
+  allowInlineConfig: false,
+});
+
+export async function runComplexityCheck() {
+  const git = spawnSync('git', [
+    'ls-files', '-z', '--',
+    ':(glob)**/*.js', ':(glob)**/*.mjs', ':(glob)**/*.cjs', ':(glob)**/*.ts', ':(glob)**/*.astro',
+  ], { cwd: repoRoot, encoding: 'utf8' });
   if (git.error) throw git.error;
   if (git.status !== 0) throw new Error(git.stderr.trim() || 'git ls-files failed');
 
-  return git.stdout
-    .split('\0')
-    .filter(Boolean)
-    .filter((file) => existsSync(path.join(repoRoot, file)))
-    .filter((file) => !file.endsWith('.d.ts'))
-    .filter((file) => !file.includes('/dist/'))
-    .filter((file) => !file.startsWith('Vault/.obsidian/plugins/'))
-    .filter((file) => !file.startsWith('Vault/System/Views/'));
-}
-
-function runEslint(files, maxComplexity) {
-  if (!files.length) return true;
-
-  const args = [
-    eslintCli,
-    '--no-config-lookup',
-    '--report-unused-disable-directives',
-    '--rule', `complexity: ["error", ${maxComplexity}]`,
-    '--rule', 'no-debugger: error',
-    '--rule', 'no-dupe-args: error',
-    '--rule', 'no-duplicate-case: error',
-    '--rule', 'no-unreachable: error',
-  ];
-  const javascriptFiles = files.filter((file) => !file.endsWith('.ts'));
-  if (javascriptFiles.length) {
-    const result = spawnSync(process.execPath, [...args, ...javascriptFiles], {
-      cwd: repoRoot, stdio: 'inherit',
-    });
-    if (result.error) throw result.error;
-    if (result.status !== 0) return false;
-  }
-
-  // ESLint's default parser reads JavaScript, so strip TypeScript types before linting.
-  for (const file of files.filter((name) => name.endsWith('.ts'))) {
-    const source = readFileSync(path.join(repoRoot, file), 'utf8');
-    const javascript = ts.transpileModule(source, {
-      fileName: file,
-      compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
-    }).outputText;
-    const result = spawnSync(
-      process.execPath,
-      [...args, '--stdin', '--stdin-filename', file.slice(0, -3) + '.js'],
-      { cwd: repoRoot, input: javascript, stdio: ['pipe', 'inherit', 'inherit'] },
-    );
-    if (result.error) throw result.error;
-    if (result.status !== 0) return false;
-  }
+  const files = git.stdout.split('\0').filter((file) => file
+    && existsSync(path.join(repoRoot, file))
+    && !file.endsWith('.d.ts')
+    && !file.includes('/dist/')
+    && !file.startsWith('Vault/.obsidian/plugins/')
+    && !file.startsWith('Vault/System/Views/'));
+  const results = await complexityLinter.lintFiles(files);
+  const formatter = await complexityLinter.loadFormatter('stylish');
+  const output = formatter.format(results);
+  if (output) console.log(output);
+  if (results.some((result) => result.errorCount > 0)) return false;
+  console.log(`Complexity guard checked ${files.length} tracked JavaScript, TypeScript and Astro files at max ${MAX_COMPLEXITY} (${LEGACY_COMPLEXITY_CEILINGS.size} bounded legacy exceptions).`);
   return true;
 }
 
-export function runComplexityCheck() {
-  const files = trackedSourceFiles();
-  const groups = new Map();
-
-  for (const file of files) {
-    const ceiling = LEGACY_COMPLEXITY_CEILINGS.get(file) ?? MAX_COMPLEXITY;
-    const group = groups.get(ceiling) ?? [];
-    group.push(file);
-    groups.set(ceiling, group);
-  }
-
-  for (const [ceiling, group] of groups) {
-    if (!runEslint(group, ceiling)) return false;
-  }
-
-  console.log(`Complexity guard checked ${files.length} tracked JavaScript and TypeScript files at max ${MAX_COMPLEXITY}.`);
-  for (const [file, ceiling] of LEGACY_COMPLEXITY_CEILINGS) {
-    console.log(`Legacy complexity ceiling ${ceiling}: ${file}`);
-  }
-  return true;
-}
-
-if (isMainModule(import.meta.url) && !runComplexityCheck()) process.exitCode = 1;
+if (isMainModule(import.meta.url) && !await runComplexityCheck()) process.exitCode = 1;

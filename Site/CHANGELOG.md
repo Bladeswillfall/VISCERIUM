@@ -20,6 +20,9 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Fixed
 
+- Preserved concurrent creator checklist edits and analytics retry recovery, bounded comment link-safety caching, and patched vulnerable tooling dependencies.
+- Consolidated image attribution helpers, deferred unused sidebar indexing and expanded complexity checks to Astro and TypeScript source.
+
 - Stabilised search filter touch-target sizing and narrow Start Here map artwork; updated the CITADEL Atlas navigation check for published markers.
 
 - Kept Atlas map tiles, pins and borders aligned across resolution changes, preserved readable article details throughout entry motion, and allowed popup auto-panning near map edges ([#320](https://github.com/Bladeswillfall/VISCERIUM/pull/320)).

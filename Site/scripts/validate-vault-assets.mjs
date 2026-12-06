@@ -5,7 +5,7 @@ import siteConfig from '../site.config.mjs';
 import { walk } from './lib/walk.mjs';
 import { isMainModule } from './script-entry.mjs';
 import matter from 'gray-matter';
-import { attributionRouteForAsset } from '../src/lib/image-attribution.mjs';
+import { attributionRouteForAsset } from '../src/lib/image-attribution.ts';
 
 const siteRoot = process.cwd();
 const defaultAssetRoot = path.resolve(siteRoot, siteConfig.vaultAssetDir);

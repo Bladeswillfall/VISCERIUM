@@ -182,7 +182,7 @@ test('creator tools provide disposable World Anvil review context in the right s
 
 test('World Anvil review tasks use the note checklist as source and keep generated issue mirrors aligned', () => {
   assert.match(creatorPlugin, /setImportReviewTask/);
-  assert.match(creatorPlugin, /await this\.app\.vault\.modify\(file, after\)/);
+  assert.match(creatorPlugin, /await this\.app\.vault\.process\(file/);
   assert.match(creatorPlugin, /syncImportIssueMirror/);
   assert.match(creatorPlugin, /await this\.syncImportIssueMirror\(file\)/);
   assert.match(creatorPlugin, /processFrontMatter\(file/);

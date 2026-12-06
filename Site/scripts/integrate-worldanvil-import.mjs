@@ -230,7 +230,6 @@ function parseArgs(argv) {
   }
   return args;
 }
-// eslint-disable-next-line complexity
 export async function runIntegration({ vault=DEFAULT_VAULT, write=false }={}) {
   const importDir=path.join(vault,IMPORT_REL);
   const data=JSON.parse(await fs.readFile(path.join(vault,'Drafts/WorldAnvil Metadata/integration-data.json'),'utf8'));

@@ -25,7 +25,6 @@ The block below is maintained from the existing npm package manifests. It record
 <!-- DEPENDENCIES:DIRECT:START -->
 | Project | Package | Scope | Declared version |
 | --- | --- | --- | --- |
-| Codex (`Site/`) | `@astrojs/mdx` | runtime | `^8.1.2` |
 | Codex (`Site/`) | `@astrojs/sitemap` | runtime | `3.7.4` |
 | Codex (`Site/`) | `@astrojs/starlight` | runtime | `^0.42.8` |
 | Codex (`Site/`) | `astro` | runtime | `^7.4.7` |
@@ -47,7 +46,9 @@ The block below is maintained from the existing npm package manifests. It record
 | Codex (`Site/`) | `@axe-core/playwright` | development | `4.13.0` |
 | Codex (`Site/`) | `@playwright/test` | development | `1.63.0` |
 | Codex (`Site/`) | `@types/leaflet` | development | `1.9.22` |
+| Codex (`Site/`) | `@typescript-eslint/parser` | development | `8.74.0` |
 | Codex (`Site/`) | `eslint` | development | `10.15.0` |
+| Codex (`Site/`) | `eslint-plugin-astro` | development | `3.2.3` |
 | Codex (`Site/`) | `typescript` | development | `6.0.3` |
 | Obsidian timelines plugin | `moment` | runtime | `2.31.0` |
 | Obsidian timelines plugin | `vis-data` | runtime | `8.0.4` |
@@ -94,7 +95,9 @@ The lockfiles remain authoritative for exact resolved and transitive versions. T
 | [axe-core Playwright](https://github.com/dequelabs/axe-core-npm) (`@axe-core/playwright`) | Automated accessibility testing of the public Codex | MPL-2.0 |
 | [Astro Check](https://github.com/withastro/astro/tree/main/packages/language-tools/astro-check) (`@astrojs/check`) | Astro and TypeScript diagnostics during site validation | MIT |
 | [TypeScript](https://github.com/microsoft/TypeScript) (`typescript`) | TypeScript compiler API used by Astro Check | Apache-2.0 |
-| [ESLint](https://github.com/eslint/eslint) (`eslint`) | Cyclomatic-complexity checks for repository JavaScript | MIT |
+| [ESLint](https://github.com/eslint/eslint) (`eslint`) | Complexity and correctness checks for repository source | MIT |
+| [ESLint Plugin Astro](https://github.com/ota-meshi/eslint-plugin-astro) (`eslint-plugin-astro`) | Astro frontmatter, templates and client-script linting | MIT |
+| [TypeScript ESLint parser](https://github.com/typescript-eslint/typescript-eslint) (`@typescript-eslint/parser`) | Parse TypeScript source directly for ESLint | MIT |
 | [esbuild](https://github.com/evanw/esbuild) | First-party Obsidian plugin bundling | MIT |
 | [Obsidian API](https://github.com/obsidianmd/obsidian-api) | Type definitions and API surface for first-party plugins | MIT |
 

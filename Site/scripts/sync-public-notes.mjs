@@ -62,10 +62,6 @@ function inferEraStyle(file, data = {}) {
   return eraStyleByEra.get(eraFromFolder) ?? eraStyleByEra.get(normaliseEraKey(data.era));
 }
 
-function noteKey(input) {
-  return String(input).trim().toLowerCase();
-}
-
 function linkKey(input) {
   return String(input ?? '')
     .trim()
@@ -168,7 +164,6 @@ export function transformQuoteAttributions(content) {
   }).join('\n');
 }
 
-// eslint-disable-next-line complexity
 export async function syncPublicNotes() {
 const files = (await walk(sourceDir)).filter((file) => /\.(md|mdx)$/i.test(file)).sort();
 const publicNotes = [];
@@ -332,10 +327,6 @@ function renderMarkdownImage(alt, filename, url, title = '') {
   const image = `![${alt || filename}](${url}${suffix})`;
   const href = url === missingImagePath ? undefined : attributionRouteForAsset(url);
   return href ? `[${image}](${href})` : image;
-}
-
-function markdownImage(filename, url) {
-  return renderMarkdownImage(filename, filename, url);
 }
 
 function parseMarkdownImageDestination(destination) {
