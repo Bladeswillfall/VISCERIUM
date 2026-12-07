@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('archive adapts to viewport and filters without cropping artwork', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('/archive/');
+  await page.goto('http://127.0.0.1:4321/archive/');
   const images = page.locator('[data-archive-mosaic] img');
   await expect(images.first()).toBeVisible();
   await page.locator('[data-filter="category"]').selectOption('Flags');
@@ -17,4 +17,19 @@ test('archive adapts to viewport and filters without cropping artwork', async ({
     return Math.abs(box.width / box.height - Number(node.getAttribute('width')) / Number(node.getAttribute('height'))) < .03;
   })).toBe(true);
   await expect(page.locator('[data-archive-item]:visible a').first()).toHaveAttribute('href', /^\/attribution\//);
+});
+
+test('artwork links remain available without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  try {
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:4321/archive/');
+    const link = page.locator('[data-archive-mosaic] a[href^="/attribution/"]').first();
+    await expect(link).toBeVisible();
+    await expect(page.locator('[data-archive-filters]')).toBeHidden();
+    await link.click();
+    await expect(page).toHaveURL(/\/attribution\//);
+  } finally {
+    await context.close();
+  }
 });
