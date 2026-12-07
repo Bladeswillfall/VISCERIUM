@@ -35,6 +35,7 @@ function createPreview(doc) {
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-labelledby', 'codex-preview-title');
   panel.hidden = true;
+  panel.inert = true;
   if ('showPopover' in panel) panel.setAttribute('popover', 'manual');
   panel.innerHTML = '<header class="codex-preview-bar"><h2 id="codex-preview-title"></h2><button type="button" data-preview-pin aria-pressed="false" title="Keep preview open">Pin</button><button type="button" data-preview-expand aria-pressed="false" aria-label="Expand" title="Expand"><span aria-hidden="true"></span></button><button type="button" data-preview-close aria-label="Close article preview" title="Close article preview"><span aria-hidden="true"></span></button></header><div class="codex-article-preview-body" tabindex="0" role="region" aria-label="Article content"><p role="status"></p><div class="sl-markdown-content"></div></div><footer><a data-preview-open>Read full article</a></footer>';
   return panel;
@@ -104,6 +105,11 @@ function installWindowControls(panel, view, listen, pin, reposition) {
     setWindowPosition(panel, view, rect.left, rect.top);
   };
   listen(expand, 'click', () => {
+    const body = panel.querySelector('.codex-article-preview-body');
+    const top = body.getBoundingClientRect().top;
+    const leading = [...body.querySelectorAll('.sl-markdown-content > *')]
+      .find((node) => node.getBoundingClientRect().bottom > top);
+    const offset = leading?.getBoundingClientRect().top - top;
     pin();
     const expanded = expand.getAttribute('aria-pressed') !== 'true';
     if (expanded) restoredRect = panel.getBoundingClientRect();
@@ -114,6 +120,9 @@ function installWindowControls(panel, view, listen, pin, reposition) {
       setWindowPosition(panel, view, restoredRect.left, restoredRect.top);
     }
     clampPosition();
+    if (leading && Number.isFinite(offset) && body.scrollTop > 0) {
+      body.scrollTop += leading.getBoundingClientRect().top - body.getBoundingClientRect().top - offset;
+    }
   });
   listen(view, 'resize', clampPosition);
   if (view.visualViewport) {
@@ -175,14 +184,19 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
     const previous = active;
     active = undefined;
     previous?.button.setAttribute('aria-expanded', 'false');
+    if (previous && !panel.hidden) {
+      const rect = panel.getBoundingClientRect();
+      panel.classList.remove('is-anchored');
+      panel.style.width = rect.width + 'px';
+      panel.style.height = rect.height + 'px';
+      setWindowPosition(panel, view, rect.left, rect.top);
+    }
     previous?.link.removeAttribute('data-preview-active');
     suppressFocus = true;
     if ('hidePopover' in panel && panel.matches(':popover-open')) panel.hidePopover();
+    panel.inert = true;
     panel.hidden = true;
-    panel.classList.remove('is-anchored');
-    content.replaceChildren();
     setPinned(false);
-    setExpanded(panel, false);
     if (restoreFocus && previous) previous.trigger.focus({ preventScroll: true });
     suppressFocus = false;
   }
@@ -246,6 +260,8 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
     }
     if (pinned && !explicit) return;
     hide();
+    setExpanded(panel, false);
+    content.replaceChildren();
     active = { trigger: explicit ? button : link, button, link };
     link.setAttribute('data-preview-active', '');
     button.setAttribute('aria-expanded', 'true');
@@ -253,6 +269,7 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
     openLink.href = link.href;
     delete body.dataset.eraStyle;
     status.textContent = 'Loading article…';
+    panel.inert = false;
     panel.hidden = false;
     if ('showPopover' in panel) panel.showPopover();
     position(link);

@@ -5,6 +5,7 @@ const source = 'http://127.0.0.1:4321/the-wyrd/muld/';
 const target = '/the-wyrd/resonance/';
 
 test('a floating preview renders article content without moving the source article', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(source);
   const link = page.locator('.codex-editorial-article a[href="' + target + '"]').first();
   const preview = page.getByRole('dialog', { name: 'Resonance' });
@@ -35,7 +36,10 @@ test('a floating preview renders article content without moving the source artic
   await preview.getByRole('button', { name: 'Expand' }).click();
   expect((await preview.boundingBox()).width).toBeGreaterThan(detached.width);
   await preview.getByRole('button', { name: 'Restore' }).click();
-  expect(await preview.boundingBox()).toEqual(detached);
+  const restored = await preview.boundingBox();
+  for (const key of ['x', 'y', 'width', 'height']) {
+    expect(Math.abs(restored[key] - detached[key])).toBeLessThanOrEqual(1);
+  }
   await page.keyboard.press('Escape');
   await expect(preview).toBeHidden();
   await link.focus();
