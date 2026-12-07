@@ -14,6 +14,15 @@ test('a floating preview renders article content without moving the source artic
   await expect(preview.locator('.sl-markdown-content p').first()).toBeVisible();
   expect(await link.boundingBox()).toEqual(before);
   await preview.getByRole('button', { name: 'Pin', exact: true }).click();
+  const bar = preview.locator('.codex-preview-bar h2');
+  const start = await bar.boundingBox();
+  const rect = await preview.boundingBox();
+  const direction = rect.x > 100 ? -60 : 60;
+  await page.mouse.move(start.x + 12, start.y + 8);
+  await page.mouse.down();
+  await page.mouse.move(start.x + 12 + direction, start.y + 8, { steps: 5 });
+  await page.mouse.up();
+  expect((await preview.boundingBox()).x).not.toBe(rect.x);
   await page.mouse.move(1, 1);
   await expect(preview).toBeVisible();
   await preview.getByRole('button', { name: 'Expand' }).click();
@@ -21,7 +30,7 @@ test('a floating preview renders article content without moving the source artic
   await page.keyboard.press('Escape');
   await expect(preview).toBeHidden();
   await link.focus();
-  await link.click();
+  await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/the-wyrd\/resonance\/$/);
 });
 

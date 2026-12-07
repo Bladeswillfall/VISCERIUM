@@ -1,6 +1,5 @@
 import { computeSafeFloatingPosition, getVisualViewportRect } from './floating-position.mjs';
 import { extractArticlePreview } from './article-preview-content.mjs';
-import { prepareSensitiveMedia } from '../../scripts/reader-settings.js';
 
 export function previewRoute(href, currentUrl) {
   if (!href || href.startsWith('#')) return null;
@@ -68,8 +67,8 @@ function installWindowControls(panel, view, listen, pin) {
   const clampPosition = () => {
     if (panel.hidden) return;
     const bounds = getVisualViewportRect(view);
-    panel.style.maxWidth = Math.max(0, bounds.width - 16) + 'px';
-    panel.style.maxHeight = Math.max(0, bounds.height - 16) + 'px';
+    panel.style.setProperty('--preview-max-width', Math.max(0, bounds.width - 16) + 'px');
+    panel.style.setProperty('--preview-max-height', Math.max(0, bounds.height - 16) + 'px');
     const rect = panel.getBoundingClientRect();
     setWindowPosition(panel, view, rect.left, rect.top);
   };
@@ -93,7 +92,7 @@ function installWindowControls(panel, view, listen, pin) {
   return () => observer.disconnect();
 }
 
-export function installArticlePreviews(article, entries) {
+export function installArticlePreviews(article, entries, prepareSensitiveMedia) {
   const doc = article.ownerDocument;
   const view = doc.defaultView;
   const buttons = [];
@@ -128,15 +127,13 @@ export function installArticlePreviews(article, entries) {
     const previous = active;
     active = undefined;
     previous?.button.setAttribute('aria-expanded', 'false');
+    suppressFocus = true;
     if ('hidePopover' in panel && panel.matches(':popover-open')) panel.hidePopover();
     panel.hidden = true;
     content.replaceChildren();
     setPinned(false);
-    if (restoreFocus && previous) {
-      suppressFocus = true;
-      previous.trigger.focus({ preventScroll: true });
-      suppressFocus = false;
-    }
+    if (restoreFocus && previous) previous.trigger.focus({ preventScroll: true });
+    suppressFocus = false;
   }
 
   function scheduleHide() {
@@ -150,8 +147,8 @@ export function installArticlePreviews(article, entries) {
 
   function position(trigger) {
     const viewportRect = getVisualViewportRect(view);
-    panel.style.maxWidth = Math.max(0, viewportRect.width - 16) + 'px';
-    panel.style.maxHeight = Math.max(0, viewportRect.height - 16) + 'px';
+    panel.style.setProperty('--preview-max-width', Math.max(0, viewportRect.width - 16) + 'px');
+    panel.style.setProperty('--preview-max-height', Math.max(0, viewportRect.height - 16) + 'px');
     const { x, y } = computeSafeFloatingPosition({
       anchorRect: trigger.getBoundingClientRect(),
       floatingRect: panel.getBoundingClientRect(),
@@ -181,6 +178,7 @@ export function installArticlePreviews(article, entries) {
     clearTimeout(timer);
     if (active?.button === button) {
       if (explicit) {
+        active.trigger = button;
         setPinned(true);
         closeButton.focus({ preventScroll: true });
       }

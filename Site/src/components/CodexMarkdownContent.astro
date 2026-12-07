@@ -59,6 +59,7 @@ const isRegularArticle = isIndieWebEntry
 
 <script>
   import { installArticlePreviews } from '../lib/ui/article-previews.mjs';
+  import { prepareSensitiveMedia } from '../scripts/reader-settings.js';
 
   let cleanup: (() => void) | undefined;
   let version = 0;
@@ -76,7 +77,7 @@ const isRegularArticle = isIndieWebEntry
         return response.json();
       });
       const entries = await catalogue;
-      if (version === current && article.isConnected) cleanup = installArticlePreviews(article, entries);
+      if (version === current && article.isConnected) cleanup = installArticlePreviews(article, entries, prepareSensitiveMedia);
     } catch {
       catalogue = undefined;
     }
@@ -102,10 +103,10 @@ const isRegularArticle = isIndieWebEntry
     flex-direction: column;
     inline-size: min(32rem, calc(100vw - 1rem));
     block-size: min(35rem, calc(100dvh - 1rem));
-    min-inline-size: min(18rem, calc(100vw - 1rem));
-    min-block-size: min(12rem, calc(100dvh - 1rem));
-    max-inline-size: calc(100vw - 1rem);
-    max-block-size: calc(100dvh - 1rem);
+    min-inline-size: min(18rem, var(--preview-max-width, calc(100vw - 1rem)));
+    min-block-size: min(12rem, var(--preview-max-height, calc(100dvh - 1rem)));
+    max-inline-size: var(--preview-max-width, calc(100vw - 1rem));
+    max-block-size: var(--preview-max-height, calc(100dvh - 1rem));
     overflow: hidden;
     resize: both;
     padding: 0;
