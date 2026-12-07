@@ -10,6 +10,7 @@ import starlightTags from 'starlight-tags';
 import { buildSitemapLastmodMap, sitemapPathname } from './src/lib/sitemap-lastmod.ts';
 import { buildSidebar } from './sidebar.mjs';
 import siteConfig from './site.config.mjs';
+import { rehypeExternalLinks } from './src/lib/external-links.mjs';
 
 const siteDir = path.dirname(fileURLToPath(import.meta.url));
 const sitemapLastmodByPathname = await buildSitemapLastmodMap(path.join(siteDir, 'src/content/docs'));
@@ -213,6 +214,7 @@ const sidebar = [
 
 export default defineConfig({
   site: siteConfig.site,
+  markdown: { rehypePlugins: [[rehypeExternalLinks, { site: siteConfig.site }]] },
   redirects: { '/graph/': { destination: '/index/', status: 301 } },
   experimental: {
     incrementalBuild: true,
