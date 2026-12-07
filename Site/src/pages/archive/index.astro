@@ -203,7 +203,8 @@ const categories = [...new Set([...artwork.map(item => item.category), ...(artif
       /* Animate a stable composited wrapper, not the responsive image or link. */
       pointer-events: none;
       transform: translateZ(0) scale(1);
-      transition: transform 500ms cubic-bezier(.25, .46, .45, .94) 60ms;
+      will-change: transform;
+      transition: transform 260ms cubic-bezier(.25, .46, .45, .94) 100ms;
     }
     .archive-tile a:hover .archive-image:has(img:not([data-archive-image='pending'], [data-archive-image='failed'])) {
       transform: translateZ(0) scale(1.02);
@@ -214,6 +215,7 @@ const categories = [...new Set([...artwork.map(item => item.category), ...(artif
     }
     :global(html[data-conceal-sensitive-media]) .archive-tile figure[data-sensitive-media='true']:not([data-sensitive-media-revealed]) .archive-image {
       transform: none;
+      will-change: auto;
       transition: none;
     }
   }
