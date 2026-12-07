@@ -110,21 +110,28 @@ test('hover leaves a short artwork trail without moving the mosaic', async ({ pa
   const scale = image => image.evaluate(node => node.getBoundingClientRect().width / parseFloat(getComputedStyle(node).width));
   const tile = page.locator('[data-archive-mosaic] [data-archive-item]').first();
   const before = await tile.boundingBox();
+  const wrappers = page.locator('[data-archive-mosaic] .archive-image');
+  const hint = image => image.evaluate(node => getComputedStyle(node.parentElement).willChange);
+  const activeHints = () => wrappers.evaluateAll(nodes => nodes.filter(node => getComputedStyle(node).willChange === 'transform').length);
+  await expect.poll(activeHints).toBe(0);
   const firstLink = tile.locator('a');
   const secondLink = page.locator('[data-archive-mosaic] [data-archive-item]').nth(1).locator('a');
   await firstLink.hover();
   await expect.poll(() => scale(first)).toBeGreaterThan(1.019);
+  await expect.poll(() => hint(first)).toBe('auto');
   const linkBox = await firstLink.boundingBox();
   const imageBox = await first.boundingBox();
   // The enlarged image must not extend the link's pointer-sensitive area.
   await page.mouse.move(linkBox.x - 1, imageBox.y + imageBox.height / 2);
   expect(await firstLink.evaluate(link => link.matches(':hover'))).toBe(false);
   await secondLink.hover();
-  await expect.poll(async () => (await scale(first)) > 1.005 && (await scale(second)) > 1.005,
+  await expect.poll(async () => (await scale(first)) > 1.005 && (await scale(second)) > 1.005 && (await hint(first)) === 'transform',
     { intervals: [20, 30, 50] }).toBe(true);
   await expect.poll(async () => Math.abs(await scale(first) - 1)).toBeLessThan(.001);
   await expect.poll(() => scale(second)).toBeGreaterThan(1.015);
+  await expect.poll(activeHints).toBe(0);
   expect(await tile.boundingBox()).toEqual(before);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect.poll(async () => Math.abs(await scale(second) - 1)).toBeLessThan(.001);
+  await expect.poll(activeHints).toBe(0);
 });
