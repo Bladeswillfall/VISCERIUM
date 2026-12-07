@@ -115,7 +115,7 @@ const artworkArtist = entry.artist ?? entry.credit;
 const resolution = entry.width && entry.height ? `${entry.width} × ${entry.height}` : undefined;
 const defaultSidebarFields: SidebarField[] = [
   ['Type', entry.type],
-  ['Status', entry.status],
+  ['Status', entry.status === 'published' ? undefined : entry.status],
   ['Era', entry.era],
   ['Faction', entry.faction],
   ['Capital', entry.capital],
@@ -178,9 +178,9 @@ const customSidebarSections = Array.isArray(sidebarConfig?.sections)
               </div>
             )}
             <div class="codex-sidebar-body">
-              <p class="codex-sidebar-kicker">{entry.type ?? t('viscerium.sidebar.entry')}</p>
+
               <h2 id="codex-sidebar-title">{entry.title}</h2>
-              {entry.description && <p class="codex-sidebar-description">{entry.description}</p>}
+
               {sidebarFields.length > 0 && (
                 <dl class="codex-sidebar-meta" data-reference-label={t('viscerium.sidebar.reference')}>
                   {sidebarFields.map(({ label, value, href }) => {

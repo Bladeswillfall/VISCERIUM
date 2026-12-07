@@ -8,8 +8,6 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ## [Unreleased]
 
-- Simplified public Codex copy and navigation labels. Removed timeline demonstration prose from lore and developer-facing calendar and Atlas explanations.
-
 ### Added
 
 - Replaced the default interface sans-serif with self-hosted Atkinson Hyperlegible Next, retaining the separate dyslexia-friendly reading preset and specialist typefaces.
@@ -19,6 +17,10 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 - Added era, category and article-type search filters and automatically generated related reading based on existing lore references, tags and categories. Styled the search controls to match the Codex in both themes.
 
 - Added interactive Atlas regions, article previews and a reader-controlled cartographic overlay with era-themed markers, including tactile SMOG plotting pins and provisional CITADEL ink symbols ([#320](https://github.com/Bladeswillfall/VISCERIUM/pull/320)).
+
+### Changed
+
+- Simplified public Codex copy and navigation labels. Removed timeline demonstration prose from lore, developer-facing calendar and Atlas explanations, and unavailable support channels.
 
 ### Fixed
 

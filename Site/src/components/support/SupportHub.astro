@@ -8,12 +8,10 @@ import LocalIcon from '../LocalIcon.astro';
     <div class="support-hero__mark" aria-hidden="true"></div>
     <div class="support-shell support-hero__inner">
       <div>
-
         <h1>Support the <span class="support-wordmark">VISCERIUM</span> Codex</h1>
       </div>
       <div class="support-hero__copy">
         <p class="support-hero__lead">Report issues, suggest corrections or contact VISCERIUM.</p>
-
       </div>
     </div>
   </header>
@@ -30,14 +28,11 @@ import LocalIcon from '../LocalIcon.astro';
           const isRepository = index === githubSupportLinks.length - 1;
           return (
             <a class:list={['support-card', isRepository && 'support-card--wide']} href={link.href} target="_blank" rel="noreferrer">
-              <div class="support-card__top">
-
-                <span class="support-card__arrow" aria-hidden="true">↗</span>
-              </div>
               <div>
                 <h3>{link.title}</h3>
                 <p>{link.text}</p>
               </div>
+              <span class="support-card__arrow" aria-hidden="true">↗</span>
             </a>
           );
         })}
@@ -49,7 +44,6 @@ import LocalIcon from '../LocalIcon.astro';
     <div class="support-shell">
       <header class="support-section__header">
         <h2 id="socials-title">Official social accounts</h2>
-
       </header>
 
       <ul class="support-socials">
@@ -68,7 +62,6 @@ import LocalIcon from '../LocalIcon.astro';
                   <small class="support-social__status">{link.status ?? 'Official account'}</small>
                 </span>
               </a>
-
           </li>
         ))}
       </ul>
@@ -78,7 +71,6 @@ import LocalIcon from '../LocalIcon.astro';
   <section class="support-contact" aria-labelledby="private-contact-title">
     <div class="support-shell support-contact__inner">
       <div>
-
         <h2 id="private-contact-title">Private contact</h2>
         <p>Use the contact page for collaboration, rights or credit concerns, and sensitive questions.</p>
       </div>

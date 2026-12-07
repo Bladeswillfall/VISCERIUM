@@ -107,7 +107,7 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
     <div class="start-shell start-breadcrumb__inner">
       <div class="start-breadcrumb__prompt">
         <span>01</span>
-        <div><h3 id="breadcrumb-era-title">Which age pulled hardest?</h3></div>
+        <div><h3 id="breadcrumb-era-title">Which era interests you?</h3></div>
       </div>
       <div class="start-choice-row start-choice-row--four" data-breadcrumb-group="era">
         <button class="start-choice" type="button" data-value="citadel" aria-pressed="false"><strong>CITADEL</strong><span>Steel & folklore</span></button>
@@ -164,7 +164,7 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
     <div class="start-shell start-breadcrumb__inner">
       <div class="start-breadcrumb__prompt">
         <span>02</span>
-        <div><h3 id="breadcrumb-world-title">What caught at you first?</h3></div>
+        <div><h3 id="breadcrumb-world-title">What interests you most?</h3></div>
       </div>
       <div class="start-choice-row" data-breadcrumb-group="world">
         <button class="start-choice" type="button" data-value="culture" aria-pressed="false"><strong>The people</strong><span>Nations, customs & ordinary lives</span></button>
@@ -255,7 +255,7 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
     <div class="start-shell start-breadcrumb__inner">
       <div class="start-breadcrumb__prompt">
         <span>03</span>
-        <div><h3 id="breadcrumb-thread-title">What do you want to understand next?</h3></div>
+        <div><h3 id="breadcrumb-thread-title">What would you like to read next?</h3></div>
       </div>
       <div class="start-choice-row start-choice-row--four" data-breadcrumb-group="thread">
         <button class="start-choice" type="button" data-value="resonance" aria-pressed="false"><strong>Resonance</strong><span>Power, ritual & cost</span></button>
@@ -271,10 +271,10 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
     <h2 id="your-route-title">Your suggested reading</h2>
     <p class="start-lead start-route__intro">Choose your interests above to find articles to read next.</p>
     <div class="start-route__result" data-route-result aria-live="polite">
-      <div class="start-route__empty"><strong>Choose any breadcrumb above.</strong><p>Your suggested route will assemble here as you read.</p></div>
+      <div class="start-route__empty"><strong>Choose a topic above to see suggested articles.</strong></div>
     </div>
     <nav class="start-route__fallback" aria-label="Fixed routes into the Codex">
-      <span>Or ignore the breadcrumbs:</span>
+      <span>Or explore directly:</span>
       <a href="/degel-system/errack/">Errack</a>
       <a href="/timelines/super/">Complete timeline</a>
       <a href="/eras/citadel/events/the-breaking-of-lorndale/">The Breaking of Lorndale</a>
@@ -332,7 +332,7 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
       ]);
 
       if (picks.length === 0) {
-        routeResult.innerHTML = '<div class="start-route__empty"><strong>Choose any breadcrumb above.</strong><p>Your suggested route will assemble here as you read.</p></div>';
+        routeResult.innerHTML = '<div class="start-route__empty"><strong>Choose a topic above to see suggested articles.</strong></div>';
         return;
       }
 
