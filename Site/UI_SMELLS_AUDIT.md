@@ -251,3 +251,11 @@ Each entry is a file-derived route candidate, not proof it is deployed. "Checked
 - Confirm the 39 reviewed event pages retain original historical content and date/order metadata. Confirm timeline ordering, calendar deep links, map attribution and era scopes still work.
 - Reuse existing browser coverage, including Site/tests/browser/representative-visual-audit.spec.mjs. Add tests only for intended behaviour that existing tests do not protect. Do not add tests that enforce decorative class names or assert that deleted text stays deleted.
 - Run the relevant sync/validation/build and tests before merging implementation. This review changes only documentation. No tests have been executed.
+
+## Implementation status (PR #329)
+
+The branch now implements the confirmed source-level findings across the event source notes, calendar, map description, homepage, Start Here, era primers, support, contact, exploration pages, timeline listings, 404, reader settings, sidebar and generated index copy. Support now prioritises working destinations and uses a compact issue list. All 39 reviewed event notes retain their frontmatter. The generated content tree is not edited by hand; the build must regenerate it from Vault.
+
+Some changes are intentionally partial. The homepage retains the two useful navigation actions. The era map retains both working map links, and the sidebar retains its accessible title. The visual-only candidates F18–F20 remain open until rendered evidence is available. No global palette, typeface or artwork changes are proposed.
+
+Validation: the source edits were checked against the branch and the known affected browser assertions were adjusted to reflect intended behaviour. Local clone failed because GitHub could not be resolved in the execution environment. No build, sync, browser interaction or screenshot check was run. Keep the PR in draft until the preview and CI checks are reviewed.
