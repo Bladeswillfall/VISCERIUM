@@ -10,6 +10,7 @@ import starlightTags from 'starlight-tags';
 import { buildSitemapLastmodMap, sitemapPathname } from './src/lib/sitemap-lastmod.ts';
 import { buildSidebar } from './sidebar.mjs';
 import siteConfig from './site.config.mjs';
+import { remarkGlossaryVariables } from './src/lib/glossary.mjs';
 
 const siteDir = path.dirname(fileURLToPath(import.meta.url));
 const sitemapLastmodByPathname = await buildSitemapLastmodMap(path.join(siteDir, 'src/content/docs'));
@@ -190,6 +191,7 @@ const githubSocial = siteConfig.githubRepoUrl
 
 const sidebar = [
   { label: 'Index', link: '/index/' },
+  { label: 'Glossary', link: '/glossary/' },
   ...(await buildSidebar()),
   {
     label: 'Releases',
@@ -213,6 +215,7 @@ const sidebar = [
 
 export default defineConfig({
   site: siteConfig.site,
+  markdown: { remarkPlugins: [remarkGlossaryVariables] },
   redirects: { '/graph/': { destination: '/index/', status: 301 } },
   experimental: {
     incrementalBuild: true,

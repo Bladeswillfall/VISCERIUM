@@ -1,0 +1,20 @@
+[
+  {
+    "id": "muld",
+    "term": "Muld",
+    "type": "definition",
+    "definition": "One of the five forms of Resonance, granting its wielders the ability to sculpt and manipulate solid matter.",
+    "category": "Resonance",
+    "era": "Universal",
+    "href": "/the-wyrd/muld/"
+  },
+  {
+    "id": "resonance",
+    "term": "Resonance",
+    "type": "definition",
+    "definition": "The manipulation of matter through attunement to the Wyrdweave, and the toll it exacts upon those capable of it.",
+    "category": "Resonance",
+    "era": "Universal",
+    "href": "/the-wyrd/resonance/"
+  }
+]

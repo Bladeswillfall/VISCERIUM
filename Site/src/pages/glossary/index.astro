@@ -1,0 +1,102 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { glossaryEntries } from '../../lib/glossary.mjs';
+
+const categories = [...new Set(glossaryEntries.map((entry) => entry.category))].sort();
+const eras = ['Universal', 'CITADEL', 'SMOG', 'NEARSIGHT', 'ENTROPY']
+  .filter((era) => glossaryEntries.some((entry) => entry.era === era));
+---
+
+<StarlightPage frontmatter={{ title: 'Glossary', description: 'Definitions of terminology used throughout the VISCERIUM Codex.', explorationPage: true, tableOfContents: false, giscus: false }}>
+  <h1 id="_top">Glossary</h1>
+  <div class="sl-markdown-content" data-glossary>
+    <p>Definitions, abbreviations and other terminology used in the Codex.</p>
+    <div class="glossary-filters" data-glossary-filters hidden>
+      <label>Search terms <input type="search" data-glossary-search /></label>
+      <label>Category
+        <select data-glossary-category>
+          <option value="">All categories</option>
+          {categories.map((category) => <option value={category}>{category}</option>)}
+        </select>
+      </label>
+      <label>Era
+        <select data-glossary-era>
+          <option value="">All eras</option>
+          {eras.map((era) => <option value={era}>{era}</option>)}
+        </select>
+      </label>
+      <p role="status" data-glossary-count></p>
+    </div>
+    {glossaryEntries.map((entry) => (
+      <section data-glossary-entry data-category={entry.category} data-era={entry.era}>
+        <h2 id={entry.id}>{entry.term}</h2>
+        <p class="glossary-meta">{entry.category} · {entry.era}</p>
+        <p>{entry.definition}</p>
+        {entry.href && <p><a href={entry.href}>Read the {entry.term} article</a></p>}
+      </section>
+    ))}
+    <p data-glossary-empty hidden>No matching terms.</p>
+    {glossaryEntries.length === 0 && <p>No definitions have been published yet.</p>}
+  </div>
+</StarlightPage>
+
+<script>
+  function installGlossaryFilters() {
+    const root = document.querySelector('[data-glossary]');
+    if (!root || root.hasAttribute('data-ready')) return;
+    const filters = root.querySelector<HTMLElement>('[data-glossary-filters]');
+    const search = root.querySelector<HTMLInputElement>('[data-glossary-search]');
+    const category = root.querySelector<HTMLSelectElement>('[data-glossary-category]');
+    const era = root.querySelector<HTMLSelectElement>('[data-glossary-era]');
+    const count = root.querySelector<HTMLElement>('[data-glossary-count]');
+    const empty = root.querySelector<HTMLElement>('[data-glossary-empty]');
+    if (!filters || !search || !category || !era || !count || !empty) return;
+    const entries = [...root.querySelectorAll<HTMLElement>('[data-glossary-entry]')];
+    const update = () => {
+      const query = search.value.trim().toLocaleLowerCase('en-GB');
+      let visible = 0;
+      for (const entry of entries) {
+        const matches = (entry.textContent ?? '').toLocaleLowerCase('en-GB').includes(query)
+          && (!category.value || entry.dataset.category === category.value)
+          && (!era.value || entry.dataset.era === era.value);
+        entry.hidden = !matches;
+        if (matches) visible++;
+      }
+      count.textContent = visible + (visible === 1 ? ' term' : ' terms');
+      empty.hidden = visible !== 0;
+    };
+    search.addEventListener('input', update);
+    category.addEventListener('change', update);
+    era.addEventListener('change', update);
+    root.setAttribute('data-ready', '');
+    filters.hidden = false;
+    update();
+  }
+  installGlossaryFilters();
+  document.addEventListener('astro:page-load', installGlossaryFilters);
+</script>
+
+<style is:global>
+  [data-glossary] .glossary-filters:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: .75rem;
+    margin-block: 1.5rem;
+  }
+  [data-glossary] .glossary-filters label { display: grid; gap: .3rem; margin: 0; }
+  [data-glossary] .glossary-filters :is(input, select) {
+    min-inline-size: 0;
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: .4rem .5rem;
+    color: var(--sl-color-white);
+    background: var(--sl-color-bg);
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: .2rem;
+    font: inherit;
+  }
+  [data-glossary] .glossary-filters [role="status"] { grid-column: 1 / -1; margin: 0; }
+  [data-glossary] .glossary-meta { color: var(--sl-color-gray-2); font-size: .875rem; }
+  [data-glossary] [hidden] { display: none !important; }
+  [data-glossary] section h2 { scroll-margin-top: 6rem; }
+</style>

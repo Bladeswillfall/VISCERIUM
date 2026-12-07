@@ -276,3 +276,8 @@ table td,
   align-items: center;
   gap: 1.25rem;
 }
+
+/* Glossary references remain ordinary, navigable links. */
+.sl-markdown-content a.codex-glossary-term {
+  text-decoration-style: dotted;
+}
