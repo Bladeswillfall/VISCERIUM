@@ -190,6 +190,7 @@ const githubSocial = siteConfig.githubRepoUrl
 
 const sidebar = [
   { label: 'Index', link: '/index/' },
+  { label: 'The Archive', link: '/archive/' },
   ...(await buildSidebar()),
   {
     label: 'Releases',

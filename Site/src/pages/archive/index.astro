@@ -1,0 +1,146 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import imageVariants from '../../data/image-variants.json';
+import { archiveArtwork, archiveArtifacts } from '../../lib/archive.mjs';
+
+const pages = await getCollection('docs');
+const artwork = archiveArtwork(pages, imageVariants.images);
+const artifacts = archiveArtifacts(pages);
+const eras = [...new Set([...artwork, ...artifacts].flatMap(item => item.eras))].sort();
+const creators = [...new Set(artwork.map(item => item.creator))].sort();
+const categories = [...new Set([...artwork.map(item => item.category), ...(artifacts.length ? ['Artifacts'] : [])])].sort();
+---
+<StarlightPage frontmatter={{ title: 'The Archive', description: 'Browse published artwork, cartography and historical documents from VISCERIUM.', explorationPage: true, tableOfContents: false, giscus: false }}>
+  <section class="archive not-content" data-archive>
+    <h1 id="_top">The Archive</h1>
+    <p>Artwork, heraldry, maps and artifacts from the Codex. Select a piece to view its attribution or read the original document.</p>
+    <div class="archive-filters" data-archive-filters hidden>
+      <label>Category
+        <select data-filter="category">
+          <option value="">All categories</option>
+          {categories.map(category => <option value={category}>{category}</option>)}
+        </select>
+      </label>
+      <label>Era
+        <select data-filter="era">
+          <option value="">All eras</option>
+          {eras.map(era => <option value={era}>{era}</option>)}
+          <option value="unknown">Not recorded</option>
+        </select>
+      </label>
+      <label>Creator
+        <select data-filter="creator">
+          <option value="">All creators</option>
+          {creators.map(creator => <option value={creator}>{creator}</option>)}
+        </select>
+      </label>
+      <p data-archive-count role="status"></p>
+    </div>
+    <div class="archive-mosaic" data-archive-mosaic aria-label="Artwork">
+      {artwork.map(item => (
+        <article class="archive-tile" data-archive-item data-category={item.category} data-eras={item.eras.join('|')} data-creator={item.creator}
+          data-ratio={item.width / item.height} style={`--archive-ratio:${item.width / item.height}; --archive-basis:${Math.min(1000, item.width / item.height * 220)}px`}>
+          <figure data-sensitive-media={item.sensitive ? 'true' : undefined} data-sensitive-warnings={item.warnings.join(',')}>
+            <a href={item.href}>
+              <img src={item.src} srcset={item.srcset || undefined} sizes="(max-width: 40rem) 100vw, 50vw"
+                width={item.width} height={item.height} alt={item.alt} loading="lazy" decoding="async" />
+              <span class="archive-caption">{item.title}</span>
+            </a>
+          </figure>
+          <p class="archive-credit">{item.creator}</p>
+        </article>
+      ))}
+    </div>
+    {artifacts.length > 0 && (
+      <section class="archive-documents" data-archive-documents>
+        <h2>Artifacts</h2>
+        <ul>
+          {artifacts.map(item => (
+            <li data-archive-item data-category="Artifacts" data-eras={item.eras.join('|')} data-creator="">
+              <a href={item.href}>{item.title}</a>
+              <span>{[item.date, item.article].filter(Boolean).join(' · ')}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <p data-archive-empty hidden>No items match these filters.</p>
+  </section>
+</StarlightPage>
+
+<script>
+  import { mosaicWidths } from '../../lib/archive.mjs';
+
+  function initialiseArchive() {
+    const root = document.querySelector<HTMLElement>('[data-archive]');
+    if (!root || root.dataset.ready) return;
+    const mosaic = root.querySelector<HTMLElement>('[data-archive-mosaic]');
+    const filters = root.querySelector<HTMLElement>('[data-archive-filters]');
+    if (!mosaic || !filters) return;
+    root.dataset.ready = 'true';
+    const items = [...root.querySelectorAll<HTMLElement>('[data-archive-item]')];
+    const tiles = [...mosaic.querySelectorAll<HTMLElement>('[data-ratio]')];
+    const selects = [...filters.querySelectorAll<HTMLSelectElement>('select')];
+    const count = root.querySelector<HTMLElement>('[data-archive-count]');
+    const empty = root.querySelector<HTMLElement>('[data-archive-empty]');
+    const documents = root.querySelector<HTMLElement>('[data-archive-documents]');
+
+    function layout() {
+      if (!mosaic) return;
+      const width = mosaic.clientWidth;
+      if (width <= 0) return;
+      const visible = tiles.filter(tile => !tile.hidden);
+      const gap = parseFloat(getComputedStyle(mosaic).columnGap) || 0;
+      const widths = mosaicWidths(visible.map(tile => Number(tile.dataset.ratio)), width, width < 480 ? 150 : 220, gap);
+      visible.forEach((tile, index) => tile.style.setProperty('--archive-width', widths[index] + 'px'));
+    }
+
+    function filter() {
+      const [category, era, creator] = selects.map(select => select.value);
+      let visible = 0;
+      for (const item of items) {
+        const matchesEra = !era || (era === 'unknown' ? !item.dataset.eras : item.dataset.eras?.split('|').includes(era));
+        item.hidden = Boolean((category && item.dataset.category !== category) || !matchesEra || (creator && item.dataset.creator !== creator));
+        if (!item.hidden) visible++;
+      }
+      if (documents) documents.hidden = !items.some(item => item.dataset.category === 'Artifacts' && !item.hidden);
+      if (count) count.textContent = visible + (visible === 1 ? ' item' : ' items');
+      if (empty) empty.hidden = visible > 0;
+      layout();
+    }
+
+    const observer = new ResizeObserver(layout);
+    observer.observe(mosaic);
+    document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
+    filters.addEventListener('change', filter);
+    filters.hidden = false;
+    filter();
+  }
+
+  initialiseArchive();
+  document.addEventListener('astro:page-load', initialiseArchive);
+</script>
+
+<style>
+  .archive { font-family: var(--vc-font-ui); }
+  .archive h1 { font-family: var(--vc-font-display); font-weight: 400; }
+  .archive > p { max-width: 65ch; margin-block: .75rem 1.5rem; }
+  .archive-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1rem; margin-block: 1.5rem; }
+  .archive-filters label { display: grid; gap: .25rem; min-width: 0; flex: 1 1 10rem; }
+  .archive-filters select { width: 100%; min-height: 44px; padding: .4rem; font: inherit; color: var(--sl-color-white); background: var(--sl-color-bg); border: 1px solid var(--codex-border-strong); }
+  .archive-filters p { margin: 0; align-self: center; color: var(--sl-color-gray-3); }
+  .archive-mosaic { display: flex; flex-wrap: wrap; align-items: start; gap: 1rem .5rem; }
+  .archive-tile { flex: 0 0 var(--archive-width, var(--archive-basis)); max-width: 100%; min-width: 0; }
+  .archive-tile figure { position: relative; margin: 0; }
+  .archive-tile a { display: block; color: inherit; text-decoration: none; }
+  .archive-tile img { display: block; width: 100%; height: auto; aspect-ratio: var(--archive-ratio); object-fit: contain; margin: 0; }
+  .archive-caption { display: block; margin-top: .4rem; font-weight: 600; overflow-wrap: anywhere; }
+  .archive-tile a:is(:hover, :focus-visible) .archive-caption { text-decoration: underline; }
+  .archive-credit { margin: 0; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); overflow-wrap: anywhere; }
+  .archive-documents { margin-top: 2rem; }
+  .archive-documents ul { list-style: none; padding: 0; }
+  .archive-documents li { padding-block: .65rem; }
+  .archive-documents li span { display: block; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+  .archive [hidden] { display: none !important; }
+</style>
