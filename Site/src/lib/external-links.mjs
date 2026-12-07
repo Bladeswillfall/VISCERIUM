@@ -10,23 +10,21 @@ export function isExternalWebLink(href, site) {
   }
 }
 
-export function rehypeExternalLinks({ site }) {
-  return (tree) => {
-    function visit(node) {
-      if (node.type === 'element' && node.tagName === 'a'
-        && isExternalWebLink(node.properties?.href, site)
-        && !node.properties.dataExternalLink
-        && node.children?.some((child) => child.type === 'text' && child.value.trim())) {
-        node.properties.dataExternalLink = 'true';
-        // Keep the destination and existing accessible name intact.
-        node.children.push(
+export function externalLinksPlugin(site) {
+  return {
+    name: 'codex-external-links',
+    element: {
+      filter: ['a'],
+      visit(node, ctx) {
+        if (!isExternalWebLink(node.properties.href, site)
+          || node.properties.dataExternalLink || !ctx.textContent(node).trim()) return;
+        ctx.setProperty(node, 'dataExternalLink', 'true');
+        ctx.appendChild(node, [
           { type: 'element', tagName: 'span', properties: { className: ['codex-external-mark'], ariaHidden: 'true' }, children: [{ type: 'text', value: '↗' }] },
           { type: 'element', tagName: 'span', properties: { className: ['codex-sr-only'] }, children: [{ type: 'text', value: ' (external website)' }] },
-        );
-        if (typeof node.properties.ariaLabel === 'string') node.properties.ariaLabel += ' (external website)';
-      }
-      for (const child of node.children ?? []) visit(child);
-    }
-    visit(tree);
+        ]);
+        if (typeof node.properties.ariaLabel === 'string') ctx.setProperty(node, 'ariaLabel', node.properties.ariaLabel + ' (external website)');
+      },
+    },
   };
 }
