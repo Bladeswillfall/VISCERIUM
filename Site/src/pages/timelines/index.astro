@@ -13,20 +13,20 @@ import '../../styles/timeline-canvas.css';
   }}
 >
   <header class="vc-timeline-page-header">
-    <p class="timeline-kicker">Absolute world-time archive</p>
-    <p>Every timeline is compiled from canon event notes. Calendar labels can change; event positions cannot.</p>
+
+    <p>Explore the history of VISCERIUM across the four eras.</p>
   </header>
   <div class="vc-timeline-index">
     {manifest.timelines.map((timeline) => (
       <article class:list={['vc-timeline-index-card', `timeline-${timeline.id}`]}>
-        <p class="timeline-kicker">{timeline.eventCount} event{timeline.eventCount === 1 ? '' : 's'}</p>
+        <p>{timeline.eventCount} event{timeline.eventCount === 1 ? '' : 's'}</p>
         <h2><a href={timeline.href}>{timeline.title}</a></h2>
         <p>{timeline.description}</p>
         <p class="timeline-date">
           {formatAbsoluteDay(timeline.absoluteStartDay, timeline.defaultCalendar, 'year')} — {formatAbsoluteDay(timeline.absoluteEndDay, timeline.defaultCalendar, 'year')}
         </p>
         <p class="vc-timeline-index-actions">
-          <a href={timeline.href}>Open timeline</a>
+
           {timeline.eraArticle && <a href={timeline.eraArticle}>Era article</a>}
         </p>
       </article>

@@ -26,17 +26,9 @@ const publicChannelLabel = hasGithubRepository ? 'GitHub' : 'the support page';
     <section class="contact-hero" aria-labelledby="contact-title">
       <div class="contact-hero__mark" aria-hidden="true"></div>
       <div class="contact-shell contact-hero__inner">
-        <p class="contact-eyebrow">Private contact</p>
+
         <h1 id="contact-title">Contact</h1>
-        <p class="contact-hero__lead">Need to get in touch?</p>
-        <p class="contact-hero__body">
-          Found a typo, broken link, site bug, or something in the Codex that needs correcting? Please use
-          <a class="contact-inline-link" href={githubIssuesUrl} target={hasGithubRepository ? '_blank' : undefined} rel={hasGithubRepository ? 'noreferrer' : undefined}>{publicChannelLabel}</a>{' '}
-          so it can be tracked publicly.
-          {contactForm.enabled
-            ? ' For collaboration, rights or credit questions, private feedback, or anything you would rather not post publicly, use the contact form below to email us.'
-            : ' Private contact is temporarily unavailable. Please keep sensitive details out of public issue reports.'}
-        </p>
+        <p class="contact-hero__lead">Report a public issue or send a private message.</p>
       </div>
     </section>
 
@@ -44,27 +36,17 @@ const publicChannelLabel = hasGithubRepository ? 'GitHub' : 'the support page';
       <div class="contact-shell contact-layout contact-public__layout">
         <aside class="contact-intro contact-public__intro">
           <div class="contact-public__heading">
-            <p class="contact-public__channel">Public channel</p>
-            <h2 id="public-channel-title">Submit an Issue.</h2>
+
+            <h2 id="public-channel-title">Report a public issue</h2>
           </div>
-          <p>
-            Found a typo, broken link, site bug, or something in the Codex that needs correcting? Submit it through
-            <a class="contact-inline-link" href={githubIssuesUrl} target={hasGithubRepository ? '_blank' : undefined} rel={hasGithubRepository ? 'noreferrer' : undefined}>{publicChannelLabel}</a>{' '}
-            so it can be tracked publicly.
-          </p>
+          <p>Report bugs, typos, broken links or content corrections in public.</p>
         </aside>
 
         <article class="contact-github-card">
           <div class="contact-github-card__identity">
             {hasGithubRepository && <LocalIcon name="github" />}
-            <span>{hasGithubRepository ? 'GitHub · public · trackable' : 'VISCERIUM support · public · trackable'}</span>
+            <span>{hasGithubRepository ? 'GitHub' : 'VISCERIUM support'}</span>
           </div>
-          <h3>Site issue</h3>
-          <p>
-            Typos, broken links, content corrections, bugs, feature requests, and other work that should remain visible.
-            Submit them through <a class="contact-inline-link" href={githubIssuesUrl} target={hasGithubRepository ? '_blank' : undefined} rel={hasGithubRepository ? 'noreferrer' : undefined}>{publicChannelLabel}</a>{' '}
-            so the discussion and fix stay attached to the work.
-          </p>
           <a class="contact-secondary-action" href={githubNewIssueUrl} target={hasGithubRepository ? '_blank' : undefined} rel={hasGithubRepository ? 'noreferrer' : undefined}>
             Submit an issue <span aria-hidden="true">→</span>
           </a>
@@ -75,22 +57,16 @@ const publicChannelLabel = hasGithubRepository ? 'GitHub' : 'the support page';
     <section class="contact-form-section" id="private-message" aria-labelledby="private-message-title">
       <div class="contact-shell contact-layout">
         <aside class="contact-intro">
-          <p class="contact-eyebrow">Private channel</p>
-          <h2 id="private-message-title">Send a message.</h2>
+
+          <h2 id="private-message-title">Send a private message</h2>
           <p>
             {contactForm.enabled
-              ? 'Have a general question, or want to talk to us about licensing, attribution, collaboration, rights, or another private matter? Use the form to send us a message.'
+              ? 'For general questions, collaboration, licensing, attribution or private feedback.'
               : 'Private contact is temporarily unavailable. Please use the public support channel only for trackable site issues.'}
           </p>
         </aside>
 
         <div class="contact-form-shell">
-          <div class="contact-form-shell__top">
-            <span>VISCERIUM / contact</span>
-            <span class:list={['contact-form-shell__status', !contactForm.enabled && 'is-unavailable']}>
-              {contactForm.enabled ? 'Channel available' : 'Channel unavailable'}
-            </span>
-          </div>
 
           {contactForm.enabled ? (
             <form class="contact-form" method="post" enctype="multipart/form-data" action={contactForm.endpoint}>
