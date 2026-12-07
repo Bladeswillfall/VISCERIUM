@@ -32,32 +32,27 @@ export const glossaryEntries = [...glossaryVariables.values()]
  * [Alias](var:term-id) overrides the label, except for reusable text variables.
  * Only parsed link nodes are changed; examples inside code stay intact.
  */
-export function remarkGlossaryVariables() {
-  return (tree, file) => {
-    function visit(node) {
-      if (node.type === 'link' && node.url.startsWith('var:')) {
-        const id = node.url.slice(4);
-        const entry = glossaryVariables.get(id);
-        if (!entry) throw new Error('Unknown glossary variable "' + id + '" in ' + (file.path ?? 'Markdown'));
-        if (entry.type === 'text') {
-          node.type = 'text';
-          node.value = entry.term;
-          delete node.children;
-          delete node.url;
-          delete node.title;
-          return;
-        }
-        node.url = '/glossary/#' + entry.id;
-        if (!node.children?.length) node.children = [{ type: 'text', value: entry.term }];
-        node.data ??= {};
-        node.data.hProperties = {
-          ...node.data.hProperties,
-          className: ['codex-glossary-term'],
-          'data-smart-tooltip': entry.term + ': ' + entry.definition,
-        };
-      }
-      for (const child of node.children ?? []) visit(child);
-    }
-    visit(tree);
+export function glossaryVariablesPlugin() {
+  return {
+    name: 'codex-glossary-variables',
+    link(node, ctx) {
+      if (!node.url.startsWith('var:')) return;
+      const id = node.url.slice(4);
+      const entry = glossaryVariables.get(id);
+      if (!entry) throw new Error('Unknown glossary variable "' + id + '" in ' + (ctx.fileURL?.pathname ?? 'Markdown'));
+      if (entry.type === 'text') return { type: 'text', value: entry.term };
+      return {
+        type: 'codexGlossaryTerm',
+        children: node.children.length ? node.children : [{ type: 'text', value: entry.term }],
+        data: {
+          hName: 'a',
+          hProperties: {
+            href: '/glossary/#' + entry.id,
+            className: ['codex-glossary-term'],
+            'data-smart-tooltip': entry.term + ': ' + entry.definition,
+          },
+        },
+      };
+    },
   };
 }
