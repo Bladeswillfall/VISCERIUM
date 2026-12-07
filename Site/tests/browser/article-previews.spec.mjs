@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 const source = 'http://127.0.0.1:4321/the-wyrd/muld/';
 const target = '/the-wyrd/resonance/';
@@ -52,3 +53,24 @@ test('explicit keyboard preview excludes executable and storyteller content', as
   await page.keyboard.press('Escape');
   await expect(trigger).toBeFocused();
 });
+
+for (const theme of ['light', 'dark']) {
+  test(`preview controls and full-article link have readable contrast in ${theme} mode`, async ({ page }) => {
+    await page.addInitScript((value) => localStorage.setItem('starlight-theme', value), theme);
+    await page.goto(source);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    const trigger = page.getByRole('button', { name: 'Preview Resonance', exact: true }).first();
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    const preview = page.getByRole('dialog', { name: 'Resonance' });
+    await expect(preview.locator('.sl-markdown-content p').first()).toBeVisible();
+    const result = await new AxeBuilder({ page })
+      .include('.codex-preview-bar')
+      .include('.codex-article-preview > footer')
+      .withRules(['color-contrast'])
+      .analyze();
+    expect(result.violations).toEqual([]);
+    await preview.getByRole('button', { name: 'Close article preview' }).click();
+    await expect(preview).toBeHidden();
+  });
+}
