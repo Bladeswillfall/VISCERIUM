@@ -110,9 +110,16 @@ test('hover leaves a short artwork trail without moving the mosaic', async ({ pa
   const scale = image => image.evaluate(node => parseFloat(getComputedStyle(node).scale) || 1);
   const tile = page.locator('[data-archive-mosaic] [data-archive-item]').first();
   const before = await tile.boundingBox();
-  await first.hover();
-  await expect.poll(() => scale(first)).toBeGreaterThan(1.015);
-  await second.hover();
+  const firstLink = tile.locator('a');
+  const secondLink = page.locator('[data-archive-mosaic] [data-archive-item]').nth(1).locator('a');
+  await firstLink.hover();
+  await expect.poll(() => scale(first)).toBeGreaterThan(1.019);
+  const linkBox = await firstLink.boundingBox();
+  const imageBox = await first.boundingBox();
+  // The enlarged image must not extend the link's pointer-sensitive area.
+  await page.mouse.move(linkBox.x - 1, imageBox.y + imageBox.height / 2);
+  expect(await firstLink.evaluate(link => link.matches(':hover'))).toBe(false);
+  await secondLink.hover();
   await expect.poll(async () => (await scale(first)) > 1.005 && (await scale(second)) > 1.005,
     { intervals: [20, 30, 50] }).toBe(true);
   await expect.poll(() => scale(first)).toBe(1);

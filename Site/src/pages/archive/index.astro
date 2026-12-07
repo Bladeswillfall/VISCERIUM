@@ -197,11 +197,14 @@ const categories = [...new Set([...artwork.map(item => item.category), ...(artif
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .archive-tile figure { overflow: visible; }
     .archive-tile img {
-      transition: scale 380ms cubic-bezier(.2, .65, .3, 1) 140ms;
+      /* Keep the link's hit area fixed even when the image extends beyond it. */
+      pointer-events: none;
+      scale: 1;
+      transition: scale 500ms cubic-bezier(.25, .46, .45, .94) 60ms;
     }
     .archive-tile a:hover img:not([data-archive-image='pending'], [data-archive-image='failed']) {
       scale: 1.02;
-      transition: scale 160ms ease-out;
+      transition: scale 220ms cubic-bezier(.25, .46, .45, .94);
     }
     :global(html[data-conceal-sensitive-media]) .archive-tile figure[data-sensitive-media='true']:not([data-sensitive-media-revealed]) {
       overflow: hidden;
