@@ -194,6 +194,23 @@ const categories = [...new Set([...artwork.map(item => item.category), ...(artif
     .archive-tile img[data-archive-image='loaded'] { animation: archive-image-load 260ms ease-out; }
     @keyframes archive-image-load { from { opacity: .6; } to { opacity: 1; } }
   }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .archive-tile figure { overflow: visible; }
+    .archive-tile img {
+      transition: scale 380ms cubic-bezier(.2, .65, .3, 1) 140ms;
+    }
+    .archive-tile a:hover img:not([data-archive-image='pending'], [data-archive-image='failed']) {
+      scale: 1.02;
+      transition: scale 160ms ease-out;
+    }
+    :global(html[data-conceal-sensitive-media]) .archive-tile figure[data-sensitive-media='true']:not([data-sensitive-media-revealed]) {
+      overflow: hidden;
+    }
+    :global(html[data-conceal-sensitive-media]) .archive-tile figure[data-sensitive-media='true']:not([data-sensitive-media-revealed]) img {
+      scale: none;
+      transition: none;
+    }
+  }
   .archive-more { display: block; margin: 1.5rem auto; min-height: 44px; padding: .6rem 1.25rem; font: inherit; color: var(--sl-color-white); background: var(--sl-color-bg); border: 1px solid var(--codex-border-strong); cursor: pointer; }
   .archive-more:is(:hover, :focus-visible) { color: var(--sl-color-accent-high); }
   .archive-caption { display: block; margin-top: .4rem; font-weight: 600; overflow-wrap: anywhere; }
