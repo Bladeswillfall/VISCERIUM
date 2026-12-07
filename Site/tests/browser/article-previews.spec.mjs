@@ -14,7 +14,12 @@ test('a floating preview renders article content without moving the source artic
   await expect(preview).toBeVisible();
   await expect(preview.locator('.sl-markdown-content p').first()).toBeVisible();
   expect(await link.boundingBox()).toEqual(before);
+  const body = preview.getByRole('region', { name: 'Article content' });
+  await body.evaluate((node) => { node.scrollTop = 100; });
+  const readingPosition = await body.evaluate((node) => node.scrollTop);
+  expect(readingPosition).toBeGreaterThan(0);
   await preview.getByRole('button', { name: 'Pin', exact: true }).click();
+  expect(await body.evaluate((node) => node.scrollTop)).toBe(readingPosition);
   const bar = preview.locator('.codex-preview-bar h2');
   const start = await bar.boundingBox();
   const rect = await preview.boundingBox();
@@ -26,8 +31,11 @@ test('a floating preview renders article content without moving the source artic
   expect((await preview.boundingBox()).x).not.toBe(rect.x);
   await page.mouse.move(1, 1);
   await expect(preview).toBeVisible();
+  const detached = await preview.boundingBox();
   await preview.getByRole('button', { name: 'Expand' }).click();
-  await expect(preview.getByRole('button', { name: 'Restore' })).toBeVisible();
+  expect((await preview.boundingBox()).width).toBeGreaterThan(detached.width);
+  await preview.getByRole('button', { name: 'Restore' }).click();
+  expect(await preview.boundingBox()).toEqual(detached);
   await page.keyboard.press('Escape');
   await expect(preview).toBeHidden();
   await link.focus();
