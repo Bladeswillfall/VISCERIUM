@@ -40,3 +40,57 @@ test('artwork links remain available without JavaScript', async ({ browser }) =>
     await context.close();
   }
 });
+
+test('archive reserves image space during loading and removes the skeleton on success or failure', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  let release;
+  const held = new Promise(resolve => { release = resolve; });
+  await page.route('**/assets/**', async route => {
+    if (route.request().resourceType() !== 'image') return route.continue();
+    const url = route.request().url();
+    if (/ASTU-flag/i.test(url)) {
+      await held;
+      return route.continue();
+    }
+    if (/bailey-pittman-fieldwear/i.test(url)) return route.abort();
+    return route.continue();
+  });
+  try {
+    await page.goto('http://127.0.0.1:4321/archive/', { waitUntil: 'domcontentloaded' });
+    const image = page.locator('[data-archive-mosaic] img').first();
+    await expect(image).toHaveAttribute('data-archive-image', 'pending');
+    const before = await image.boundingBox();
+    expect(before.height).toBeGreaterThan(0);
+    expect(await image.evaluate(node => getComputedStyle(node).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
+    release();
+    await expect.poll(() => image.evaluate(node => node.complete && node.naturalWidth > 0)).toBe(true);
+    await expect(image).toHaveAttribute('data-archive-image', 'loaded');
+    await expect(image).toHaveCSS('animation-name', 'none');
+    const after = await image.boundingBox();
+    expect(after.width).toBeCloseTo(before.width, 0);
+    expect(after.height).toBeCloseTo(before.height, 0);
+    const failed = page.locator('[data-archive-mosaic] img').nth(1);
+    await expect.poll(() => failed.evaluate(node => node.complete && node.naturalWidth === 0)).toBe(true);
+    await expect(failed).not.toHaveAttribute('data-archive-image', 'pending');
+    await expect(page.locator('[data-archive-mosaic] a').nth(1)).toBeVisible();
+  } finally {
+    release();
+  }
+});
+
+test('archive reveals another batch and filters across the entire collection', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4321/archive/');
+  const tiles = page.locator('[data-archive-mosaic] [data-archive-item]');
+  const visible = page.locator('[data-archive-mosaic] [data-archive-item]:visible');
+  const more = page.locator('[data-archive-more]');
+  const total = await tiles.count();
+  expect(total).toBeGreaterThan(24);
+  await expect(visible).toHaveCount(24);
+  await more.click();
+  await expect(visible).toHaveCount(Math.min(total, 48));
+  await expect(tiles.nth(24).locator('a')).toBeFocused();
+  await page.locator('[data-filter="category"]').selectOption('Flags');
+  const flags = page.locator('[data-archive-mosaic] [data-category="Flags"]');
+  await expect(visible).toHaveCount(Math.min(await flags.count(), 24));
+});

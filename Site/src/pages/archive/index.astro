@@ -37,13 +37,13 @@ const categories = [...new Set([...artwork.map(item => item.category), ...(artif
       </label>
       <p data-archive-count role="status"></p>
     </div>
-    <div class="archive-mosaic" data-archive-mosaic aria-label="Artwork">
+    <div class="archive-mosaic" id="archive-artwork" data-archive-mosaic aria-label="Artwork">
       {artwork.map(item => (
         <article class="archive-tile" data-archive-item data-category={item.category} data-eras={item.eras.join('|')} data-creator={item.creator}
           data-ratio={item.width / item.height} style={`--archive-ratio:${item.width / item.height}; --archive-basis:${Math.min(1000, item.width / item.height * 220)}px`}>
           <figure data-sensitive-media={item.sensitive ? 'true' : undefined} data-sensitive-warnings={item.warnings.join(',')}>
             <a href={item.href}>
-              <img src={item.src} srcset={item.srcset || undefined} sizes="(max-width: 40rem) 100vw, 50vw"
+              <img src={item.src} srcset={item.srcset || undefined} sizes="auto, (max-width: 40rem) 100vw, 50vw"
                 width={item.width} height={item.height} alt={item.alt} loading="lazy" decoding="async" />
               <span class="archive-caption">{item.title}</span>
             </a>
@@ -52,6 +52,7 @@ const categories = [...new Set([...artwork.map(item => item.category), ...(artif
         </article>
       ))}
     </div>
+    <button class="archive-more" type="button" data-archive-more aria-controls="archive-artwork" hidden>Load more artwork</button>
     {artifacts.length > 0 && (
       <section class="archive-documents" data-archive-documents>
         <h2>Artifacts</h2>
@@ -72,12 +73,31 @@ const categories = [...new Set([...artwork.map(item => item.category), ...(artif
 <script>
   import { mosaicWidths } from '../../lib/archive.mjs';
 
+  const batchSize = 24;
+
+  function prepareImageLoading(mosaic: HTMLElement) {
+    // Native lazy loading owns requests. A pending background never hides the image.
+    function settle(event: Event) {
+      const image = event.target;
+      if (!(image instanceof HTMLImageElement)) return;
+      if (image.dataset.archiveImage !== 'pending') return;
+      image.dataset.archiveImage = event.type === 'load' ? 'loaded' : 'failed';
+    }
+
+    mosaic.addEventListener('load', settle, true);
+    mosaic.addEventListener('error', settle, true);
+    for (const image of mosaic.querySelectorAll('img')) {
+      if (!image.complete) image.dataset.archiveImage = 'pending';
+    }
+  }
+
   function initialiseArchive() {
     const root = document.querySelector<HTMLElement>('[data-archive]');
     if (!root || root.dataset.ready) return;
     const mosaic = root.querySelector<HTMLElement>('[data-archive-mosaic]');
     const filters = root.querySelector<HTMLElement>('[data-archive-filters]');
-    if (!mosaic || !filters) return;
+    const more = root.querySelector<HTMLButtonElement>('[data-archive-more]');
+    if (!mosaic || !filters || !more) return;
     root.dataset.ready = 'true';
     const items = [...root.querySelectorAll<HTMLElement>('[data-archive-item]')];
     const tiles = [...mosaic.querySelectorAll<HTMLElement>('[data-ratio]')];
@@ -85,32 +105,64 @@ const categories = [...new Set([...artwork.map(item => item.category), ...(artif
     const count = root.querySelector<HTMLElement>('[data-archive-count]');
     const empty = root.querySelector<HTMLElement>('[data-archive-empty]');
     const documents = root.querySelector<HTMLElement>('[data-archive-documents]');
+    let matchingItems = items;
+    let limit = batchSize;
+    let measuredWidth = 0;
+    let visibleTiles: HTMLElement[] = [];
+    prepareImageLoading(mosaic);
 
     function layout() {
       if (!mosaic) return;
       const width = mosaic.clientWidth;
       if (width <= 0) return;
-      const visible = tiles.filter(tile => !tile.hidden);
+      measuredWidth = width;
       const gap = parseFloat(getComputedStyle(mosaic).columnGap) || 0;
-      const widths = mosaicWidths(visible.map(tile => Number(tile.dataset.ratio)), width, width < 480 ? 150 : 220, gap);
-      visible.forEach((tile, index) => tile.style.setProperty('--archive-width', widths[index] + 'px'));
+      const widths = mosaicWidths(visibleTiles.map(tile => Number(tile.dataset.ratio)), width, width < 480 ? 150 : 220, gap);
+      visibleTiles.forEach((tile, index) => tile.style.setProperty('--archive-width', widths[index] + 'px'));
     }
 
-    function filter() {
-      const [category, era, creator] = selects.map(select => select.value);
+    function renderResults() {
+      if (!more) return;
+      const matches = new Set(matchingItems);
+      let remaining = limit;
       let visible = 0;
+      // ponytail: all records remain in static HTML for the no-JS fallback.
+      // If a large collection makes parsing or accumulated tiles expensive,
+      // move to paginated static routes rather than adding a virtual scroll engine.
       for (const item of items) {
-        const matchesEra = !era || (era === 'unknown' ? !item.dataset.eras : item.dataset.eras?.split('|').includes(era));
-        item.hidden = Boolean((category && item.dataset.category !== category) || !matchesEra || (creator && item.dataset.creator !== creator));
+        item.hidden = !matches.has(item) || (item.hasAttribute('data-ratio') && remaining-- <= 0);
         if (!item.hidden) visible++;
       }
-      if (documents) documents.hidden = !items.some(item => item.dataset.category === 'Artifacts' && !item.hidden);
-      if (count) count.textContent = visible + (visible === 1 ? ' item' : ' items');
+      visibleTiles = tiles.filter(tile => !tile.hidden);
+      more.hidden = visible === matchingItems.length;
+      if (documents) documents.hidden = !matchingItems.some(item => item.dataset.category === 'Artifacts');
+      if (count) count.textContent = visible < matchingItems.length
+        ? 'Showing ' + visible + ' of ' + matchingItems.length + ' items'
+        : visible + (visible === 1 ? ' item' : ' items');
       if (empty) empty.hidden = visible > 0;
       layout();
     }
 
-    const observer = new ResizeObserver(layout);
+    function filter() {
+      const [category, era, creator] = selects.map(select => select.value);
+      matchingItems = items.filter(item => {
+        const matchesEra = !era || (era === 'unknown' ? !item.dataset.eras : item.dataset.eras?.split('|').includes(era));
+        return (!category || item.dataset.category === category) && matchesEra && (!creator || item.dataset.creator === creator);
+      });
+      limit = batchSize;
+      renderResults();
+    }
+
+    more.addEventListener('click', () => {
+      const next = matchingItems.filter(item => item.hasAttribute('data-ratio'))[limit];
+      limit += batchSize;
+      renderResults();
+      next?.querySelector('a')?.focus();
+    });
+
+    const observer = new ResizeObserver(() => {
+      if (mosaic.clientWidth !== measuredWidth) layout();
+    });
     observer.observe(mosaic);
     document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
     filters.addEventListener('change', filter);
@@ -135,6 +187,15 @@ const categories = [...new Set([...artwork.map(item => item.category), ...(artif
   .archive-tile figure { position: relative; margin: 0; }
   .archive-tile a { display: block; color: inherit; text-decoration: none; }
   .archive-tile img { display: block; width: 100%; height: auto; aspect-ratio: var(--archive-ratio); object-fit: contain; margin: 0; }
+  .archive-tile img[data-archive-image='pending'] {
+    background-color: color-mix(in oklch, var(--sl-color-gray-3) 15%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .archive-tile img[data-archive-image='loaded'] { animation: archive-image-load 260ms ease-out; }
+    @keyframes archive-image-load { from { opacity: .6; } to { opacity: 1; } }
+  }
+  .archive-more { display: block; margin: 1.5rem auto; min-height: 44px; padding: .6rem 1.25rem; font: inherit; color: var(--sl-color-white); background: var(--sl-color-bg); border: 1px solid var(--codex-border-strong); cursor: pointer; }
+  .archive-more:is(:hover, :focus-visible) { color: var(--sl-color-accent-high); }
   .archive-caption { display: block; margin-top: .4rem; font-weight: 600; overflow-wrap: anywhere; }
   .archive-tile a:is(:hover, :focus-visible) .archive-caption { text-decoration: underline; }
   .archive-credit { margin: 0; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); overflow-wrap: anywhere; }
