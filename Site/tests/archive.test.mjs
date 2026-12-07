@@ -9,6 +9,13 @@ test('wide images receive proportionally wider tiles without changing order', ()
   assert.ok(widths[3] > 799 && widths[3] <= 800);
 });
 
+test('a panorama fills the remaining space in an unfinished row', () => {
+  const [map, panorama] = mosaicWidths([2, 4.4, 2, 2], 1300, 220, 8);
+  assert.ok(Math.abs(map / 2 - panorama / 4.4) < .01);
+  assert.ok(map + panorama + 8 >= 1299);
+  assert.ok(map + panorama + 8 <= 1300);
+});
+
 test('a lone portrait does not stretch to a full desktop row', () => {
   assert.deepEqual(mosaicWidths([.8], 900, 220, 8), [176]);
 });

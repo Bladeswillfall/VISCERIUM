@@ -87,11 +87,6 @@ export function mosaicWidths(ratios, width, target, gap) {
     total = 0;
   }
   for (const ratio of ratios) {
-    if (ratio >= 3.5) {
-      finish(true);
-      result.push(width - 0.5);
-      continue;
-    }
     row.push(ratio);
     total += ratio;
     if (height(total, row.length) <= target) finish();
