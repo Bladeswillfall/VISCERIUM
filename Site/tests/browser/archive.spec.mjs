@@ -43,7 +43,7 @@ test('artwork links remain available without JavaScript', async ({ browser }) =>
 
 test('archive reserves image space during loading and removes the skeleton on success or failure', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   let release;
   const held = new Promise(resolve => { release = resolve; });
   await page.route('**/assets/**', async route => {
@@ -66,7 +66,10 @@ test('archive reserves image space during loading and removes the skeleton on su
     release();
     await expect.poll(() => image.evaluate(node => node.complete && node.naturalWidth > 0)).toBe(true);
     await expect(image).toHaveAttribute('data-archive-image', 'loaded');
+    expect(await image.evaluate(node => getComputedStyle(node).animationName)).not.toBe('none');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await expect(image).toHaveCSS('animation-name', 'none');
+    await expect(image).toHaveCSS('opacity', '1');
     const after = await image.boundingBox();
     expect(after.width).toBeCloseTo(before.width, 0);
     expect(after.height).toBeCloseTo(before.height, 0);
