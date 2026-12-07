@@ -10,6 +10,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Added
 
+- Added internal article previews for published lore, with keyboard, hover and touch support.
+
 - Replaced the default interface sans-serif with self-hosted Atkinson Hyperlegible Next, retaining the separate dyslexia-friendly reading preset and specialist typefaces.
 
 - Added an optional site-wide dyslexia-friendly reading preset, a keyboard shortcut reference and opt-in single-key navigation. Reader choices stay on the device.
