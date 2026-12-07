@@ -56,3 +56,77 @@ const isRegularArticle = isIndieWebEntry
   indentArticleSubsections();
   document.addEventListener('astro:page-load', indentArticleSubsections);
 </script>
+
+<script>
+  import { installArticlePreviews } from '../lib/ui/article-previews.mjs';
+
+  let cleanup: (() => void) | undefined;
+  let version = 0;
+  let catalogue: Promise<Record<string, { title: string; description: string; era?: string; category?: string }>> | undefined;
+
+  async function syncArticlePreviews() {
+    const current = ++version;
+    cleanup?.();
+    cleanup = undefined;
+    const article = document.querySelector('.codex-editorial-article');
+    if (!article?.querySelector('a[href]')) return;
+    try {
+      catalogue ??= fetch('/article-previews.json').then((response) => {
+        if (!response.ok) throw new Error('Article previews unavailable');
+        return response.json();
+      });
+      const entries = await catalogue;
+      if (version === current && article.isConnected) cleanup = installArticlePreviews(article, entries);
+    } catch {
+      catalogue = undefined;
+    }
+  }
+
+  document.addEventListener('astro:page-load', syncArticlePreviews);
+  document.addEventListener('astro:before-swap', () => {
+    version++;
+    cleanup?.();
+    cleanup = undefined;
+  });
+  void syncArticlePreviews();
+</script>
+
+<style is:global>
+  .codex-article-preview {
+    position: fixed;
+    z-index: var(--codex-z-tooltip, 1000);
+    inline-size: max-content;
+    max-inline-size: min(22rem, calc(100vw - 1.5rem));
+    max-block-size: calc(100dvh - 1.5rem);
+    overflow: auto;
+    padding: .8rem 1rem;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: .3rem;
+    background: var(--sl-color-bg);
+    color: var(--sl-color-white);
+    font-family: var(--vc-font-body);
+    font-size: .875rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .codex-article-preview[hidden] { display: none; }
+  .codex-article-preview strong { display: block; font-size: 1rem; }
+  .codex-article-preview small { display: block; color: var(--sl-color-gray-2); margin-block: .15rem .5rem; }
+  .codex-article-preview-trigger { display: none; }
+  @media (any-pointer: coarse) {
+    .codex-article-preview-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 24px;
+      min-block-size: 24px;
+      margin-inline-start: .15rem;
+      padding: 0;
+      background: transparent;
+      color: var(--sl-color-accent-high);
+      border: 0;
+      font: inherit;
+      cursor: pointer;
+    }
+  }
+</style>
