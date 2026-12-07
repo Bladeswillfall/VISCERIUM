@@ -94,39 +94,124 @@ const isRegularArticle = isIndieWebEntry
 <style is:global>
   .codex-article-preview {
     position: fixed;
+    inset: auto;
+    margin: 0;
     z-index: var(--codex-z-tooltip, 1000);
-    inline-size: max-content;
-    max-inline-size: min(22rem, calc(100vw - 1.5rem));
-    max-block-size: calc(100dvh - 1.5rem);
-    overflow: auto;
-    padding: .8rem 1rem;
-    border: 1px solid var(--sl-color-hairline-light);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    inline-size: min(32rem, calc(100vw - 1rem));
+    block-size: min(35rem, calc(100dvh - 1rem));
+    min-inline-size: min(18rem, calc(100vw - 1rem));
+    min-block-size: min(12rem, calc(100dvh - 1rem));
+    max-inline-size: calc(100vw - 1rem);
+    max-block-size: calc(100dvh - 1rem);
+    overflow: hidden;
+    resize: both;
+    padding: 0;
+    border: 1px solid var(--sl-color-gray-4);
     border-radius: .3rem;
     background: var(--sl-color-bg);
     color: var(--sl-color-white);
     font-family: var(--vc-font-body);
-    font-size: .875rem;
+    font-size: 1rem;
     line-height: 1.5;
     overflow-wrap: anywhere;
+    box-shadow: 0 5px 12px rgb(0 0 0 / .25);
   }
   .codex-article-preview[hidden] { display: none; }
-  .codex-article-preview strong { display: block; font-size: 1rem; }
-  .codex-article-preview small { display: block; color: var(--sl-color-gray-2); margin-block: .15rem .5rem; }
-  .codex-article-preview-trigger { display: none; }
+  .codex-article-preview.is-expanded {
+    inline-size: calc(100vw - 1rem);
+    block-size: calc(100dvh - 1rem);
+  }
+  .codex-preview-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .65rem;
+    padding: .65rem .85rem;
+    background: var(--sl-color-bg-nav);
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+  }
+  .codex-preview-bar h2 {
+    flex: 1 1 8rem;
+    margin: 0;
+    font: 650 1rem/1.4 var(--vc-font-ui);
+  }
+  .codex-preview-bar button {
+    min-block-size: 2rem;
+    padding: .2rem .4rem;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--sl-color-white);
+    font: inherit;
+    font-size: .875rem;
+    cursor: pointer;
+  }
+  .codex-preview-bar button:hover,
+  .codex-preview-bar button[aria-pressed='true'] {
+    border-color: var(--sl-color-gray-4);
+    color: var(--sl-color-accent-high);
+  }
+  .codex-article-preview-body {
+    min-block-size: 0;
+    flex: 1;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 1rem 1.15rem;
+  }
+  .codex-article-preview-body [role='status']:empty { display: none; }
+  .codex-article-preview-body img { max-inline-size: 100%; block-size: auto; }
+  .codex-article-preview footer {
+    padding: .65rem 1.15rem .85rem;
+    background: var(--sl-color-bg-nav);
+  }
+  .codex-article-preview :focus-visible,
+  .codex-article-preview-trigger:focus-visible {
+    outline: 2px solid var(--sl-color-accent-high);
+    outline-offset: 2px;
+  }
+  .codex-article-preview-trigger {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    padding: 0;
+    border: 0;
+    background: var(--sl-color-bg);
+    color: var(--sl-color-accent-high);
+    font: inherit;
+    cursor: pointer;
+  }
+  .codex-article-preview-trigger:focus-visible {
+    inline-size: auto;
+    block-size: auto;
+    min-inline-size: 24px;
+    min-block-size: 24px;
+    clip-path: none;
+    z-index: 1;
+  }
   @media (any-pointer: coarse) {
+    .codex-article-preview {
+      inline-size: calc(100vw - 1rem);
+      block-size: min(40rem, calc(100dvh - 1rem));
+      resize: none;
+    }
+    .codex-preview-bar { cursor: default; touch-action: auto; }
     .codex-article-preview-trigger {
+      position: static;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      inline-size: auto;
+      block-size: auto;
       min-inline-size: 24px;
       min-block-size: 24px;
       margin-inline-start: .15rem;
-      padding: 0;
-      background: transparent;
-      color: var(--sl-color-accent-high);
-      border: 0;
-      font: inherit;
-      cursor: pointer;
+      clip-path: none;
     }
   }
 </style>

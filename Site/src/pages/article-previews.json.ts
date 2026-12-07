@@ -9,12 +9,11 @@ export const prerender = true;
 
 export const GET: APIRoute = async () => {
   const entries = (await getCollection('docs')).filter(isRelatedReadingArticle)
-    .filter((page) => page.data.description?.trim())
     .map((page) => [
       slugToRoute(normalisePageSlug(page.data.slug ?? page.id)),
       {
         title: page.data.title,
-        description: page.data.description,
+        description: page.data.description ?? '',
         era: pageEra(page.data, page.id),
         category: discoveryCategory(page.data, page.id),
       },

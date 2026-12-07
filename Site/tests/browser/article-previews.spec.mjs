@@ -1,17 +1,45 @@
 import { test, expect } from '@playwright/test';
 
-test('article link preview is dismissible and ordinary navigation still works', async ({ page }) => {
-  await page.goto('http://127.0.0.1:4321/the-wyrd/muld/');
-  const link = page.locator('.codex-editorial-article a[href="/the-wyrd/resonance/"]').first();
-  await expect(page.locator('.codex-article-preview')).toHaveCount(1);
+const source = 'http://127.0.0.1:4321/the-wyrd/muld/';
+const target = '/the-wyrd/resonance/';
+
+test('a floating preview renders article content without moving the source article', async ({ page }) => {
+  await page.goto(source);
+  const link = page.locator('.codex-editorial-article a[href="' + target + '"]').first();
+  const preview = page.getByRole('dialog', { name: 'Resonance' });
+  await link.scrollIntoViewIfNeeded();
+  const before = await link.boundingBox();
   await link.hover();
-  const preview = page.locator('.codex-article-preview');
-  await expect(preview).toContainText('Resonance');
   await expect(preview).toBeVisible();
+  await expect(preview.locator('.sl-markdown-content p').first()).toBeVisible();
+  expect(await link.boundingBox()).toEqual(before);
+  await preview.getByRole('button', { name: 'Pin', exact: true }).click();
+  await page.mouse.move(1, 1);
+  await expect(preview).toBeVisible();
+  await preview.getByRole('button', { name: 'Expand' }).click();
+  await expect(preview.getByRole('button', { name: 'Restore' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(preview).toBeHidden();
   await link.focus();
-  await expect(preview).toBeVisible();
   await link.click();
   await expect(page).toHaveURL(/\/the-wyrd\/resonance\/$/);
+});
+
+test('explicit keyboard preview excludes executable and storyteller content', async ({ page }) => {
+  await page.route('**' + target, (route) => route.fulfill({
+    contentType: 'text/html',
+    body: '<div class="codex-editorial-article"><p>Public lore</p><a href="../muld/">Relative link</a><script>window.previewExecuted = true</script><img src="https://example.invalid/track.png"><!-- viscerium:storyteller:start --><p>Storyteller secret</p><!-- viscerium:storyteller:end --></div>',
+  }));
+  await page.goto(source);
+  const trigger = page.getByRole('button', { name: 'Preview Resonance', exact: true }).first();
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+  const preview = page.getByRole('dialog', { name: 'Resonance' });
+  await expect(preview).toContainText('Public lore');
+  await expect(preview).not.toContainText('Storyteller secret');
+  await expect(preview.getByRole('link', { name: 'Relative link' })).toHaveAttribute('href', 'http://127.0.0.1:4321/the-wyrd/muld/');
+  await expect(preview.locator('img')).toHaveCount(0);
+  expect(await page.evaluate(() => window.previewExecuted)).toBeUndefined();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
 });

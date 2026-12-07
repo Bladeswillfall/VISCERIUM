@@ -104,11 +104,11 @@ function mediaContainer(image) {
   return parent instanceof HTMLElement ? parent : null;
 }
 
-function markSensitiveMedia(settings) {
+function markSensitiveMedia(settings, images = document.querySelectorAll('img[src]')) {
   const manifest = readSensitiveManifest(settings);
   if (manifest.size === 0) return;
 
-  document.querySelectorAll('img[src]').forEach((image) => {
+  images.forEach((image) => {
     if (!(image instanceof HTMLImageElement)) return;
     const metadata = manifest.get(assetFilename(image.currentSrc || image.src));
     if (!metadata) return;
@@ -149,6 +149,7 @@ function syncContentNotes() {
 
   const warnings = new Set(warningTokens(notes.dataset.authoredWarnings));
   document.querySelectorAll('[data-image-content-warnings]').forEach((node) => {
+    if (node.closest('.codex-article-preview')) return;
     warningTokens(node.getAttribute('data-image-content-warnings')).forEach((warning) => warnings.add(warning));
   });
 
@@ -160,15 +161,15 @@ function syncContentNotes() {
   notes.hidden = rendered.length === 0;
 }
 
-function prepareSensitiveMedia() {
+export function prepareSensitiveMedia(root = document) {
   const settings = document.querySelector('viscerium-reader-settings');
-  markSensitiveMedia(settings);
-  syncContentNotes();
+  markSensitiveMedia(settings, root.querySelectorAll('img[src]'));
+  if (root === document) syncContentNotes();
 
   const revealLabel = settings?.getAttribute('data-sensitive-reveal-label') || 'Reveal image';
   const warningLabel = settings?.getAttribute('data-sensitive-warning-label') || 'Sensitive image';
 
-  document.querySelectorAll('[data-sensitive-media="true"]').forEach((node) => {
+  root.querySelectorAll('[data-sensitive-media="true"]').forEach((node) => {
     if (!(node instanceof HTMLElement)) return;
     if (node.querySelector(':scope > .vc-sensitive-media-reveal')) return;
 
@@ -295,4 +296,4 @@ applyShortcutPreference(readBooleanPreference(shortcutsStorageKey));
 installReaderShortcuts();
 applySensitivePreference(readBooleanPreference(sensitiveStorageKey));
 prepareSensitiveMedia();
-document.addEventListener('astro:page-load', prepareSensitiveMedia);
+document.addEventListener('astro:page-load', () => prepareSensitiveMedia());
