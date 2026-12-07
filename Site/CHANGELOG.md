@@ -8,6 +8,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ## [Unreleased]
 
+- Simplified public Codex copy and navigation labels. Removed timeline demonstration prose from lore and developer-facing calendar and Atlas explanations.
+
 ### Added
 
 - Replaced the default interface sans-serif with self-hosted Atkinson Hyperlegible Next, retaining the separate dyslexia-friendly reading preset and specialist typefaces.
