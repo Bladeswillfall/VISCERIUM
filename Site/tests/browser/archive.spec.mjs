@@ -107,7 +107,7 @@ test('hover leaves a short artwork trail without moving the mosaic', async ({ pa
   const second = images.nth(1);
   await expect.poll(() => first.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
   await expect.poll(() => second.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
-  const scale = image => image.evaluate(node => parseFloat(getComputedStyle(node).scale) || 1);
+  const scale = image => image.evaluate(node => node.getBoundingClientRect().width / parseFloat(getComputedStyle(node).width));
   const tile = page.locator('[data-archive-mosaic] [data-archive-item]').first();
   const before = await tile.boundingBox();
   const firstLink = tile.locator('a');
@@ -122,9 +122,9 @@ test('hover leaves a short artwork trail without moving the mosaic', async ({ pa
   await secondLink.hover();
   await expect.poll(async () => (await scale(first)) > 1.005 && (await scale(second)) > 1.005,
     { intervals: [20, 30, 50] }).toBe(true);
-  await expect.poll(() => scale(first)).toBe(1);
+  await expect.poll(async () => Math.abs(await scale(first) - 1)).toBeLessThan(.001);
   await expect.poll(() => scale(second)).toBeGreaterThan(1.015);
   expect(await tile.boundingBox()).toEqual(before);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect.poll(() => scale(second)).toBe(1);
+  await expect.poll(async () => Math.abs(await scale(second) - 1)).toBeLessThan(.001);
 });
