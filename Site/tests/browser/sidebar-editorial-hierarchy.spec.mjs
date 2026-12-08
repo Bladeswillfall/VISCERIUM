@@ -147,7 +147,7 @@ test.describe('desktop sidebar editorial hierarchy', () => {
 });
 
 
-test('open sidebar reveals depth only during interaction and fades the previous row', async ({ page }) => {
+test('open sidebar keeps its black background in both themes and reveals depth during interaction', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(`${preview}/eras/citadel/`, { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Show sidebar' }).click();
@@ -160,7 +160,19 @@ test('open sidebar reveals depth only during interaction and fades the previous 
 
   await expect(leaf).toBeVisible();
   await page.mouse.move(900, 100);
-  await expect.poll(() => background(sidebar)).toBe(clear);
+  const black = /^(?:rgb\(0, 0, 0\)|oklch\(0 0 0\))$/;
+  await expect(sidebar).toHaveCSS('background-color', black);
+  const label = root.locator('.large');
+  const navColour = await label.evaluate((element) => getComputedStyle(element).color);
+  for (const theme of ['light', 'dark']) {
+    await page.locator('html').evaluate((element, value) => { element.dataset.theme = value; }, theme);
+    await expect(sidebar).toHaveCSS('background-color', black);
+    await expect(label).toHaveCSS('color', navColour);
+    await leaf.hover();
+    await expect.poll(() => background(leaf)).toBe('rgb(52, 52, 52)');
+    await page.mouse.move(900, 100);
+    await expect.poll(() => background(leaf)).toBe(clear);
+  }
   for (const row of [root, era, leaf]) await expect.poll(() => background(row)).toBe(clear);
 
   await root.hover();

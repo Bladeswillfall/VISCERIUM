@@ -291,7 +291,7 @@ html[data-codex-desktop-sidebar] #starlight__sidebar {
   width: var(--codex-sidebar-overlay-width);
   inline-size: var(--codex-sidebar-overlay-width);
   max-inline-size: calc(100vw - 3.75rem);
-  background-color: #0000;
+  background-color: var(--codex-nav-bg);
   overflow-y: auto;
   transform: translateX(0);
   opacity: 1;
