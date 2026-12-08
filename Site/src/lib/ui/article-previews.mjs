@@ -1,5 +1,6 @@
 import { computeSafeFloatingPosition, getVisualViewportRect } from './floating-position.mjs';
 import { extractArticlePreview } from './article-preview-content.mjs';
+import { renderIconMarkup } from '../icon-spec.mjs';
 
 export function previewRoute(href, currentUrl) {
   if (!href || href.startsWith('#')) return null;
@@ -36,7 +37,7 @@ function createPreview(doc) {
   panel.setAttribute('aria-labelledby', 'codex-preview-title');
   panel.hidden = true;
   if ('showPopover' in panel) panel.setAttribute('popover', 'manual');
-  panel.innerHTML = '<header class="codex-preview-bar"><h2 id="codex-preview-title"></h2><button type="button" data-preview-pin aria-pressed="false" hidden>Pin</button><button type="button" data-preview-expand aria-pressed="false" hidden>Maximise</button><button type="button" data-preview-close aria-label="Close article preview">Close</button></header><div class="codex-article-preview-body" role="region" aria-label="Article content"><div data-preview-summary></div><p role="status"></p><div class="sl-markdown-content"></div></div><footer><a data-preview-open>Read full article</a><button type="button" data-preview-read>Expand preview</button></footer>';
+  panel.innerHTML = `<header class="codex-preview-bar"><h2 id="codex-preview-title"></h2><button type="button" data-preview-pin aria-label="Pin preview" title="Pin" aria-pressed="false" hidden>${renderIconMarkup('push-pin')}</button><button type="button" data-preview-expand aria-label="Maximise" title="Maximise" aria-pressed="false" hidden>${renderIconMarkup('fit-screen')}</button><button type="button" data-preview-close aria-label="Close article preview" title="Close">${renderIconMarkup('close')}</button></header><div class="codex-article-preview-body" role="region" aria-label="Article content"><div data-preview-summary></div><p role="status"></p><div class="sl-markdown-content"></div></div><footer><a data-preview-open>Read full article</a><button type="button" data-preview-read aria-label="Expand preview" title="Expand preview">${renderIconMarkup('article')}</button></footer>`;
   return panel;
 }
 
@@ -76,7 +77,9 @@ function installWindowControls(panel, view, listen, pin) {
     pin();
     const expanded = expand.getAttribute('aria-pressed') !== 'true';
     expand.setAttribute('aria-pressed', String(expanded));
-    expand.textContent = expanded ? 'Restore' : 'Maximise';
+    expand.setAttribute('aria-label', expanded ? 'Restore' : 'Maximise');
+    expand.title = expanded ? 'Restore' : 'Maximise';
+    expand.innerHTML = renderIconMarkup(expanded ? 'restore-window' : 'fit-screen');
     panel.classList.toggle('is-expanded', expanded);
     panel.style.removeProperty('width');
     panel.style.removeProperty('height');
@@ -119,7 +122,7 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
   function setPinned(value) {
     pinned = value;
     pinButton.setAttribute('aria-pressed', String(value));
-    pinButton.textContent = value ? 'Unpin' : 'Pin';
+    pinButton.title = value ? 'Unpin' : 'Pin';
     clearTimeout(timer);
   }
 
@@ -140,7 +143,9 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
     pinButton.hidden = true;
     maximise.hidden = true;
     maximise.setAttribute('aria-pressed', 'false');
-    maximise.textContent = 'Maximise';
+    maximise.setAttribute('aria-label', 'Maximise');
+    maximise.title = 'Maximise';
+    maximise.innerHTML = renderIconMarkup('fit-screen');
     panel.classList.remove('is-reader', 'is-expanded');
     panel.style.removeProperty('width');
     panel.style.removeProperty('height');
@@ -275,7 +280,8 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
     const button = doc.createElement('button');
     button.type = 'button';
     button.className = 'codex-article-preview-trigger';
-    button.textContent = 'ⓘ';
+    button.innerHTML = renderIconMarkup('visibility');
+    button.title = 'Preview ' + entry.title;
     button.setAttribute('aria-label', 'Preview ' + entry.title);
     button.setAttribute('aria-haspopup', 'dialog');
     button.setAttribute('aria-controls', panel.id);

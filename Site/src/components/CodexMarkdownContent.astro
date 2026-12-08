@@ -203,14 +203,11 @@ const isRegularArticle = isIndieWebEntry
     gap: .25rem 1rem;
   }
   .codex-article-preview [data-preview-read] {
-    min-block-size: 24px;
-    padding: .2rem 0;
-    background: transparent;
-    border: 0;
     color: var(--sl-color-accent-high);
-    font: inherit;
-    cursor: pointer;
-    text-decoration: underline;
+  }
+  .codex-article-preview [data-preview-read]:hover {
+    color: var(--sl-color-white);
+    border-color: var(--sl-color-gray-4);
   }
   html[data-dyslexia-reading] .codex-article-preview [data-preview-summary] {
     font-size: max(1rem, var(--sl-text-body));
@@ -241,14 +238,29 @@ const isRegularArticle = isIndieWebEntry
     font: 650 1rem/1.35 var(--vc-font-ui);
     min-inline-size: 0;
   }
-  .codex-preview-bar button {
-    min-block-size: 2rem;
-    padding: .2rem .4rem;
+  .codex-preview-bar button,
+  .codex-article-preview [data-preview-read] {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: .25rem;
     background: transparent;
     border: 1px solid transparent;
-    color: var(--sl-color-white);
-    font: 500 .8125rem/1.4 var(--vc-font-ui);
+    font: inherit;
     cursor: pointer;
+  }
+  .codex-preview-bar button { color: var(--sl-color-white); }
+  .codex-preview-bar .codex-icon,
+  .codex-article-preview [data-preview-read] .codex-icon,
+  .codex-article-preview-trigger .codex-icon {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin: 0;
+  }
+  .codex-preview-bar [data-preview-pin][aria-pressed='false'] .codex-icon {
+    transform: rotate(45deg);
   }
   .codex-preview-bar button:hover,
   .codex-preview-bar button[aria-pressed='true'] {
@@ -345,6 +357,8 @@ const isRegularArticle = isIndieWebEntry
     cursor: pointer;
   }
   .codex-article-preview-trigger:focus-visible {
+    display: inline-grid;
+    place-items: center;
     inline-size: auto;
     block-size: auto;
     min-inline-size: 24px;
@@ -359,6 +373,11 @@ const isRegularArticle = isIndieWebEntry
       resize: none;
     }
     .codex-preview-bar { cursor: default; touch-action: auto; }
+    .codex-preview-bar button,
+    .codex-article-preview [data-preview-read] {
+      min-inline-size: 44px;
+      min-block-size: 44px;
+    }
     .codex-article-preview-trigger {
       position: static;
       display: inline-flex;

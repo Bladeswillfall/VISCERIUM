@@ -21,7 +21,12 @@ test('a floating preview renders article content without moving the source artic
   await expect(preview.locator('.sl-markdown-content p').first()).toBeVisible();
   expect(articleRequests).toBe(1);
   expect(await link.boundingBox()).toEqual(before);
-  await expect(preview.getByRole('button', { name: 'Unpin', exact: true })).toBeVisible();
+  const pin = preview.getByRole('button', { name: 'Pin preview', exact: true });
+  await expect(pin).toHaveAttribute('aria-pressed', 'true');
+  await pin.click();
+  await expect(pin).toHaveAttribute('aria-pressed', 'false');
+  await pin.click();
+  await expect(pin).toHaveAttribute('aria-pressed', 'true');
   const bar = preview.locator('.codex-preview-bar h2');
   const start = await bar.boundingBox();
   const rect = await preview.boundingBox();
@@ -35,6 +40,9 @@ test('a floating preview renders article content without moving the source artic
   await expect(preview).toBeVisible();
   await preview.getByRole('button', { name: 'Maximise' }).click();
   await expect(preview.getByRole('button', { name: 'Restore' })).toBeVisible();
+  await preview.getByRole('button', { name: 'Restore' }).click();
+  await expect(preview.getByRole('button', { name: 'Maximise' })).toBeVisible();
+  await preview.getByRole('button', { name: 'Maximise' }).click();
   await page.keyboard.press('Escape');
   await expect(preview).toBeHidden();
   await page.mouse.move(1, 1);
@@ -82,7 +90,7 @@ for (const theme of ['light', 'dark']) {
     const result = await new AxeBuilder({ page })
       .include('.codex-preview-bar')
       .include('.codex-article-preview > footer')
-      .withRules(['color-contrast'])
+      .withRules(['color-contrast', 'button-name', 'link-name'])
       .analyze();
     expect(result.violations).toEqual([]);
     await preview.getByRole('button', { name: 'Close article preview' }).click();
