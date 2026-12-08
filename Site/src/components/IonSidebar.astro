@@ -28,7 +28,8 @@ const isSiteEntry = (entry: any) => !isStartHere(entry) && (
   entry.type === 'link' || ['Policies', 'Statements'].includes(labelOf(entry))
 );
 const mainGroups = mainSidebar.filter((entry: any) => !isSiteEntry(entry));
-const mainArticles = mainSidebar.filter(isSiteEntry);
+const mainArticles = mainSidebar.filter(isSiteEntry)
+  .sort((a, b) => Number(a.type === 'link') - Number(b.type === 'link'));
 ---
 
 <div class="codex-sidebar-layout">

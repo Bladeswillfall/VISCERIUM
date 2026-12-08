@@ -112,6 +112,7 @@ function buildEntries(groups) {
 }
 
 function hideGeneratedDetailRoute(segments) {
+  if (segments[0] === 'events' && segments[1] === 'index') return true;
   if (segments[0] === 'entities' && !(segments.length === 2 && segments[1] === 'index')) return true;
   if (segments[0] === 'eras' && historicalEraSlugs.has(segments[1]) && segments[2] === 'tags') return true;
   return false;
@@ -165,7 +166,12 @@ function addHistoricalEraArticle(groups, segments, data, title, link) {
 function addGeneralArticle(groups, rawSegments, data, title, link) {
   let segments = rawSegments[0] === 'universal' ? rawSegments.slice(1) : rawSegments;
   if (segments[0] === 'events' && segments[1] === 'interyears') {
-    segments = ['eras', ...segments.slice(1)];
+    segments = ['eras', 'interyears', 'events', ...segments.slice(2)];
+  }
+  // Keep the calendar overview route while exposing cultural calendars as children.
+  if (segments[0] === 'calendar' && segments.length === 1) {
+    addLink(ensureGroup(groups, 'calendar', 'root'), articleEntry(data, title, link, 'Overview', 0));
+    return true;
   }
   if (segments.length < 2) return false;
 
@@ -252,14 +258,6 @@ export async function buildSidebar() {
         });
         continue;
       }
-
-      // The public calendar overview remains reachable from the calendar detail page.
-      if (id === 'calendar') {
-        addLink(ensureGroup(groups, 'calendar', 'root'), articleEntry(data, title, link, 'Overview', 0));
-        continue;
-      }
-      // Interyears belongs under Eras; the old generated Events index is not a navigation category.
-      if (id === 'events/index') continue;
 
       if (segments[0] === 'eras' && segments[1] === 'index') {
         const erasGroup = ensureGroup(groups, 'eras', 'root');

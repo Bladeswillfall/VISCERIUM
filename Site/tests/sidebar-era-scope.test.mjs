@@ -31,7 +31,7 @@ function sampleSidebar() {
         },
         { type: 'link', label: 'NEARSIGHT', href: '/eras/nearsight/' },
         { type: 'link', label: 'ENTROPY', href: '/eras/entropy/' },
-        { type: 'group', label: 'Interyears', entries: [{ type: 'link', label: 'The Glass Doctrine', href: '/events/interyears/the-glass-doctrine/' }] },
+        { type: 'group', label: 'Interyears', entries: [{ type: 'group', label: 'Events', entries: [{ type: 'link', label: 'The Glass Doctrine', href: '/events/interyears/the-glass-doctrine/' }] }] },
       ],
     },
     {

@@ -244,7 +244,7 @@ test('sidebar groups the reader entry point, world content and site information 
   ]);
   await expect(sidebar.locator('.codex-sidebar-main > ul > li[data-sidebar-row="Start Here"] > a')).toHaveAttribute('href', '/start-here/');
   const siteRows = sidebar.locator('.codex-sidebar-articles > ul > li');
-  expect((await siteRows.evaluateAll((rows) => rows.map((row) => row.getAttribute('data-sidebar-row')))).slice(0, 2)).toEqual(['Policies', 'Statements']);
+  expect((await siteRows.evaluateAll((rows) => rows.map((row) => row.getAttribute('data-sidebar-row')))).slice(0, 3)).toEqual(['Policies', 'Statements', 'Index']);
   await expect(sidebar.locator('.codex-changelog-sidebar [data-sidebar-row="Releases"]')).toBeVisible();
 
   const calendar = sidebar.locator('.codex-sidebar-main > ul > li[data-sidebar-row="Calendar"]');
@@ -254,10 +254,14 @@ test('sidebar groups the reader entry point, world content and site information 
   if (!(await eras.locator(':scope > details').evaluate((details) => details.open))) {
     await eras.locator(':scope > details > summary').click();
   }
-  const interyears = eras.locator('[data-sidebar-row="Interyears"] > details > summary');
+  const interyearsRow = eras.locator('[data-sidebar-row="Interyears"]');
+  const interyears = interyearsRow.locator(':scope > details > summary');
   await expect(interyears).toBeVisible();
   await interyears.click();
-  await expect(eras.getByRole('link', { name: 'The Glass Doctrine', exact: true })).toHaveAttribute('href', '/events/interyears/the-glass-doctrine/');
+  const events = interyearsRow.locator(':scope > details > ul > li[data-sidebar-row="Events"]');
+  await events.locator(':scope > details > summary').click();
+  await expect(events.getByRole('link', { name: 'The Glass Doctrine', exact: true })).toBeVisible();
+  await expect(events.getByRole('link', { name: 'The Glass Doctrine', exact: true })).toHaveAttribute('href', '/events/interyears/the-glass-doctrine/');
   const eraSize = await eras.locator('[data-era-sidebar-branch="CITADEL"] > details > summary .large').evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
   const interyearsSize = await interyears.locator('.large').evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
   expect(interyearsSize).toBeLessThan(eraSize);
@@ -273,6 +277,10 @@ test('Interyears remains available in an active era and retains a mobile touch t
   await expect(interyears).toBeVisible();
   expect(await interyears.evaluate((element) => element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
   await interyears.focus();
+  await page.keyboard.press('Enter');
+  const events = sidebar.locator('[data-sidebar-row="Interyears"] > details > ul > li[data-sidebar-row="Events"] > details > summary');
+  await expect(events).toBeVisible();
+  await events.focus();
   await page.keyboard.press('Enter');
   await expect(sidebar.getByRole('link', { name: 'The Glass Doctrine', exact: true })).toBeVisible();
 });
