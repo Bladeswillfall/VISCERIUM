@@ -175,10 +175,13 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
       anchorRect: trigger.getBoundingClientRect(),
       floatingRect: panel.getBoundingClientRect(),
       viewportRect,
-      gap: 6,
+      gap: panel.classList.contains('is-reader') ? 6 : 8,
     });
     setWindowPosition(panel, view, x, y);
     panel.dataset.previewPlacement = Object.values(overflow).some(Boolean) ? '' : placement;
+    const onFooter = placement === 'top' ||
+      (['left', 'right'].includes(placement) && arrowY >= panel.querySelector('footer').offsetTop);
+    panel.dataset.previewPointerSurface = onFooter ? 'footer' : 'body';
     panel.style.setProperty('--preview-arrow-x', arrowX + 'px');
     panel.style.setProperty('--preview-arrow-y', arrowY + 'px');
   }
