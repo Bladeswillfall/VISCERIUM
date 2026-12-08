@@ -260,11 +260,27 @@ html[data-dyslexia-reading] .codex-article-preview [data-preview-summary] {
   line-height: 0;
 }
 @media (any-pointer: fine) {
+  .codex-article-preview.is-reader:not(.is-expanded) .codex-preview-bar {
+    padding-block: 0;
+  }
+  .codex-article-preview.is-reader:not(.is-expanded) .codex-preview-bar > :is(h2, button) {
+    margin-block: .35rem;
+  }
   .codex-article-preview.is-reader:not(.is-expanded) .codex-preview-grip {
     display: flex;
     align-items: center;
+    justify-content: center;
     align-self: stretch;
+    inline-size: 2.4rem;
+    min-block-size: 2.7rem;
+    margin-inline-start: -.75rem;
+    margin-inline-end: .2rem;
+    border-inline-end: 1px solid var(--codex-border);
+    background: color-mix(in srgb, var(--codex-surface-raised-color), currentColor 7%);
     cursor: grab;
+  }
+  .codex-article-preview.is-reader:not(.is-expanded) .codex-preview-grip:hover {
+    background: color-mix(in srgb, var(--codex-surface-raised-color), currentColor 13%);
   }
   .codex-article-preview.is-reader:not(.is-expanded) .codex-preview-grip:active {
     cursor: grabbing;
@@ -415,7 +431,7 @@ html[data-dyslexia-reading] .codex-article-preview.is-expanded .codex-preview-pr
   text-underline-offset: .16em;
 }
 @media (forced-colors: active) {
-  .codex-article-preview, .codex-preview-bar, .codex-article-preview > footer {
+  .codex-article-preview, .codex-preview-bar, .codex-preview-grip, .codex-article-preview > footer {
     border-color: CanvasText;
   }
   .codex-preview-bar button[aria-pressed='true'] {
