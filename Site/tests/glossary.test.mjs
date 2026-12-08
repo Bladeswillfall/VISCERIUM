@@ -23,7 +23,7 @@ test('renders canonical variables and custom labels without changing code or ord
   assert.match(html, /data-smart-tooltip="[^"]*solid matter/);
   assert.match(html, /data-glossary-term="Muld"/);
   assert.match(html, /data-glossary-part-of-speech="noun"/);
-  assert.doesNotMatch(html, /data-glossary-pronunciation=/);
+  assert.match(html, /data-glossary-pronunciation="\/muld\/"/);
   assert.match(html, />Muld<\/a>/);
   assert.match(html, />the practice<\/a>/);
   assert.match(html, /<code>\[\]\(var:muld\)<\/code>/);
