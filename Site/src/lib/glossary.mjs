@@ -14,6 +14,7 @@ export function validateGlossary(entries) {
     if (!nonempty(term) || !types.has(type) || !eras.has(era) || !nonempty(category)
       || (type !== 'text' && !nonempty(definition))
       || (definition !== undefined && !nonempty(definition))
+      || [entry.pronunciation, entry.partOfSpeech, entry.syllabification].some((value) => value !== undefined && !nonempty(value))
       || (href !== undefined && (typeof href !== 'string' || !/^\/(?:[a-z0-9][a-z0-9-]*\/)+$/.test(href)))) {
       throw new Error('Invalid glossary variable: ' + id);
     }
@@ -49,7 +50,11 @@ export function glossaryVariablesPlugin() {
           hProperties: {
             href: '/glossary/#' + entry.id,
             className: ['codex-glossary-term'],
-            'data-smart-tooltip': entry.term + ': ' + entry.definition,
+            'data-smart-tooltip': entry.definition,
+            'data-glossary-term': entry.term,
+            ...(entry.syllabification && { 'data-glossary-syllabification': entry.syllabification }),
+            ...(entry.pronunciation && { 'data-glossary-pronunciation': entry.pronunciation }),
+            ...(entry.partOfSpeech && { 'data-glossary-part-of-speech': entry.partOfSpeech }),
           },
         },
       };

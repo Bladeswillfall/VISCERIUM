@@ -29,9 +29,16 @@ const eras = ['Universal', 'CITADEL', 'SMOG', 'NEARSIGHT', 'ENTROPY']
     </div>
     {glossaryEntries.map((entry) => (
       <section data-glossary-entry data-category={entry.category} data-era={entry.era}>
-        <h2 id={entry.id}>{entry.term}</h2>
+        <h2 id={entry.id} class="glossary-headword">{entry.term}</h2>
+        {(entry.syllabification || entry.pronunciation || entry.partOfSpeech) && (
+          <p class="glossary-lexical">
+            {entry.syllabification && <span>{entry.syllabification}</span>}
+            {entry.pronunciation && <span>{entry.pronunciation}</span>}
+            {entry.partOfSpeech && <em>{entry.partOfSpeech}</em>}
+          </p>
+        )}
+        <p class="glossary-definition">{entry.definition}</p>
         <p class="glossary-meta">{entry.category} · {entry.era}</p>
-        <p>{entry.definition}</p>
         {entry.href && <p><a href={entry.href}>Read the {entry.term} article</a></p>}
       </section>
     ))}
@@ -96,6 +103,8 @@ const eras = ['Universal', 'CITADEL', 'SMOG', 'NEARSIGHT', 'ENTROPY']
     font: inherit;
   }
   [data-glossary] .glossary-filters [role="status"] { grid-column: 1 / -1; margin: 0; }
+  [data-glossary] .glossary-lexical { margin-block-start: .35rem; color: var(--sl-color-gray-2); }
+  [data-glossary] .glossary-definition { margin-block-start: .65rem; font-family: var(--vc-font-ui); }
   [data-glossary] .glossary-meta { color: var(--sl-color-gray-2); font-size: .875rem; }
   [data-glossary] [hidden] { display: none !important; }
   [data-glossary] section h2 { scroll-margin-top: 6rem; }

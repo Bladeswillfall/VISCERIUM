@@ -9,10 +9,21 @@ test('rejects duplicate IDs, unsafe destinations and incomplete definitions', ()
   assert.throws(() => validateGlossary([{ ...entry, definition: '' }]), /Invalid/);
   assert.equal(validateGlossary([entry]).get('example').definition, 'A definition.');
 });
+test('accepts optional dictionary fields and rejects empty or non-string values', () => {
+  const lexical = { ...entry, syllabification: 'ex·am·ple', pronunciation: '/ɪɡˈzɑːmpəl/', partOfSpeech: 'noun' };
+  assert.deepEqual(validateGlossary([lexical]).get('example'), lexical);
+  for (const field of ['syllabification', 'pronunciation', 'partOfSpeech']) {
+    assert.throws(() => validateGlossary([{ ...entry, [field]: ' ' }]), /Invalid/);
+    assert.throws(() => validateGlossary([{ ...entry, [field]: 123 }]), /Invalid/);
+  }
+});
 test('renders canonical variables and custom labels without changing code or ordinary links', async () => {
   const { html } = await markdownToHtml('[](var:muld) [the practice](var:resonance) `[](var:muld)` [Article](/article/)', { mdastPlugins: [glossaryVariablesPlugin()] });
   assert.match(html, /href="\/glossary\/#muld"/);
-  assert.match(html, /data-smart-tooltip="Muld: [^"]*solid matter/);
+  assert.match(html, /data-smart-tooltip="[^"]*solid matter/);
+  assert.match(html, /data-glossary-term="Muld"/);
+  assert.match(html, /data-glossary-part-of-speech="noun"/);
+  assert.doesNotMatch(html, /data-glossary-pronunciation=/);
   assert.match(html, />Muld<\/a>/);
   assert.match(html, />the practice<\/a>/);
   assert.match(html, /<code>\[\]\(var:muld\)<\/code>/);
