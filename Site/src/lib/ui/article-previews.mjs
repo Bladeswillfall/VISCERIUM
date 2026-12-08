@@ -91,8 +91,15 @@ function installWindowControls(panel, view, listen, pin, onMaximise) {
     listen(view.visualViewport, 'resize', clampPosition);
     listen(view.visualViewport, 'scroll', clampPosition);
   }
-  const observer = new ResizeObserver(clampPosition);
+  const body = panel.querySelector('.codex-article-preview-body');
+  const observer = new ResizeObserver(() => {
+    clampPosition();
+    // Inactive scroll timelines can retain their last mask after a resize.
+    body.toggleAttribute('data-preview-overflow', body.scrollHeight > body.clientHeight);
+  });
   observer.observe(panel);
+  observer.observe(body);
+  observer.observe(body.querySelector('.codex-preview-layout'));
   return () => observer.disconnect();
 }
 

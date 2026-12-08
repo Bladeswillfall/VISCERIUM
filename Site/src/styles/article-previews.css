@@ -298,6 +298,39 @@ html[data-dyslexia-reading] .codex-article-preview [data-preview-summary] {
   padding: .85rem 1.05rem;
   scrollbar-gutter: stable;
 }
+/* Scroll masking inspired by Jhey: https://codepen.io/jh3y/pen/zYQxKjx */
+@property --vc-preview-fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --vc-preview-fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@supports (animation-timeline: scroll(self)) and (animation-range: 0 1rem) and (mask-image: linear-gradient(black, transparent)) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .codex-article-preview.is-reader .codex-article-preview-body[data-preview-overflow]:not(:has(:focus-visible)) {
+      mask-image: linear-gradient(to bottom, transparent, black var(--vc-preview-fade-start), black calc(100% - var(--vc-preview-fade-end)), transparent), linear-gradient(black, black);
+      mask-size: 100% 100%, 1rem 100%;
+      mask-position: center, right;
+      mask-repeat: no-repeat;
+      animation: codex-preview-mask-start both linear, codex-preview-mask-end both linear;
+      animation-timeline: scroll(self), scroll(self);
+      animation-range: 0 1rem, calc(100% - 1rem) 100%;
+    }
+  }
+}
+@keyframes codex-preview-mask-start {
+  from { --vc-preview-fade-start: 0px; }
+  to { --vc-preview-fade-start: 1.5rem; }
+}
+@keyframes codex-preview-mask-end {
+  from { --vc-preview-fade-end: 1.5rem; }
+  to { --vc-preview-fade-end: 0px; }
+}
+
 .codex-article-preview-body .sl-markdown-content {
   font-size: .875rem;
   line-height: 1.55;

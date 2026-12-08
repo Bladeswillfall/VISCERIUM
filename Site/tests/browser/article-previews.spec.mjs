@@ -255,3 +255,37 @@ test('maximised reading mode reuses public artwork, references and local content
   await page.keyboard.press('Escape');
   await expect(trigger).toBeFocused();
 });
+
+
+test('scroll masking follows reader overflow and respects reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference', forcedColors: 'none' });
+  await page.goto(source);
+  const trigger = page.getByRole('button', { name: 'Preview Resonance', exact: true }).first();
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+  const preview = page.getByRole('dialog', { name: 'Resonance' });
+  const body = preview.getByRole('region', { name: 'Article content' });
+  await expect(body).toHaveCSS('mask-image', 'none');
+  await preview.getByRole('button', { name: 'Expand preview' }).click();
+  await expect(preview.locator('.sl-markdown-content p').first()).toBeVisible();
+  const supported = await page.evaluate(() => CSS.supports('animation-timeline: scroll(self)') &&
+    CSS.supports('animation-range: 0 1rem') && CSS.supports('mask-image: linear-gradient(black, transparent)'));
+  if (!supported) {
+    await expect(body).toHaveCSS('mask-image', 'none');
+    return;
+  }
+  const edgeFades = () => body.evaluate(element => {
+    const style = getComputedStyle(element);
+    return ['--vc-preview-fade-start', '--vc-preview-fade-end'].map(name => parseFloat(style.getPropertyValue(name)));
+  });
+  await expect.poll(async () => { const [start, end] = await edgeFades(); return start === 0 && end > 0; }).toBe(true);
+  await body.evaluate(element => { element.scrollTop = 100; });
+  await expect.poll(async () => { const [start, end] = await edgeFades(); return start > 0 && end > 0; }).toBe(true);
+  await body.evaluate(element => { element.scrollTop = element.scrollHeight; });
+  await expect.poll(async () => { const [start, end] = await edgeFades(); return start > 0 && end === 0; }).toBe(true);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(body).toHaveCSS('mask-image', 'none');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await body.evaluate(element => { element.querySelector('.sl-markdown-content').replaceChildren('Short article'); });
+  await expect(body).toHaveCSS('mask-image', 'none');
+});
