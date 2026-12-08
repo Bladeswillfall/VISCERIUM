@@ -20,11 +20,10 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
         <span class="not-found-watermark" aria-hidden="true">404</span>
 
         <div class="not-found-copy">
-          <p class="not-found-eyebrow">Error 404 / record unavailable</p>
-          <h1 id="not-found-title">This page is not in the codex.</h1>
+
+          <h1 id="not-found-title">Page not found</h1>
           <p class="not-found-lede">
-            The record may have moved, been renamed, or never existed.
-            Start from the beginning, return home, or take another route through VISCERIUM.
+            This page may have moved or no longer exist. Search the Codex or choose another route.
           </p>
 
           <div class="not-found-actions">
@@ -36,19 +35,19 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
       <div class="not-found-routes" aria-label="Other routes">
         <a class="not-found-route" href="/#home-era-gateway">
-          <small>Browse</small>
+
           <strong>Choose an era</strong>
           <span>Enter through CITADEL, SMOG, NEARSIGHT, or ENTROPY.</span>
         </a>
 
         <a class="not-found-route" href="/index/">
-          <small>Explore</small>
+
           <strong>Index</strong>
           <span>Browse published lore by connection, category or title.</span>
         </a>
 
         <button class="not-found-route" type="button" data-codex-search-open>
-          <small>Find</small>
+
           <strong>Search the codex</strong>
           <span>Look for the record by title, tag, path, or description.</span>
         </button>

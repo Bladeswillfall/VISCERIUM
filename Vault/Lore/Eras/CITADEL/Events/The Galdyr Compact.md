@@ -52,7 +52,3 @@ The compact ensured that a barrel, bolt or ward-stone purchased in one stronghol
 ## [Icon:status] Outcome
 
 Weapon and tool standards spread between otherwise hostile citadels.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **milestone** with **major** importance, **exact** certainty and **month** date precision.

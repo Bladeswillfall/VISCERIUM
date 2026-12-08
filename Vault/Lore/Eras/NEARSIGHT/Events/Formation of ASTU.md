@@ -55,7 +55,3 @@ ASTU was designed around speed, information advantage and local partnerships rat
 ## [Icon:status] Outcome
 
 A permanent multinational rapid-response command entered service.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **milestone** with **landmark** importance, **exact** certainty and **year** date precision.

@@ -61,9 +61,3 @@ Public schedules promised disease resistance; sealed schedules priced aggression
 ## [Icon:status] Outcome
 
 Genetic traits became strategic assets allocated through corporate concessions.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **period** with **major** importance, **disputed** certainty and **month** date precision.
-
-It also demonstrates a ranged event rendered across its full start and end dates.

@@ -52,9 +52,3 @@ Later copies disagree on the number of births and whether the silence lasted unt
 ## [Icon:status] Outcome
 
 The event was omitted from civic records but preserved in midwives' rolls.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **incidental** importance, **approximate** certainty and **day** date precision.
-
-It shares a date with another event and uses editorial order `2` to demonstrate deterministic same-day sorting.

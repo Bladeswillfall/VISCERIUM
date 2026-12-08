@@ -18,6 +18,10 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 - Added interactive Atlas regions, article previews and a reader-controlled cartographic overlay with era-themed markers, including tactile SMOG plotting pins and provisional CITADEL ink symbols ([#320](https://github.com/Bladeswillfall/VISCERIUM/pull/320)).
 
+### Changed
+
+- Simplified public Codex copy and navigation labels. Removed timeline demonstration prose from lore, developer-facing calendar and Atlas explanations, and unavailable support channels.
+
 ### Fixed
 
 - Preserved concurrent creator checklist edits and analytics retry recovery, bounded comment link-safety caching, and patched vulnerable tooling dependencies.
@@ -530,7 +534,7 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 - Added subcategory and descendant-page listings to generated category routes.
 - Added an automated What's New page driven by public note dates and Git history.
 
-### Changed
+### Changed in 0.2.0
 
 - Updated graph, backlinks, feeds, and sidebar navigation to use canonical public slugs.
 - Excluded generated category indexes from RSS and Atom update feeds.

@@ -52,7 +52,3 @@ The date is approximate because the public demonstration and an earlier secret a
 ## [Icon:status] Outcome
 
 High-altitude observation became practical for artillery spotting and weather study.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **standard** importance, **approximate** certainty and **month** date precision.

@@ -60,11 +60,3 @@ Defenders reported targets arriving before their sensor echoes and casualties re
 ## [Icon:status] Outcome
 
 The Reach survived, but three inhabited stations were removed from navigational history.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **period** with **major** importance, **exact** certainty and **day** date precision.
-
-It also demonstrates a ranged event rendered across its full start and end dates.
-
-Its super-timeline behaviour is explicitly set to `exclude`.
