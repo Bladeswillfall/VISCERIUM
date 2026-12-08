@@ -20,6 +20,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Changed
 
+- Refined the open sidebar with a black navigation background in both themes, progressively lighter greys on hover and slower fade-out.
+
 - Simplified public Codex copy and navigation labels. Removed timeline demonstration prose from lore, developer-facing calendar and Atlas explanations, and unavailable support channels.
 
 ### Fixed
