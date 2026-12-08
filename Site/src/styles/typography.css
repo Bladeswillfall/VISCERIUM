@@ -279,7 +279,13 @@ table td,
 
 /* Glossary references remain ordinary, navigable links. */
 .sl-markdown-content a.codex-glossary-term {
+  color: inherit;
   text-decoration-style: dotted;
+  text-decoration-color: currentColor;
+}
+
+.sl-markdown-content a.codex-glossary-term:is(:hover, :focus-visible) {
+  background-color: color-mix(in oklch, currentColor 10%, transparent);
 }
 
 /* Dictionary typography is shared by the glossary page and floating definitions. */
