@@ -180,3 +180,16 @@ html[data-dyslexia-reading] .codex-smart-tooltip.is-glossary {
     color: CanvasText;
   }
 }
+
+.codex-smart-tooltip.is-glossary .glossary-headword {
+  font-family: var(--vc-font-body);
+  font-size: 1.625rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.codex-smart-tooltip.is-glossary .glossary-definition {
+  margin-block-start: .65rem;
+}

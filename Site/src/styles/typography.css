@@ -283,7 +283,6 @@ table td,
 }
 
 /* Dictionary typography is shared by the glossary page and floating definitions. */
-.codex-smart-tooltip .glossary-headword,
 .sl-markdown-content [data-glossary-entry] .glossary-headword {
   font-family: var(--vc-font-body);
   font-size: 1.625rem;
@@ -308,6 +307,3 @@ table td,
   font-size: 1rem;
 }
 
-.codex-smart-tooltip .glossary-definition {
-  margin-block-start: .65rem;
-}
