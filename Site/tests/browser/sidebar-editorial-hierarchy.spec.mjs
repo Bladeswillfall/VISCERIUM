@@ -145,3 +145,37 @@ test.describe('desktop sidebar editorial hierarchy', () => {
     expect(rowHeight).toBeGreaterThanOrEqual(44);
   });
 });
+
+
+test('open sidebar reveals depth only during interaction and fades the previous row', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(`${preview}/eras/citadel/`, { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Show sidebar' }).click();
+  const sidebar = page.locator('#starlight__sidebar');
+  const root = sidebar.locator('[data-sidebar-row="Eras"] > details > summary');
+  const era = sidebar.locator('[data-era-sidebar-branch="CITADEL"] > details > summary');
+  const leaf = sidebar.locator('[data-era-sidebar-branch="CITADEL"] [data-sidebar-row="Relationships"] > a');
+  const background = (row) => row.evaluate((element) => getComputedStyle(element).backgroundColor);
+  const clear = 'rgba(0, 0, 0, 0)';
+
+  await expect(leaf).toBeVisible();
+  await page.mouse.move(900, 100);
+  await expect.poll(() => background(sidebar)).toBe(clear);
+  for (const row of [root, era, leaf]) await expect.poll(() => background(row)).toBe(clear);
+
+  await root.hover();
+  await expect.poll(() => background(root)).toBe('rgb(34, 34, 34)');
+  await era.hover();
+  await expect.poll(() => background(era)).toBe('rgb(43, 43, 43)');
+  expect(await background(root)).not.toBe(clear);
+  await leaf.hover();
+  await expect.poll(() => background(leaf)).toBe('rgb(52, 52, 52)');
+  await page.mouse.move(900, 100);
+  await expect.poll(() => background(leaf)).toBe(clear);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await leaf.hover();
+  await expect.poll(() => background(leaf)).toBe('rgb(52, 52, 52)');
+  await page.mouse.move(900, 100);
+  await expect.poll(() => background(leaf)).toBe(clear);
+});

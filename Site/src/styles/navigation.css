@@ -186,7 +186,6 @@
     border: 0 !important;
     border-block-start: 1px solid color-mix(in oklch, var(--codex-accent) 12%, transparent) !important;
     border-radius: 0 !important;
-    background: transparent !important;
   }
 
   .sidebar .top-level > li:first-child + li .ion-expandable-group > summary,
@@ -292,6 +291,7 @@ html[data-codex-desktop-sidebar] #starlight__sidebar {
   width: var(--codex-sidebar-overlay-width);
   inline-size: var(--codex-sidebar-overlay-width);
   max-inline-size: calc(100vw - 3.75rem);
+  background-color: #0000;
   overflow-y: auto;
   transform: translateX(0);
   opacity: 1;
