@@ -1,6 +1,7 @@
 import { installReaderShortcuts } from './reader-shortcuts.js';
 
 const dyslexiaStorageKey = 'viscerium-dyslexia-reading';
+const previewsDisabledStorageKey = 'viscerium-disable-article-previews';
 const shortcutsStorageKey = 'viscerium-single-key-shortcuts';
 const sensitiveStorageKey = 'viscerium-conceal-sensitive-media';
 const themeStorageKey = 'starlight-theme';
@@ -34,6 +35,13 @@ function bindBooleanToggle(toggle, key, apply, signal) {
 
 function applyReadingPreference(enabled) {
   document.documentElement.toggleAttribute('data-dyslexia-reading', enabled);
+}
+
+function applyPreviewPreference(disabled) {
+  const root = document.documentElement;
+  if (root.hasAttribute('data-no-article-previews') === disabled) return;
+  root.toggleAttribute('data-no-article-previews', disabled);
+  document.dispatchEvent(new Event('viscerium:article-previews-change'));
 }
 
 function applyShortcutPreference(enabled) {
@@ -216,6 +224,7 @@ class VisceriumReaderSettings extends HTMLElement {
     const panel = this.querySelector('[data-reader-settings-panel]');
     const close = this.querySelector('[data-reader-settings-close]');
     const sensitiveToggle = this.querySelector('[data-reader-sensitive-toggle]');
+    const previewsToggle = this.querySelector('[data-reader-previews-toggle]');
     const themeOptions = [...this.querySelectorAll('[data-reader-theme-option]')];
     const nativeThemeSelect = this.querySelector('starlight-theme-select select');
 
@@ -269,6 +278,15 @@ class VisceriumReaderSettings extends HTMLElement {
     bindBooleanToggle(this.querySelector('[data-reader-dyslexia-toggle]'), dyslexiaStorageKey, applyReadingPreference, signal);
     bindBooleanToggle(this.querySelector('[data-reader-shortcuts-toggle]'), shortcutsStorageKey, applyShortcutPreference, signal);
 
+    if (previewsToggle instanceof HTMLInputElement) {
+      previewsToggle.checked = !readBooleanPreference(previewsDisabledStorageKey);
+      applyPreviewPreference(!previewsToggle.checked);
+      previewsToggle.addEventListener('change', () => {
+        writeBooleanPreference(previewsDisabledStorageKey, !previewsToggle.checked);
+        applyPreviewPreference(!previewsToggle.checked);
+      }, { signal });
+    }
+
     if (sensitiveToggle instanceof HTMLInputElement) {
       const conceal = readBooleanPreference(sensitiveStorageKey);
       sensitiveToggle.checked = conceal;
@@ -291,6 +309,7 @@ if (!customElements.get('viscerium-reader-settings')) {
   customElements.define('viscerium-reader-settings', VisceriumReaderSettings);
 }
 
+applyPreviewPreference(readBooleanPreference(previewsDisabledStorageKey));
 applyReadingPreference(readBooleanPreference(dyslexiaStorageKey));
 applyShortcutPreference(readBooleanPreference(shortcutsStorageKey));
 installReaderShortcuts();

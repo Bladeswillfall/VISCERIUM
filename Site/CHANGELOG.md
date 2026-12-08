@@ -10,7 +10,7 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Added
 
-- Added floating, scrollable article previews for published lore, with keyboard, hover and touch support. Readers can pin, move or expand a preview without leaving the current article.
+- Added compact previews for linked lore, with optional artwork and a floating article reader. Readers can expand, pin or move the reader without leaving the current article. Reader Settings can disable previews.
 
 - Replaced the default interface sans-serif with self-hosted Atkinson Hyperlegible Next, retaining the separate dyslexia-friendly reading preset and specialist typefaces.
 

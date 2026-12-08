@@ -63,14 +63,14 @@ const isRegularArticle = isIndieWebEntry
 
   let cleanup: (() => void) | undefined;
   let version = 0;
-  let catalogue: Promise<Record<string, { title: string; description: string; era?: string; category?: string }>> | undefined;
+  let catalogue: Promise<Record<string, { title: string; description: string; era?: string; category?: string; image?: string; imageAlt?: string }>> | undefined;
 
   async function syncArticlePreviews() {
     const current = ++version;
     cleanup?.();
     cleanup = undefined;
     const article = document.querySelector('.codex-editorial-article');
-    if (!article?.querySelector('a[href]')) return;
+    if (document.documentElement.hasAttribute('data-no-article-previews') || !article?.querySelector('a[href]')) return;
     try {
       catalogue ??= fetch('/article-previews.json').then((response) => {
         if (!response.ok) throw new Error('Article previews unavailable');
@@ -84,6 +84,7 @@ const isRegularArticle = isIndieWebEntry
   }
 
   document.addEventListener('astro:page-load', syncArticlePreviews);
+  document.addEventListener('viscerium:article-previews-change', syncArticlePreviews);
   document.addEventListener('astro:before-swap', () => {
     version++;
     cleanup?.();
@@ -120,7 +121,65 @@ const isRegularArticle = isIndieWebEntry
     overflow-wrap: anywhere;
     box-shadow: 0 4px 12px var(--codex-shadow-color, rgb(0 0 0 / .25));
   }
-  .codex-article-preview[hidden] { display: none; }
+  .codex-article-preview[hidden], .codex-article-preview [hidden] { display: none; }
+  .codex-article-preview:not(.is-reader) {
+    inline-size: min(22rem, calc(100vw - 1rem));
+    block-size: auto;
+    min-block-size: 0;
+    resize: none;
+  }
+  .codex-article-preview:not(.is-reader) .codex-preview-bar {
+    cursor: default;
+    touch-action: auto;
+    user-select: text;
+    background: transparent;
+    border-block-end: 0;
+    padding-block: .65rem 0;
+  }
+  .codex-article-preview [data-preview-summary] {
+    display: flow-root;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .codex-article-preview [data-preview-summary][hidden] { display: none; }
+  .codex-article-preview [data-preview-summary] p { margin: 0; }
+  .codex-article-preview [data-preview-summary] .codex-preview-meta {
+    font-size: .8125rem;
+    margin-block-end: .5rem;
+    color: var(--sl-color-gray-2);
+  }
+  .codex-article-preview [data-preview-summary] figure { margin: 0 0 .65rem; }
+  .codex-article-preview [data-preview-summary] figure.is-portrait {
+    float: inline-end;
+    inline-size: 38%;
+    margin-inline-start: .8rem;
+  }
+  .codex-article-preview [data-preview-summary] img {
+    display: block;
+    inline-size: 100%;
+    max-block-size: 9rem;
+    object-fit: contain;
+  }
+  .codex-article-preview > footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+  }
+  .codex-article-preview [data-preview-read] {
+    min-block-size: 24px;
+    padding: .2rem 0;
+    background: transparent;
+    border: 0;
+    color: var(--sl-color-accent-high);
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  html[data-dyslexia-reading] .codex-article-preview [data-preview-summary] {
+    font-size: max(1rem, var(--sl-text-body));
+    line-height: 1.8;
+  }
   .codex-article-preview.is-expanded {
     inline-size: calc(100vw - 1rem);
     block-size: calc(100dvh - 1rem);
