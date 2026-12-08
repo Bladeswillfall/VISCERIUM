@@ -127,6 +127,41 @@ const isRegularArticle = isIndieWebEntry
     block-size: auto;
     min-block-size: 0;
     resize: none;
+    overflow: visible;
+  }
+  .codex-article-preview:not(.is-reader)[data-preview-placement]:not([data-preview-placement=""])::before {
+    content: '';
+    position: absolute;
+    inline-size: 8px;
+    block-size: 8px;
+    background: var(--sl-color-bg);
+    border: 1px solid var(--sl-color-gray-4);
+    pointer-events: none;
+    transform: rotate(45deg);
+  }
+  .codex-article-preview:not(.is-reader)[data-preview-placement="top"]::before {
+    bottom: -5px;
+    left: calc(var(--preview-arrow-x) - 4px);
+    border-top: 0;
+    border-left: 0;
+  }
+  .codex-article-preview:not(.is-reader)[data-preview-placement="bottom"]::before {
+    top: -5px;
+    left: calc(var(--preview-arrow-x) - 4px);
+    border-bottom: 0;
+    border-right: 0;
+  }
+  .codex-article-preview:not(.is-reader)[data-preview-placement="left"]::before {
+    right: -5px;
+    top: calc(var(--preview-arrow-y) - 4px);
+    border-bottom: 0;
+    border-left: 0;
+  }
+  .codex-article-preview:not(.is-reader)[data-preview-placement="right"]::before {
+    left: -5px;
+    top: calc(var(--preview-arrow-y) - 4px);
+    border-top: 0;
+    border-right: 0;
   }
   .codex-article-preview:not(.is-reader) .codex-preview-bar {
     cursor: default;
@@ -149,6 +184,7 @@ const isRegularArticle = isIndieWebEntry
     color: var(--sl-color-gray-2);
   }
   .codex-article-preview [data-preview-summary] figure { margin: 0 0 .65rem; }
+  .codex-article-preview [data-preview-summary] figure[data-sensitive-media] { min-block-size: 9rem; }
   .codex-article-preview [data-preview-summary] figure.is-portrait {
     float: inline-end;
     inline-size: 38%;

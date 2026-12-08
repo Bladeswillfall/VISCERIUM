@@ -145,6 +145,7 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
     panel.style.removeProperty('width');
     panel.style.removeProperty('height');
     body.removeAttribute('tabindex');
+    body.scrollTop = 0;
     status.textContent = '';
     setPinned(false);
     if (restoreFocus && previous) previous.trigger.focus({ preventScroll: true });
@@ -165,13 +166,16 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
     const viewportRect = getVisualViewportRect(view);
     panel.style.setProperty('--preview-max-width', Math.max(0, viewportRect.width - 16) + 'px');
     panel.style.setProperty('--preview-max-height', Math.max(0, viewportRect.height - 16) + 'px');
-    const { x, y } = computeSafeFloatingPosition({
+    const { x, y, placement, arrowX, arrowY, overflow } = computeSafeFloatingPosition({
       anchorRect: trigger.getBoundingClientRect(),
       floatingRect: panel.getBoundingClientRect(),
       viewportRect,
       gap: 6,
     });
     setWindowPosition(panel, view, x, y);
+    panel.dataset.previewPlacement = Object.values(overflow).some(Boolean) ? '' : placement;
+    panel.style.setProperty('--preview-arrow-x', arrowX + 'px');
+    panel.style.setProperty('--preview-arrow-y', arrowY + 'px');
   }
 
   function renderSummary(entry) {
@@ -189,12 +193,12 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
     image.decoding = 'async';
     image.addEventListener('load', () => {
       if (!summary.contains(figure)) return;
-      figure.classList.toggle('is-portrait', image.naturalHeight > image.naturalWidth);
+      figure.classList.toggle('is-portrait', image.naturalHeight > image.naturalWidth && !figure.hasAttribute('data-sensitive-media'));
       if (active && !panel.classList.contains('is-reader')) position(active.trigger);
     }, { once: true });
     image.addEventListener('error', () => {
       figure.remove();
-      if (active && !panel.classList.contains('is-reader')) position(active.trigger);
+      if (active && !panel.classList.contains('is-reader') && summary.contains(figure)) position(active.trigger);
     }, { once: true });
     image.src = entry.image;
     figure.append(image);

@@ -36,6 +36,11 @@ test('a floating preview renders article content without moving the source artic
   await expect(preview.getByRole('button', { name: 'Restore' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(preview).toBeHidden();
+  await page.mouse.move(1, 1);
+  await link.hover();
+  await expect(preview.getByRole('button', { name: 'Expand preview' })).toBeVisible();
+  await expect(preview.getByRole('button', { name: 'Restore' })).toHaveCount(0);
+  await page.keyboard.press('Escape');
   await link.focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/the-wyrd\/resonance\/$/);
@@ -89,12 +94,73 @@ test('readers can disable previews across reloads without disabling links', asyn
   const link = page.locator('.codex-editorial-article a[href="' + target + '"]').first();
   await expect(page.getByRole('button', { name: 'Preview Resonance', exact: true }).first()).toBeAttached();
   await page.locator('[data-reader-settings-trigger]').click();
-  await page.getByRole('switch', { name: 'Article previews' }).uncheck();
+  await page.locator('label:has([data-reader-previews-toggle])').click();
   await page.locator('[data-reader-settings-close]').click();
   await expect(page.getByRole('button', { name: 'Preview Resonance', exact: true })).toHaveCount(0);
   await page.reload();
   await link.hover();
+  await page.waitForTimeout(750);
   await expect(page.getByRole('button', { name: 'Preview Resonance', exact: true })).toHaveCount(0);
   await link.click();
   await expect(page).toHaveURL(/\/the-wyrd\/resonance\/$/);
+});
+
+test('brief pointer movement does not open a preview', async ({ page }) => {
+  await page.goto(source);
+  const link = page.locator('.codex-editorial-article a[href="' + target + '"]').first();
+  await expect(page.getByRole('button', { name: 'Preview Resonance', exact: true }).first()).toBeAttached();
+  await link.hover();
+  await page.mouse.move(1, 1);
+  await page.waitForTimeout(750);
+  await expect(page.getByRole('dialog', { name: 'Resonance' })).toBeHidden();
+});
+
+for (const [width, height] of [[120, 240], [240, 120]]) {
+  test(`compact artwork adapts to ${width} by ${height} images`, async ({ page }) => {
+    await page.route('**/article-previews.json', (route) => route.fulfill({ json: {
+      [target]: { title: 'Resonance', description: 'Public lore', image: '/assets/images/preview-test.svg', imageAlt: 'Test artwork' },
+    } }));
+    await page.route('**/assets/images/preview-test.svg', (route) => route.fulfill({
+      contentType: 'image/svg+xml',
+      body: `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="gray"/></svg>`,
+    }));
+    await page.goto(source);
+    const trigger = page.getByRole('button', { name: 'Preview Resonance', exact: true }).first();
+    await trigger.focus();
+    await page.keyboard.press('Enter');
+    const preview = page.getByRole('dialog', { name: 'Resonance' });
+    const image = preview.getByRole('img', { name: 'Test artwork' });
+    const description = preview.getByText('Public lore', { exact: true });
+    await expect(image).toBeVisible();
+    await expect.poll(async () => {
+      const art = await image.boundingBox();
+      const copy = await description.boundingBox();
+      return width < height ? art.x > copy.x : art.y + art.height <= copy.y;
+    }).toBe(true);
+  });
+}
+
+test('compact previews respect the sensitive artwork preference', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('viscerium-conceal-sensitive-media', 'true'));
+  await page.route('**/article-previews.json', (route) => route.fulfill({ json: {
+    [target]: { title: 'Resonance', description: 'Public lore', image: '/assets/images/preview-sensitive.svg', imageAlt: 'Test artwork' },
+  } }));
+  await page.route('**/assets/images/preview-sensitive.svg', (route) => route.fulfill({
+    contentType: 'image/svg+xml',
+    body: '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="240"><rect width="100%" height="100%" fill="gray"/></svg>',
+  }));
+  await page.goto(source);
+  await page.evaluate(() => {
+    document.querySelector('[data-sensitive-media-manifest]').content.textContent = JSON.stringify([
+      { asset: 'preview-sensitive.svg', sensitive: true, warnings: ['disturbing-imagery'] },
+    ]);
+  });
+  const trigger = page.getByRole('button', { name: 'Preview Resonance', exact: true }).first();
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+  const preview = page.getByRole('dialog', { name: 'Resonance' });
+  const image = preview.getByRole('img', { name: 'Test artwork' });
+  await expect(image).toHaveCSS('filter', /blur/);
+  await preview.getByRole('button', { name: /Reveal image/ }).click();
+  await expect(image).toHaveCSS('filter', 'none');
 });
