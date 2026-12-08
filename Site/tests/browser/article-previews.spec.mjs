@@ -173,3 +173,38 @@ test('compact previews respect the sensitive artwork preference', async ({ page 
   await preview.getByRole('button', { name: /Reveal image/ }).click();
   await expect(image).toHaveCSS('filter', 'none');
 });
+
+
+test('wrapped and direct preview headings do not overlap their paragraphs', async ({ page }) => {
+  await page.route('**' + target, (route) => route.fulfill({
+    contentType: 'text/html',
+    body: '<div class="codex-editorial-article"><p>Introduction</p><div class="sl-heading-wrapper level-h2"><h2>Warfare</h2></div><p>First paragraph beneath the section.</p><div class="sl-heading-wrapper level-h3"><h3>Environmental control</h3></div><p>First paragraph beneath the subsection.</p><h2>Utility</h2><p>First paragraph beneath a direct heading.</p></div>',
+  }));
+  await page.goto(source);
+  const trigger = page.getByRole('button', { name: 'Preview Resonance', exact: true }).first();
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+  const preview = page.getByRole('dialog', { name: 'Resonance' });
+  await preview.getByRole('button', { name: 'Expand preview' }).click();
+  await page.evaluate(() => document.fonts.ready);
+  for (const [heading, paragraph] of [
+    ['Warfare', 'First paragraph beneath the section.'],
+    ['Environmental control', 'First paragraph beneath the subsection.'],
+    ['Utility', 'First paragraph beneath a direct heading.'],
+  ]) {
+    const title = preview.getByRole('heading', { name: heading, exact: true });
+    const prose = preview.getByText(paragraph, { exact: true });
+    await expect(title).toBeVisible();
+    const titleBottom = await title.evaluate((element) => {
+      const range = element.ownerDocument.createRange();
+      range.selectNodeContents(element);
+      return Math.max(element.getBoundingClientRect().bottom, range.getBoundingClientRect().bottom);
+    });
+    const paragraphTop = await prose.evaluate((element) => {
+      const range = element.ownerDocument.createRange();
+      range.selectNodeContents(element);
+      return range.getBoundingClientRect().top;
+    });
+    expect(paragraphTop - titleBottom).toBeGreaterThanOrEqual(2);
+  }
+});

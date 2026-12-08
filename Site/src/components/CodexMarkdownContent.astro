@@ -282,20 +282,26 @@ const isRegularArticle = isIndieWebEntry
     padding: 0;
     max-inline-size: 70ch;
   }
-  .codex-article-preview-body .sl-markdown-content :is(h1, h2) {
+  /* Preview extraction strips Starlight's heading wrapper classes. Keep the
+     heading rhythm independent of the full-page article's negative H2 tuck. */
+  .codex-article-preview .codex-article-preview-body .sl-markdown-content :is(h1, h2, h3, h4, h5, h6) {
+    display: block;
+  }
+  .codex-article-preview .codex-article-preview-body .sl-markdown-content :is(h1, h2) {
     font-size: 1.4rem;
     line-height: 1.25;
     margin-block: 1.1em .45em;
   }
-  .codex-article-preview-body .sl-markdown-content :is(h3, h4, h5, h6) {
+  .codex-article-preview .codex-article-preview-body .sl-markdown-content :is(h3, h4, h5, h6) {
     font-size: 1rem;
     line-height: 1.4;
     letter-spacing: .035em;
     margin-block: 1em .4em;
   }
-  .codex-article-preview-body .sl-markdown-content :is(h1, h2, h3, h4, h5, h6)::before,
-  .codex-article-preview-body .sl-markdown-content :is(h1, h2, h3, h4, h5, h6)::after {
+  .codex-article-preview .codex-article-preview-body .sl-markdown-content :is(h1, h2, h3, h4, h5, h6)::before,
+  .codex-article-preview .codex-article-preview-body .sl-markdown-content :is(h1, h2, h3, h4, h5, h6)::after {
     content: none;
+    display: none;
   }
   .codex-article-preview-body .sl-markdown-content blockquote {
     font-size: 1em;
