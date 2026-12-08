@@ -197,8 +197,9 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
       if (active && !panel.classList.contains('is-reader')) position(active.trigger);
     }, { once: true });
     image.addEventListener('error', () => {
+      if (!summary.contains(figure)) return;
       figure.remove();
-      if (active && !panel.classList.contains('is-reader') && summary.contains(figure)) position(active.trigger);
+      if (active && !panel.classList.contains('is-reader')) position(active.trigger);
     }, { once: true });
     image.src = entry.image;
     figure.append(image);

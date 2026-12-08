@@ -8,6 +8,7 @@ test('a floating preview renders article content without moving the source artic
   await page.goto(source);
   const link = page.locator('.codex-editorial-article a[href="' + target + '"]').first();
   const preview = page.getByRole('dialog', { name: 'Resonance' });
+  await expect(page.getByRole('button', { name: 'Preview Resonance', exact: true }).first()).toBeAttached();
   await link.scrollIntoViewIfNeeded();
   const before = await link.boundingBox();
   let articleRequests = 0;
