@@ -1,4 +1,12 @@
-import source from '../data/glossary.json' with { type: 'json' };
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import matter from 'gray-matter';
+import siteConfig from '../../site.config.mjs';
+import { slugToRoute, vaultSourceSlug } from './codex-paths.mjs';
+import { pageEra } from './era-context.mjs';
+
+const source = matter(readFileSync(path.resolve('../Vault/Glossary.md'), 'utf8')).data.entries;
+const loreRoot = path.resolve(siteConfig.loreSourceDir);
 
 const types = new Set(['definition', 'abbreviation', 'pronunciation', 'translation', 'text']);
 const eras = new Set(['Universal', 'CITADEL', 'SMOG', 'NEARSIGHT', 'ENTROPY']);
@@ -23,7 +31,31 @@ export function validateGlossary(entries) {
   return byId;
 }
 
-export const glossaryVariables = validateGlossary(source);
+export function resolveGlossaryArticles(entries, readArticle) {
+  if (!Array.isArray(entries)) throw new Error('Glossary must contain an array of variables.');
+  return entries.flatMap((entry) => {
+    if (!entry?.source) return [entry];
+    const data = readArticle(entry.source);
+    if (data.status !== 'published' || data.draft) return [];
+    const { source, ...rest } = entry;
+    return [{
+      ...rest,
+      term: data.title,
+      definition: data.description,
+      era: pageEra(data, source) ?? 'Universal',
+      pronunciation: data.pronunciation ?? undefined,
+      href: slugToRoute(vaultSourceSlug(source)),
+    }];
+  });
+}
+
+export const glossaryVariables = validateGlossary(resolveGlossaryArticles(source, (relative) => {
+  const file = path.resolve(loreRoot, relative);
+  if (!file.startsWith(loreRoot + path.sep) || !/\.mdx?$/i.test(file)) {
+    throw new Error('Invalid glossary article source: ' + relative);
+  }
+  return matter(readFileSync(file, 'utf8')).data;
+}));
 export const glossaryEntries = [...glossaryVariables.values()]
   .filter((entry) => entry.definition)
   .sort((a, b) => a.term.localeCompare(b.term, 'en-GB') || a.id.localeCompare(b.id));

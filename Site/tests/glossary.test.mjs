@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { markdownToHtml } from 'satteri';
-import { validateGlossary, glossaryVariablesPlugin } from '../src/lib/glossary.mjs';
+import { validateGlossary, glossaryVariablesPlugin, resolveGlossaryArticles } from '../src/lib/glossary.mjs';
 const entry = { id: 'example', term: 'Example', type: 'definition', category: 'Terms', era: 'Universal', definition: 'A definition.' };
 test('rejects duplicate IDs, unsafe destinations and incomplete definitions', () => {
   assert.throws(() => validateGlossary([entry, entry]), /Duplicate/);
@@ -31,4 +31,14 @@ test('renders canonical variables and custom labels without changing code or ord
 });
 test('unknown variable IDs report an error', async () => {
   await assert.rejects(async () => markdownToHtml('[](var:missing)', { mdastPlugins: [glossaryVariablesPlugin()] }), /Unknown glossary variable/);
+});
+
+test('article-backed glossary definitions follow published frontmatter', () => {
+  const entries = [{ id: 'muld', source: 'The Wyrd/Muld.md', type: 'definition', category: 'Resonance' }];
+  const data = { title: 'Muld', description: 'Updated definition.', status: 'published', era: 'Universal', pronunciation: '/muld/' };
+  assert.deepEqual(resolveGlossaryArticles(entries, () => data), [{
+    id: 'muld', type: 'definition', category: 'Resonance', term: 'Muld',
+    definition: 'Updated definition.', era: 'Universal', pronunciation: '/muld/', href: '/the-wyrd/muld/',
+  }]);
+  assert.deepEqual(resolveGlossaryArticles(entries, () => ({ ...data, status: 'draft' })), []);
 });

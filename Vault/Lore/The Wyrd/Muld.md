@@ -1,5 +1,6 @@
 ---
 title: "Muld"
+pronunciation: "/muld/"
 description: "Muld, one of the five forms of Resonance, stands as a formidable force, granting its wielders the ability to sculpt and manipulate solid matter."
 updated: 2026-11-28
 status: published

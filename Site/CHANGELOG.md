@@ -10,6 +10,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Added
 
+- Extended article previews to lore links across Codex content, with five-line compact descriptions. Glossary definitions for article-backed terms now use existing article frontmatter; standalone definitions are maintained in Vault/Glossary.md.
+
 - Added reusable glossary variables with dictionary-style tooltips, optional pronunciation and grammatical fields, a searchable glossary and an authoring guide, with examples in the Resonance and Muld articles.
 
 - Added compact previews for linked lore, with optional artwork and a floating article reader. Readers can expand, pin or move the reader without leaving the current article. Reader Settings can disable previews. Maximising opens a focused reading layout with article artwork and reference details. Scroll-edge fades indicate more content in the reader.

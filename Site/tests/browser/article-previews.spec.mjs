@@ -293,3 +293,23 @@ test('scroll masking follows reader overflow and respects reduced motion', async
   await body.evaluate(element => { element.querySelector('.sl-markdown-content').replaceChildren('Short article'); });
   await expect(body).toHaveCSS('mask-image', 'none');
 });
+
+
+test('glossary article links preview the published destination and clamp long descriptions', async ({ page }) => {
+  const description = 'An article description with enough words to wrap across many lines. '.repeat(20);
+  await page.route('**/article-previews.json', (route) => route.fulfill({ json: {
+    '/the-wyrd/muld/': { title: 'Muld', description },
+  } }));
+  await page.goto('http://127.0.0.1:4321/glossary/');
+  const link = page.getByRole('link', { name: 'Read article: Muld' });
+  await link.focus();
+  const preview = page.getByRole('dialog', { name: 'Muld' });
+  await expect(preview).toBeVisible();
+  const copy = preview.locator('.codex-preview-description');
+  await expect(copy).toHaveText(description.trim());
+  expect(await copy.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
+  await expect(preview.getByRole('button', { name: 'Expand preview' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await link.click();
+  await expect(page).toHaveURL(/\/the-wyrd\/muld\/$/);
+});

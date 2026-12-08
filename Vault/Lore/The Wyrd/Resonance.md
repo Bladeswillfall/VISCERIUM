@@ -22,6 +22,7 @@ sidebar:
         - label: Isen
           href: "[[Lore/The Wyrd/Isen|Isen]]"
 title: Resonance
+pronunciation: "/ˈrezənəns/"
 description: The manipulation of matter through attunement to the Wyrdweave, and the toll it exacts upon those capable of it.
 updated: 2026-11-28
 status: published
