@@ -163,7 +163,10 @@ function addHistoricalEraArticle(groups, segments, data, title, link) {
 }
 
 function addGeneralArticle(groups, rawSegments, data, title, link) {
-  const segments = rawSegments[0] === 'universal' ? rawSegments.slice(1) : rawSegments;
+  let segments = rawSegments[0] === 'universal' ? rawSegments.slice(1) : rawSegments;
+  if (segments[0] === 'events' && segments[1] === 'interyears') {
+    segments = ['eras', ...segments.slice(1)];
+  }
   if (segments.length < 2) return false;
 
   const rootDefinition = rootSidebarSection(segments[0]);
@@ -175,7 +178,9 @@ function addGeneralArticle(groups, rawSegments, data, title, link) {
     group = ensureGroup(group.groups, segment, group.childContext);
   }
 
-  addLink(group, articleEntry(data, title, link, segments.at(-1) === 'index' ? 'Overview' : title));
+  const label = segments.at(-1) === 'index' ? 'Overview'
+    : segments[0] === 'calendar' ? data.sidebar?.label ?? title : title;
+  addLink(group, articleEntry(data, title, link, label));
   return true;
 }
 
@@ -248,6 +253,14 @@ export async function buildSidebar() {
         continue;
       }
 
+      // The public calendar overview remains reachable from the calendar detail page.
+      if (id === 'calendar') {
+        addLink(ensureGroup(groups, 'calendar', 'root'), articleEntry(data, title, link, 'Overview', 0));
+        continue;
+      }
+      // Interyears belongs under Eras; the old generated Events index is not a navigation category.
+      if (id === 'events/index') continue;
+
       if (segments[0] === 'eras' && segments[1] === 'index') {
         const erasGroup = ensureGroup(groups, 'eras', 'root');
         addLink(erasGroup, articleEntry(data, title, link, 'Overview', 0));
@@ -265,9 +278,11 @@ export async function buildSidebar() {
 
     addExplorationLinks(groups);
 
+    const startHere = rootItems.filter((entry) => entry.link === '/start-here/');
     return [
+      ...startHere.map(cleanLink),
       ...buildEntries(groups),
-      ...sortLinks(rootItems).map(cleanLink),
+      ...sortLinks(rootItems.filter((entry) => entry.link !== '/start-here/')).map(cleanLink),
     ];
   } catch {
     return [{ label: 'Start Here', link: '/' }];

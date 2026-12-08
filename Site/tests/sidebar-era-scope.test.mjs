@@ -5,6 +5,11 @@ import { scopeHistoricalEraBranches } from '../src/lib/sidebar-era-scope.ts';
 function sampleSidebar() {
   return [
     {
+      type: 'link',
+      label: 'Start Here',
+      href: '/start-here/',
+    },
+    {
       type: 'group',
       label: '[Icon:local spark] Degel System',
       entries: [{ type: 'link', label: 'Errack', href: '/degel-system/errack/' }],
@@ -26,6 +31,7 @@ function sampleSidebar() {
         },
         { type: 'link', label: 'NEARSIGHT', href: '/eras/nearsight/' },
         { type: 'link', label: 'ENTROPY', href: '/eras/entropy/' },
+        { type: 'group', label: 'Interyears', entries: [{ type: 'link', label: 'The Glass Doctrine', href: '/events/interyears/the-glass-doctrine/' }] },
       ],
     },
     {
@@ -41,6 +47,7 @@ test('era mode hides only the three sibling historical era branches', () => {
   const sidebar = scopeHistoricalEraBranches(sampleSidebar(), 'CITADEL');
 
   assert.deepEqual(sidebar.map((entry) => entry.label), [
+    'Start Here',
     '[Icon:local spark] Degel System',
     '[Icon:local event] Eras',
     'The Wyrd',
@@ -58,8 +65,10 @@ test('era mode hides only the three sibling historical era branches', () => {
     ['ENTROPY', true],
   ]);
   assert.equal(sidebar[0].sidebarHidden, undefined);
-  assert.equal(sidebar[2].sidebarHidden, undefined);
+  assert.equal(sidebar[1].sidebarHidden, undefined);
   assert.equal(sidebar[3].sidebarHidden, undefined);
+  assert.equal(sidebar[4].sidebarHidden, undefined);
+  assert.equal(eras.entries.find((entry) => entry.label === 'Interyears')?.sidebarHidden, undefined);
 });
 
 test('all-era mode leaves every historical era branch visible', () => {

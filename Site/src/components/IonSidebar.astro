@@ -23,8 +23,12 @@ const mainSidebar = scopeHistoricalEraBranches(
   sidebar.filter((entry: any) => !isChangelogGroup(entry)),
   initialEra,
 );
-const mainGroups = mainSidebar.filter((entry: any) => entry.type === 'group');
-const mainArticles = mainSidebar.filter((entry: any) => entry.type === 'link');
+const isStartHere = (entry: any) => entry.type === 'link' && entry.href === '/start-here/';
+const isSiteEntry = (entry: any) => !isStartHere(entry) && (
+  entry.type === 'link' || ['Policies', 'Statements'].includes(labelOf(entry))
+);
+const mainGroups = mainSidebar.filter((entry: any) => !isSiteEntry(entry));
+const mainArticles = mainSidebar.filter(isSiteEntry);
 ---
 
 <div class="codex-sidebar-layout">
@@ -113,7 +117,13 @@ const mainArticles = mainSidebar.filter((entry: any) => entry.type === 'link');
     }
     .codex-sidebar-tree,
     .codex-sidebar-main { flex: 0 0 auto; }
-    .codex-sidebar-articles { margin-block-start: .28rem; }
+    .codex-sidebar-articles {
+      margin-block-start: .5rem;
+      padding-block-start: .45rem;
+      border-block-start: 1px solid color-mix(in oklch, var(--codex-border) 60%, transparent);
+      --codex-sidebar-font-root: var(--codex-sidebar-font-leaf);
+      --codex-sidebar-row-root: max(44px, var(--codex-sidebar-row-leaf));
+    }
     .codex-changelog-sidebar {
       margin-block-start: .5rem;
       padding: .45rem 0 0;
@@ -343,5 +353,40 @@ const mainArticles = mainSidebar.filter((entry: any) => entry.type === 'link');
       height: .875rem;
       opacity: .78;
     }
+  }
+
+
+  .sidebar-content .codex-sidebar-main .top-level > li[data-sidebar-row='Start Here'] {
+    padding-block-end: .45rem;
+    border-block-end: 1px solid color-mix(in oklch, var(--codex-border) 60%, transparent);
+  }
+
+  .sidebar-content .codex-sidebar-main .top-level > li[data-sidebar-row='Meta Content'] {
+    padding-block-start: 1rem;
+  }
+
+  .sidebar-content .codex-sidebar-layout .sidebar-list[data-sidebar-depth='1'] > li[data-sidebar-row='Interyears'] > .ion-expandable-group > summary {
+    --codex-sidebar-font-folder: var(--codex-sidebar-font-leaf);
+    min-block-size: max(44px, var(--codex-sidebar-row-folder));
+    font-family: var(--vc-font-ui);
+  }
+
+  .sidebar-content .codex-sidebar-layout .sidebar-list[data-sidebar-depth='1'] > li[data-sidebar-row='Interyears'] > .ion-expandable-group > summary .codex-icon {
+    width: .875rem;
+    height: .875rem;
+  }
+
+  .sidebar-content .codex-sidebar-layout .codex-sidebar-articles .top-level > li > .ion-expandable-group > summary,
+  .sidebar-content .codex-sidebar-layout .codex-sidebar-articles .top-level > li > a,
+  .sidebar-content .codex-sidebar-layout .codex-sidebar-articles .top-level > li > .empty-group {
+    font-family: var(--vc-font-ui);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .sidebar-content .codex-sidebar-layout .codex-sidebar-articles .top-level > li > .ion-expandable-group > summary .codex-icon,
+  .sidebar-content .codex-sidebar-layout .codex-sidebar-articles .top-level > li > .empty-group .codex-icon {
+    width: .875rem;
+    height: .875rem;
   }
 </style>
