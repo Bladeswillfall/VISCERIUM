@@ -1,5 +1,4 @@
 import { computeSafeFloatingPosition, getVisualViewportRect } from './floating-position.mjs';
-import { extractArticlePreview } from './article-preview-content.mjs';
 import { renderIconMarkup } from '../icon-spec.mjs';
 
 export function previewRoute(href, currentUrl) {
@@ -21,6 +20,7 @@ async function readPreview(doc, route, signal) {
   if (cache.has(route)) return cache.get(route);
   const response = await fetch(route, { signal, redirect: 'error' });
   if (!response.ok) throw new Error('Preview unavailable');
+  const { extractArticlePreview } = await import('./article-preview-content.mjs');
   const content = extractArticlePreview(doc, await response.text(), response.url);
   if (signal.aborted) return null;
   // Bound the session cache so long browsing sessions do not retain every article.
