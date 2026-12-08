@@ -40,16 +40,14 @@ test('a floating preview renders article content without moving the source artic
   await expect(preview).toBeVisible();
   await preview.getByRole('button', { name: 'Maximise' }).click();
   await expect(preview.getByRole('button', { name: 'Restore' })).toBeVisible();
-  // Maximising must widen the article itself, not just the window.
-  const readingWidth = () => preview.locator('.codex-article-preview-body .sl-markdown-content').evaluate((element) => {
-    const body = element.parentElement;
-    const style = getComputedStyle(body);
-    const available = body.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-    return element.getBoundingClientRect().width / available;
-  });
-  await expect.poll(readingWidth).toBeGreaterThan(0.98);
+  await expect(preview.getByRole('heading', { level: 1, name: 'Resonance' })).toBeVisible();
+  await expect(preview.getByRole('complementary', { name: 'Article reference' })).toBeVisible();
+  await expect(preview.getByRole('navigation', { name: 'On this page' })).toBeVisible();
+  expect(articleRequests).toBe(1);
   await preview.getByRole('button', { name: 'Restore' }).click();
   await expect(preview.getByRole('button', { name: 'Maximise' })).toBeVisible();
+  await expect(preview.getByRole('heading', { level: 1, name: 'Resonance' })).toBeHidden();
+  await expect(preview.getByRole('complementary', { name: 'Article reference' })).toBeHidden();
   await preview.getByRole('button', { name: 'Maximise' }).click();
   await page.keyboard.press('Escape');
   await expect(preview).toBeHidden();
@@ -215,4 +213,45 @@ test('wrapped and direct preview headings do not overlap their paragraphs', asyn
     });
     expect(paragraphTop - titleBottom).toBeGreaterThanOrEqual(2);
   }
+});
+
+test('maximised reading mode reuses public artwork, references and local contents', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.route('**' + target, (route) => route.fulfill({
+    contentType: 'text/html',
+    body: '<figure class="codex-header-figure"><a href="/attribution/art/"><img src="/assets/images/reader-test.svg" alt="Header artwork"></a><figcaption>Artwork description</figcaption></figure><div class="codex-editorial-article"><p>Public lore</p><h2>First section</h2><p>' + 'Text for scrolling. '.repeat(450) + '</p><h2>Second section</h2><p>More lore</p></div><section class="codex-sidebar-card"><div class="codex-sidebar-artwork"><img src="/assets/images/reader-test.svg" alt="Duplicate artwork"><p>Artwork by Example Artist</p></div><div class="codex-sidebar-body"><h2>Resonance</h2><dl><dt>Maximum range</dt><dd>25 metres</dd></dl><script>window.previewExecuted = true</script></div></section><nav>Global navigation</nav>',
+  }));
+  await page.route('**/assets/images/reader-test.svg', (route) => route.fulfill({
+    contentType: 'image/svg+xml',
+    body: '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><rect width="100%" height="100%" fill="gray"/></svg>',
+  }));
+  await page.goto(source);
+  const trigger = page.getByRole('button', { name: 'Preview Resonance', exact: true }).first();
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+  const preview = page.getByRole('dialog', { name: 'Resonance' });
+  await preview.getByRole('button', { name: 'Expand preview' }).click();
+  await expect(preview.getByText('Public lore', { exact: true })).toBeVisible();
+  await expect(preview.getByRole('img', { name: 'Header artwork' })).toBeHidden();
+  await preview.getByRole('button', { name: 'Maximise' }).click();
+  await expect(preview.getByRole('img', { name: 'Header artwork' })).toBeVisible();
+  await expect(preview.getByRole('img', { name: 'Duplicate artwork' })).toHaveCount(0);
+  await expect(preview.getByText('Artwork by Example Artist')).toBeVisible();
+  await expect(preview.getByText('25 metres')).toBeVisible();
+  await expect(preview.getByText('Global navigation')).toHaveCount(0);
+  expect(await page.evaluate(() => window.previewExecuted)).toBeUndefined();
+  const prose = preview.getByText('Public lore', { exact: true });
+  const reference = preview.getByRole('complementary', { name: 'Article reference' });
+  const proseBox = await prose.boundingBox();
+  const referenceBox = await reference.boundingBox();
+  expect(proseBox.width).toBeLessThan(1000);
+  expect(referenceBox.x).toBeGreaterThanOrEqual(proseBox.x + proseBox.width);
+  await preview.getByRole('navigation', { name: 'On this page' }).getByRole('button', { name: 'Second section' }).click();
+  await expect(preview.getByRole('heading', { name: 'Second section' })).toBeFocused();
+  await expect(page).toHaveURL(source);
+  await preview.getByRole('button', { name: 'Restore' }).click();
+  await expect(reference).toBeHidden();
+  await expect(preview.getByRole('img', { name: 'Header artwork' })).toBeHidden();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
 });

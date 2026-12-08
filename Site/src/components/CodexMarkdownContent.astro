@@ -235,6 +235,106 @@ const isRegularArticle = isIndieWebEntry
   .codex-article-preview.is-expanded {
     inline-size: calc(100vw - 1rem);
     block-size: calc(100dvh - 1rem);
+    resize: none;
+  }
+  .codex-article-preview.is-expanded .codex-preview-bar {
+    cursor: default;
+    touch-action: auto;
+  }
+  .codex-article-preview.is-expanded .codex-article-preview-body {
+    padding: clamp(1rem, 3vw, 3rem);
+    container-type: inline-size;
+  }
+  .is-expanded .codex-preview-layout {
+    max-inline-size: 78rem;
+    margin-inline: auto;
+  }
+  .is-expanded .codex-preview-prose {
+    min-inline-size: 0;
+    max-inline-size: 76ch;
+    margin-inline: auto;
+    font-size: max(1rem, var(--sl-text-body));
+  }
+  .is-expanded .codex-preview-prose .sl-markdown-content {
+    font-size: inherit;
+    line-height: 1.7;
+  }
+  .codex-preview-identity h1 {
+    font: 400 clamp(1.8rem, 4vw, 2.8rem)/1.2 var(--vc-font-display);
+    margin: 0 0 .4rem;
+  }
+  .codex-preview-identity .codex-preview-meta {
+    color: var(--sl-color-gray-2);
+    font-size: .875rem;
+    margin: 0 0 1.5rem;
+  }
+  .codex-preview-identity figure {
+    margin: 0 0 1.5rem;
+  }
+  .codex-preview-identity img {
+    display: block;
+    max-block-size: 24rem;
+    max-inline-size: 100%;
+    margin-inline: auto;
+    object-fit: contain;
+  }
+  .codex-preview-identity figcaption {
+    font-size: .875rem;
+    margin-block-start: .5rem;
+  }
+  .codex-preview-reference {
+    min-inline-size: 0;
+    max-inline-size: 76ch;
+    margin: 2rem auto 0;
+    font: .875rem/1.55 var(--vc-font-ui);
+    color: var(--sl-color-white);
+    overflow-wrap: anywhere;
+  }
+  .codex-preview-reference h2 {
+    font: 650 1rem/1.4 var(--vc-font-ui);
+    margin: 0 0 .75rem;
+  }
+  .codex-preview-reference h3 {
+    font: 600 .875rem/1.4 var(--vc-font-ui);
+    margin: 1rem 0 .5rem;
+  }
+  .codex-preview-reference nav + section { margin-block-start: 1.5rem; }
+  .codex-preview-reference ul {
+    padding-inline-start: 1rem;
+    margin-block: .5rem 1rem;
+  }
+  .codex-preview-reference nav ul { list-style: none; padding: 0; }
+  .codex-preview-reference .codex-preview-toc-subsection { padding-inline-start: 1rem; }
+  .codex-preview-reference nav button {
+    text-align: start;
+    min-block-size: 24px;
+    background: transparent;
+    border: 0;
+    padding: .2rem 0;
+    font: inherit;
+    color: var(--sl-color-accent-high);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .codex-preview-reference dt { font-weight: 600; }
+  .codex-preview-reference dd { margin: 0 0 .65rem; }
+  .codex-preview-reference a { color: var(--sl-color-accent-high); }
+  .codex-preview-reference img { display: block; margin-block: .5rem; }
+  @container (min-width: 60rem) {
+    .is-expanded .codex-preview-layout:has(.codex-preview-reference:not([hidden])) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(14rem, 19rem);
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: start;
+    }
+    .is-expanded .codex-preview-reference:not([hidden]) {
+      position: sticky;
+      top: 0;
+      max-block-size: calc(var(--preview-max-height, 100dvh) - 12rem);
+      overflow: auto;
+      margin: 0;
+      padding-inline-end: .5rem;
+    }
   }
   .codex-preview-bar {
     display: flex;
@@ -258,7 +358,7 @@ const isRegularArticle = isIndieWebEntry
     min-inline-size: 0;
   }
   .codex-preview-bar button,
-  .codex-article-preview [data-preview-read] {
+  .codex-article-preview [data-preview-read]:not([hidden]) {
     display: inline-grid;
     place-items: center;
     flex: 0 0 auto;
@@ -321,6 +421,12 @@ const isRegularArticle = isIndieWebEntry
     content: none;
     display: none;
   }
+  .codex-article-preview.is-expanded .codex-article-preview-body .sl-markdown-content :is(h1, h2) {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+  }
+  .codex-article-preview.is-expanded .codex-article-preview-body .sl-markdown-content :is(h3, h4, h5, h6) {
+    font-size: 1.1rem;
+  }
   .codex-article-preview-body .sl-markdown-content blockquote {
     font-size: 1em;
     margin-inline: 0;
@@ -333,7 +439,8 @@ const isRegularArticle = isIndieWebEntry
   .codex-article-preview-body .sl-markdown-content a {
     color: var(--era-link, var(--sl-color-accent-high));
   }
-  html[data-dyslexia-reading] .codex-article-preview-body .sl-markdown-content {
+  html[data-dyslexia-reading] .codex-article-preview-body .sl-markdown-content,
+  html[data-dyslexia-reading] .codex-article-preview.is-expanded .codex-preview-prose .sl-markdown-content {
     font-size: max(1rem, var(--sl-text-body));
     line-height: 1.8;
   }

@@ -37,7 +37,7 @@ function createPreview(doc) {
   panel.setAttribute('aria-labelledby', 'codex-preview-title');
   panel.hidden = true;
   if ('showPopover' in panel) panel.setAttribute('popover', 'manual');
-  panel.innerHTML = `<header class="codex-preview-bar"><h2 id="codex-preview-title"></h2><button type="button" data-preview-pin aria-label="Pin preview" title="Pin" aria-pressed="false" hidden>${renderIconMarkup('push-pin')}</button><button type="button" data-preview-expand aria-label="Maximise" title="Maximise" aria-pressed="false" hidden>${renderIconMarkup('fit-screen')}</button><button type="button" data-preview-close aria-label="Close article preview" title="Close">${renderIconMarkup('close')}</button></header><div class="codex-article-preview-body" role="region" aria-label="Article content"><div data-preview-summary></div><p role="status"></p><div class="sl-markdown-content"></div></div><footer><a data-preview-open>Read full article</a><button type="button" data-preview-read aria-label="Expand preview" title="Expand preview">${renderIconMarkup('expand-preview')}</button></footer>`;
+  panel.innerHTML = `<header class="codex-preview-bar"><h2 id="codex-preview-title"></h2><button type="button" data-preview-pin aria-label="Pin preview" title="Pin" aria-pressed="false" hidden>${renderIconMarkup('push-pin')}</button><button type="button" data-preview-expand aria-label="Maximise" title="Maximise" aria-pressed="false" hidden>${renderIconMarkup('fit-screen')}</button><button type="button" data-preview-close aria-label="Close article preview" title="Close">${renderIconMarkup('close')}</button></header><div class="codex-article-preview-body" role="region" aria-label="Article content"><div data-preview-summary></div><p role="status"></p><div class="codex-preview-layout"><div class="codex-preview-prose"><header class="codex-preview-identity" hidden><figure data-preview-artwork hidden></figure><h1></h1><p class="codex-preview-meta"></p></header><div class="sl-markdown-content"></div></div><aside class="codex-preview-reference" aria-label="Article reference" hidden></aside></div></div><footer><a data-preview-open>Read full article</a><button type="button" data-preview-read aria-label="Expand preview" title="Expand preview">${renderIconMarkup('expand-preview')}</button></footer>`;
   return panel;
 }
 
@@ -48,12 +48,12 @@ function setWindowPosition(panel, view, x, y) {
   panel.style.top = clamp(y, bounds.top + 8, bounds.bottom - panel.offsetHeight - 8) + 'px';
 }
 
-function installWindowControls(panel, view, listen, pin) {
+function installWindowControls(panel, view, listen, pin, onMaximise) {
   const bar = panel.querySelector('.codex-preview-bar');
   const expand = panel.querySelector('[data-preview-expand]');
   let drag;
   listen(bar, 'pointerdown', (event) => {
-    if (!panel.classList.contains('is-reader') || event.button !== 0 || event.target.closest('button') || event.pointerType === 'touch') return;
+    if (!panel.classList.contains('is-reader') || panel.classList.contains('is-expanded') || event.button !== 0 || event.target.closest('button') || event.pointerType === 'touch') return;
     const rect = panel.getBoundingClientRect();
     drag = { id: event.pointerId, x: event.clientX - rect.left, y: event.clientY - rect.top };
     bar.setPointerCapture(event.pointerId);
@@ -81,6 +81,7 @@ function installWindowControls(panel, view, listen, pin) {
     expand.title = expanded ? 'Restore' : 'Maximise';
     expand.innerHTML = renderIconMarkup(expanded ? 'restore-window' : 'fit-screen');
     panel.classList.toggle('is-expanded', expanded);
+    onMaximise(expanded);
     panel.style.removeProperty('width');
     panel.style.removeProperty('height');
     clampPosition();
@@ -112,8 +113,12 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
   const maximise = panel.querySelector('[data-preview-expand]');
   const status = body.querySelector('[role="status"]');
   const content = body.querySelector('.sl-markdown-content');
+  const identity = body.querySelector('.codex-preview-identity');
+  const artwork = identity.querySelector('[data-preview-artwork]');
+  const reference = body.querySelector('.codex-preview-reference');
   const openLink = panel.querySelector('[data-preview-open]');
   let active;
+  let readerContent;
   let request;
   let timer;
   let pinned = false;
@@ -137,6 +142,12 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
     if ('hidePopover' in panel && panel.matches(':popover-open')) panel.hidePopover();
     panel.hidden = true;
     content.replaceChildren();
+    readerContent = undefined;
+    identity.hidden = true;
+    artwork.hidden = true;
+    artwork.replaceChildren();
+    reference.hidden = true;
+    reference.replaceChildren();
     summary.replaceChildren();
     summary.hidden = false;
     readButton.hidden = false;
@@ -233,13 +244,63 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
     void load(route, entry, request.signal);
   }
 
+  function syncReadingMode(expanded) {
+    identity.hidden = !expanded;
+    reference.hidden = !expanded || !reference.childElementCount;
+    if (!expanded || !readerContent) return;
+    if (artwork.childElementCount || reference.childElementCount) return;
+
+    artwork.innerHTML = readerContent.headerHtml;
+    artwork.hidden = !artwork.querySelector('img');
+    if (readerContent.referenceHtml.trim()) {
+      const section = doc.createElement('section');
+      section.innerHTML = readerContent.referenceHtml;
+      if (section.textContent.trim() || section.querySelector('img')) {
+        const label = doc.createElement('h2');
+        label.textContent = 'Reference';
+        section.prepend(label);
+        reference.append(section);
+      }
+    }
+
+    const headings = [...content.querySelectorAll('h2, h3, h4')].filter((heading) => heading.textContent.trim());
+    if (headings.length > 1) {
+      const nav = doc.createElement('nav');
+      nav.setAttribute('aria-label', 'On this page');
+      const label = doc.createElement('h2');
+      label.textContent = 'On this page';
+      const list = doc.createElement('ul');
+      headings.forEach((heading) => {
+        const item = doc.createElement('li');
+        if (heading.tagName !== 'H2') item.className = 'codex-preview-toc-subsection';
+        const button = doc.createElement('button');
+        button.type = 'button';
+        button.textContent = heading.textContent.trim();
+        button.addEventListener('click', () => {
+          heading.tabIndex = -1;
+          heading.focus({ preventScroll: true });
+          body.scrollTop += heading.getBoundingClientRect().top - body.getBoundingClientRect().top - 16;
+        });
+        item.append(button);
+        list.append(item);
+      });
+      nav.append(label, list);
+      reference.prepend(nav);
+    }
+    reference.hidden = !reference.childElementCount;
+    prepareSensitiveMedia(identity);
+    prepareSensitiveMedia(reference);
+  }
+
   async function load(route, entry, signal) {
     try {
       const result = await readPreview(doc, route, signal);
       if (!result || signal.aborted) return;
+      readerContent = result;
       body.dataset.eraStyle = result.eraStyle;
       content.innerHTML = result.html;
       prepareSensitiveMedia(body);
+      syncReadingMode(panel.classList.contains('is-expanded'));
       status.textContent = '';
       body.scrollTop = 0;
     } catch {
@@ -264,6 +325,8 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
     active = { trigger: explicit ? button : link, button, route, entry };
     button.setAttribute('aria-expanded', 'true');
     title.textContent = entry.title;
+    identity.querySelector('h1').textContent = entry.title;
+    identity.querySelector('p').textContent = [...new Set([entry.category, entry.era].filter(Boolean))].join(' · ');
     openLink.href = link.href;
     delete body.dataset.eraStyle;
     renderSummary(entry);
@@ -308,7 +371,7 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
   }
   if (!buttons.length) return () => events.abort();
   doc.body.append(panel);
-  const cleanupWindow = installWindowControls(panel, view, listen, () => setPinned(true));
+  const cleanupWindow = installWindowControls(panel, view, listen, () => setPinned(true), syncReadingMode);
   listen(readButton, 'click', openReader);
   listen(pinButton, 'click', () => setPinned(!pinned));
   listen(view, 'scroll', () => {

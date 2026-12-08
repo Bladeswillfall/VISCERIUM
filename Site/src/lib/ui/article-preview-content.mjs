@@ -70,10 +70,27 @@ export function extractArticlePreview(doc, html, url) {
   if (!source) throw new Error('Article content unavailable');
   removeStoryteller(source);
   const eraStyle = source.closest('[data-era-style]')?.getAttribute('data-era-style');
-  source.querySelectorAll('script, style, template, iframe, object, embed, form, button, svg, audio, video, [hidden], [aria-hidden="true"], .sl-anchor-link').forEach((node) => node.remove());
-  resolveResources(source, url);
+  const header = template.content.querySelector('.codex-header-figure');
+  const reference = template.content.querySelector('.codex-sidebar-card');
+  reference?.querySelectorAll('.codex-sidebar-kicker, .codex-sidebar-body > h2, .codex-sidebar-description').forEach((node) => node.remove());
+  // The page can show the same artwork in its header and reference card.
+  // Keep the reference caption and credit, but do not repeat the artwork.
+  const headerImage = header?.querySelector('img');
+  const sidebarImage = reference?.querySelector('.codex-sidebar-artwork img');
+  if (headerImage && sidebarImage &&
+      resolveUrl(headerImage.getAttribute('src'), url, true) === resolveUrl(sidebarImage.getAttribute('src'), url, true)) {
+    (sidebarImage.closest('a') ?? sidebarImage).remove();
+  }
+  const sanitise = (node) => {
+    if (!node) return '';
+    node.querySelectorAll('script, style, template, iframe, object, embed, form, button, svg, audio, video, [hidden], [aria-hidden="true"], .sl-anchor-link').forEach((child) => child.remove());
+    resolveResources(node, url);
+    return filterXSS(node.innerHTML, { whiteList, stripIgnoreTag: true });
+  };
   return {
     eraStyle: ['e1', 'e2', 'e3', 'e4'].includes(eraStyle) ? eraStyle : '',
-    html: filterXSS(source.innerHTML, { whiteList, stripIgnoreTag: true }),
+    html: sanitise(source),
+    headerHtml: sanitise(header),
+    referenceHtml: sanitise(reference),
   };
 }
