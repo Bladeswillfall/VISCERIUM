@@ -112,6 +112,7 @@ function buildEntries(groups) {
 }
 
 function hideGeneratedDetailRoute(segments) {
+  if (segments[0] === 'events' && segments[1] === 'index') return true;
   if (segments[0] === 'entities' && !(segments.length === 2 && segments[1] === 'index')) return true;
   if (segments[0] === 'eras' && historicalEraSlugs.has(segments[1]) && segments[2] === 'tags') return true;
   return false;
@@ -163,7 +164,15 @@ function addHistoricalEraArticle(groups, segments, data, title, link) {
 }
 
 function addGeneralArticle(groups, rawSegments, data, title, link) {
-  const segments = rawSegments[0] === 'universal' ? rawSegments.slice(1) : rawSegments;
+  let segments = rawSegments[0] === 'universal' ? rawSegments.slice(1) : rawSegments;
+  if (segments[0] === 'events' && segments[1] === 'interyears') {
+    segments = ['eras', 'interyears', 'events', ...segments.slice(2)];
+  }
+  // Keep the calendar overview route while exposing cultural calendars as children.
+  if (segments[0] === 'calendar' && segments.length === 1) {
+    addLink(ensureGroup(groups, 'calendar', 'root'), articleEntry(data, title, link, 'Overview', 0));
+    return true;
+  }
   if (segments.length < 2) return false;
 
   const rootDefinition = rootSidebarSection(segments[0]);
@@ -175,7 +184,9 @@ function addGeneralArticle(groups, rawSegments, data, title, link) {
     group = ensureGroup(group.groups, segment, group.childContext);
   }
 
-  addLink(group, articleEntry(data, title, link, segments.at(-1) === 'index' ? 'Overview' : title));
+  const label = segments.at(-1) === 'index' ? 'Overview'
+    : segments[0] === 'calendar' ? data.sidebar?.label ?? title : title;
+  addLink(group, articleEntry(data, title, link, label));
   return true;
 }
 
@@ -265,9 +276,11 @@ export async function buildSidebar() {
 
     addExplorationLinks(groups);
 
+    const startHere = rootItems.filter((entry) => entry.link === '/start-here/');
     return [
+      ...startHere.map(cleanLink),
       ...buildEntries(groups),
-      ...sortLinks(rootItems).map(cleanLink),
+      ...sortLinks(rootItems.filter((entry) => entry.link !== '/start-here/')).map(cleanLink),
     ];
   } catch {
     return [{ label: 'Start Here', link: '/' }];

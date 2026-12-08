@@ -20,6 +20,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Changed
 
+- Reorganised the Codex sidebar with Start Here at the top, Interyears under Eras, cultural calendars under Calendar, and site information separated from lore navigation.
+
 - Simplified public Codex copy and navigation labels. Removed timeline demonstration prose from lore, developer-facing calendar and Atlas explanations, and unavailable support channels.
 
 ### Fixed
