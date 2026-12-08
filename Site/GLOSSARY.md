@@ -10,4 +10,10 @@ Optional dictionary fields are `syllabification` (for example, `ex·am·ple`), `
 
 Definitions are visible at /glossary/ even without JavaScript. Inline references use the existing smart tooltip on hover/focus; following the link opens the definition on touch or without JavaScript. The registry is shared by the Markdown transform and glossary page.
 
-The first two entries are adapted from the published Muld and Resonance article descriptions. Add or revise further definitions through normal canon review.
+## When to link or define a term
+
+Use the ordinary Obsidian article link when a dedicated published article exists and the reader would benefit from visiting it. Use a glossary variable for a specialist term without its own article. Do not add both treatments to the same occurrence, or turn every repeated mention into a tooltip. Mark the first useful occurrence in a major section; repeat only when the new section warrants it. Leave headings, quotations and ordinary words alone. The prose must still make sense without following a link.
+
+The `var:` syntax explicitly requests a dictionary definition, even when the registry has an article `href`. The linking convention above is an authoring rule, not automatic rewriting. See [Wikipedia's linking guidance](https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Linking#Duplicate_and_repeat_links) for the editorial principle.
+
+The initial entries are based on the published Resonance and Muld articles, including the five variants. The Resonance and Muld articles demonstrate ordinary article links alongside dictionary-only terms. Add or revise further definitions through normal canon review.

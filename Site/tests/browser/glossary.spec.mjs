@@ -1,6 +1,4 @@
 import { test, expect } from '@playwright/test';
-import { markdownToHtml } from 'satteri';
-import { glossaryVariablesPlugin } from '../../src/lib/glossary.mjs';
 
 const url = 'http://127.0.0.1:4321/glossary/';
 test('glossary search filters terms and a fragment targets its definition', async ({ page }) => {
@@ -28,24 +26,18 @@ test('definitions and article links remain available without JavaScript', async 
   }
 });
 
-// Use the real Markdown transform on a page that already loads the shared runtime.
-test('dictionary reference shows canonical headword, grammar and definition on hover and focus', async ({ page }) => {
-  const { html } = await markdownToHtml('[the practice](var:muld)', { mdastPlugins: [glossaryVariablesPlugin()] });
-  await page.goto('http://127.0.0.1:4321/eras/citadel/');
+test('published Resonance article distinguishes article links and dictionary terms', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4321/the-wyrd/resonance/');
+  const article = page.locator('.sl-markdown-content');
+  const trigger = article.getByRole('link', { name: 'Resonants', exact: true });
   const tooltip = page.getByRole('tooltip', { includeHidden: true });
-  await expect(tooltip).toBeAttached();
-  await page.evaluate((markup) => {
-    const wrapper = document.createElement('div');
-    wrapper.innerHTML = markup;
-    wrapper.style.cssText = 'position:fixed;left:40%;top:60%;z-index:20';
-    document.body.append(wrapper);
-  }, html);
-  const trigger = page.getByRole('link', { name: 'the practice', exact: true });
+  await expect(trigger).toHaveAttribute('href', '/glossary/#resonant');
+  await expect(article.getByRole('link', { name: 'Muld', exact: true }).first()).toHaveAttribute('href', '/the-wyrd/muld/');
   await trigger.hover();
   await expect(tooltip).toBeVisible();
-  await expect(tooltip).toContainText('Muld');
+  await expect(tooltip).toContainText('Resonant');
   await expect(tooltip).toContainText('noun');
-  await expect(tooltip).toContainText('solid matter');
+  await expect(tooltip).toContainText('altering physical matter');
   const tooltipBox = await tooltip.boundingBox();
   await page.mouse.move(tooltipBox.x + tooltipBox.width / 2, tooltipBox.y + tooltipBox.height / 2, { steps: 20 });
   await expect(tooltip).toBeVisible();
@@ -53,11 +45,11 @@ test('dictionary reference shows canonical headword, grammar and definition on h
   await expect(tooltip).toBeHidden();
   await trigger.focus();
   await expect(tooltip).toBeVisible();
-  await expect(trigger).toHaveAccessibleDescription(/Muld.*noun.*solid matter/s);
+  await expect(trigger).toHaveAccessibleDescription(/Resonant.*noun.*altering physical matter/s);
   await page.keyboard.press('Escape');
   await expect(tooltip).toBeHidden();
   await expect(trigger).toBeFocused();
   await trigger.click();
-  await expect(page).toHaveURL(/\/glossary\/#muld$/);
-  await expect(page.locator('[data-glossary-entry]').filter({ has: page.locator('#muld') })).toContainText('noun');
+  await expect(page).toHaveURL(/\/glossary\/#resonant$/);
+  await expect(page.locator('[data-glossary-entry]').filter({ has: page.locator('#resonant') })).toContainText('altering physical matter');
 });
