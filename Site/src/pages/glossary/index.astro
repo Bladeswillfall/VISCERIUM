@@ -1,0 +1,272 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import LocalIcon from '../../components/LocalIcon.astro';
+import { glossaryEntries } from '../../lib/glossary.mjs';
+
+const categories = [...new Set(glossaryEntries.map((entry) => entry.category))].sort();
+const eras = ['Universal', 'CITADEL', 'SMOG', 'NEARSIGHT', 'ENTROPY']
+  .filter((era) => glossaryEntries.some((entry) => entry.era === era));
+const groups = Map.groupBy(glossaryEntries, (entry) => {
+  const initial = entry.term.trim().normalize('NFKD').charAt(0).toUpperCase();
+  return /^[A-Z]$/.test(initial) ? initial : '#';
+});
+const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', ...(groups.has('#') ? ['#'] : [])];
+const letterId = (letter: string) => 'glossary-letter-' + (letter === '#' ? 'Other' : letter);
+---
+
+<StarlightPage frontmatter={{ title: 'Glossary', description: 'Definitions of terminology used throughout the VISCERIUM Codex.', explorationPage: true, tableOfContents: false, giscus: false }}>
+  <h1 id="_top">Glossary</h1>
+  <div class="sl-markdown-content glossary" data-glossary>
+    <p class="glossary-intro">Definitions, abbreviations and other terminology used in the Codex.</p>
+    <div class="glossary-filters" data-glossary-filters hidden>
+      <label>Search terms <input type="search" data-glossary-search placeholder="Find a definition..." /></label>
+      <label>Category
+        <select data-glossary-category>
+          <option value="">All categories</option>
+          {categories.map((category) => <option value={category}>{category}</option>)}
+        </select>
+      </label>
+      <label>Era
+        <select data-glossary-era>
+          <option value="">All eras</option>
+          {eras.map((era) => <option value={era}>{era}</option>)}
+        </select>
+      </label>
+    </div>
+    <nav class="glossary-alphabet" aria-label="Glossary alphabet">
+      {letters.map((letter) => (
+        <div class="glossary-letter-item" data-glossary-letter={letter}>
+          {groups.has(letter) && <a href={'#' + letterId(letter)}>{letter}</a>}
+          <span hidden={groups.has(letter)}>{letter}</span>
+        </div>
+      ))}
+    </nav>
+    <p class="glossary-count" role="status" data-glossary-count>{glossaryEntries.length} {glossaryEntries.length === 1 ? 'term' : 'terms'}</p>
+    {letters.filter((letter) => groups.has(letter)).map((letter) => (
+      <section class="glossary-group" data-glossary-group={letter} aria-labelledby={letterId(letter)}>
+        <h2 id={letterId(letter)} class="glossary-letter" tabindex="-1">{letter}</h2>
+        <dl class="glossary-entries">
+          {(groups.get(letter) ?? []).map((entry) => (
+            <div class="glossary-entry" data-glossary-entry data-category={entry.category} data-era={entry.era}>
+              <dt id={entry.id}>
+                <span class="glossary-headword">{entry.term}</span>
+                {(entry.syllabification || entry.pronunciation || entry.partOfSpeech) && (
+                  <span class="glossary-lexical">
+                    {entry.syllabification && <span>{entry.syllabification}</span>}
+                    {entry.pronunciation && <span>{entry.pronunciation}</span>}
+                    {entry.partOfSpeech && <em>{entry.partOfSpeech}</em>}
+                  </span>
+                )}
+              </dt>
+              <dd>
+                <p class="glossary-definition">{entry.definition}</p>
+                <div class="glossary-entry-footer">
+                  <span class="glossary-meta">{entry.category} · {entry.era}</span>
+                  {entry.href && (
+                    <a class="glossary-article-link" href={entry.href} aria-label={'Read article: ' + entry.term}>
+                      <LocalIcon name="codex" />
+                      <span>Read article</span>
+                    </a>
+                  )}
+                </div>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+    <p data-glossary-empty hidden={glossaryEntries.length > 0}>{glossaryEntries.length ? 'No matching terms.' : 'No definitions have been published yet.'}</p>
+  </div>
+</StarlightPage>
+
+<script>
+  function installGlossaryFilters() {
+    const root = document.querySelector('[data-glossary]');
+    if (!root || root.hasAttribute('data-ready')) return;
+    const filters = root.querySelector<HTMLElement>('[data-glossary-filters]');
+    const search = root.querySelector<HTMLInputElement>('[data-glossary-search]');
+    const category = root.querySelector<HTMLSelectElement>('[data-glossary-category]');
+    const era = root.querySelector<HTMLSelectElement>('[data-glossary-era]');
+    const count = root.querySelector<HTMLElement>('[data-glossary-count]');
+    const empty = root.querySelector<HTMLElement>('[data-glossary-empty]');
+    if (!filters || !search || !category || !era || !count || !empty) return;
+    const entries = [...root.querySelectorAll<HTMLElement>('[data-glossary-entry]')];
+    const groups = [...root.querySelectorAll<HTMLElement>('[data-glossary-group]')];
+    const letters = [...root.querySelectorAll<HTMLElement>('[data-glossary-letter]')];
+    const update = () => {
+      const query = search.value.trim().toLocaleLowerCase('en-GB');
+      let visible = 0;
+      for (const entry of entries) {
+        const matches = (entry.textContent ?? '').toLocaleLowerCase('en-GB').includes(query)
+          && (!category.value || entry.dataset.category === category.value)
+          && (!era.value || entry.dataset.era === era.value);
+        entry.hidden = !matches;
+        if (matches) visible++;
+      }
+      const available = new Set<string | undefined>();
+      for (const group of groups) {
+        group.hidden = !group.querySelector('[data-glossary-entry]:not([hidden])');
+        if (!group.hidden) available.add(group.dataset.glossaryGroup);
+      }
+      for (const letter of letters) {
+        const link = letter.querySelector('a');
+        const inactive = letter.querySelector('span');
+        const active = available.has(letter.dataset.glossaryLetter);
+        if (link) link.hidden = !active;
+        if (inactive) inactive.hidden = active;
+      }
+      count.textContent = visible + (visible === 1 ? ' term' : ' terms');
+      empty.hidden = visible !== 0;
+    };
+    search.addEventListener('input', update);
+    category.addEventListener('change', update);
+    era.addEventListener('change', update);
+    root.setAttribute('data-ready', '');
+    filters.hidden = false;
+    update();
+  }
+  installGlossaryFilters();
+  document.addEventListener('astro:page-load', installGlossaryFilters);
+</script>
+
+<style is:global>
+  /* This reference page needs more room than a single-column article. */
+  .main-frame:has([data-glossary]) main > .content-panel > .sl-container {
+    max-inline-size: 76rem !important;
+    inline-size: 100%;
+  }
+
+  .sl-markdown-content[data-glossary] {
+    box-sizing: border-box;
+    inline-size: 100%;
+    container: glossary / inline-size;
+    padding-inline: clamp(.85rem, 2vw, 1.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  [data-glossary] .glossary-filters:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    margin-block: 1.5rem;
+    font-family: var(--vc-font-ui);
+  }
+  [data-glossary] .glossary-filters label { display: grid; gap: .3rem; margin: 0; }
+  [data-glossary] .glossary-filters label:first-child { grid-column: 1 / -1; }
+  [data-glossary] .glossary-filters :is(input, select) {
+    min-inline-size: 0;
+    inline-size: 100%;
+    min-block-size: 2.75rem;
+    padding: .4rem .5rem;
+    color: var(--sl-color-white);
+    background: var(--sl-color-bg);
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: .2rem;
+    font: inherit;
+  }
+
+  [data-glossary] .glossary-alphabet {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(1.85rem, 1fr));
+    gap: .2rem;
+    padding-block: .5rem;
+    border-block: 1px solid var(--codex-border);
+    margin-block: 1.5rem .5rem;
+    font-family: var(--vc-font-body);
+    font-size: 1.125rem;
+  }
+  [data-glossary] .glossary-letter-item > :is(a, span) {
+    display: grid;
+    place-items: center;
+    min-block-size: 2.5rem;
+    margin: 0;
+  }
+  [data-glossary] .glossary-letter-item > span { color: var(--sl-color-gray-3); }
+  [data-glossary] .glossary-count {
+    margin: 0 0 1rem;
+    font-family: var(--vc-font-ui);
+    font-size: .875rem;
+    color: var(--sl-color-gray-3);
+    text-align: end;
+  }
+
+  [data-glossary] .glossary-group {
+    display: grid;
+    gap: .65rem;
+    padding-block: 1.5rem;
+    border-block-end: 1px solid var(--codex-border);
+    margin: 0;
+  }
+  .sl-markdown-content[data-glossary] h2.glossary-letter {
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-family: var(--vc-font-display);
+    font-size: clamp(2.6rem, 6cqi, 3.75rem);
+    line-height: 1.1;
+    color: var(--sl-color-white);
+    scroll-margin-block-start: 6rem;
+  }
+  .sl-markdown-content[data-glossary] h2.glossary-letter::after { content: none; }
+  [data-glossary] .glossary-entries {
+    display: grid;
+    gap: 1.5rem;
+    min-inline-size: 0;
+    padding: 0;
+    margin: 0;
+  }
+  [data-glossary] .glossary-entry {
+    display: grid;
+    gap: .5rem;
+    min-inline-size: 0;
+    margin: 0;
+  }
+  [data-glossary] .glossary-entry :is(dt, dd) {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+  }
+  [data-glossary] .glossary-entry dt { scroll-margin-block-start: 6rem; }
+  [data-glossary] .glossary-headword { display: block; }
+  [data-glossary] .glossary-lexical { margin-block-start: .35rem; color: var(--sl-color-gray-2); }
+  [data-glossary] .glossary-definition { margin: 0; font-family: var(--vc-font-ui); }
+  [data-glossary] .glossary-entry-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem 1rem;
+    margin-block-start: .65rem;
+    font-family: var(--vc-font-ui);
+    font-size: .875rem;
+  }
+  [data-glossary] .glossary-meta { color: var(--sl-color-gray-3); }
+  [data-glossary] .glossary-article-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    min-block-size: 1.75rem;
+    margin-inline-start: auto;
+    text-align: end;
+  }
+  [data-glossary] .glossary-article-link .codex-icon {
+    inline-size: 1em;
+    block-size: 1em;
+    flex: none;
+  }
+  [data-glossary] [hidden] { display: none !important; }
+
+  @container glossary (min-width: 42rem) {
+    [data-glossary] .glossary-filters:not([hidden]) {
+      grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+    }
+    [data-glossary] .glossary-filters label:first-child { grid-column: auto; }
+    [data-glossary] .glossary-group {
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+      gap: 1rem;
+    }
+    [data-glossary] .glossary-entry {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: 1.5rem;
+    }
+  }
+</style>

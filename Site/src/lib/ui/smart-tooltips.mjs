@@ -118,7 +118,28 @@ export function installSmartTooltips(root = document) {
     if (descriptionLinked) {
       trigger.setAttribute('aria-describedby', [...new Set([...tokens(previousDescribedBy), tooltipId])].join(' '));
     }
+    const headword = trigger.getAttribute('data-glossary-term');
+    tooltip.classList.toggle('is-glossary', Boolean(headword));
     tooltip.textContent = content;
+    if (headword) {
+      const head = doc.createElement('div');
+      head.className = 'glossary-headword';
+      head.textContent = headword;
+      const meta = doc.createElement('div');
+      meta.className = 'glossary-lexical';
+      for (const key of ['syllabification', 'pronunciation', 'part-of-speech']) {
+        const value = trigger.getAttribute('data-glossary-' + key);
+        if (!value) continue;
+        const field = doc.createElement(key === 'part-of-speech' ? 'em' : 'span');
+        field.textContent = value;
+        if (meta.childNodes.length) meta.append(' ');
+        meta.append(field);
+      }
+      const definition = doc.createElement('div');
+      definition.className = 'glossary-definition';
+      definition.textContent = content;
+      tooltip.replaceChildren(head, ...(meta.childNodes.length ? [meta] : []), definition);
+    }
     tooltip.hidden = false;
 
     const computedStyle = getComputedStyle(trigger);
@@ -140,8 +161,12 @@ export function installSmartTooltips(root = document) {
   };
 
   const handlePointerOut = (event) => {
-    if (!activeTrigger || !(event.target instanceof Node) || !activeTrigger.contains(event.target)) return;
-    if (event.relatedTarget instanceof Node && activeTrigger.contains(event.relatedTarget)) return;
+    if (!activeTrigger || !(event.target instanceof Node)) return;
+    const glossary = tooltip.classList.contains('is-glossary');
+    if (!activeTrigger.contains(event.target) && !(glossary && tooltip.contains(event.target))) return;
+    if (event.relatedTarget instanceof Node && (activeTrigger.contains(event.relatedTarget)
+      || (glossary && tooltip.contains(event.relatedTarget)))) return;
+    if (glossary && activeTrigger.matches(':focus')) return;
     hide();
   };
 
@@ -153,14 +178,16 @@ export function installSmartTooltips(root = document) {
   const handleFocusOut = (event) => {
     if (!activeTrigger || !(event.target instanceof Node) || !activeTrigger.contains(event.target)) return;
     if (event.relatedTarget instanceof Node && activeTrigger.contains(event.relatedTarget)) return;
+    if (tooltip.classList.contains('is-glossary') && (tooltip.matches(':hover') || activeTrigger.matches(':hover'))) return;
     hide();
   };
 
   const handleKeyDown = (event) => {
     if (event.key === 'Escape' && activeTrigger) {
       const trigger = activeTrigger;
+      const glossary = tooltip.classList.contains('is-glossary');
       hide();
-      trigger.focus?.({ preventScroll: true });
+      if (!glossary) trigger.focus?.({ preventScroll: true });
     }
   };
 
