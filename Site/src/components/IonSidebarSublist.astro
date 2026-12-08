@@ -238,56 +238,6 @@ const visibleSublist = sidebarGroupContent(sublist).visibleEntries;
     transition-duration: 180ms;
   }
 
-  .codex-sidebar-layout .sidebar-list:not(.top-level) {
-    --sidebar-guide: rgb(255 255 255 / .18);
-  }
-
-  .codex-sidebar-layout details:has([aria-current='page']) > .sidebar-list:not(.top-level) {
-    --sidebar-guide: rgb(255 255 255 / .30);
-  }
-
-  .codex-sidebar-layout .sidebar-list:not(.top-level) > li {
-    --sidebar-guide-start: 0px;
-    position: relative;
-    border-inline-start: 0;
-  }
-
-  .codex-sidebar-layout .sidebar-list:not(.top-level) > li:nth-child(1 of :not([hidden])) {
-    --sidebar-guide-start: .75rem;
-  }
-
-  .codex-sidebar-layout .sidebar-list:not(.top-level) > li:not(:nth-last-child(1 of :not([hidden])))::before {
-    content: '';
-    position: absolute;
-    inset-inline-start: 0;
-    inset-block-start: var(--sidebar-guide-start);
-    inline-size: 1px;
-    background-color: var(--sidebar-guide);
-    pointer-events: none;
-  }
-
-  .codex-sidebar-layout .sidebar-list:not(.top-level) > li:not(:nth-last-child(1 of :not([hidden])))::before {
-    inset-block-end: -.04rem;
-  }
-
-  /* Use the last row's actual height, not the height of its expanded subtree. */
-  .codex-sidebar-layout .sidebar-list:not(.top-level) > li:nth-last-child(1 of :not([hidden])) > :is(a, .empty-group),
-  .codex-sidebar-layout .sidebar-list:not(.top-level) > li:nth-last-child(1 of :not([hidden])) > details > summary {
-    position: relative;
-  }
-
-  .codex-sidebar-layout .sidebar-list:not(.top-level) > li:nth-last-child(1 of :not([hidden])) > :is(a, .empty-group)::before,
-  .codex-sidebar-layout .sidebar-list:not(.top-level) > li:nth-last-child(1 of :not([hidden])) > details > summary::before {
-    content: '';
-    position: absolute;
-    inset-inline-start: 0;
-    inset-block-start: var(--sidebar-guide-start);
-    inset-block-end: 50%;
-    inline-size: 1px;
-    background-color: var(--sidebar-guide);
-    pointer-events: none;
-  }
-
   .codex-sidebar-layout details:has([aria-current='page']) > summary {
     color: var(--sl-color-white);
   }
@@ -299,11 +249,6 @@ const visibleSublist = sidebarGroupContent(sublist).visibleEntries;
   }
 
   @media (forced-colors: active) {
-    .codex-sidebar-layout .sidebar-list:not(.top-level),
-    .codex-sidebar-layout details:has([aria-current='page']) > .sidebar-list:not(.top-level) {
-      --sidebar-guide: CanvasText;
-    }
-
     #starlight__sidebar .codex-sidebar-layout .sidebar-list :is(a, summary):is(:hover, :focus-visible) {
       background-color: Highlight;
       color: HighlightText;
