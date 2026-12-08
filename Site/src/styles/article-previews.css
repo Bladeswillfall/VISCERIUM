@@ -33,24 +33,25 @@
   resize: none;
   overflow: visible;
 }
-/* A shallow pointer with a continuous fill across the panel edge. */
+/* Both pointer layers share the same box. The fill extends inside the panel
+   to cover the border at the join, leaving only the two sloping edges. */
 .codex-article-preview:not(.is-reader)[data-preview-placement="top"] {
   --preview-pointer-left: calc(var(--preview-arrow-x) - 1px);
-  --preview-pointer-top: calc(100% + 3px);
+  --preview-pointer-top: calc(100% + 3.5px);
   --preview-pointer-angle: 0deg;
 }
 .codex-article-preview:not(.is-reader)[data-preview-placement="bottom"] {
   --preview-pointer-left: calc(var(--preview-arrow-x) - 1px);
-  --preview-pointer-top: -3px;
+  --preview-pointer-top: -3.5px;
   --preview-pointer-angle: 180deg;
 }
 .codex-article-preview:not(.is-reader)[data-preview-placement="left"] {
-  --preview-pointer-left: calc(100% + 3px);
+  --preview-pointer-left: calc(100% + 3.5px);
   --preview-pointer-top: calc(var(--preview-arrow-y) - 1px);
   --preview-pointer-angle: -90deg;
 }
 .codex-article-preview:not(.is-reader)[data-preview-placement="right"] {
-  --preview-pointer-left: -3px;
+  --preview-pointer-left: -3.5px;
   --preview-pointer-top: calc(var(--preview-arrow-y) - 1px);
   --preview-pointer-angle: 90deg;
 }
@@ -62,16 +63,15 @@
   left: var(--preview-pointer-left);
   top: var(--preview-pointer-top);
   inline-size: 16px;
-  block-size: 8px;
+  block-size: 9px;
   background: var(--preview-pointer-border, var(--sl-color-gray-4));
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  clip-path: polygon(0 1px, 100% 1px, 50% 100%);
   transform: translate(-50%, -50%) rotate(var(--preview-pointer-angle));
   pointer-events: none;
 }
 .codex-article-preview:not(.is-reader)[data-preview-placement]:not([data-preview-placement=""])::after {
-  inline-size: 12px;
-  block-size: 6px;
   background: var(--preview-pointer-fill, var(--sl-color-bg));
+  clip-path: polygon(.5px 0, calc(100% - .5px) 0, 50% calc(100% - 1.5px));
 }
 .codex-article-preview[data-preview-pointer-surface="footer"] {
   --preview-pointer-fill: var(--codex-surface-raised-color);
