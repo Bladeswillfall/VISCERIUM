@@ -11,7 +11,7 @@ import { buildSitemapLastmodMap, sitemapPathname } from './src/lib/sitemap-lastm
 import { buildSidebar } from './sidebar.mjs';
 import siteConfig from './site.config.mjs';
 import { satteri } from '@astrojs/markdown-satteri';
-import { glossaryVariablesPlugin } from './src/lib/glossary.mjs';
+import { glossaryEntries, glossaryVariablesPlugin } from './src/lib/glossary.mjs';
 
 const siteDir = path.dirname(fileURLToPath(import.meta.url));
 const sitemapLastmodByPathname = await buildSitemapLastmodMap(path.join(siteDir, 'src/content/docs'));
@@ -260,7 +260,8 @@ export default defineConfig({
       },
       editLink: githubEditLink,
       plugins: [
-        starlightLinksValidator(),
+        // Custom Astro page anchors are checked against built HTML in the postbuild test.
+        starlightLinksValidator({ exclude: glossaryEntries.map(({ id }) => `/glossary/#${id}`) }),
         starlightTags({ onInlineTagsNotFound: 'create' }),
         starlightChangelogs(),
         starlightScrollToTop(),
