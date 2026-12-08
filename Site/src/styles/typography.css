@@ -305,6 +305,7 @@ table td,
   gap: .15rem .6rem;
   font-family: var(--vc-font-ui);
   font-size: .875rem;
+  font-weight: 400;
   margin-block-start: .35rem;
 }
 
