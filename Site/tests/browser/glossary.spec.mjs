@@ -4,14 +4,22 @@ const url = 'http://127.0.0.1:4321/glossary/';
 test('glossary search filters terms and a fragment targets its definition', async ({ page }) => {
   await page.goto(url + '#muld');
   await expect(page.locator('#muld')).toBeVisible();
+  const alphabet = page.getByRole('navigation', { name: 'Glossary alphabet' });
+  await expect(alphabet.getByRole('link', { name: 'R', exact: true })).toBeVisible();
+  await expect(alphabet.getByRole('link', { name: 'A', exact: true })).toHaveCount(0);
   const search = page.getByRole('searchbox', { name: 'Search terms' });
   await search.fill('solid matter');
   await expect(page.locator('#muld')).toBeVisible();
   await expect(page.locator('#resonance')).toBeHidden();
+  await expect(alphabet.getByRole('link', { name: 'R', exact: true })).toBeHidden();
+  await expect(alphabet.getByRole('link', { name: 'M', exact: true })).toBeVisible();
   await search.fill('not-a-codex-term');
   await expect(page.getByText('No matching terms.')).toBeVisible();
+  await expect(alphabet.getByRole('link')).toHaveCount(0);
   await search.clear();
   await expect(page.locator('#resonance')).toBeVisible();
+  await alphabet.getByRole('link', { name: 'R', exact: true }).click();
+  await expect(page).toHaveURL(/#glossary-letter-R$/);
 });
 
 test('definitions and article links remain available without JavaScript', async ({ browser }) => {
@@ -21,6 +29,9 @@ test('definitions and article links remain available without JavaScript', async 
     await page.goto(url + '#muld');
     await expect(page.locator('#muld')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Read the Muld article' })).toBeVisible();
+    await page.getByRole('navigation', { name: 'Glossary alphabet' }).getByRole('link', { name: 'H', exact: true }).click();
+    await expect(page).toHaveURL(/#glossary-letter-H$/);
+    await expect(page.locator('#hollowed')).toBeVisible();
   } finally {
     await context.close();
   }
