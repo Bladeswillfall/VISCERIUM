@@ -63,7 +63,7 @@ const letterId = (letter: string) => 'glossary-letter-' + (letter === '#' ? 'Oth
                 <div class="glossary-entry-footer">
                   <span class="glossary-meta">{entry.category} · {entry.era}</span>
                   {entry.href && (
-                    <a class="glossary-article-link" href={entry.href} aria-label={'Read the ' + entry.term + ' article'}>
+                    <a class="glossary-article-link" href={entry.href} aria-label={'Read article: ' + entry.term}>
                       <LocalIcon name="codex" />
                       <span>Read article</span>
                     </a>
@@ -244,7 +244,7 @@ const letterId = (letter: string) => 'glossary-letter-' + (letter === '#' ? 'Oth
     display: inline-flex;
     align-items: center;
     gap: .35rem;
-    min-block-size: 1.5rem;
+    min-block-size: 1.75rem;
     margin-inline-start: auto;
     text-align: end;
   }

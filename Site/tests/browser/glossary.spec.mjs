@@ -28,7 +28,7 @@ test('definitions and article links remain available without JavaScript', async 
     const page = await context.newPage();
     await page.goto(url + '#muld');
     await expect(page.locator('#muld')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Read the Muld article' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Read article: Muld' })).toBeVisible();
     await page.getByRole('navigation', { name: 'Glossary alphabet' }).getByRole('link', { name: 'H', exact: true }).click();
     await expect(page).toHaveURL(/#glossary-letter-H$/);
     await expect(page.locator('#hollowed')).toBeVisible();
@@ -41,7 +41,7 @@ test('published Resonance article distinguishes article links and dictionary ter
   await page.goto('http://127.0.0.1:4321/the-wyrd/resonance/');
   const article = page.locator('.sl-markdown-content');
   const trigger = article.getByRole('link', { name: 'Resonants', exact: true });
-  const tooltip = page.getByRole('tooltip', { includeHidden: true });
+  const tooltip = page.getByRole('tooltip', { includeHidden: true }).filter({ hasText: 'altering physical matter' });
   await expect(trigger).toHaveAttribute('href', '/glossary/#resonant');
   await expect(article.getByRole('link', { name: 'Muld', exact: true }).first()).toHaveAttribute('href', '/the-wyrd/muld/');
   await trigger.hover();
