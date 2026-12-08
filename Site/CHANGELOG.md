@@ -534,7 +534,7 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 - Added subcategory and descendant-page listings to generated category routes.
 - Added an automated What's New page driven by public note dates and Git history.
 
-### Changed
+### Changed in 0.2.0
 
 - Updated graph, backlinks, feeds, and sidebar navigation to use canonical public slugs.
 - Excluded generated category indexes from RSS and Atom update feeds.

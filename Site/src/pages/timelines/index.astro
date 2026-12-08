@@ -8,7 +8,7 @@ import '../../styles/timeline-canvas.css';
 <StarlightPage
   frontmatter={{
     title: 'Timelines',
-    description: 'Explore the generated chronology of VISCERIUM across all four eras.',
+    description: 'Explore the history of VISCERIUM across all four eras.',
     timelinePage: true,
   }}
 >
@@ -19,16 +19,13 @@ import '../../styles/timeline-canvas.css';
   <div class="vc-timeline-index">
     {manifest.timelines.map((timeline) => (
       <article class:list={['vc-timeline-index-card', `timeline-${timeline.id}`]}>
-        <p>{timeline.eventCount} event{timeline.eventCount === 1 ? '' : 's'}</p>
         <h2><a href={timeline.href}>{timeline.title}</a></h2>
+        <p>{timeline.eventCount} event{timeline.eventCount === 1 ? '' : 's'}</p>
         <p>{timeline.description}</p>
         <p class="timeline-date">
           {formatAbsoluteDay(timeline.absoluteStartDay, timeline.defaultCalendar, 'year')} — {formatAbsoluteDay(timeline.absoluteEndDay, timeline.defaultCalendar, 'year')}
         </p>
-        <p class="vc-timeline-index-actions">
-
-          {timeline.eraArticle && <a href={timeline.eraArticle}>Era article</a>}
-        </p>
+        {timeline.eraArticle && <p class="vc-timeline-index-actions"><a href={timeline.eraArticle}>Era article</a></p>}
       </article>
     ))}
   </div>

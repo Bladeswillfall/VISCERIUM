@@ -28,7 +28,7 @@ const publicChannelLabel = hasGithubRepository ? 'GitHub' : 'the support page';
       <div class="contact-shell contact-hero__inner">
 
         <h1 id="contact-title">Contact</h1>
-        <p class="contact-hero__lead">Report a public issue or send a private message.</p>
+        <p class="contact-hero__lead">{contactForm.enabled ? 'Report a public issue or send a private message.' : 'Report a public issue. Private messages are temporarily unavailable.'}</p>
       </div>
     </section>
 
@@ -62,7 +62,7 @@ const publicChannelLabel = hasGithubRepository ? 'GitHub' : 'the support page';
           <p>
             {contactForm.enabled
               ? 'For general questions, collaboration, licensing, attribution or private feedback.'
-              : 'Private contact is temporarily unavailable. Please use the public support channel only for trackable site issues.'}
+              : 'Keep private or sensitive information out of public issue reports.'}
           </p>
         </aside>
 
