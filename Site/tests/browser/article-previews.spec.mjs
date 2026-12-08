@@ -40,6 +40,14 @@ test('a floating preview renders article content without moving the source artic
   await expect(preview).toBeVisible();
   await preview.getByRole('button', { name: 'Maximise' }).click();
   await expect(preview.getByRole('button', { name: 'Restore' })).toBeVisible();
+  // Maximising must widen the article itself, not just the window.
+  const readingWidth = () => preview.locator('.codex-article-preview-body .sl-markdown-content').evaluate((element) => {
+    const body = element.parentElement;
+    const style = getComputedStyle(body);
+    const available = body.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    return element.getBoundingClientRect().width / available;
+  });
+  await expect.poll(readingWidth).toBeGreaterThan(0.98);
   await preview.getByRole('button', { name: 'Restore' }).click();
   await expect(preview.getByRole('button', { name: 'Maximise' })).toBeVisible();
   await preview.getByRole('button', { name: 'Maximise' }).click();
