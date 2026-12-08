@@ -354,6 +354,7 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
       .filter(([, route]) => route && Object.hasOwn(entries, route)));
     for (const [link, record] of buttons) {
       if (eligible.get(link) === record.route && record.button.parentNode === link.parentNode) continue;
+      clearTimeout(timer);
       if (active?.button === record.button) hide();
       record.events.abort();
       record.button.remove();
@@ -420,11 +421,11 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
         !active.button.contains(event.target) && !panel.contains(event.target)) hide();
   });
   return () => {
+    observer.disconnect();
     hide();
     cleanupWindow();
     events.abort();
     panel.remove();
-    observer.disconnect();
     buttons.forEach(({ button, events }) => { events.abort(); button.remove(); });
     buttons.clear();
   };

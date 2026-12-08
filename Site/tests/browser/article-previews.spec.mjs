@@ -302,6 +302,7 @@ test('glossary article links preview the published destination and clamp long de
   } }));
   await page.goto('http://127.0.0.1:4321/glossary/');
   const link = page.getByRole('link', { name: 'Read article: Muld' });
+  await expect(page.getByRole('button', { name: 'Preview Muld', exact: true })).toBeAttached();
   await link.focus();
   const preview = page.getByRole('dialog', { name: 'Muld' });
   await expect(preview).toBeVisible();
