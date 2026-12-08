@@ -119,16 +119,16 @@ html[data-theme='dark'] .codex-smart-tooltip.is-glossary {
 }
 
 .codex-smart-tooltip.is-glossary[data-placement='top']::before {
-  inset: 100% 0 -10px;
+  inset: 100% 0 -12px;
 }
 .codex-smart-tooltip.is-glossary[data-placement='bottom']::before {
-  inset: -10px 0 100%;
+  inset: -12px 0 100%;
 }
 .codex-smart-tooltip.is-glossary[data-placement='left']::before {
-  inset: 0 -10px 0 100%;
+  inset: 0 -12px 0 100%;
 }
 .codex-smart-tooltip.is-glossary[data-placement='right']::before {
-  inset: 0 100% 0 -10px;
+  inset: 0 100% 0 -12px;
 }
 
 .codex-smart-tooltip.is-glossary[data-placement='top']::after,

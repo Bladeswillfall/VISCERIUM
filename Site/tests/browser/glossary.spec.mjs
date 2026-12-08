@@ -32,7 +32,7 @@ test('definitions and article links remain available without JavaScript', async 
 test('dictionary reference shows canonical headword, grammar and definition on hover and focus', async ({ page }) => {
   const { html } = await markdownToHtml('[the practice](var:muld)', { mdastPlugins: [glossaryVariablesPlugin()] });
   await page.goto('http://127.0.0.1:4321/eras/citadel/');
-  const tooltip = page.getByRole('tooltip');
+  const tooltip = page.getByRole('tooltip', { includeHidden: true });
   await expect(tooltip).toBeAttached();
   await page.evaluate((markup) => {
     const wrapper = document.createElement('div');
@@ -46,7 +46,8 @@ test('dictionary reference shows canonical headword, grammar and definition on h
   await expect(tooltip).toContainText('Muld');
   await expect(tooltip).toContainText('noun');
   await expect(tooltip).toContainText('solid matter');
-  await tooltip.hover();
+  const tooltipBox = await tooltip.boundingBox();
+  await page.mouse.move(tooltipBox.x + tooltipBox.width / 2, tooltipBox.y + tooltipBox.height / 2, { steps: 20 });
   await expect(tooltip).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(tooltip).toBeHidden();

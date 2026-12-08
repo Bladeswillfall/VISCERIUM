@@ -178,7 +178,7 @@ export function installSmartTooltips(root = document) {
   const handleFocusOut = (event) => {
     if (!activeTrigger || !(event.target instanceof Node) || !activeTrigger.contains(event.target)) return;
     if (event.relatedTarget instanceof Node && activeTrigger.contains(event.relatedTarget)) return;
-    if (tooltip.classList.contains('is-glossary') && tooltip.matches(':hover')) return;
+    if (tooltip.classList.contains('is-glossary') && (tooltip.matches(':hover') || activeTrigger.matches(':hover'))) return;
     hide();
   };
 
