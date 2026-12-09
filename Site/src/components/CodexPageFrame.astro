@@ -180,7 +180,7 @@ const pageKind = classifyCodexPage(entry, starlightRoute.entry.id);
     cleanup?.();
     cleanup = undefined;
   });
-  if (document.readyState === 'complete') void syncArticlePreviews();
+  void syncArticlePreviews();
 </script>
 
 <style is:global>
