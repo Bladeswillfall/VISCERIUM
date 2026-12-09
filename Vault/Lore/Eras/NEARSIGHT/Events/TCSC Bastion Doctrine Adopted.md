@@ -56,9 +56,3 @@ The doctrine assumed speed was temporary but protection, logistics and fire disc
 ## [Icon:status] Outcome
 
 Heavy armour, engineering vehicles and infantry support were reorganised into persistent advance corridors.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **milestone** with **standard** importance, **exact** certainty and **month** date precision.
-
-Its super-timeline behaviour is explicitly set to `include`.

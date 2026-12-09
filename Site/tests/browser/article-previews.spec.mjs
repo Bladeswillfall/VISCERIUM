@@ -12,7 +12,9 @@ test('a floating preview renders article content without moving the source artic
   await link.scrollIntoViewIfNeeded();
   const before = await link.boundingBox();
   let articleRequests = 0;
-  page.on('request', (request) => { if (new URL(request.url()).pathname === target) articleRequests++; });
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname === target && request.resourceType() === 'fetch') articleRequests++;
+  });
   await link.hover();
   await expect(preview).toBeVisible();
   await expect(preview).toContainText('The manipulation of matter through attunement to the Wyrdweave');

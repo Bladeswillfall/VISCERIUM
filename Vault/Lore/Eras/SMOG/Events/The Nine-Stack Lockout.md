@@ -52,9 +52,3 @@ The lockout was framed as protection of machinery, although coal continued to en
 ## [Icon:status] Outcome
 
 The strike became a siege and drew national attention.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **incidental** importance, **exact** certainty and **day** date precision.
-
-It shares a date with another event and uses editorial order `2` to demonstrate deterministic same-day sorting.

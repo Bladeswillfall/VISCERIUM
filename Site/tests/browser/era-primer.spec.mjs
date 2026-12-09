@@ -67,14 +67,14 @@ for (const era of eraPages) {
       const mapElement = element.querySelector('.era-primer__map');
       const essentials = [...element.querySelectorAll('.era-primer__essential')];
       const powers = [...element.querySelectorAll('.era-primer__power')];
-      const eyebrow = element.querySelector('.era-primer__eyebrow');
+      const link = element.querySelector('.era-primer__record-links a');
       if (
         !(mapElement instanceof HTMLElement)
         || !(essentials[0] instanceof HTMLElement)
         || !(essentials[1] instanceof HTMLElement)
         || !(powers[0] instanceof HTMLElement)
         || !(powers[1] instanceof HTMLElement)
-        || !(eyebrow instanceof HTMLElement)
+        || !(link instanceof HTMLElement)
       ) return null;
 
       const mapRect = mapElement.getBoundingClientRect();
@@ -84,7 +84,7 @@ for (const era of eraPages) {
         secondEssentialMarginTop: getComputedStyle(essentials[1]).marginTop,
         firstPowerMarginTop: getComputedStyle(powers[0]).marginTop,
         secondPowerMarginTop: getComputedStyle(powers[1]).marginTop,
-        accent: getComputedStyle(eyebrow).color,
+        accent: getComputedStyle(link).color,
       };
     });
 
@@ -114,7 +114,7 @@ test('the four primers use distinct era accents', async ({ page }) => {
 
   for (const era of eraPages) {
     await page.goto(eraUrl(era.id), { waitUntil: 'domcontentloaded' });
-    const accent = await page.locator(`[data-era-primer="${era.id}"] .era-primer__eyebrow`).first().evaluate(
+    const accent = await page.locator(`[data-era-primer="${era.id}"] .era-primer__record-links a`).first().evaluate(
       (element) => getComputedStyle(element).color,
     );
     accents.push(accent);

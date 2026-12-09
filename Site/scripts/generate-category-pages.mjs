@@ -148,9 +148,8 @@ for (const category of categoryList) {
     tableOfContents: false,
     ...(isAttributionIndex ? { navigation: { hidden: true } } : {}),
   };
-  const intro = `Browse every public Codex page filed beneath **${category.title}**.`;
   await fs.mkdir(path.dirname(outFile), { recursive: true });
-  await fs.writeFile(outFile, matter.stringify(`${intro}\n\n${section}`, frontmatter), 'utf8');
+  await fs.writeFile(outFile, matter.stringify(section, frontmatter), 'utf8');
   console.log(`Generated category index ${path.relative(docsDir, outFile)}.`);
 }
 

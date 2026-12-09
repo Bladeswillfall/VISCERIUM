@@ -53,9 +53,3 @@ Some songs call the guests ancestors, others demons, and others travellers weari
 ## [Icon:status] Outcome
 
 House Veyr vanished from reliable records within a generation.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **major** importance, **legendary** certainty and **day** date precision.
-
-Its super-timeline behaviour is explicitly set to `exclude`.

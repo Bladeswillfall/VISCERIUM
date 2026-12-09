@@ -52,7 +52,3 @@ The craft crossed the sound barrier nose-first, shed heat through sacrificial su
 ## [Icon:status] Outcome
 
 Rapid orbital insertion became credible for cargo, troops and strategic recovery.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **major** importance, **exact** certainty and **day** date precision.

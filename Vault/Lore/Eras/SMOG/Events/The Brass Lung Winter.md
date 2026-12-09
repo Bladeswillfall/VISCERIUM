@@ -59,9 +59,3 @@ Doctors disagreed whether the illness was chemical, infectious or occult; worker
 ## [Icon:status] Outcome
 
 Respirators and municipal air sirens became ordinary features of urban life.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **period** with **major** importance, **approximate** certainty and **month** date precision.
-
-It also demonstrates a ranged event rendered across its full start and end dates.

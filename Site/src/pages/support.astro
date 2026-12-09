@@ -57,30 +57,6 @@ import supportRedesignStylesHref from '../styles/support-redesign.css?url&no-inl
     z-index: 1;
   }
 
-  body:has(.support-page) .sl-markdown-content .support-cards {
-    grid-auto-rows: 1fr;
-    gap: .75rem;
-    border: 0;
-  }
-
-  body:has(.support-page) .sl-markdown-content .support-card {
-    display: grid;
-    width: 100%;
-    max-width: none;
-    min-width: 0;
-    grid-template-rows: auto 1fr auto;
-    align-self: stretch;
-    justify-self: stretch;
-    overflow: clip;
-    border: 1px solid var(--support-line);
-    border-radius: .5rem;
-    text-decoration: none;
-  }
-
-  body:has(.support-page) .sl-markdown-content .support-card--wide {
-    min-height: 17rem;
-  }
-
   body:has(.support-page) .support-card:focus-visible::after {
     border-radius: .25rem;
   }
