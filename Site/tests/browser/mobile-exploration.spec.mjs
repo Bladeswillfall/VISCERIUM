@@ -95,6 +95,7 @@ test('mobile Relationships keeps native links visible and keyboard reachable in 
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Shift+Tab');
   await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Shift+Tab');
   await expect(links.last()).toBeFocused();
   await expect(links.last()).toBeInViewport({ ratio: 1 });
   expect(await links.last().evaluate((link) => {
