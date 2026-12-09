@@ -56,11 +56,10 @@ function objectId(slug: string) {
 
 <section class="degel-system-explorer" data-degel-system-explorer aria-labelledby="degel-system-explorer-heading">
   <div class="degel-system-explorer__intro">
-    <p class="degel-system-explorer__kicker">Interactive system chart</p>
+
     <h2 id="degel-system-explorer-heading">Navigate the Degel System</h2>
     <p>
-      Select a celestial body to open its Codex article. The chart is a responsive prototype built on a
-      4096-pixel-wide design grid; current orbital positions and placeholder appearances are not to scale.
+      Select a name to read about a celestial body. The map is not to scale.
     </p>
   </div>
 
@@ -72,7 +71,7 @@ function objectId(slug: string) {
         aria-controls="degel-system-map-view"
         aria-pressed="true"
       >
-        Visual map
+        Map
       </button>
       <button
         type="button"
@@ -80,7 +79,7 @@ function objectId(slug: string) {
         aria-controls="degel-system-list-view"
         aria-pressed="false"
       >
-        Article list
+        List
       </button>
     </div>
     <p class="degel-system-explorer__hint">
@@ -100,7 +99,7 @@ function objectId(slug: string) {
       <div class="degel-system-view-heading">
         <h3 id="degel-system-map-heading">Visual system map</h3>
         <p id="degel-system-map-description">
-          Objects are presented in reading order from the system's star outward. Labels and celestial bodies are both clickable.
+          Explore the celestial bodies from the star outward. Select a name to read its article.
         </p>
       </div>
 
@@ -161,7 +160,7 @@ function objectId(slug: string) {
         })}
 
         <p class="degel-system-map__scale-note" aria-hidden="true">
-          PROVISIONAL NAVIGATIONAL PLATE · NOT TO SCALE
+          NOT TO SCALE
         </p>
       </div>
     </section>
@@ -174,7 +173,7 @@ function objectId(slug: string) {
     >
       <div class="degel-system-view-heading">
         <h3 id="degel-system-list-heading">Degel System articles</h3>
-        <p>Browse the same mapped destinations as a lightweight semantic list.</p>
+
       </div>
 
       <ul class="degel-system-article-list">

@@ -42,6 +42,7 @@ The block below is maintained from the existing npm package manifests. It record
 | Codex (`Site/`) | `starlight-telescope` | runtime | `^2.0.0` |
 | Codex (`Site/`) | `vis-data` | runtime | `8.0.6` |
 | Codex (`Site/`) | `vis-timeline` | runtime | `8.5.6` |
+| Codex (`Site/`) | `xss` | runtime | `1.0.15` |
 | Codex (`Site/`) | `@astrojs/check` | development | `0.9.12` |
 | Codex (`Site/`) | `@axe-core/playwright` | development | `4.13.0` |
 | Codex (`Site/`) | `@playwright/test` | development | `1.63.0` |
@@ -87,6 +88,7 @@ The lockfiles remain authoritative for exact resolved and transitive versions. T
 | [Leaflet type definitions](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/leaflet) (`@types/leaflet`) | TypeScript declarations for Leaflet used by Astro Check | MIT |
 | [Leaflet.Control.Layers.Tree](https://github.com/jjimenezshaw/Leaflet.Control.Layers.Tree) (`leaflet.control.layers.tree`) | Hierarchical map-layer controls | BSD-3-Clause |
 | [vis-timeline](https://github.com/visjs/vis-timeline) | Interactive timeline rendering | Apache-2.0 OR MIT |
+| [xss](https://github.com/MoeKit/xss) | Sanitises rendered HTML in article previews | MIT |
 | [vis-data](https://github.com/visjs/vis-data) | Shared timeline data sets for the Codex and Obsidian plugin | Apache-2.0 OR MIT |
 | [Moment.js](https://github.com/moment/moment) (`moment`) | Timeline date handling using the separately installed patched dependency | MIT |
 | [Fuse.js](https://github.com/krisk/Fuse.js) (`fuse.js`) | Fuzzy search | Apache-2.0 |

@@ -52,7 +52,3 @@ Instrument records exist, but the claim that the signal altered living memory re
 ## [Icon:status] Outcome
 
 Several populations began dreaming the same impossible coastline.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **standard** importance, **legendary** certainty and **month** date precision.

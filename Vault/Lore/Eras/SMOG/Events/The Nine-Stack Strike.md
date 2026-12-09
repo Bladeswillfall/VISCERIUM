@@ -51,9 +51,3 @@ Stokers, rail crews, ash haulers and instrument readers stopped together rather 
 ## [Icon:status] Outcome
 
 Production ceased for eleven hours and the union won recognition.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **minor** importance, **exact** certainty and **day** date precision.
-
-It shares a date with another event and uses editorial order `1` to demonstrate deterministic same-day sorting.

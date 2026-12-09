@@ -59,9 +59,3 @@ Screens glowed and scanners returned numbers, but independent systems no longer 
 ## [Icon:status] Outcome
 
 Civilisation retained machines but lost confidence that its instruments described the same world.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **period** with **landmark** importance, **exact** certainty and **day** date precision.
-
-It also demonstrates a ranged event rendered across its full start and end dates.

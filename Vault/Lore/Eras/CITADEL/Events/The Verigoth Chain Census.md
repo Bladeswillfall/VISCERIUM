@@ -59,11 +59,3 @@ The surviving ledgers reduce people to brands, kin-lines and expected labour yea
 ## [Icon:status] Outcome
 
 Bondage became a portable, enforceable commercial record.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **period** with **standard** importance, **disputed** certainty and **year** date precision.
-
-It also demonstrates a ranged event rendered across its full start and end dates.
-
-Its super-timeline behaviour is explicitly set to `include`.

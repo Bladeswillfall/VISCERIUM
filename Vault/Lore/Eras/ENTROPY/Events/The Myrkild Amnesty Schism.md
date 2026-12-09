@@ -53,7 +53,3 @@ Supporters argued that some Myrkild had lived beside humanity for centuries; opp
 ## [Icon:status] Outcome
 
 No universal amnesty passed, but local recognition regimes emerged.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **minor** importance, **disputed** certainty and **day** date precision.

@@ -51,7 +51,3 @@ Boilers ruptured in sequence, but investigators found several pressure vessels c
 ## [Icon:status] Outcome
 
 The lower works were sealed and the surrounding district remained uninhabitable.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **major** importance, **exact** certainty and **day** date precision.

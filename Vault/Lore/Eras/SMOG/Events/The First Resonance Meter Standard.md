@@ -52,9 +52,3 @@ The standard did not explain Resonance; it allowed distant laboratories to agree
 ## [Icon:status] Outcome
 
 Resonance became measurable enough to regulate, insure and weaponise.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **milestone** with **standard** importance, **exact** certainty and **month** date precision.
-
-Its super-timeline behaviour is explicitly set to `include`.
