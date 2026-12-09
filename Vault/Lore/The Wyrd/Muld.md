@@ -16,7 +16,7 @@ tags:
 ---
 > Often stocky in stature and stalwart in their beliefs, Muld Resonants tend to be patient and practical. While their demeanour may border on stubbornness and seriousness, beneath lies an unwavering determination to endure, making them stalwart teachers and steadfast companions
 
-  **Muld**, one of the five forms of [[Lore/The Wyrd/Resonance|Resonance]], stands as a formidable force, granting its wielders the ability to sculpt and manipulate solid matter. Unlike its more common counterparts, Vindr and Bylga Resonance, Muld Resonants tread a path grounded in the earth's depths, their power bound by the weight of gravity itself.  
+  **Muld**, one of the five forms of [[Lore/The Wyrd/Resonance|Resonance]], stands as a formidable force, granting its wielders the ability to sculpt and manipulate solid matter. Unlike its more common counterparts, [[Lore/The Wyrd/Vindr|Vindr]] and [[Lore/The Wyrd/Bylga|Bylga]] Resonance, Muld Resonants tread a path grounded in the earth's depths, their power bound by the weight of gravity itself.  
 
 ## Warfare
 
@@ -47,7 +47,7 @@ This skill has made them both revered as keepers of secrets and guardians of hid
 
 ### Fleshweaving
 
-Thanks to their ability to manipulate solid matter, many Muld Resonants specialise in the art of repairing the human form. Akin to the title 'surgeon' or 'healer', a Fleshweaver is able to repair bones, close wounds without scars or alter the physique of themselves, or another, to a more desired design. Whilst an excurtiatingly painful process without ample analgesics, a Fleshweaver's artistry does not have the drawbacks of traditional surgery.
+Thanks to their ability to manipulate solid matter, many Muld Resonants specialise in the art of repairing the human form. Akin to the title 'surgeon' or 'healer', a [Fleshweaver](var:fleshweaver) is able to repair bones, close wounds without scars or alter the physique of themselves, or another, to a more desired design. Whilst an excurtiatingly painful process without ample analgesics, a Fleshweaver's artistry does not have the drawbacks of traditional surgery.
 
 ## Cultural and Social Impact
 

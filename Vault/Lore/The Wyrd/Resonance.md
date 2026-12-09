@@ -39,9 +39,9 @@ import_source_file: Law-Resonance-433.md
 word_count: 2161
 community_id: 222bd750-16e3-4e86-9afc-2bf6e36e8204
 ---
-All things resonate. There are vibrations which pass through the earth, through water, through flesh and bone, and others which the human body cannot ordinarily perceive. Those capable of attuning themselves to the Wyrdweave and, through it, altering the matter of the physical world are known as *Resonants*.
+All things resonate. There are vibrations which pass through the earth, through water, through flesh and bone, and others which the human body cannot ordinarily perceive. Those capable of attuning themselves to the Wyrdweave and, through it, altering the matter of the physical world are known as *[Resonants](var:resonant)*.
 
-A Muld Resonant may set a broken bone without opening the flesh. A Svaric Resonant may bring iron to a forging heat and hold it there whilst the smith works. In the hands of the proficient, Resonance is as much a means of healing, construction and craft as it is a means of violence.
+A [[Lore/The Wyrd/Muld|Muld]] Resonant may set a broken bone without opening the flesh. A [[Lore/The Wyrd/Svar|Svaric]] Resonant may bring iron to a forging heat and hold it there whilst the smith works. In the hands of the proficient, Resonance is as much a means of healing, construction and craft as it is a means of violence.
 
 There is, however, a limit to what the body can endure. The strength to move a thing, the precision to alter it and the restraint to leave it be are separate faculties. A Resonant may possess the first without either of the others.
 
@@ -87,7 +87,7 @@ The sound may outlast the visible manifestation. In the vicinity of a powerful w
 
 Resonants cannot create matter. They may move, deform, divide or alter the temperature of that which is already present, within the limitations of their attunement.
 
-Deliberate manipulation ordinarily requires both a clear intent and an accompanying somatic action. Harmonic action may be employed to strengthen or refine the effect. These are means of directing Resonance; its manifestation is not always deliberate. The accounts of Lorndale, in particular, describe workings which those responsible could neither adequately direct nor bring to an end.
+Deliberate manipulation ordinarily requires both a clear intent and an accompanying [somatic action](var:somatic-action). [Harmonic action](var:harmonic-action) may be employed to strengthen or refine the effect. These are means of directing Resonance; its manifestation is not always deliberate. The accounts of Lorndale, in particular, describe workings which those responsible could neither adequately direct nor bring to an end.
 
 ### [Icon:gesture] Somatic action
 
@@ -129,7 +129,7 @@ The demands placed upon a Resonant have given rise to differing schools of thoug
 
 ### [Icon:brain] Hollowing
 
-The gravest consequence of overexertion, short of death, is Hollowing. The damage sustained by the brain is irreversible, and those who survive it are known as the *Hollowed*.
+The gravest consequence of overexertion, short of death, is [Hollowing](var:hollowing). The damage sustained by the brain is irreversible, and those who survive it are known as the *[Hollowed](var:hollowed)*.
 
 They are deprived of memory, emotion and the sense of self which once governed their actions. They may still eat, walk and perform tasks, but the capacities for attachment and purpose upon which their former lives depended are gone. They are no longer capable of Resonance.
 
@@ -153,7 +153,7 @@ The patterns are seldom apparent upon examination of intact skin. An anatomist w
 
 ## [Icon:crystal] Becoming a Resonant
 
-Attunement may be present from birth, whether through inheritance or mutation, or acquired through exposure to a rare crystalline substance known as Tideglass.
+Attunement may be present from birth, whether through inheritance or mutation, or acquired through exposure to a rare crystalline substance known as [Tideglass](var:tideglass).
 
 During a flare of the Wyrdweave, when it draws close to the surface of Errack, Tideglass may bloom beneath the soil. Its growth is sustained by the Wyrdweave rather than by sunlight; deposits may develop far from the surface.
 
@@ -171,7 +171,7 @@ Exposure to Tideglass for the purpose of inducing Resonance may result in one of
 | Awakening | 35% | Rippling marks become visible beneath the skin, commonly described as tide marks. |
 | Ascension | 25% | A permanent iridescent sheen develops in the eyes. |
 
-Among those who survive, some develop an insatiable desire for further exposure to Tideglass. This condition, known as *resonance hunger*, may compel an Awoken Resonant to seek the substance long after its initial effects have passed, at the expense of their physical and mental health.
+Among those who survive, some develop an insatiable desire for further exposure to Tideglass. This condition, known as *[resonance hunger](var:resonance-hunger)*, may compel an Awoken Resonant to seek the substance long after its initial effects have passed, at the expense of their physical and mental health.
 
 ## [Icon:codex] Further reading
 
