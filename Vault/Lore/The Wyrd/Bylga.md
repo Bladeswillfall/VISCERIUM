@@ -1,5 +1,6 @@
 ---
 title: "Bylga"
+pronunciation: "/ˈbylɡa/"
 description: "The ability to manipulate liquid matter is known as Bylga, and is one of the five forms of Resonance."
 updated: 2026-11-28
 status: published

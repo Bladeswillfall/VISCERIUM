@@ -101,6 +101,12 @@
 }
 .codex-article-preview [data-preview-summary][hidden] { display: none; }
 .codex-article-preview [data-preview-summary] p { margin: 0; }
+.codex-article-preview .codex-preview-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+}
 .codex-article-preview [data-preview-summary] .codex-preview-meta {
   font-size: .8125rem;
   margin-block-end: .5rem;
