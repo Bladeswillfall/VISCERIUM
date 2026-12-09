@@ -52,7 +52,3 @@ Modular vehicles and slim exoskeleton crews shifted between engineering, logisti
 ## [Icon:status] Outcome
 
 A multinational force restored ports, power and security without assuming formal occupation.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **standard** importance, **exact** certainty and **day** date precision.

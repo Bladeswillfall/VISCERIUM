@@ -53,9 +53,3 @@ The corridor remained geometrically stable while every clock aboard the test cra
 ## [Icon:status] Outcome
 
 Human vessels crossed interstellar distance without conventional transit.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **standard** importance, **exact** certainty and **day** date precision.
-
-It shares a date with another event and uses editorial order `1` to demonstrate deterministic same-day sorting.

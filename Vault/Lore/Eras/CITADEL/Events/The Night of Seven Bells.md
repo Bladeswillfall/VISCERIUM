@@ -51,9 +51,3 @@ No rope moved and no clapper showed wear, yet the sound carried beyond the outer
 ## [Icon:status] Outcome
 
 The city halted trade and opened every shrine until sunrise.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **minor** importance, **exact** certainty and **day** date precision.
-
-It shares a date with another event and uses editorial order `1` to demonstrate deterministic same-day sorting.

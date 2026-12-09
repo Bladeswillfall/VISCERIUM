@@ -52,9 +52,3 @@ The compact treated fuel, hull volume and evacuation capacity as political oblig
 ## [Icon:status] Outcome
 
 Mobile polities gained a common doctrine without surrendering sovereignty.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **milestone** with **standard** importance, **exact** certainty and **month** date precision.
-
-Its super-timeline behaviour is explicitly set to `include`.

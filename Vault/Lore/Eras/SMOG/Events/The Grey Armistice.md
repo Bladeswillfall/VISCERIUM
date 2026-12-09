@@ -52,7 +52,3 @@ The agreement stopped artillery and prisoner transfers but postponed borders, re
 ## [Icon:status] Outcome
 
 Formal war ended, but mobilisation systems and emergency governments remained.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **milestone** with **landmark** importance, **exact** certainty and **day** date precision.

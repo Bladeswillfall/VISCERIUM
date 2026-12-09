@@ -53,7 +53,3 @@ Presented as trade policy, the accord's sealed schedules assigned coal, nitrates
 ## [Icon:status] Outcome
 
 Shared industrial standards enabled continental-scale mobilisation.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **milestone** with **landmark** importance, **exact** certainty and **year** date precision.
