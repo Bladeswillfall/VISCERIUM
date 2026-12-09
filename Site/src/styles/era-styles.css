@@ -182,7 +182,7 @@
     Apply the generated eraStyle metadata in the Codex layer itself. Keeping these
     selectors in `ion` ensures they outrank Starlight's generic link presentation.
   */
-  .codex-two-column-content[data-era-style] {
+  :is(.codex-two-column-content, .codex-article-preview-body)[data-era-style] {
     --era-link: var(--sl-color-accent-high);
     --era-link-hover: var(--sl-color-white);
     --era-button: var(--codex-surface-raised-color);
@@ -194,7 +194,7 @@
     --era-graph-accent: var(--era-icon-accent);
   }
 
-  .codex-two-column-content[data-era-style='e1'] {
+  :is(.codex-two-column-content, .codex-article-preview-body)[data-era-style='e1'] {
     --era-link: var(--era-e1-accent);
     --era-link-hover: var(--era-e1-accent-high);
     --era-button: var(--era-e1-button);
@@ -205,7 +205,7 @@
     --era-graph-accent: var(--era-e1-accent);
   }
 
-  .codex-two-column-content[data-era-style='e2'] {
+  :is(.codex-two-column-content, .codex-article-preview-body)[data-era-style='e2'] {
     --era-link: var(--era-e2-accent);
     --era-link-hover: var(--era-e2-accent-high);
     --era-button: var(--era-e2-button);
@@ -216,7 +216,7 @@
     --era-graph-accent: var(--era-e2-accent);
   }
 
-  .codex-two-column-content[data-era-style='e3'] {
+  :is(.codex-two-column-content, .codex-article-preview-body)[data-era-style='e3'] {
     --era-link: var(--era-e3-accent);
     --era-link-hover: var(--era-e3-accent-high);
     --era-button: var(--era-e3-button);
@@ -227,7 +227,7 @@
     --era-graph-accent: var(--era-e3-accent);
   }
 
-  .codex-two-column-content[data-era-style='e4'] {
+  :is(.codex-two-column-content, .codex-article-preview-body)[data-era-style='e4'] {
     --era-link: var(--era-e4-accent);
     --era-link-hover: var(--era-e4-accent-high);
     --era-button: var(--era-e4-button);
@@ -238,7 +238,7 @@
     --era-graph-accent: var(--era-e4-accent);
   }
 
-  .codex-two-column-content[data-era-style] :where(
+  :is(.codex-two-column-content, .codex-article-preview-body)[data-era-style] :where(
     .sl-markdown-content a,
     .codex-breadcrumbs a,
     .codex-sidebar-meta a,
@@ -249,7 +249,7 @@
     color: var(--era-link);
   }
 
-  .codex-two-column-content[data-era-style] :where(
+  :is(.codex-two-column-content, .codex-article-preview-body)[data-era-style] :where(
     .sl-markdown-content a:hover,
     .sl-markdown-content a:focus-visible,
     .sl-markdown-content a[aria-current='true'],
@@ -274,32 +274,32 @@
   }
 
   /* Era-aware Codex action buttons keep their historical per-era control identity. */
-  .codex-two-column-content[data-era-style] .codex-link-button {
+  :is(.codex-two-column-content, .codex-article-preview-body)[data-era-style] .codex-link-button {
     background: var(--era-button);
     color: var(--era-button-label) !important;
   }
 
-  .codex-two-column-content[data-era-style] .codex-link-button:hover,
-  .codex-two-column-content[data-era-style] .codex-link-button:focus-visible {
+  :is(.codex-two-column-content, .codex-article-preview-body)[data-era-style] .codex-link-button:hover,
+  :is(.codex-two-column-content, .codex-article-preview-body)[data-era-style] .codex-link-button:focus-visible {
     background: var(--era-button-hover);
     color: var(--era-button-label) !important;
   }
 
   /* Restore the original quotation-mark treatment as an era semantic token. */
-  .codex-two-column-content[data-era-style] .sl-markdown-content blockquote::before,
-  .codex-two-column-content[data-era-style] .sl-markdown-content blockquote::after {
+  :is(.codex-two-column-content, .codex-article-preview-body)[data-era-style] .sl-markdown-content blockquote::before,
+  :is(.codex-two-column-content, .codex-article-preview-body)[data-era-style] .sl-markdown-content blockquote::after {
     color: var(--era-quotemarks);
   }
 
-  .codex-two-column-content[data-era-style] .codex-kicker {
+  :is(.codex-two-column-content, .codex-article-preview-body)[data-era-style] .codex-kicker {
     color: var(--sl-color-white);
   }
 
-  .codex-two-column-content[data-era-style] .codex-title-icon {
+  :is(.codex-two-column-content, .codex-article-preview-body)[data-era-style] .codex-title-icon {
     color: var(--era-icon-accent);
   }
 
-  .codex-two-column-content[data-era-style] .sl-markdown-content :is(h2, h3) > .codex-heading-icon {
+  :is(.codex-two-column-content, .codex-article-preview-body)[data-era-style] .sl-markdown-content :is(h2, h3) > .codex-heading-icon {
     color: var(--era-heading-accent);
   }
 
@@ -308,7 +308,7 @@
       background: CanvasText;
     }
 
-    .codex-two-column-content[data-era-style] .codex-link-button {
+    :is(.codex-two-column-content, .codex-article-preview-body)[data-era-style] .codex-link-button {
       background: ButtonFace;
       color: ButtonText !important;
     }

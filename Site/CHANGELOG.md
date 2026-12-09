@@ -10,6 +10,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Added
 
+- Added compact previews for linked lore, with optional artwork and a floating article reader. Readers can expand, pin or move the reader without leaving the current article. Reader Settings can disable previews. Maximising opens a focused reading layout with article artwork and reference details. Scroll-edge fades indicate more content in the reader.
+
 - Replaced the default interface sans-serif with self-hosted Atkinson Hyperlegible Next, retaining the separate dyslexia-friendly reading preset and specialist typefaces.
 
 - Added an optional site-wide dyslexia-friendly reading preset, a keyboard shortcut reference and opt-in single-key navigation. Reader choices stay on the device.
