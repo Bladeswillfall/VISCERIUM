@@ -319,16 +319,14 @@ test('glossary article links preview the published destination and clamp long de
 });
 
 test('article cards navigate without spawning hover previews', async ({ page }) => {
-  await page.route('**/article-previews.json', (route) => route.fulfill({ json: {
-    [target]: { title: 'Resonance', description: 'Article preview' },
-  } }));
   await page.goto('http://127.0.0.1:4321/');
-  const card = page.locator('#recent-articles a.record[href="' + target + '"]');
+  const card = page.locator('#recent-articles a.record').first();
   await expect(card).toBeAttached();
+  const destination = await card.getAttribute('href');
   await expect(card.locator('.codex-article-preview-trigger')).toHaveCount(0);
   await card.hover();
   await page.waitForTimeout(750);
-  await expect(page.getByRole('dialog', { name: 'Resonance' })).toBeHidden();
+  await expect(page.locator('#codex-article-preview')).toBeHidden();
   await card.click();
-  await expect(page).toHaveURL(/\\/the-wyrd\\/resonance\\/$/);
+  await expect(page).toHaveURL(new URL(destination, 'http://127.0.0.1:4321').href);
 });
