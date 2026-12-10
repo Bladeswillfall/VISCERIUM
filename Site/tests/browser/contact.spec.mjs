@@ -18,7 +18,7 @@ test('contact page offers public issue reporting when private messaging is unava
 
   await expect(page.locator('.contact-hero__mark')).toHaveCSS('mask-image', /viscerium-logo\.svg/);
   await expect(page.locator('.contact-github-card .codex-icon')).toHaveCount(1);
-  const submitIssue = page.getByRole('link', { name: 'Submit an issue', exact: true });
+  const submitIssue = page.getByRole('link', { name: 'Submit an issue (external website)', exact: true });
   await expect(submitIssue).toHaveAttribute(
     'href',
     'https://github.com/Bladeswillfall/VISCERIUM/issues/new/choose',
