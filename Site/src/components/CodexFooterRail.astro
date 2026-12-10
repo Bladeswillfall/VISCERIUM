@@ -292,17 +292,6 @@ const { t } = Astro.locals;
     }
 
     @media (max-width: 40rem) {
-      .footer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        row-gap: 1.5rem;
-      }
-
-      .footer-policy {
-        grid-column: 1 / -1;
-        justify-self: start;
-        max-inline-size: 25rem;
-      }
-
       .ion-codex-footer {
         --ion-codex-footer-padding: 3.1rem clamp(0.8rem, 5vw, 1.5rem) clamp(4.1rem, 10vw, 5rem);
         --ion-codex-footer-column-gap: 2rem;
@@ -333,18 +322,11 @@ const { t } = Astro.locals;
 
       .footer-policy {
         justify-self: start;
+        max-inline-size: 25rem;
       }
     }
 
     @media (max-width: 25rem) {
-      .footer-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .footer-policy {
-        grid-column: auto;
-      }
-
       .ion-codex-footer {
         --ion-codex-footer-padding: 2.8rem 0.75rem 3.8rem;
         --ion-codex-footer-column-gap: 1.6rem;
@@ -354,7 +336,6 @@ const { t } = Astro.locals;
         grid-template-columns: minmax(0, 1fr);
         gap: 1rem;
       }
-
     }
 
     @media (prefers-reduced-motion: reduce) {

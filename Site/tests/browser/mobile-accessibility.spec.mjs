@@ -45,7 +45,7 @@ test('footer secondary copy remains readable at narrow viewport widths', async (
   await page.goto('http://127.0.0.1:4321/', { waitUntil: 'networkidle' });
   const selectors = [
     '.footer-brand__notice',
-    '.footer-wayfinder__routes a',
+    '.footer-wayfinder__links a',
     '.policy-link__title',
     '.policy-link__description',
   ];

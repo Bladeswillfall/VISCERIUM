@@ -5,7 +5,7 @@ import fs from 'node:fs/promises';
 const footerUrl = new URL('../src/components/CodexFooterRail.astro', import.meta.url);
 const catalogueUrl = new URL('../src/content/i18n/en-GB.json', import.meta.url);
 
-test('footer uses the agreed navigation groups and keeps HUMAN MADE separate', async () => {
+test('footer uses the agreed navigation groups and keeps the production statement separate', async () => {
   const footer = await fs.readFile(footerUrl, 'utf8');
 
   for (const key of [
@@ -21,7 +21,7 @@ test('footer uses the agreed navigation groups and keeps HUMAN MADE separate', a
   for (const href of [
     '/start-here/',
     '/calendar/',
-    '/graph/',
+    '/index/',
     '/about/',
     '/contact/',
     '/support/',
