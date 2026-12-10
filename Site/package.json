@@ -49,9 +49,9 @@
     "check:astro": "astro check"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.4",
-    "@astrojs/starlight": "^0.42.8",
-    "astro": "^7.4.7",
+    "@astrojs/sitemap": "3.7.7",
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.14",
     "cytoscape": "3.34.3",
     "cytoscape-dagre": "4.0.1",
     "fuse.js": "7.5.0",
