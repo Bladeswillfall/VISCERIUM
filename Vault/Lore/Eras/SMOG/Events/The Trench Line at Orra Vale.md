@@ -60,11 +60,3 @@ Concrete galleries, gas locks, listening shafts and Resonant counter-mines trans
 ## [Icon:status] Outcome
 
 Neither side gained the valley; both copied its defences.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **period** with **major** importance, **exact** certainty and **month** date precision.
-
-It also demonstrates a ranged event rendered across its full start and end dates.
-
-Its super-timeline behaviour is explicitly set to `exclude`.

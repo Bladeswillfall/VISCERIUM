@@ -22,6 +22,7 @@ function imageCategory(asset, title) {
   return 'Artwork';
 }
 
+/** @returns {{ title: string, href: string, asset: string, alt: string, creator: string, category: string, eras: string[], width: number, height: number, src: string, srcset: string, sensitive: boolean, warnings: string[] }[]} */
 export function archiveArtwork(pages, variants) {
   const publicPages = pages.filter(published);
   const lore = publicPages.filter(page => page.data.type !== 'image');
@@ -56,6 +57,7 @@ function decodeAttribute(value) {
 }
 
 // Read the existing rendered artifact shortcode markers, not the document prose.
+/** @returns {{ title: string, date: string, article: string, href: string, eras: string[] }[]} */
 export function archiveArtifacts(pages) {
   return pages.filter(published).flatMap(page =>
     Array.from(String(page.body ?? '').matchAll(/<section\s+class(?:Name)?="cx-artifact"\s+([^>]+)>/g), match => {

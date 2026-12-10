@@ -53,9 +53,3 @@ The echo's position varied by observer, but all solutions placed it outside the 
 ## [Icon:status] Outcome
 
 The second signal was classified and the public ignition record was shortened.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **incidental** importance, **approximate** certainty and **day** date precision.
-
-It shares a date with another event and uses editorial order `2` to demonstrate deterministic same-day sorting.

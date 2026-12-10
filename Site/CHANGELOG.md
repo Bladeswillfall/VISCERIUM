@@ -12,6 +12,14 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 - Added The Archive, an automatically populated artwork mosaic and artifact index with category, era and creator filters. Artwork retains its original proportions and links to its attribution record.
 
+- Added external website indicators to Codex prose and component-authored text links, with accessible destination labels.
+
+- Extended article previews to lore links across Codex content, with five-line compact descriptions. Glossary definitions for article-backed terms now use existing article frontmatter; standalone definitions are maintained in Vault/Glossary.md.
+
+- Added reusable glossary variables with dictionary-style tooltips, optional pronunciation and grammatical fields, a searchable glossary and an authoring guide, with examples in the Resonance and Muld articles.
+
+- Added compact previews for linked lore, with optional artwork and a floating article reader. Readers can expand, pin or move the reader without leaving the current article. Reader Settings can disable previews. Maximising opens a focused reading layout with article artwork and reference details. Scroll-edge fades indicate more content in the reader.
+
 - Replaced the default interface sans-serif with self-hosted Atkinson Hyperlegible Next, retaining the separate dyslexia-friendly reading preset and specialist typefaces.
 
 - Added an optional site-wide dyslexia-friendly reading preset, a keyboard shortcut reference and opt-in single-key navigation. Reader choices stay on the device.
@@ -20,7 +28,15 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 - Added interactive Atlas regions, article previews and a reader-controlled cartographic overlay with era-themed markers, including tactile SMOG plotting pins and provisional CITADEL ink symbols ([#320](https://github.com/Bladeswillfall/VISCERIUM/pull/320)).
 
+### Changed
+
+- Refined the open sidebar with a black navigation background in both themes, progressively lighter greys on hover and slower fade-out.
+
+- Simplified public Codex copy and navigation labels. Removed timeline demonstration prose from lore, developer-facing calendar and Atlas explanations, and unavailable support channels.
+
 ### Fixed
+
+- Prevented redundant article previews on article cards while retaining previews on ordinary article links.
 
 - Preserved concurrent creator checklist edits and analytics retry recovery, bounded comment link-safety caching, and patched vulnerable tooling dependencies.
 - Consolidated image attribution helpers, deferred unused sidebar indexing and expanded complexity checks to Astro and TypeScript source.
@@ -532,7 +548,7 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 - Added subcategory and descendant-page listings to generated category routes.
 - Added an automated What's New page driven by public note dates and Git history.
 
-### Changed
+### Changed in 0.2.0
 
 - Updated graph, backlinks, feeds, and sidebar navigation to use canonical public slugs.
 - Excluded generated category indexes from RSS and Atom update feeds.

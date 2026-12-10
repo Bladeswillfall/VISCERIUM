@@ -60,9 +60,3 @@ No surviving register agrees on how many pilgrims departed, which road they took
 ## [Icon:status] Outcome
 
 New Resonant cults spread through the northern keeps.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **period** with **major** importance, **disputed** certainty and **month** date precision.
-
-It also demonstrates a ranged event rendered across its full start and end dates.

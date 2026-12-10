@@ -51,7 +51,3 @@ Relativistic travel, gate transit and altered memory had produced calendars that
 ## [Icon:status] Outcome
 
 A final shared date was established even though no authority could enforce future synchronisation.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **milestone** with **landmark** importance, **exact** certainty and **day** date precision.

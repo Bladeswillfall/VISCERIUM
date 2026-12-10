@@ -71,3 +71,125 @@ html.smart-tooltips-ready .era-primer__tip::after {
     box-shadow: none;
   }
 }
+
+/* Dictionary references share the floating engine, not the era-tip appearance. */
+.codex-smart-tooltip.is-glossary {
+  --glossary-tip-bg: #101010;
+  --glossary-tip-border: #333;
+  background: var(--glossary-tip-bg);
+  color: #f5f5f5;
+  border: 1px solid var(--glossary-tip-border);
+  border-radius: 4px;
+  padding: .8rem .9rem;
+  font-family: var(--vc-font-ui);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.45;
+  box-shadow: 0 3px 8px rgb(0 0 0 / .24);
+  pointer-events: auto;
+  transform: none;
+  opacity: 1;
+  transition: none;
+}
+
+html[data-theme='dark'] .codex-smart-tooltip.is-glossary {
+  --glossary-tip-bg: #080808;
+  --glossary-tip-border: #555;
+}
+
+.codex-smart-tooltip.is-glossary .glossary-lexical {
+  color: #bdbdbd;
+}
+
+/* Extend the hit area across the gap so the pointer can enter the definition. */
+.codex-smart-tooltip.is-glossary::before,
+.codex-smart-tooltip.is-glossary::after {
+  content: '';
+  position: absolute;
+}
+
+.codex-smart-tooltip.is-glossary::after {
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  background: var(--glossary-tip-bg);
+  border: 0 solid var(--glossary-tip-border);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.codex-smart-tooltip.is-glossary[data-placement='top']::before {
+  inset: 100% 0 -12px;
+}
+.codex-smart-tooltip.is-glossary[data-placement='bottom']::before {
+  inset: -12px 0 100%;
+}
+.codex-smart-tooltip.is-glossary[data-placement='left']::before {
+  inset: 0 -12px 0 100%;
+}
+.codex-smart-tooltip.is-glossary[data-placement='right']::before {
+  inset: 0 100% 0 -12px;
+}
+
+.codex-smart-tooltip.is-glossary[data-placement='top']::after,
+.codex-smart-tooltip.is-glossary[data-placement='bottom']::after {
+  left: calc(var(--smart-tooltip-arrow-x) - 7px);
+}
+.codex-smart-tooltip.is-glossary[data-placement='left']::after,
+.codex-smart-tooltip.is-glossary[data-placement='right']::after {
+  top: calc(var(--smart-tooltip-arrow-y) - 7px);
+}
+
+/* Only the exposed sides have borders. The fill covers the box's edge. */
+.codex-smart-tooltip.is-glossary[data-placement='top']::after {
+  bottom: -6px;
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+}
+.codex-smart-tooltip.is-glossary[data-placement='bottom']::after {
+  top: -6px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+.codex-smart-tooltip.is-glossary[data-placement='left']::after {
+  right: -6px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+.codex-smart-tooltip.is-glossary[data-placement='right']::after {
+  left: -6px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+html[data-dyslexia-reading] .codex-smart-tooltip.is-glossary {
+  line-height: 1.8;
+  letter-spacing: .035em;
+  word-spacing: .13em;
+}
+
+@media (forced-colors: active) {
+  html .codex-smart-tooltip.is-glossary,
+  html[data-theme='dark'] .codex-smart-tooltip.is-glossary {
+    --glossary-tip-bg: Canvas;
+    --glossary-tip-border: CanvasText;
+    color: CanvasText;
+    box-shadow: none;
+  }
+  .codex-smart-tooltip.is-glossary .glossary-lexical {
+    color: CanvasText;
+  }
+}
+
+.codex-smart-tooltip.is-glossary .glossary-headword {
+  font-family: var(--vc-font-body);
+  font-size: 1.625rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.codex-smart-tooltip.is-glossary .glossary-definition {
+  margin-block-start: .65rem;
+}

@@ -1,4 +1,5 @@
 ---
+import ExternalLinkMark from './ExternalLinkMark.astro';
 import siteConfig from '../../site.config.mjs';
 import { visceriumCreativeNotice } from '../config/rights.mjs';
 
@@ -23,7 +24,7 @@ const { t } = Astro.locals;
         <a href="/contact/">{t('viscerium.footer.contact')}</a>
         {siteConfig.githubRepoUrl && (
           <a href={siteConfig.githubRepoUrl} target="_blank" rel="noreferrer">
-            GitHub<span class="codex-sr-only">{t('viscerium.common.newTab')}</span>
+            GitHub<ExternalLinkMark href={siteConfig.githubRepoUrl} /><span class="codex-sr-only">{t('viscerium.common.newTab')}</span>
           </a>
         )}
         <a href="/rss.xml">RSS</a>

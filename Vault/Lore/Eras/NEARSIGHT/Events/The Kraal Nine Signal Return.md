@@ -53,9 +53,3 @@ Three contractors reported hearing their own voices answer from powered-down equ
 ## [Icon:status] Outcome
 
 The core was destroyed and all surviving telemetry became contested evidence.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **incidental** importance, **disputed** certainty and **day** date precision.
-
-It shares a date with another event and uses editorial order `2` to demonstrate deterministic same-day sorting.

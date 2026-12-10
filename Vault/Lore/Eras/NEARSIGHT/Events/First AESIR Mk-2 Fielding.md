@@ -51,7 +51,3 @@ The suit improved load carriage and recoil control but demanded constant mainten
 ## [Icon:status] Outcome
 
 Powered infantry moved from experimental detachments into regular doctrine.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **major** importance, **exact** certainty and **month** date precision.

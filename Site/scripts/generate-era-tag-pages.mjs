@@ -31,7 +31,7 @@ function tagSlug(tag) {
 
 function renderIndex(tag, era, entries) {
   const lines = [
-    `Browse **#${tag}** within ${era}. Universal material is included because it is intentionally valid in every historical era.`,
+    `Includes entries relevant to ${era} and all-era entries.`,
     '',
     `<div class="codex-alpha-index" data-index-kind="era-tag" aria-label="${escapeHtml(tag)} pages in ${era}">`,
     '<ul class="codex-alpha-index__items">',
