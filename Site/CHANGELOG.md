@@ -10,6 +10,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Added
 
+- Added external website indicators to Codex prose and component-authored text links, with accessible destination labels.
+
 - Extended article previews to lore links across Codex content, with five-line compact descriptions. Glossary definitions for article-backed terms now use existing article frontmatter; standalone definitions are maintained in Vault/Glossary.md.
 
 - Added reusable glossary variables with dictionary-style tooltips, optional pronunciation and grammatical fields, a searchable glossary and an authoring guide, with examples in the Resonance and Muld articles.

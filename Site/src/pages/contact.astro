@@ -1,4 +1,5 @@
 ---
+import ExternalLinkMark from '../components/ExternalLinkMark.astro';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import siteConfig from '../../site.config.mjs';
 import LocalIcon from '../components/LocalIcon.astro';
@@ -48,7 +49,7 @@ const publicChannelLabel = hasGithubRepository ? 'GitHub' : 'the support page';
             <span>{hasGithubRepository ? 'GitHub' : 'VISCERIUM support'}</span>
           </div>
           <a class="contact-secondary-action" href={githubNewIssueUrl} target={hasGithubRepository ? '_blank' : undefined} rel={hasGithubRepository ? 'noreferrer' : undefined}>
-            Submit an issue <span aria-hidden="true">→</span>
+            Submit an issue {hasGithubRepository ? <ExternalLinkMark href={githubNewIssueUrl} /> : <span aria-hidden="true">→</span>}
           </a>
         </article>
       </div>
@@ -144,7 +145,7 @@ const publicChannelLabel = hasGithubRepository ? 'GitHub' : 'the support page';
               <h3>Private messages are unavailable.</h3>
               <p>
                 The private contact channel is not available right now. Public site issues can still be submitted through
-                <a class="contact-inline-link" href={githubIssuesUrl} target={hasGithubRepository ? '_blank' : undefined} rel={hasGithubRepository ? 'noreferrer' : undefined}>{publicChannelLabel}</a>.
+                <a class="contact-inline-link" href={githubIssuesUrl} target={hasGithubRepository ? '_blank' : undefined} rel={hasGithubRepository ? 'noreferrer' : undefined}>{publicChannelLabel}<ExternalLinkMark href={githubIssuesUrl} /></a>.
               </p>
             </div>
           )}

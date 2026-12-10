@@ -1,4 +1,7 @@
 ---
+import ExternalLinkMark from '../ExternalLinkMark.astro';
+import siteConfig from '../../../site.config.mjs';
+import { isExternalWebLink } from '../../lib/external-links.mjs';
 import { githubSupportLinks, socialLinks } from '../../config/supportLinks.mjs';
 import LocalIcon from '../LocalIcon.astro';
 ---
@@ -32,7 +35,7 @@ import LocalIcon from '../LocalIcon.astro';
                 <h3>{link.title}</h3>
                 <p>{link.text}</p>
               </div>
-              <span class="support-card__arrow" aria-hidden="true">↗</span>
+              <ExternalLinkMark href={link.href} class="support-card__arrow" />
             </a>
           );
         })}
@@ -54,11 +57,11 @@ import LocalIcon from '../LocalIcon.astro';
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`${link.label}: ${link.status ?? 'official VISCERIUM account'} (opens in a new tab)`}
+                aria-label={`${link.label}: ${link.status ?? 'official VISCERIUM account'}${isExternalWebLink(link.href, siteConfig.site) ? ' (external website)' : ''} (opens in a new tab)`}
               >
                 <span class="support-social__mark" aria-hidden="true"><LocalIcon name={link.icon} /></span>
                 <span>
-                  <strong>{link.label}</strong>
+                  <strong>{link.label}<ExternalLinkMark href={link.href} /></strong>
                   <small class="support-social__status">{link.status ?? 'Official account'}</small>
                 </span>
               </a>

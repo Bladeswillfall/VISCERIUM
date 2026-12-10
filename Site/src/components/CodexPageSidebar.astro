@@ -1,4 +1,5 @@
 ---
+import ExternalLinkMark from './ExternalLinkMark.astro';
 import { getCollection } from 'astro:content';
 import { createSidebarTargetResolver } from '../lib/sidebar-links.ts';
 import { isExternalNavigationReference, resolveFrontmatterReference } from '../lib/frontmatter-reference.mjs';
@@ -193,11 +194,11 @@ const customSidebarSections = Array.isArray(sidebarConfig?.sections)
                         <dd>
                           {href ? (
                             <a href={href} target={linkedExternally ? '_blank' : undefined} rel={linkedExternally ? 'noreferrer' : undefined}>
-                              {formatValue(value)}{linkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}
+                              {formatValue(value)}<ExternalLinkMark href={href} />{linkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}
                             </a>
                           ) : valueHref ? (
                             <a href={valueHref} target={valueLinkedExternally ? '_blank' : undefined} rel={valueLinkedExternally ? 'noreferrer' : undefined}>
-                              {t('viscerium.sidebar.openField', { label, interpolation: { escapeValue: false } })}{valueLinkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}
+                              {t('viscerium.sidebar.openField', { label, interpolation: { escapeValue: false } })}<ExternalLinkMark href={valueHref} />{valueLinkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}
                             </a>
                           ) : formatValue(value)}
                         </dd>
@@ -223,11 +224,11 @@ const customSidebarSections = Array.isArray(sidebarConfig?.sections)
                                 <dd>
                                   {href ? (
                                     <a href={href} target={linkedExternally ? '_blank' : undefined} rel={linkedExternally ? 'noreferrer' : undefined}>
-                                      {formatValue(value)}{linkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}
+                                      {formatValue(value)}<ExternalLinkMark href={href} />{linkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}
                                     </a>
                                   ) : valueHref ? (
                                     <a href={valueHref} target={valueLinkedExternally ? '_blank' : undefined} rel={valueLinkedExternally ? 'noreferrer' : undefined}>
-                                      {t('viscerium.sidebar.openField', { label, interpolation: { escapeValue: false } })}{valueLinkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}
+                                      {t('viscerium.sidebar.openField', { label, interpolation: { escapeValue: false } })}<ExternalLinkMark href={valueHref} />{valueLinkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}
                                     </a>
                                   ) : formatValue(value)}
                                 </dd>
@@ -240,7 +241,7 @@ const customSidebarSections = Array.isArray(sidebarConfig?.sections)
                         <ul class="codex-sidebar-list">
                           {section.items.map((item) => {
                             const linkedExternally = item.href && isExternalNavigationReference(item.href);
-                            return <li>{item.href ? <a href={item.href} target={linkedExternally ? '_blank' : undefined} rel={linkedExternally ? 'noreferrer' : undefined}>{item.label}{linkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}</a> : item.label}</li>;
+                            return <li>{item.href ? <a href={item.href} target={linkedExternally ? '_blank' : undefined} rel={linkedExternally ? 'noreferrer' : undefined}>{item.label}<ExternalLinkMark href={item.href} />{linkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}</a> : item.label}</li>;
                           })}
                         </ul>
                       )}

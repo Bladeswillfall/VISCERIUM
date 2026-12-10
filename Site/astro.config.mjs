@@ -12,6 +12,7 @@ import { buildSidebar } from './sidebar.mjs';
 import siteConfig from './site.config.mjs';
 import { satteri } from '@astrojs/markdown-satteri';
 import { glossaryEntries, glossaryVariablesPlugin } from './src/lib/glossary.mjs';
+import { externalLinksPlugin } from './src/lib/external-links.mjs';
 
 const siteDir = path.dirname(fileURLToPath(import.meta.url));
 const sitemapLastmodByPathname = await buildSitemapLastmodMap(path.join(siteDir, 'src/content/docs'));
@@ -216,7 +217,7 @@ const sidebar = [
 
 export default defineConfig({
   site: siteConfig.site,
-  markdown: { processor: satteri({ mdastPlugins: [glossaryVariablesPlugin()] }) },
+  markdown: { processor: satteri({ mdastPlugins: [glossaryVariablesPlugin()], hastPlugins: [externalLinksPlugin(siteConfig.site)] }) },
   redirects: { '/graph/': { destination: '/index/', status: 301 } },
   experimental: {
     incrementalBuild: true,
