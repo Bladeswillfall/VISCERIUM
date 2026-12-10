@@ -56,7 +56,3 @@ Witnesses described heat appearing before flame, stone opening like wet flesh an
 ## [Icon:status] Outcome
 
 The fortress survived as a ruin, but the surrounding lordship ceased to exist.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **milestone** with **landmark** importance, **exact** certainty and **day** date precision.

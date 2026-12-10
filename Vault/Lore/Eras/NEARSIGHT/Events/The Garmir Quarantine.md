@@ -61,9 +61,3 @@ Movement sensors tracked something beneath roads and foundations, always arrivin
 ## [Icon:status] Outcome
 
 The basin population was evacuated and the central anomaly was never publicly recovered.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **period** with **standard** importance, **exact** certainty and **day** date precision.
-
-It also demonstrates a ranged event rendered across its full start and end dates.

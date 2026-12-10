@@ -53,7 +53,3 @@ Some incidents were fraud, some hysteria and some remain unexplained; official r
 ## [Icon:status] Outcome
 
 Thousands were detained, branded or expelled without proof.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **standard** importance, **disputed** certainty and **day** date precision.

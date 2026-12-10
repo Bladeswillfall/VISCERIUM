@@ -53,9 +53,3 @@ The operation used a mixed fleet of salvaged ASTU, TCSC and Compact equipment su
 ## [Icon:status] Outcome
 
 The core was recovered before state forces reached the site.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **minor** importance, **exact** certainty and **day** date precision.
-
-It shares a date with another event and uses editorial order `1` to demonstrate deterministic same-day sorting.

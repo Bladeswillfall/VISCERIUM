@@ -46,7 +46,7 @@ const sensitiveMediaManifestJson = JSON.stringify(sensitiveMediaManifest).replac
   >
     <div class="reader-settings-heading">
       <div>
-        <p class="reader-settings-kicker">{t('viscerium.settings.kicker')}</p>
+
         <h2 id="reader-settings-title">{t('viscerium.settings.title')}</h2>
       </div>
       <button
@@ -100,6 +100,14 @@ const sensitiveMediaManifestJson = JSON.stringify(sensitiveMediaManifest).replac
           <small>Site-wide sans-serif text, wider spacing and left-aligned prose.</small>
         </span>
         <input type="checkbox" role="switch" aria-label="Dyslexia-friendly reading" data-reader-dyslexia-toggle />
+        <span class="reader-settings-switch" aria-hidden="true"></span>
+      </label>
+      <label class="reader-settings-switch-row reader-settings-accessibility-row">
+        <span>
+          <strong>Article previews</strong>
+          <small>Show a short preview of linked articles.</small>
+        </span>
+        <input type="checkbox" role="switch" aria-label="Article previews" data-reader-previews-toggle />
         <span class="reader-settings-switch" aria-hidden="true"></span>
       </label>
     </fieldset>

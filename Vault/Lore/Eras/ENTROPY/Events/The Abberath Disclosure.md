@@ -52,7 +52,3 @@ The files were authentic in structure but altered in sequence, leaving open whet
 ## [Icon:status] Outcome
 
 Public understanding of Resonance fractured into incompatible models.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **major** importance, **disputed** certainty and **day** date precision.

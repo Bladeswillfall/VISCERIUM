@@ -1,5 +1,6 @@
 ---
 title: "Muld"
+pronunciation: "/muld/"
 description: "Muld, one of the five forms of Resonance, stands as a formidable force, granting its wielders the ability to sculpt and manipulate solid matter."
 updated: 2026-11-28
 status: published
@@ -16,7 +17,7 @@ tags:
 ---
 > Often stocky in stature and stalwart in their beliefs, Muld Resonants tend to be patient and practical. While their demeanour may border on stubbornness and seriousness, beneath lies an unwavering determination to endure, making them stalwart teachers and steadfast companions
 
-  **Muld**, one of the five forms of [[Lore/The Wyrd/Resonance|Resonance]], stands as a formidable force, granting its wielders the ability to sculpt and manipulate solid matter. Unlike its more common counterparts, Vindr and Bylga Resonance, Muld Resonants tread a path grounded in the earth's depths, their power bound by the weight of gravity itself.  
+  **Muld**, one of the five forms of [[Lore/The Wyrd/Resonance|Resonance]], stands as a formidable force, granting its wielders the ability to sculpt and manipulate solid matter. Unlike its more common counterparts, [[Lore/The Wyrd/Vindr|Vindr]] and [[Lore/The Wyrd/Bylga|Bylga]] Resonance, Muld Resonants tread a path grounded in the earth's depths, their power bound by the weight of gravity itself.  
 
 ## Warfare
 
@@ -36,12 +37,6 @@ In siege scenarios, Muld Resonants prove invaluable. They can locate and exploit
 
   In the chaos of war, Muld Resonants stand as living embodiments of the earth's might. Their presence can dramatically alter the course of battles, making them both respected allies and dreaded foes. Military strategists must carefully consider the deployment of these powerful individuals, as their actions can reshape not just the battlefield, but the very outcome of conflicts. of conflicts. 
 
-
-[Metal-Bender Worker](https://www.artstation.com/artwork/v1OGK3) by [Emma Haephrati](https://www.artstation.com/emychu)
-
-
-  
-
 ## Utility
 
 Historically, Muld Resonance has been a cornerstone of industry, significantly enhancing efficiencies in quarrying, mining, and metalwork. Muld Resonants can cleanly remove chunks of material from desired areas, increasing worker safety and the efficiency of transporting waste. Their abilities have revolutionised these industries, making processes faster and safer.   In the world of masonry, sculpting, and architecture, Muld Resonants have pushed materials to their structural limits, creating works of art and engineering marvels. Their precise control over solid matter allows them to craft intricate designs and robust structures that stand the test of time.   Some ingenious Muld Resonants have found fortune in prospecting for rare minerals and metals. By detecting traces of precious resources in bodies of water and tracing their origins, they can remove soil and rock, leaving only the valuable materials behind. This ability has made them invaluable in the search for gold and other precious resources.  
@@ -53,9 +48,7 @@ This skill has made them both revered as keepers of secrets and guardians of hid
 
 ### Fleshweaving
 
-Thanks to their ability to manipulate solid matter, many Muld Resonants specialise in the art of repairing the human form. Akin to the title 'surgeon' or 'healer', a Fleshweaver is able to repair bones, close wounds without scars or alter the physique of themselves, or another, to a more desired design. Whilst an excurtiatingly painful process without ample analgesics, a Fleshweaver's artistry does not have the drawbacks of traditional surgery.
-
- 
+Thanks to their ability to manipulate solid matter, many Muld Resonants specialise in the art of repairing the human form. Akin to the title 'surgeon' or 'healer', a [Fleshweaver](var:fleshweaver) is able to repair bones, close wounds without scars or alter the physique of themselves, or another, to a more desired design. Whilst an excurtiatingly painful process without ample analgesics, a Fleshweaver's artistry does not have the drawbacks of traditional surgery.
 
 ## Cultural and Social Impact
 

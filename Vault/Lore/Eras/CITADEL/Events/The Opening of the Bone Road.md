@@ -53,7 +53,3 @@ Armed wayhouses, toll stones and signal fires made the ancient crossing repeatab
 ## [Icon:status] Outcome
 
 Long-distance salt and steel trade became reliable enough to tax.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates an **event** with **standard** importance, **exact** certainty and **day** date precision.

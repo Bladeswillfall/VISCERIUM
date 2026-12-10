@@ -11,6 +11,7 @@ import { buildSitemapLastmodMap, sitemapPathname } from './src/lib/sitemap-lastm
 import { buildSidebar } from './sidebar.mjs';
 import siteConfig from './site.config.mjs';
 import { satteri } from '@astrojs/markdown-satteri';
+import { glossaryEntries, glossaryVariablesPlugin } from './src/lib/glossary.mjs';
 import { externalLinksPlugin } from './src/lib/external-links.mjs';
 
 const siteDir = path.dirname(fileURLToPath(import.meta.url));
@@ -192,6 +193,7 @@ const githubSocial = siteConfig.githubRepoUrl
 
 const sidebar = [
   { label: 'Index', link: '/index/' },
+  { label: 'Glossary', link: '/glossary/' },
   ...(await buildSidebar()),
   {
     label: 'Releases',
@@ -215,7 +217,7 @@ const sidebar = [
 
 export default defineConfig({
   site: siteConfig.site,
-  markdown: { processor: satteri({ hastPlugins: [externalLinksPlugin(siteConfig.site)] }) },
+  markdown: { processor: satteri({ mdastPlugins: [glossaryVariablesPlugin()], hastPlugins: [externalLinksPlugin(siteConfig.site)] }) },
   redirects: { '/graph/': { destination: '/index/', status: 301 } },
   experimental: {
     incrementalBuild: true,
@@ -259,7 +261,8 @@ export default defineConfig({
       },
       editLink: githubEditLink,
       plugins: [
-        starlightLinksValidator(),
+        // Custom Astro page anchors are checked against built HTML in the postbuild test.
+        starlightLinksValidator({ exclude: glossaryEntries.map(({ id }) => `/glossary/#${id}`) }),
         starlightTags({ onInlineTagsNotFound: 'create' }),
         starlightChangelogs(),
         starlightScrollToTop(),

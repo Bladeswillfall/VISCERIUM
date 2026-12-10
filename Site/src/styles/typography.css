@@ -276,3 +276,41 @@ table td,
   align-items: center;
   gap: 1.25rem;
 }
+
+/* Glossary references remain ordinary, navigable links. */
+.sl-markdown-content a.codex-glossary-term {
+  color: inherit;
+  text-decoration-style: dotted;
+  text-decoration-color: currentColor;
+}
+
+.sl-markdown-content a.codex-glossary-term:is(:hover, :focus-visible) {
+  background-color: color-mix(in oklch, currentColor 10%, transparent);
+}
+
+/* Dictionary typography is shared by the glossary page and floating definitions. */
+.sl-markdown-content [data-glossary-entry] .glossary-headword {
+  font-family: var(--vc-font-body);
+  font-size: 1.625rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.glossary-lexical {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15rem .6rem;
+  font-family: var(--vc-font-ui);
+  font-size: .875rem;
+  font-weight: 400;
+  margin-block-start: .35rem;
+}
+
+.glossary-definition {
+  font-family: var(--vc-font-ui);
+  font-size: 1rem;
+}
+

@@ -60,9 +60,3 @@ The fleets carried factories, gene libraries, civic archives and incompatible co
 ## [Icon:status] Outcome
 
 Human civilisation became distributed beyond a single planetary system.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **period** with **major** importance, **exact** certainty and **year** date precision.
-
-It also demonstrates a ranged event rendered across its full start and end dates.

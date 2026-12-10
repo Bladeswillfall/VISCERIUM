@@ -51,7 +51,3 @@ Seven rulers entered Skallfast as peers. Six left as sworn shields beneath Hroth
 ## [Icon:status] Outcome
 
 The valley kings accepted one war-crown and a common levy.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **milestone** with **landmark** importance, **exact** certainty and **year** date precision.

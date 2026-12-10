@@ -1,5 +1,6 @@
 ---
 title: "Svar"
+pronunciation: "/svar/"
 description: "Svar is a distinctive form of Resonance that allows its practitioners to manipulate thermal energy at the higher end of the temperature spectrum, able to control hot gas, liquids, and even plasma."
 updated: 2026-11-28
 status: published

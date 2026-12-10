@@ -52,7 +52,3 @@ The relay answered observation by changing its internal distances while preservi
 ## [Icon:status] Outcome
 
 The Naranor threat shifted from hypothesis to strategic certainty.
-
-## [Icon:event] Timeline role
-
-This entry demonstrates a **milestone** with **landmark** importance, **exact** certainty and **year** date precision.

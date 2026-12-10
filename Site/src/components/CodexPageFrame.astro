@@ -136,6 +136,53 @@ const pageKind = classifyCodexPage(entry, starlightRoute.entry.id);
   void syncArtifacts();
 </script>
 
+<script>
+  import { prepareSensitiveMedia } from '../scripts/reader-settings.js';
+
+  let cleanup: (() => void) | undefined;
+  let version = 0;
+  let catalogue: Promise<Record<string, { title: string; description: string; era?: string; category?: string; image?: string; imageAlt?: string }>> | undefined;
+
+  async function syncArticlePreviews() {
+    const current = ++version;
+    cleanup?.();
+    cleanup = undefined;
+    const article = document.body;
+    if (document.documentElement.hasAttribute('data-no-article-previews') || !article) return;
+    try {
+      catalogue ??= fetch('/article-previews.json').then((response) => {
+        if (!response.ok) throw new Error('Article previews unavailable');
+        return response.json();
+      });
+      const entries = await catalogue;
+      if (version !== current || !article.isConnected) return;
+      const [{ installArticlePreviews }, { default: css }] = await Promise.all([
+        import('../lib/ui/article-previews.mjs'),
+        import('../styles/article-previews.css?raw'),
+      ]);
+      if (version !== current || !article.isConnected) return;
+      if (!document.getElementById('viscerium-article-preview-styles')) {
+        const style = document.createElement('style');
+        style.id = 'viscerium-article-preview-styles';
+        style.textContent = css;
+        document.head.append(style);
+      }
+      cleanup = installArticlePreviews(article, entries, prepareSensitiveMedia);
+    } catch {
+      catalogue = undefined;
+    }
+  }
+
+  document.addEventListener('astro:page-load', syncArticlePreviews);
+  document.addEventListener('viscerium:article-previews-change', syncArticlePreviews);
+  document.addEventListener('astro:before-swap', () => {
+    version++;
+    cleanup?.();
+    cleanup = undefined;
+  });
+  void syncArticlePreviews();
+</script>
+
 <style is:global>
   @layer ion {
     /*
