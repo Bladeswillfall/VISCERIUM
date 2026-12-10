@@ -10,6 +10,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Added
 
+- Added The Archive, an automatically populated artwork mosaic and artifact index with category, era and creator filters. Artwork retains its original proportions and links to its attribution record.
+
 - Added external website indicators to Codex prose and component-authored text links, with accessible destination labels.
 
 - Extended article previews to lore links across Codex content, with five-line compact descriptions. Glossary definitions for article-backed terms now use existing article frontmatter; standalone definitions are maintained in Vault/Glossary.md.
