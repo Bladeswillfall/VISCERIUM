@@ -20,7 +20,7 @@ test('sidebar follows the canonical global and era hierarchy', async () => {
   const groups = sidebar.filter((entry) => Array.isArray(entry.items));
   const groupLabels = groups.map(labelOf);
 
-  assert.deepEqual(groupLabels.slice(0, 6), [
+  assert.deepEqual(groupLabels, [
     'Degel System',
     'Eras',
     'The Wyrd',
@@ -28,7 +28,7 @@ test('sidebar follows the canonical global and era hierarchy', async () => {
     'Myrkildicary',
     'Meta Content',
   ]);
-  assert.equal(groupLabels.includes('Explore'), false);
+  assert.equal(sidebar.length, groups.length);
 
   const degel = groups.find((entry) => labelOf(entry) === 'Degel System');
   assert.ok(degel);

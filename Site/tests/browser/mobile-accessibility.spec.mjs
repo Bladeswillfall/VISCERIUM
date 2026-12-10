@@ -90,21 +90,30 @@ test('footer hides empty metadata but preserves article edit links', async ({ pa
   }
 });
 
-test('Index, Archive and Glossary are available in footer Resources instead of the sidebar', async ({ page }) => {
+test('sidebar groups lore and leaves site resources in the footer', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto('http://127.0.0.1:4321/start-here/', { waitUntil: 'domcontentloaded' });
+  await page.goto('http://127.0.0.1:4321/start-here/', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Show sidebar' }).click();
   const sidebar = page.locator('.codex-sidebar-layout');
   await expect(sidebar).toBeVisible();
+
+  const interyears = sidebar.locator('[data-sidebar-row="Eras"] [data-sidebar-row="Interyears"]');
+  await expect(interyears.locator('a[href^="/events/interyears/"]').first()).toBeAttached();
+  const statements = sidebar.locator('[data-sidebar-row="Meta Content"] [data-sidebar-row="Statements"]');
+  await expect(statements.locator('a[href="/statements/human-authorship-and-ai/"]')).toHaveCount(1);
+  await expect(sidebar.locator('a[href^="/calendar/"], a[href^="/policies/"], a[href="/start-here/"], a[href="/index/"], a[href="/archive/"], a[href="/glossary/"]')).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Hide sidebar' }).click();
   const resources = page.getByRole('navigation', { name: 'Codex destinations' })
     .locator('.footer-wayfinder__group').filter({ has: page.getByRole('heading', { name: 'Resources', exact: true }) });
-  for (const [path, title] of [['/index/', 'Index'], ['/archive/', 'The Archive'], ['/glossary/', 'Glossary']]) {
-    await expect(sidebar.locator(`a[href="${path}"]`)).toHaveCount(0);
+  for (const [path, title] of [['/start-here/', 'Start Here'], ['/calendar/', 'Calendar'], ['/index/', 'Index'], ['/archive/', 'The Archive'], ['/glossary/', 'Glossary']]) {
     const link = resources.getByRole('link', { name: title, exact: true });
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('href', path);
+  }
+  for (const path of ['/index/', '/archive/', '/glossary/', '/calendar/']) {
     const response = await page.goto(`http://127.0.0.1:4321${path}`, { waitUntil: 'domcontentloaded' });
     expect(response?.status()).toBe(200);
-    await expect(page.getByRole('heading', { name: title, level: 1, exact: true })).toBeVisible();
-    await page.goto('http://127.0.0.1:4321/start-here/', { waitUntil: 'domcontentloaded' });
   }
+  await expect(page.locator('main a[href="/calendar/okse/"]').first()).toBeVisible();
 });
