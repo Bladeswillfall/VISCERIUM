@@ -89,3 +89,22 @@ test('footer hides empty metadata but preserves article edit links', async ({ pa
     await expect(footerMeta.locator('a.codex-edit-link')).toBeVisible();
   }
 });
+
+test('Index, Archive and Glossary are available in footer Resources instead of the sidebar', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('http://127.0.0.1:4321/start-here/', { waitUntil: 'domcontentloaded' });
+  const sidebar = page.locator('.codex-sidebar-layout');
+  await expect(sidebar).toBeVisible();
+  const resources = page.getByRole('navigation', { name: 'Codex destinations' })
+    .locator('.footer-wayfinder__group').filter({ has: page.getByRole('heading', { name: 'Resources', exact: true }) });
+  for (const [path, title] of [['/index/', 'Index'], ['/archive/', 'The Archive'], ['/glossary/', 'Glossary']]) {
+    await expect(sidebar.locator(`a[href="${path}"]`)).toHaveCount(0);
+    const link = resources.getByRole('link', { name: title, exact: true });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', path);
+    const response = await page.goto(`http://127.0.0.1:4321${path}`, { waitUntil: 'domcontentloaded' });
+    expect(response?.status()).toBe(200);
+    await expect(page.getByRole('heading', { name: title, level: 1, exact: true })).toBeVisible();
+    await page.goto('http://127.0.0.1:4321/start-here/', { waitUntil: 'domcontentloaded' });
+  }
+});

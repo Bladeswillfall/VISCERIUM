@@ -192,9 +192,6 @@ const githubSocial = siteConfig.githubRepoUrl
   : [];
 
 const sidebar = [
-  { label: 'Index', link: '/index/' },
-  { label: 'The Archive', link: '/archive/' },
-  { label: 'Glossary', link: '/glossary/' },
   ...(await buildSidebar()),
   {
     label: 'Releases',
