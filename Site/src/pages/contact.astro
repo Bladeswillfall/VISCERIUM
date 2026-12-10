@@ -1,4 +1,5 @@
 ---
+import ExternalLinkMark from '../components/ExternalLinkMark.astro';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import siteConfig from '../../site.config.mjs';
 import LocalIcon from '../components/LocalIcon.astro';
@@ -31,7 +32,7 @@ const publicChannelLabel = hasGithubRepository ? 'GitHub' : 'the support page';
         <p class="contact-hero__lead">Need to get in touch?</p>
         <p class="contact-hero__body">
           Found a typo, broken link, site bug, or something in the Codex that needs correcting? Please use
-          <a class="contact-inline-link" href={githubIssuesUrl} target={hasGithubRepository ? '_blank' : undefined} rel={hasGithubRepository ? 'noreferrer' : undefined}>{publicChannelLabel}</a>{' '}
+          <a class="contact-inline-link" href={githubIssuesUrl} target={hasGithubRepository ? '_blank' : undefined} rel={hasGithubRepository ? 'noreferrer' : undefined}>{publicChannelLabel}<ExternalLinkMark href={githubIssuesUrl} /></a>{' '}
           so it can be tracked publicly.
           {contactForm.enabled
             ? ' For collaboration, rights or credit questions, private feedback, or anything you would rather not post publicly, use the contact form below to email us.'
@@ -49,7 +50,7 @@ const publicChannelLabel = hasGithubRepository ? 'GitHub' : 'the support page';
           </div>
           <p>
             Found a typo, broken link, site bug, or something in the Codex that needs correcting? Submit it through
-            <a class="contact-inline-link" href={githubIssuesUrl} target={hasGithubRepository ? '_blank' : undefined} rel={hasGithubRepository ? 'noreferrer' : undefined}>{publicChannelLabel}</a>{' '}
+            <a class="contact-inline-link" href={githubIssuesUrl} target={hasGithubRepository ? '_blank' : undefined} rel={hasGithubRepository ? 'noreferrer' : undefined}>{publicChannelLabel}<ExternalLinkMark href={githubIssuesUrl} /></a>{' '}
             so it can be tracked publicly.
           </p>
         </aside>
@@ -62,11 +63,11 @@ const publicChannelLabel = hasGithubRepository ? 'GitHub' : 'the support page';
           <h3>Site issue</h3>
           <p>
             Typos, broken links, content corrections, bugs, feature requests, and other work that should remain visible.
-            Submit them through <a class="contact-inline-link" href={githubIssuesUrl} target={hasGithubRepository ? '_blank' : undefined} rel={hasGithubRepository ? 'noreferrer' : undefined}>{publicChannelLabel}</a>{' '}
+            Submit them through <a class="contact-inline-link" href={githubIssuesUrl} target={hasGithubRepository ? '_blank' : undefined} rel={hasGithubRepository ? 'noreferrer' : undefined}>{publicChannelLabel}<ExternalLinkMark href={githubIssuesUrl} /></a>{' '}
             so the discussion and fix stay attached to the work.
           </p>
           <a class="contact-secondary-action" href={githubNewIssueUrl} target={hasGithubRepository ? '_blank' : undefined} rel={hasGithubRepository ? 'noreferrer' : undefined}>
-            Submit an issue <span aria-hidden="true">→</span>
+            Submit an issue {hasGithubRepository ? <ExternalLinkMark href={githubNewIssueUrl} /> : <span aria-hidden="true">→</span>}
           </a>
         </article>
       </div>
@@ -168,7 +169,7 @@ const publicChannelLabel = hasGithubRepository ? 'GitHub' : 'the support page';
               <h3>Private messages are unavailable.</h3>
               <p>
                 The private contact channel is not available right now. Public site issues can still be submitted through
-                <a class="contact-inline-link" href={githubIssuesUrl} target={hasGithubRepository ? '_blank' : undefined} rel={hasGithubRepository ? 'noreferrer' : undefined}>{publicChannelLabel}</a>.
+                <a class="contact-inline-link" href={githubIssuesUrl} target={hasGithubRepository ? '_blank' : undefined} rel={hasGithubRepository ? 'noreferrer' : undefined}>{publicChannelLabel}<ExternalLinkMark href={githubIssuesUrl} /></a>.
               </p>
             </div>
           )}

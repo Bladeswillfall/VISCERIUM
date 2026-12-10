@@ -10,7 +10,7 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Added
 
-- Added external website indicators to Codex prose links, with accessible destination labels.
+- Added external website indicators to Codex prose and component-authored text links, with accessible destination labels.
 
 - Replaced the default interface sans-serif with self-hosted Atkinson Hyperlegible Next, retaining the separate dyslexia-friendly reading preset and specialist typefaces.
 

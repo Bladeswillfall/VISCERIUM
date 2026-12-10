@@ -92,7 +92,7 @@
 
 
 /* Inline destination marker; does not change the link target. */
-.sl-markdown-content .codex-external-mark {
+.codex-external-mark {
   display: inline-block;
   margin-inline-start: .18em;
   font-size: .85em;

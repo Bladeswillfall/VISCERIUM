@@ -82,6 +82,9 @@ test('attribution records use a dedicated metadata table without the article sid
 
   const artistWebsite = table.getByRole('link', { name: /Visit artist website/ });
   await expect(artistWebsite).toHaveAttribute('href', 'https://twitter.com/Mrbizc8');
+  await expect(artistWebsite.getByText('↗', { exact: true })).toBeVisible();
+  await expect(artistWebsite).toHaveAccessibleName(/Visit artist website.*external website.*opens in a new tab/i);
+  await expect(artistWebsite).toHaveAttribute('target', '_blank');
 
   const originalArtworkRow = table.getByRole('row').filter({ hasText: 'Original artwork' });
   await expect(originalArtworkRow).toContainText('Not recorded');
