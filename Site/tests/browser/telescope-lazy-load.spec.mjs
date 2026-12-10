@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import siteConfig from '../../site.config.mjs';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -76,7 +77,7 @@ test('mobile footer keeps readable text and full-size route targets in light mod
   expect(state.routeRects.every(({ width, height }) => width >= 48 && height >= 48)).toBe(true);
 });
 
-test('draft footer pages survive the content build and render', async ({ page }) => {
+test('footer pages render and mark external article links', async ({ page }) => {
   const routes = [
     ['/about/', 'About us'],
     ['/privacy/', 'Privacy'],
@@ -89,5 +90,22 @@ test('draft footer pages survive the content build and render', async ({ page })
     expect(response?.status()).toBe(200);
     await expect(page.locator('[data-draft-footer-page]')).toBeVisible();
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
+    const links = page.locator('[data-draft-footer-page] a[href]');
+    for (const link of await links.all()) {
+      const href = await link.getAttribute('href');
+      const url = new URL(href, siteConfig.site);
+      const external = ['http:', 'https:'].includes(url.protocol)
+        && url.origin !== new URL(siteConfig.site).origin;
+      const mark = link.locator('.codex-external-mark');
+      if (external) {
+        await expect(mark, href).toHaveCount(1);
+        await expect(mark, href).toBeVisible();
+        await expect(mark, href).toHaveText('↗');
+        await expect(mark, href).toHaveAttribute('aria-hidden', 'true');
+        await expect(link, href).toContainText('(external website)');
+      } else {
+        await expect(mark, href).toHaveCount(0);
+      }
+    }
   }
 });

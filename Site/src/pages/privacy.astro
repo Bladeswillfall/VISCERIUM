@@ -1,4 +1,5 @@
 ---
+import ArticleLink from '../components/ArticleLink.astro';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import articlePagesStylesheet from '../styles/article-pages.css?url';
 ---
@@ -26,13 +27,13 @@ import articlePagesStylesheet from '../styles/article-pages.css?url';
     <p>When you browse the Codex, our hosting and security systems may temporarily process IP addresses, request times, requested URLs and browser details.</p>
 
     <h2>Analytics</h2>
-    <p>VISCERIUM uses a self-hosted <a href="https://rybbit.com/">Rybbit</a> service to understand how people use the Codex. This includes pages read, referrals, browser and device types, approximate location and navigation patterns.</p>
+    <p>VISCERIUM uses a self-hosted <ArticleLink href="https://rybbit.com/">Rybbit</ArticleLink> service to understand how people use the Codex. This includes pages read, referrals, browser and device types, approximate location and navigation patterns.</p>
     <p>Rybbit changes the salt used to generate visitor identifiers each day, which prevents the identifiers from linking visits across days. In our current configuration, analytics records do not store visitor IP addresses or identified-user IDs. We do not use session replay. If you'd rather block analytics, that's fine. The Codex still works.</p>
     <p>We want to see how the Codex is used over the years without keeping years of individual visitor events. For long-term reporting, we store selected daily and monthly totals in a separate database. These cover pages, site use, interactions, how visitors arrive, devices, browsers, operating systems, countries, regions and datacentre classification. The archive does not copy visitor IDs, session IDs, IP addresses, city, coordinates, full query strings or comment bodies. We may retain standard UTM campaign parameters and selected event properties as part of those aggregated reports.</p>
     <p>A self-hosted Metabase dashboard reads those aggregate metrics for historical comparison. It does not receive the underlying Rybbit visitor events.</p>
 
     <h2>Comments</h2>
-    <p>Comments use VISCERIUM-hosted <a href="https://remark42.com/">Remark42</a>. Anonymous commenting is supported.</p>
+    <p>Comments use VISCERIUM-hosted <ArticleLink href="https://remark42.com/">Remark42</ArticleLink>. Anonymous commenting is supported.</p>
     <p>If you sign in through a provider, Remark42 receives the identity information needed to associate you with your comments. It processes your comments and the metadata needed to display and moderate them. It may also use short-lived network data to limit request rates, prevent spam and moderate comments.</p>
     <p>Published comments remain until you remove them where that option is available, a moderator removes them, or we complete an applicable deletion request. Deleted data may remain in rotating backups until those backups expire.</p>
 
@@ -50,7 +51,7 @@ import articlePagesStylesheet from '../styles/article-pages.css?url';
     <p>BEFORE PUBLICATION: verify the live contact Worker and the retention periods that apply to Cloudflare, Resend and any related infrastructure logs; then replace this note with the verified details.</p>
 
     <h2>Open-web features</h2>
-    <p>VISCERIUM can use <a href="https://webmention.io/">Webmention.io</a> to receive public references to Codex pages from other websites. Webmentions are not private messages.</p>
+    <p>VISCERIUM can use <ArticleLink href="https://webmention.io/">Webmention.io</ArticleLink> to receive public references to Codex pages from other websites. Webmentions are not private messages.</p>
 
     <h2>Security</h2>
     <p>We use HTTPS. Where available, we apply restrictive browser and security policies and hardened DNS and network settings. Connections through Cloudflare can use hybrid post-quantum TLS key agreement if your browser supports it.</p>
@@ -67,7 +68,7 @@ import articlePagesStylesheet from '../styles/article-pages.css?url';
     <p>BEFORE PUBLICATION: do not enable the shorter Rybbit retention period until the historical backfill and source-comparison checks pass. Verify that the 60-day retention period is active. Set explicit time-based retention for host and infrastructure logs and any manual or off-site backups, then replace this note with the verified periods.</p>
 
     <h2>Your information and rights</h2>
-    <p>Depending on your circumstances, data-protection law may give you rights to access, correct, delete, restrict or object to processing of personal data about you. Remark42 users should still have the comment system's export and deletion options. When the private channel is available, you can send privacy questions and requests through the VISCERIUM <a href="/contact/">Contact page</a>. If the private channel is unavailable, do not put personal information into a public issue report.</p>
+    <p>Depending on your circumstances, data-protection law may give you rights to access, correct, delete, restrict or object to processing of personal data about you. Remark42 users should still have the comment system's export and deletion options. When the private channel is available, you can send privacy questions and requests through the VISCERIUM <ArticleLink href="/contact/">Contact page</ArticleLink>. If the private channel is unavailable, do not put personal information into a public issue report.</p>
     <p>If we cannot link an analytics record to you, we may be unable to identify your record. We will not collect extra identifying information just to link you to data that we collected without your identity.</p>
 
     <h2>Who is responsible</h2>

@@ -1,4 +1,5 @@
 ---
+import ArticleLink from '../components/ArticleLink.astro';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import siteConfig from '../../site.config.mjs';
 import articlePagesStylesheet from '../styles/article-pages.css?url';
@@ -27,25 +28,25 @@ import articlePagesStylesheet from '../styles/article-pages.css?url';
     <p>We want everyone to be able to explore the Codex, including disabled readers. We are working to remove barriers to reading, navigation, understanding and interaction.</p>
 
     <h2>Accessibility standard</h2>
-    <p>We are working towards <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a> Level AA across the public VISCERIUM Codex where reasonably practicable. We are not claiming full conformance yet.</p>
+    <p>We are working towards <ArticleLink href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</ArticleLink> Level AA across the public VISCERIUM Codex where reasonably practicable. We are not claiming full conformance yet.</p>
 
     <h2>What we are doing</h2>
     <ul>
-      <li>Use semantic HTML before <a href="https://www.w3.org/WAI/standards-guidelines/aria/">ARIA</a>. Give pages meaningful landmarks, headings and labels.</li>
+      <li>Use semantic HTML before <ArticleLink href="https://www.w3.org/WAI/standards-guidelines/aria/">ARIA</ArticleLink>. Give pages meaningful landmarks, headings and labels.</li>
       <li>Support keyboard navigation and visible focus states for interactive controls.</li>
       <li>Aim for usable pointer and touch targets, with a 44 CSS pixel minimum where VISCERIUM controls their dimensions.</li>
       <li>Avoid relying on colour alone to communicate state, selection, errors or relationships.</li>
       <li>Respect reduced-motion and forced-colour or high-contrast preferences.</li>
       <li>Provide useful alternative text for meaningful images and explicitly mark decorative images as decorative.</li>
       <li>Provide readable alternatives where interactive maps, graphs, timelines or other visualisations cannot convey the same information accessibly.</li>
-      <li>Consider accessibility when <a href="https://www.w3.org/International/">supporting different languages</a>, including text direction, labels and keyboard behaviour.</li>
+      <li>Consider accessibility when <ArticleLink href="https://www.w3.org/International/">supporting different languages</ArticleLink>, including text direction, labels and keyboard behaviour.</li>
       <li>Provide reader settings for selected presentation and content preferences.</li>
       <li>Announce important dynamic interface changes to assistive technology where appropriate.</li>
-      <li>Run automated <a href="https://github.com/dequelabs/axe-core">Axe</a> checks as part of our continuous integration tests to catch common WCAG Level A and AA problems. Also test manually, including with a keyboard.</li>
+      <li>Run automated <ArticleLink href="https://github.com/dequelabs/axe-core">Axe</ArticleLink> checks as part of our continuous integration tests to catch common WCAG Level A and AA problems. Also test manually, including with a keyboard.</li>
     </ul>
 
     <h2>Reporting an accessibility problem</h2>
-    <p>If you have trouble accessing any part of VISCERIUM, use the <a href="/contact/">Contact page</a>. Public site bugs can also go through <a href="/support/">Support</a> or the {siteConfig.githubRepoUrl ? <a href={siteConfig.githubRepoUrl}>public repository</a> : 'public repository'} when appropriate. Do not post private or sensitive information in a public issue.</p>
+    <p>If you have trouble accessing any part of VISCERIUM, use the <ArticleLink href="/contact/">Contact page</ArticleLink>. Public site bugs can also go through <ArticleLink href="/support/">Support</ArticleLink> or the {siteConfig.githubRepoUrl ? <ArticleLink href={siteConfig.githubRepoUrl}>public repository</ArticleLink> : 'public repository'} when appropriate. Do not post private or sensitive information in a public issue.</p>
 
     <p>Tell us which page or feature caused trouble, what you expected to happen and what happened instead. If you're comfortable sharing it, include your browser or assistive technology. You don't need to know what caused the problem to report it.</p>
 

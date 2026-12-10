@@ -1,4 +1,5 @@
 ---
+import ArticleLink from '../components/ArticleLink.astro';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import siteConfig from '../../site.config.mjs';
 import articlePagesStylesheet from '../styles/article-pages.css?url';
@@ -28,7 +29,7 @@ const repositoryLicenseUrl = siteConfig.githubRepoUrl
 
     <p>VISCERIUM is a dark fictional universe told through several media. Its stories take place on and around Errack in the Degel System, across four eras of the same history: CITADEL, SMOG, NEARSIGHT and ENTROPY.</p>
 
-    <p>Elias Vail created VISCERIUM. The project began in 2021 and continues through worldbuilding, fiction, visual work, software and the public <a href="/start-here/">VISCERIUM Codex</a>.</p>
+    <p>Elias Vail created VISCERIUM. The project began in 2021 and continues through worldbuilding, fiction, visual work, software and the public <ArticleLink href="/start-here/">VISCERIUM Codex</ArticleLink>.</p>
 
     <h2>The VISCERIUM Codex</h2>
     <p>The VISCERIUM Codex is the public archive of the setting. It collects published material about its peoples, creatures, factions, histories, technologies and mysteries.</p>
@@ -36,15 +37,15 @@ const repositoryLicenseUrl = siteConfig.githubRepoUrl
 
     <h2>How VISCERIUM is made</h2>
     <p>People conceive, write, edit, design and approve VISCERIUM's creative work. We do not use generative AI to produce published lore, fiction, artwork or other creative canon.</p>
-    <p>We may use software, automation and AI-assisted tools for research, critique, organisation, testing, accessibility, software development and other technical tasks. People retain authorship and decide what becomes canon. The <a href="/policies/content-production/">Content &amp; Production Statement</a> explains this boundary in full.</p>
+    <p>We may use software, automation and AI-assisted tools for research, critique, organisation, testing, accessibility, software development and other technical tasks. People retain authorship and decide what becomes canon. The <ArticleLink href="/policies/content-production/">Content &amp; Production Statement</ArticleLink> explains this boundary in full.</p>
 
     <h2>The project and its software</h2>
-    <p>We build the Codex from reviewed, published source material. The {siteConfig.githubRepoUrl ? <a href={siteConfig.githubRepoUrl}>public VISCERIUM repository</a> : 'public VISCERIUM repository'} also contains the website, build systems, tests, creator tools and technical documentation used to maintain it.</p>
-    <p>VISCERIUM creative material remains proprietary and all rights are reserved. Original first-party software is open source where covered by the {repositoryLicenseUrl ? <a href={repositoryLicenseUrl}>MIT License</a> : 'MIT License'}. Third-party software and assets remain subject to their own licence terms.</p>
+    <p>We build the Codex from reviewed, published source material. The {siteConfig.githubRepoUrl ? <ArticleLink href={siteConfig.githubRepoUrl}>public VISCERIUM repository</ArticleLink> : 'public VISCERIUM repository'} also contains the website, build systems, tests, creator tools and technical documentation used to maintain it.</p>
+    <p>VISCERIUM creative material remains proprietary and all rights are reserved. Original first-party software is open source where covered by the {repositoryLicenseUrl ? <ArticleLink href={repositoryLicenseUrl}>MIT License</ArticleLink> : 'MIT License'}. Third-party software and assets remain subject to their own licence terms.</p>
 
     <h2>Contributing and collaboration</h2>
-    <p>Readers can report typos, broken links, content corrections, site bugs and feature ideas through the <a href="/support/">Support page</a>. You can propose changes to code, documentation, accessibility, tests, tools and the interface through the {siteConfig.githubRepoUrl ? <a href={siteConfig.githubRepoUrl}>public repository</a> : 'public repository'}. We handle creative collaborations separately. Suggestions, discussions and submissions do not automatically become canon.</p>
-    <p>For private questions about collaboration, licensing, attribution, rights or other matters, use the <a href="/contact/">Contact page</a>.</p>
+    <p>Readers can report typos, broken links, content corrections, site bugs and feature ideas through the <ArticleLink href="/support/">Support page</ArticleLink>. You can propose changes to code, documentation, accessibility, tests, tools and the interface through the {siteConfig.githubRepoUrl ? <ArticleLink href={siteConfig.githubRepoUrl}>public repository</ArticleLink> : 'public repository'}. We handle creative collaborations separately. Suggestions, discussions and submissions do not automatically become canon.</p>
+    <p>For private questions about collaboration, licensing, attribution, rights or other matters, use the <ArticleLink href="/contact/">Contact page</ArticleLink>.</p>
 
     <p>VISCERIUM created by Elias Vail. © 2021-2026 Elias Vail. All rights reserved.</p>
   </article>
