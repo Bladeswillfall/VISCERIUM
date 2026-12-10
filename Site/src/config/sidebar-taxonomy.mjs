@@ -11,6 +11,7 @@ export const ROOT_SIDEBAR_SECTIONS = Object.freeze([
   { key: 'the-wyrd', label: 'The Wyrd', icon: 'wyrd', order: 30, aliases: ['wyrd'] },
   { key: 'naranoricon', label: 'Naranoricon', icon: 'naranor', order: 40 },
   { key: 'myrkildicary', label: 'Myrkildicary', icon: 'myrkild', order: 50 },
+  { key: 'calendar', label: 'Calendars', icon: 'event', order: 55 },
   { key: 'meta-content', label: 'Meta Content', icon: 'codex', order: 60, aliases: ['meta', 'demo'] },
 ]);
 

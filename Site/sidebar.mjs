@@ -166,8 +166,8 @@ function addGeneralArticle(groups, rawSegments, data, title, link) {
   let segments = rawSegments[0] === 'universal' ? rawSegments.slice(1) : rawSegments;
   const root = segments[0];
 
-  // These routes have their own navigation in the site footer or Calendar page.
-  if (['index', 'start-here', 'calendar', 'policies'].includes(root)) return;
+  // Start Here is added once at the top of the sidebar; policies live in the footer.
+  if (['index', 'start-here', 'policies'].includes(root)) return;
 
   // Interyear events belong alongside the historical eras, not in a second Events root.
   if (root === 'events' && ['interyears', 'index'].includes(segments[1])) {
@@ -260,8 +260,11 @@ export async function buildSidebar() {
 
     addExplorationLinks(groups);
 
-    return buildEntries(groups);
+    return [
+      { label: 'Start Here', link: '/start-here/', attrs: { 'data-sidebar-icon': 'home' } },
+      ...buildEntries(groups),
+    ];
   } catch {
-    return [{ label: 'Start Here', link: '/' }];
+    return [{ label: 'Start Here', link: '/start-here/' }];
   }
 }

@@ -90,7 +90,7 @@ test('footer hides empty metadata but preserves article edit links', async ({ pa
   }
 });
 
-test('sidebar groups lore and leaves site resources in the footer', async ({ page }) => {
+test('sidebar groups lore and keeps resources reachable', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('http://127.0.0.1:4321/start-here/', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Show sidebar' }).click();
@@ -101,7 +101,16 @@ test('sidebar groups lore and leaves site resources in the footer', async ({ pag
   await expect(interyears.locator('a[href^="/events/interyears/"]').first()).toBeAttached();
   const statements = sidebar.locator('[data-sidebar-row="Meta Content"] [data-sidebar-row="Statements"]');
   await expect(statements.locator('a[href="/statements/human-authorship-and-ai/"]')).toHaveCount(1);
-  await expect(sidebar.locator('a[href^="/calendar/"], a[href^="/policies/"], a[href="/start-here/"], a[href="/index/"], a[href="/archive/"], a[href="/glossary/"]')).toHaveCount(0);
+  await expect(sidebar.locator('a[href^="/policies/"], a[href="/index/"], a[href="/archive/"], a[href="/glossary/"]')).toHaveCount(0);
+  const rootRows = sidebar.locator('.codex-sidebar-tree .top-level > li');
+  const labels = await rootRows.evaluateAll((rows) => rows.map((row) => row.getAttribute('data-sidebar-row')));
+  expect(labels[0]).toBe('Start Here');
+  expect(labels[labels.indexOf('Meta Content') - 1]).toBe('Calendars');
+  await expect(rootRows.first().getByRole('link', { name: 'Start Here' })).toHaveAttribute('href', '/start-here/');
+  const calendars = sidebar.locator('[data-sidebar-row="Calendars"]');
+  await calendars.locator(':scope > details > summary').click();
+  await expect(calendars.locator('a[href="/calendar/"]')).toBeVisible();
+  await expect(calendars.locator('a[href="/calendar/okse/"]')).toBeVisible();
 
   await page.getByRole('button', { name: 'Hide sidebar' }).click();
   const resources = page.getByRole('navigation', { name: 'Codex destinations' })

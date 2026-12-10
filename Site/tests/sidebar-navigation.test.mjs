@@ -18,17 +18,20 @@ function flattenSidebar(entries) {
 test('sidebar follows the canonical global and era hierarchy', async () => {
   const sidebar = await buildSidebar();
   const groups = sidebar.filter((entry) => Array.isArray(entry.items));
-  const groupLabels = groups.map(labelOf);
-
-  assert.deepEqual(groupLabels, [
+  assert.deepEqual(sidebar.map(labelOf), [
+    'Start Here',
     'Degel System',
     'Eras',
     'The Wyrd',
     'Naranoricon',
     'Myrkildicary',
+    'Calendars',
     'Meta Content',
   ]);
-  assert.equal(sidebar.length, groups.length);
+  assert.equal(sidebar[0].link, '/start-here/');
+  const calendars = groups.find((entry) => labelOf(entry) === 'Calendars');
+  assert.ok(calendars.items.some((entry) => entry.link === '/calendar/'));
+  assert.ok(calendars.items.some((entry) => entry.link === '/calendar/okse/'));
 
   const degel = groups.find((entry) => labelOf(entry) === 'Degel System');
   assert.ok(degel);
