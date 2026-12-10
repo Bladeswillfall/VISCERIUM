@@ -348,7 +348,7 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
 
   function syncLinks() {
     const links = [...article.querySelectorAll('main a[href], .codex-sidebar-card a[href], .codex-referenced-in a[href]')]
-      .filter((link) => !link.closest('nav, [role="navigation"], [data-smart-tooltip], .codex-article-preview, [data-codex-storyteller-content], [role="menu"], [role="tablist"]')
+      .filter((link) => !link.closest('nav, [role="navigation"], [data-smart-tooltip], .codex-article-preview, .record, .home-era-card, .home-route-card, .start-route-card, [data-codex-storyteller-content], [role="menu"], [role="tablist"]')
         && link.textContent.trim() && !link.querySelector('img') && !link.hasAttribute('download'));
     const eligible = new Map(links.map((link) => [link, previewRoute(link.getAttribute('href'), view.location.href)])
       .filter(([, route]) => route && Object.hasOwn(entries, route)));
