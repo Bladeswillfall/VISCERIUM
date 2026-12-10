@@ -281,6 +281,14 @@ body:not(:has(.home-gateway)) .sl-markdown-content p {
   margin-block: 0 .72rem;
 }
 
+/* Separate document metadata from the opening text. */
+.sl-markdown-content hr.codex-document-divider {
+  inline-size: 100%;
+  margin-block: .75rem 1rem;
+  border: 0;
+  border-block-start: 1px solid var(--codex-border);
+}
+
 /* Restrained geometric markers give unordered reference lists a Codex identity. */
 body:not(:has(.home-gateway)) .sl-markdown-content ul > li::marker {
   content: '◆  ';

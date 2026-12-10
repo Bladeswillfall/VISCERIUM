@@ -19,6 +19,8 @@ updated: 2026-10-07
 word_count: 693
 ---
 
+<hr class="codex-document-divider" />
+
 VISCERIUM is a human-created fictional universe.
 
 We use modern software, automation and AI-assisted tools where they are useful, but maintain a clear distinction between **tools which support our work** and **the people who create VISCERIUM**.
