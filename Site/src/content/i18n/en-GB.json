@@ -27,6 +27,7 @@
   "viscerium.article.datesLabel": "Article publication dates",
   "viscerium.article.published": "Published",
   "viscerium.article.updated": "Updated",
+  "viscerium.article.lastUpdated": "Last updated:",
   "viscerium.article.readingTime_one": "{{count}} min read",
   "viscerium.article.readingTime_other": "{{count}} min read",
   "viscerium.article.readingTimeLabel_one": "Reading time: {{count}} minute",

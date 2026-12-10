@@ -9,6 +9,11 @@ export function normalisePageSlug(value) {
     .replace(/^index$/i, '');
 }
 
+export function isDocumentPage(slug) {
+  return /^(?:policies|statements)\//.test(slug)
+    || ['about', 'privacy', 'accessibility', 'copyright'].includes(slug);
+}
+
 export function classifyCodexPage(entry = {}, fallbackId = '') {
   const slug = normalisePageSlug(entry.slug ?? fallbackId);
   const type = String(entry.type ?? '').trim().toLowerCase();

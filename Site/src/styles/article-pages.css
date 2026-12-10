@@ -281,10 +281,40 @@ body:not(:has(.home-gateway)) .sl-markdown-content p {
   margin-block: 0 .72rem;
 }
 
-/* Separate document metadata from the opening text. */
-.sl-markdown-content hr.codex-document-divider {
+/* Documents share one left edge across the Starlight title and content panels. */
+body:has(.codex-document-title) .codex-main-pane > main > .content-panel:has(.codex-document-title) {
+  padding-block-end: .5rem;
+}
+
+body:has(.codex-document-title) .codex-main-pane > main > .content-panel:has(.sl-markdown-content):not(:has(.codex-document-title)) {
+  padding-block-start: .5rem;
+}
+
+body:has(.codex-document-title) .codex-main-pane > main > .content-panel .sl-markdown-content {
+  padding-inline: 0;
+  margin-block-start: 0;
+}
+
+body:has(.codex-document-title) .codex-breadcrumbs {
+  margin-block: 0 .75rem;
+  padding-block-start: 0;
+  border: 0;
+}
+
+body:has(.codex-document-title) h1#_top {
+  margin-block: 0 .35rem;
+}
+
+.codex-document-date {
+  margin-block: .35rem 0;
+  font-family: var(--vc-font-ui);
+  font-size: .875rem;
+  color: var(--sl-color-gray-3);
+}
+
+hr.codex-document-divider {
   inline-size: 100%;
-  margin-block: .75rem 1rem;
+  margin-block: .75rem 0;
   border: 0;
   border-block-start: 1px solid var(--codex-border);
 }
