@@ -326,8 +326,9 @@
   border-block-start: 1px solid var(--settings-line);
   color: var(--settings-muted) !important;
   font-family: var(--vc-font-ui, system-ui, sans-serif);
-  font-size: var(--sl-text-xs) !important;
+  font-size: calc(var(--sl-text-xs) * .88) !important;
   line-height: 1.45 !important;
+  opacity: .68;
 }
 
 /* --------------------------------------------------------------------------
