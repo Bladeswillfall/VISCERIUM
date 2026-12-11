@@ -17,6 +17,27 @@ for (const theme of ['light', 'dark']) {
     await toggle.focus();
     await page.keyboard.press('Space');
     await expect(toggle).toBeChecked();
+    const contrast = await toggle.evaluate((input) => {
+      const track = input.nextElementSibling;
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 1;
+      const context = canvas.getContext('2d');
+      function luminance(colour) {
+        context.fillStyle = colour;
+        context.fillRect(0, 0, 1, 1);
+        const rgb = [...context.getImageData(0, 0, 1, 1).data].slice(0, 3).map((channel) => {
+          const value = channel / 255;
+          return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+        });
+        return rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722;
+      }
+      const colours = [
+        luminance(getComputedStyle(track).backgroundColor),
+        luminance(getComputedStyle(track, '::after').backgroundColor),
+      ].sort((a, b) => b - a);
+      return (colours[0] + .05) / (colours[1] + .05);
+    });
+    expect(contrast).toBeGreaterThanOrEqual(3);
     await expect(root).toHaveAttribute('data-dyslexia-reading', '');
     await expect(paragraph).toHaveCSS('font-family', /Arial/);
     await page.reload();

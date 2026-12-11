@@ -36,17 +36,19 @@ import articlePagesStylesheet from '../styles/article-pages.css?url';
     <p>We want to see how the Codex is used over the years without keeping years of individual visitor events. For long-term reporting, we store selected daily and monthly totals in a separate database. These cover pages, site use, interactions, how visitors arrive, devices, browsers, operating systems, countries, regions and datacentre classification. The archive does not copy visitor IDs, session IDs, IP addresses, city, coordinates, full query strings or comment bodies. We may retain standard UTM campaign parameters and selected event properties as part of those aggregated reports.</p>
     <p>A self-hosted Metabase dashboard reads those aggregate metrics for historical comparison. It does not receive the underlying Rybbit visitor events.</p>
 
-    <h3>Analytics preferences</h3>
-    <p>You can disable usage analytics without affecting your access to the Codex or its features. Your preference is saved in this browser and can be changed at any time. It takes effect when the page reloads.</p>
-    <label class="reader-settings-switch-row analytics-preference">
-      <span>
-        <strong>Usage analytics</strong>
-        <small id="analytics-preference-status" aria-live="polite">Checking your preference…</small>
-      </span>
-      <input id="analytics-preference" type="checkbox" role="switch" aria-label="Usage analytics" aria-describedby="analytics-preference-status" disabled />
-      <span class="reader-settings-switch" aria-hidden="true"></span>
-    </label>
-    <noscript><p>Analytics scripts do not run with JavaScript disabled.</p></noscript>
+    <section class="analytics-preferences" aria-labelledby="analytics-preferences-heading">
+      <h3 id="analytics-preferences-heading">Analytics preferences</h3>
+      <p>You can disable usage analytics without affecting your access to the Codex or its features. Your preference is saved in this browser and can be changed at any time. It takes effect when the page reloads.</p>
+      <label class="reader-settings-switch-row analytics-preference">
+        <span>
+          <strong>Usage analytics</strong>
+          <small id="analytics-preference-status" aria-live="polite">Checking your preference…</small>
+        </span>
+        <input id="analytics-preference" type="checkbox" role="switch" aria-label="Usage analytics" aria-describedby="analytics-preference-status" disabled />
+        <span class="reader-settings-switch" aria-hidden="true"></span>
+      </label>
+      <noscript><p>Analytics scripts do not run with JavaScript disabled.</p></noscript>
+    </section>
 
     <h2>Comments</h2>
     <p>Comments use VISCERIUM-hosted <ArticleLink href="https://remark42.com/">Remark42</ArticleLink>. Anonymous commenting is supported.</p>
@@ -116,6 +118,10 @@ import articlePagesStylesheet from '../styles/article-pages.css?url';
 <style>
   #analytics {
     scroll-margin-block-start: calc(var(--sl-nav-height, 4rem) + 1rem);
+  }
+
+  .analytics-preferences {
+    margin-inline-start: clamp(.75rem, 3vw, 2rem);
   }
 
   .analytics-preference {

@@ -130,7 +130,7 @@ test('privacy preference stops configured analytics across page loads and can be
   await page.route(base + '/**', async (route) => {
     if (!route.request().isNavigationRequest()) return route.continue();
     const response = await route.fetch();
-    const html = (await response.text()).replace(/<script\\b[^>]*id=["']usage-analytics-init["'][^>]*>[\\s\\S]*?<\\/script>/, '');
+    const html = (await response.text()).replace(/<script\b[^>]*id=["']usage-analytics-init["'][^>]*>[\s\S]*?<\/script>/, '');
     await route.fulfill({
       response,
       body: html.replace('</head>', '<script>' + head.content + '</script></head>'),
@@ -145,14 +145,14 @@ test('privacy preference stops configured analytics across page loads and can be
   const toggle = page.getByRole('switch', { name: 'Usage analytics' });
   await expect(toggle).toBeChecked();
   requests.length = 0;
-  await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), toggle.click()]);
+  await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), toggle.locator('..').click()]);
   await expect(toggle).not.toBeChecked();
   await expect(page.locator('#analytics-preference-status')).toHaveText('Disabled');
   await page.goto(base + '/start-here/', { waitUntil: 'load' });
   await page.goto(base + '/privacy/#analytics', { waitUntil: 'load' });
   await expect(toggle).not.toBeChecked();
   expect(requests).toEqual([]);
-  await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), toggle.click()]);
+  await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), toggle.locator('..').click()]);
   await expect(toggle).toBeChecked();
   await expect.poll(() => [...new Set(requests)].sort()).toEqual(['cloudflare', 'rybbit']);
 });
