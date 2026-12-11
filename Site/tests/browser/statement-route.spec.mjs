@@ -73,7 +73,7 @@ test('document headers align breadcrumbs, title, dates and article text', async 
       const breadcrumb = page.locator('.codex-breadcrumbs');
       const date = page.locator('.codex-document-date');
       const divider = page.locator('.codex-document-divider');
-      const opening = page.locator('main .sl-markdown-content p').first();
+      const opening = page.locator('main .sl-markdown-content p:visible').first();
       for (const item of [header, breadcrumb, date, divider, opening]) await expect(item).toBeVisible();
       const [h, b, d, r, o] = await Promise.all([header, breadcrumb, date, divider, opening].map((item) => item.boundingBox()));
       expect(b.y + b.height).toBeLessThanOrEqual(h.y + 1);
