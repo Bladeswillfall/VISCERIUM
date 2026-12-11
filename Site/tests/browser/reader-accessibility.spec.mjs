@@ -152,6 +152,35 @@ test('settings theme buttons work without horizontal overflow on a narrow screen
     await expect(radio).toBeChecked();
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     expect(await panel.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+    // Header colour aliases stay dark-themed even when the settings panel is light.
+    await expect.poll(() => panel.evaluate((node) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 1;
+      const context = canvas.getContext('2d');
+      function pixel(colour) {
+        context.clearRect(0, 0, 1, 1);
+        context.fillStyle = colour;
+        context.fillRect(0, 0, 1, 1);
+        return [...context.getImageData(0, 0, 1, 1).data];
+      }
+      function luminance(rgb) {
+        const [r, g, b] = rgb.slice(0, 3).map((channel) => {
+          const value = channel / 255;
+          return value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
+        });
+        return .2126 * r + .7152 * g + .0722 * b;
+      }
+      const labels = node.querySelectorAll('h2, legend, strong, small, summary, .reader-settings-note, .reader-theme-options > label > span');
+      return Array.from(labels, (label) => {
+        const foreground = luminance(pixel(getComputedStyle(label).color));
+        let background = pixel(getComputedStyle(label).backgroundColor);
+        for (let parent = label.parentElement; background[3] === 0 && parent; parent = parent.parentElement) {
+          background = pixel(getComputedStyle(parent).backgroundColor);
+        }
+        const back = luminance(background);
+        return (Math.max(foreground, back) + .05) / (Math.min(foreground, back) + .05);
+      }).reduce((minimum, ratio) => Math.min(minimum, ratio), Infinity);
+    })).toBeGreaterThanOrEqual(4.5);
     for (const row of await panel.locator('.reader-settings-switch-row').all()) {
       expect((await row.boundingBox()).height).toBeGreaterThanOrEqual(44);
     }

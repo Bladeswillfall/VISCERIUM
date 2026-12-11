@@ -46,7 +46,7 @@
 .reader-theme-options input:focus-visible + span,
 .reader-settings-switch-row input:focus-visible + .reader-settings-switch,
 .vc-sensitive-media-reveal:focus-visible {
-  outline: 2px solid var(--sl-color-accent-high);
+  outline: 2px solid var(--settings-text, var(--sl-color-accent-high));
   outline-offset: 2px;
 }
 
@@ -87,7 +87,8 @@
   --settings-base: var(--codex-palette-page-light);
   --settings-group: #cecece;
   --settings-heading: #c2c2c2;
-  --settings-text: var(--sl-color-white);
+  /* Header Starlight colour aliases remain dark-themed in light mode. */
+  --settings-text: var(--codex-palette-ink);
   --settings-muted: var(--codex-palette-deep);
   --settings-button: #dedede;
   --settings-button-text: var(--codex-palette-deep);
@@ -461,7 +462,7 @@ html[data-conceal-sensitive-media] [data-sensitive-media='true']:not([data-sensi
   font-weight: 600;
 }
 .reader-shortcut-reference summary:focus-visible {
-  outline: 2px solid var(--sl-color-accent-high);
+  outline: 2px solid var(--settings-text, var(--sl-color-accent-high));
   outline-offset: 2px;
 }
 .reader-shortcut-reference dl {
