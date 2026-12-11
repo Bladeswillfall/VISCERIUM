@@ -14,8 +14,7 @@
   flex: 0 0 2.5rem;
 }
 
-.reader-settings-trigger,
-.reader-settings-close {
+.reader-settings-trigger {
   display: inline-grid;
   place-items: center;
   border: 0;
@@ -32,8 +31,26 @@
 }
 
 .reader-settings-trigger .codex-icon {
+  grid-area: 1 / 1;
   width: 1.15rem;
   height: 1.15rem;
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 180ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.reader-settings-icon-close {
+  opacity: 0;
+  transform: rotate(-45deg) scale(.8);
+}
+
+.reader-settings-trigger[aria-expanded='true'] .reader-settings-icon-open {
+  opacity: 0;
+  transform: rotate(45deg) scale(.8);
+}
+
+.reader-settings-trigger[aria-expanded='true'] .reader-settings-icon-close {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
 }
 
 .reader-settings-trigger:hover {
@@ -42,7 +59,6 @@
 }
 
 .reader-settings-trigger:focus-visible,
-.reader-settings-close:focus-visible,
 .reader-theme-options input:focus-visible + span,
 .reader-settings-switch-row input:focus-visible + .reader-settings-switch,
 .vc-sensitive-media-reveal:focus-visible {
@@ -121,21 +137,6 @@
   font-weight: 700;
 }
 
-.reader-settings-close {
-  width: 2.75rem;
-  height: 2.75rem;
-  flex: 0 0 2.75rem;
-  border-radius: .4375rem;
-  background: var(--settings-button);
-  color: var(--settings-button-text);
-  border: 1px solid var(--settings-line);
-}
-
-.reader-settings-close .codex-icon {
-  width: 1.15rem;
-  height: 1.15rem;
-}
-
 .reader-settings-section {
   display: flow-root;
   min-width: 0;
@@ -209,8 +210,7 @@
 }
 
 @media (hover: hover) {
-  .reader-theme-options > label > span:hover,
-  .reader-settings-close:hover {
+  .reader-theme-options > label > span:hover {
     outline: 1px solid currentColor;
     outline-offset: -2px;
   }
@@ -399,6 +399,7 @@ html[data-conceal-sensitive-media] [data-sensitive-media='true']:not([data-sensi
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .reader-settings-trigger .codex-icon,
   .reader-theme-options > label > span,
   .reader-settings-switch,
   .reader-settings-switch::after {

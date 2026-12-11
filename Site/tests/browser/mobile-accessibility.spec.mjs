@@ -27,18 +27,31 @@ test('mobile header controls expose 44px targets and remain interactive', async 
   await expect(page.locator('#telescope-dialog')).toBeVisible();
 });
 
-test('settings dialog focuses its full-size close control', async ({ page }) => {
+test('settings trigger becomes the close control and restores focus', async ({ page }) => {
   await page.goto('http://127.0.0.1:4321/start-here/', { waitUntil: 'networkidle' });
-  await page.locator('[data-reader-settings-trigger]').click();
-  const close = page.locator('[data-reader-settings-close]');
-  await expect(close).toBeFocused();
-  const box = await close.boundingBox();
-  expect(box).not.toBeNull();
-  expect(box.width).toBeGreaterThanOrEqual(44);
-  expect(box.height).toBeGreaterThanOrEqual(44);
+  const trigger = page.getByRole('button', { name: 'Reader settings', exact: true });
+  const panel = page.locator('[data-reader-settings-panel]');
+  const cog = trigger.locator('.reader-settings-icon-open');
+  const cross = trigger.locator('.reader-settings-icon-close');
+  await expect(cog).toHaveCSS('opacity', '1');
+  await expect(cross).toHaveCSS('opacity', '0');
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+  const close = page.getByRole('button', { name: 'Close reader settings', exact: true });
+  await expect(close).toHaveAttribute('aria-expanded', 'true');
+  await expect(panel.getByRole('heading', { name: 'Reader settings' })).toBeFocused();
+  await expect(close.locator('.reader-settings-icon-open')).toHaveCSS('opacity', '0');
+  await expect(close.locator('.reader-settings-icon-close')).toHaveCSS('opacity', '1');
   await close.click();
-  await expect(page.locator('[data-reader-settings-panel]')).toBeHidden();
-  await expect(page.locator('[data-reader-settings-trigger]')).toBeFocused();
+  await expect(panel).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(cog).toHaveCSS('opacity', '1');
+  await expect(cross).toHaveCSS('opacity', '0');
+  await trigger.click();
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(trigger).toBeFocused();
 });
 
 test('footer secondary copy remains readable at narrow viewport widths', async ({ page }) => {
