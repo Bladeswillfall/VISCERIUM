@@ -27,25 +27,38 @@ test('mobile header controls expose 44px targets and remain interactive', async 
   await expect(page.locator('#telescope-dialog')).toBeVisible();
 });
 
-test('settings dialog focuses its full-size close control', async ({ page }) => {
+test('settings trigger becomes the close control and restores focus', async ({ page }) => {
   await page.goto('http://127.0.0.1:4321/start-here/', { waitUntil: 'networkidle' });
-  await page.locator('[data-reader-settings-trigger]').click();
-  const close = page.locator('[data-reader-settings-close]');
-  await expect(close).toBeFocused();
-  const box = await close.boundingBox();
-  expect(box).not.toBeNull();
-  expect(box.width).toBeGreaterThanOrEqual(44);
-  expect(box.height).toBeGreaterThanOrEqual(44);
+  const trigger = page.getByRole('button', { name: 'Reader settings', exact: true });
+  const panel = page.locator('[data-reader-settings-panel]');
+  const cog = trigger.locator('.reader-settings-icon-open');
+  const cross = trigger.locator('.reader-settings-icon-close');
+  await expect(cog).toHaveCSS('opacity', '1');
+  await expect(cross).toHaveCSS('opacity', '0');
+  await trigger.focus();
+  await page.keyboard.press('Enter');
+  const close = page.getByRole('button', { name: 'Close reader settings', exact: true });
+  await expect(close).toHaveAttribute('aria-expanded', 'true');
+  await expect(panel.getByRole('heading', { name: 'Reader settings' })).toBeFocused();
+  await expect(close.locator('.reader-settings-icon-open')).toHaveCSS('opacity', '0');
+  await expect(close.locator('.reader-settings-icon-close')).toHaveCSS('opacity', '1');
   await close.click();
-  await expect(page.locator('[data-reader-settings-panel]')).toBeHidden();
-  await expect(page.locator('[data-reader-settings-trigger]')).toBeFocused();
+  await expect(panel).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(cog).toHaveCSS('opacity', '1');
+  await expect(cross).toHaveCSS('opacity', '0');
+  await trigger.click();
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(trigger).toBeFocused();
 });
 
 test('footer secondary copy remains readable at narrow viewport widths', async ({ page }) => {
   await page.goto('http://127.0.0.1:4321/', { waitUntil: 'networkidle' });
   const selectors = [
     '.footer-brand__notice',
-    '.footer-wayfinder__routes a',
+    '.footer-wayfinder__links a',
     '.policy-link__title',
     '.policy-link__description',
   ];
@@ -88,4 +101,41 @@ test('footer hides empty metadata but preserves article edit links', async ({ pa
     await expect(footerMeta).toBeVisible();
     await expect(footerMeta.locator('a.codex-edit-link')).toBeVisible();
   }
+});
+
+test('sidebar groups lore and keeps resources reachable', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('http://127.0.0.1:4321/start-here/', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Show sidebar' }).click();
+  const sidebar = page.locator('.codex-sidebar-layout');
+  await expect(sidebar).toBeVisible();
+
+  const interyears = sidebar.locator('[data-sidebar-row="Eras"] [data-sidebar-row="Interyears"]');
+  await expect(interyears.locator('a[href^="/events/interyears/"]').first()).toBeAttached();
+  const statements = sidebar.locator('[data-sidebar-row="Meta Content"] [data-sidebar-row="Statements"]');
+  await expect(statements.locator('a[href="/statements/human-authorship-and-ai/"]')).toHaveCount(1);
+  await expect(sidebar.locator('a[href^="/policies/"], a[href="/index/"], a[href="/archive/"], a[href="/glossary/"]')).toHaveCount(0);
+  const rootRows = sidebar.locator('.codex-sidebar-tree .top-level > li');
+  const labels = await rootRows.evaluateAll((rows) => rows.map((row) => row.getAttribute('data-sidebar-row')));
+  expect(labels[0]).toBe('Start Here');
+  expect(labels[labels.indexOf('Meta Content') - 1]).toBe('Calendars');
+  await expect(rootRows.first().getByRole('link', { name: 'Start Here' })).toHaveAttribute('href', '/start-here/');
+  const calendars = sidebar.locator('[data-sidebar-row="Calendars"]');
+  await calendars.locator(':scope > details > summary').click();
+  await expect(calendars.locator('a[href="/calendar/"]')).toBeVisible();
+  await expect(calendars.locator('a[href="/calendar/okse/"]')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Hide sidebar' }).click();
+  const resources = page.getByRole('navigation', { name: 'Codex destinations' })
+    .locator('.footer-wayfinder__group').filter({ has: page.getByRole('heading', { name: 'Resources', exact: true }) });
+  for (const [path, title] of [['/start-here/', 'Start Here'], ['/calendar/', 'Calendar'], ['/index/', 'Index'], ['/archive/', 'The Archive'], ['/glossary/', 'Glossary']]) {
+    const link = resources.getByRole('link', { name: title, exact: true });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', path);
+  }
+  for (const path of ['/index/', '/archive/', '/glossary/', '/calendar/']) {
+    const response = await page.goto(`http://127.0.0.1:4321${path}`, { waitUntil: 'domcontentloaded' });
+    expect(response?.status()).toBe(200);
+  }
+  await expect(page.locator('main a[href="/calendar/okse/"]').first()).toBeVisible();
 });

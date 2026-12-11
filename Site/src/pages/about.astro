@@ -1,0 +1,52 @@
+---
+import ArticleLink from '../components/ArticleLink.astro';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import siteConfig from '../../site.config.mjs';
+import articlePagesStylesheet from '../styles/article-pages.css?url';
+
+const repositoryLicenseUrl = siteConfig.githubRepoUrl
+  ? `${siteConfig.githubRepoUrl}/blob/main/LICENSE-CODE.md`
+  : '';
+---
+
+<StarlightPage
+  hasSidebar={false}
+  frontmatter={{
+    title: 'About us',
+    description: 'About VISCERIUM, the Codex, how the project is made, and how to contribute.',
+    updated: new Date('2026-09-11'),
+    pagefind: false,
+    tableOfContents: false,
+    giscus: false,
+    head: [
+      { tag: 'link', attrs: { rel: 'stylesheet', href: articlePagesStylesheet } },
+      { tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } },
+    ],
+  }}
+>
+  <article class="sl-markdown-content" data-draft-footer-page>
+    <p><em>First draft for review. Remove this note before publication.</em></p>
+
+    <p>VISCERIUM is a dark fictional universe told through several media. Its stories take place on and around Errack in the Degel System, across four eras of the same history: CITADEL, SMOG, NEARSIGHT and ENTROPY.</p>
+
+    <p>Elias Vail created VISCERIUM. The project began in 2021 and continues through worldbuilding, fiction, visual work, software and the public <ArticleLink href="/start-here/">VISCERIUM Codex</ArticleLink>.</p>
+
+    <h2>The VISCERIUM Codex</h2>
+    <p>The VISCERIUM Codex is the public archive of the setting. It collects published material about its peoples, creatures, factions, histories, technologies and mysteries.</p>
+    <p>Each era carries the discoveries, conflicts, cultures and damage of those that came before it. You can follow those connections through the Codex, starting with whichever era interests you.</p>
+
+    <h2>How VISCERIUM is made</h2>
+    <p>People conceive, write, edit, design and approve VISCERIUM's creative work. We do not use generative AI to produce published lore, fiction, artwork or other creative canon.</p>
+    <p>We may use software, automation and AI-assisted tools for research, critique, organisation, testing, accessibility, software development and other technical tasks. People retain authorship and decide what becomes canon. The <ArticleLink href="/policies/content-production/">Content &amp; Production Statement</ArticleLink> explains this boundary in full.</p>
+
+    <h2>The project and its software</h2>
+    <p>We build the Codex from reviewed, published source material. The {siteConfig.githubRepoUrl ? <ArticleLink href={siteConfig.githubRepoUrl}>public VISCERIUM repository</ArticleLink> : 'public VISCERIUM repository'} also contains the website, build systems, tests, creator tools and technical documentation used to maintain it.</p>
+    <p>VISCERIUM creative material remains proprietary and all rights are reserved. Original first-party software is open source where covered by the {repositoryLicenseUrl ? <ArticleLink href={repositoryLicenseUrl}>MIT License</ArticleLink> : 'MIT License'}. Third-party software and assets remain subject to their own licence terms.</p>
+
+    <h2>Contributing and collaboration</h2>
+    <p>Readers can report typos, broken links, content corrections, site bugs and feature ideas through the <ArticleLink href="/support/">Support page</ArticleLink>. You can propose changes to code, documentation, accessibility, tests, tools and the interface through the {siteConfig.githubRepoUrl ? <ArticleLink href={siteConfig.githubRepoUrl}>public repository</ArticleLink> : 'public repository'}. We handle creative collaborations separately. Suggestions, discussions and submissions do not automatically become canon.</p>
+    <p>For private questions about collaboration, licensing, attribution, rights or other matters, use the <ArticleLink href="/contact/">Contact page</ArticleLink>.</p>
+
+    <p>VISCERIUM created by Elias Vail. © 2021-2026 Elias Vail. All rights reserved.</p>
+  </article>
+</StarlightPage>

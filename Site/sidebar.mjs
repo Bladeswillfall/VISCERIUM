@@ -163,12 +163,21 @@ function addHistoricalEraArticle(groups, segments, data, title, link) {
 }
 
 function addGeneralArticle(groups, rawSegments, data, title, link) {
-  const segments = rawSegments[0] === 'universal' ? rawSegments.slice(1) : rawSegments;
-  if (segments.length < 2) return false;
+  let segments = rawSegments[0] === 'universal' ? rawSegments.slice(1) : rawSegments;
+  const root = segments[0];
 
-  const rootDefinition = rootSidebarSection(segments[0]);
-  const rootSegment = rootDefinition?.key ?? segments[0];
-  let group = ensureGroup(groups, rootSegment, 'root');
+  // Start Here is added once at the top of the sidebar; policies live in the footer.
+  if (['index', 'start-here', 'policies'].includes(root)) return;
+
+  // Interyear events belong alongside the historical eras, not in a second Events root.
+  if (root === 'events' && ['interyears', 'index'].includes(segments[1])) {
+    segments = ['eras', 'interyears', ...segments.slice(segments[1] === 'interyears' ? 2 : 1)];
+  } else if (!rootSidebarSection(root)) {
+    // Keep uncategorised content reachable without creating new root folders.
+    segments = ['meta-content', ...segments];
+  }
+
+  let group = ensureGroup(groups, segments[0], 'root');
 
   for (const segment of segments.slice(1, -1)) {
     if (segment === 'index') continue;
@@ -176,7 +185,6 @@ function addGeneralArticle(groups, rawSegments, data, title, link) {
   }
 
   addLink(group, articleEntry(data, title, link, segments.at(-1) === 'index' ? 'Overview' : title));
-  return true;
 }
 
 function seedCanonicalHierarchy(groups) {
@@ -218,7 +226,6 @@ export async function buildSidebar() {
   try {
     const files = await walk(docsDir.pathname);
     const groups = new Map();
-    const rootItems = [];
 
     seedCanonicalHierarchy(groups);
 
@@ -237,17 +244,6 @@ export async function buildSidebar() {
       const slug = data.slug ?? id;
       const link = slugToRoute(slug);
 
-      if (id === 'index') {
-        rootItems.unshift({
-          label: title,
-          link: '/',
-          order: -1,
-          attrs: { 'data-sidebar-icon': parseIconSpec(data.sidebarIcon ?? data.icon ?? 'home')?.name ?? 'home' },
-          badge: { text: 'Canon', variant: 'note' },
-        });
-        continue;
-      }
-
       if (segments[0] === 'eras' && segments[1] === 'index') {
         const erasGroup = ensureGroup(groups, 'eras', 'root');
         addLink(erasGroup, articleEntry(data, title, link, 'Overview', 0));
@@ -259,17 +255,16 @@ export async function buildSidebar() {
         continue;
       }
 
-      if (addGeneralArticle(groups, segments, data, title, link)) continue;
-      rootItems.push(articleEntry(data, title, link));
+      addGeneralArticle(groups, segments, data, title, link);
     }
 
     addExplorationLinks(groups);
 
     return [
+      { label: 'Start Here', link: '/start-here/', attrs: { 'data-sidebar-icon': 'home' } },
       ...buildEntries(groups),
-      ...sortLinks(rootItems).map(cleanLink),
     ];
   } catch {
-    return [{ label: 'Start Here', link: '/' }];
+    return [{ label: 'Start Here', link: '/start-here/' }];
   }
 }

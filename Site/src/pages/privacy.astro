@@ -1,0 +1,171 @@
+---
+import ArticleLink from '../components/ArticleLink.astro';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import articlePagesStylesheet from '../styles/article-pages.css?url';
+---
+
+<StarlightPage
+  hasSidebar={false}
+  frontmatter={{
+    title: 'Privacy',
+    description: 'How VISCERIUM handles analytics, comments, browser storage, logs, security, and privacy requests.',
+    updated: new Date('2026-12-11'),
+    pagefind: false,
+    tableOfContents: false,
+    giscus: false,
+    head: [
+      { tag: 'link', attrs: { rel: 'stylesheet', href: articlePagesStylesheet } },
+      { tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } },
+    ],
+  }}
+>
+  <article class="sl-markdown-content" data-draft-footer-page>
+
+    <p>You shouldn't have to tell us who you are just to read about Errack. You can read VISCERIUM without an account. This policy explains what information we collect, why we collect it and how long we keep it.</p>
+
+    <h2>Who is responsible</h2>
+    <p>VISCERIUM is an independently operated project. Its individual operator in the United Kingdom is responsible for deciding why and how personal data is processed and is the data controller.</p>
+    <p><em>Draft: confirm the controller's legal name and establish a working private privacy contact before publication.</em></p>
+
+    <h2>Browsing the Codex</h2>
+    <p>When you browse the Codex, our hosting and security systems may temporarily process IP addresses, request times, requested URLs and browser details. We use Cloudflare for public site hosting and security. Our self-hosted services run on an IONOS virtual server in the United Kingdom.</p>
+
+    <h2 id="analytics">Analytics</h2>
+    <p>VISCERIUM uses a self-hosted <ArticleLink href="https://rybbit.com/">Rybbit</ArticleLink> service to understand how people use the Codex. This includes pages read, referrals, browser and device types, approximate location and navigation patterns.</p>
+    <p>Rybbit changes the salt used to generate visitor identifiers each day, which prevents the identifiers from linking visits across days. In our current configuration, analytics records do not store visitor IP addresses or identified-user IDs. We do not use session replay.</p>
+    <p>We want to see how the Codex is used over the years without keeping years of individual visitor events. For long-term reporting, we store selected daily and monthly totals in a separate database. These cover pages, site use, interactions, how visitors arrive, devices, browsers, operating systems, countries, regions and datacentre classification. The archive does not copy visitor IDs, session IDs, IP addresses, city, coordinates, full query strings or comment bodies. We may retain standard UTM campaign parameters and selected event properties as part of those aggregated reports.</p>
+    <p>A self-hosted Metabase dashboard reads those aggregate metrics for historical comparison. It does not receive the underlying Rybbit visitor events.</p>
+
+    <section class="analytics-preferences" aria-labelledby="analytics-preferences-heading">
+      <h3 id="analytics-preferences-heading">Analytics preferences</h3>
+      <p>You can disable usage analytics without affecting your access to the Codex or its features. Your preference is saved in this browser and can be changed at any time. It takes effect when the page reloads.</p>
+      <label class="reader-settings-switch-row analytics-preference">
+        <span>
+          <strong>Usage analytics</strong>
+          <small id="analytics-preference-status" aria-live="polite">Checking your preference…</small>
+        </span>
+        <input id="analytics-preference" type="checkbox" role="switch" aria-label="Usage analytics" aria-describedby="analytics-preference-status" disabled />
+        <span class="reader-settings-switch" aria-hidden="true"></span>
+      </label>
+      <noscript><p>Analytics scripts do not run with JavaScript disabled.</p></noscript>
+    </section>
+
+    <h2>Comments</h2>
+    <p>Comments use VISCERIUM-hosted <ArticleLink href="https://remark42.com/">Remark42</ArticleLink>. Anonymous commenting is supported.</p>
+    <p>GitHub is currently the only external sign-in provider for comments. If you sign in with GitHub, Remark42 receives the identity information needed to associate you with your comments. It processes your comments and the metadata needed to display and moderate them. It may also use short-lived network data to limit request rates, prevent spam and moderate comments.</p>
+    <p>Published comments remain until you remove them where that option is available, a moderator removes them, or we complete an applicable deletion request. Deleted data may remain in rotating backups until those backups expire.</p>
+
+    <h2>What stays in your browser</h2>
+    <p>The Codex stores your analytics preference, sensitive-media preferences, remembered era and a Kudos identifier in your browser, among other site preferences and state. You can remove this local data by clearing VISCERIUM site data in your browser.</p>
+    <p>Remark42 and any sign-in provider you choose may also use cookies or similar storage to keep you signed in. VISCERIUM does not use advertising cookies or advertising profiles.</p>
+
+    <h2>Kudos</h2>
+    <p>When you use Kudos, the site creates a random identifier in your browser and sends it to our Kudos API on the same site. The API uses a server secret to derive a keyed hash called an HMAC from the identifier. It does not store the browser identifier itself.</p>
+    <p>When you give a page Kudos, the database stores the page's community ID, the HMAC and the time you gave Kudos. Removing your Kudos deletes the matching record. Kudos records do not currently expire automatically. Clearing VISCERIUM site data removes the browser identifier but does not delete Kudos records already stored on the server.</p>
+
+    <h2>Private contact</h2>
+    <p>When the private contact form is enabled, it collects your name, email address, subject and message. It also sends the Turnstile response produced by the anti-abuse check. The form submits this data to a separate Cloudflare Worker.</p>
+    <p>Our documented requirements for the Worker are to verify the Turnstile response and validate the request and form fields. The Worker must not log message bodies or credentials. It must use Resend to deliver your message by email, with your email address as the reply address rather than the sender. We use Proton Mail for email.</p>
+    <p>BEFORE PUBLICATION: verify the live contact Worker and the retention periods that apply to Cloudflare, Resend and any related infrastructure logs; then replace this note with the verified details.</p>
+
+    <h2>Open-web features</h2>
+    <p>VISCERIUM can use <ArticleLink href="https://webmention.io/">Webmention.io</ArticleLink> to receive public references to Codex pages from other websites. Webmentions are not private messages.</p>
+
+    <h2>Support and payments</h2>
+    <p>VISCERIUM has not set up donation or payment processing. We will update this notice before introducing a payment service that handles personal data on our behalf.</p>
+
+    <h2>Why we process personal data</h2>
+    <p><em>Draft lawful bases, subject to assessment before publication:</em></p>
+    <ul>
+      <li>Legitimate interests: understanding and improving the Codex through analytics; operating and securing the site; providing and moderating comments, Kudos and public Webmentions; and responding to general enquiries.</li>
+      <li>Contract: responding to an enquiry where processing is necessary to take steps at your request before entering into a contract, or to perform a contract with you.</li>
+      <li>Legal obligation: processing required by applicable law.</li>
+    </ul>
+    <p><em>Before publication, assess necessity and impact for each legitimate interest, and confirm the separate rules for storage and access on readers' devices. Where consent is required, obtain it before the relevant processing and provide a way to withdraw it. Confirm that any analytics exception relied on includes a simple, free way to object.</em></p>
+
+    <h2>Who receives information</h2>
+    <p>Our service providers include Cloudflare for hosting, security and Turnstile; IONOS for the UK virtual server; Proton Mail for email; Resend for contact-form delivery when enabled; and Webmention.io when Webmentions are enabled. GitHub handles external comment sign-in. We will update this notice before enabling additional sign-in providers. Rybbit, Remark42 and Metabase run on our own hosted infrastructure.</p>
+    <p><em>Draft: confirm any other active processors, their processing locations and the safeguards for transfers outside the UK. A UK server alone does not establish that every service processes data only in the UK.</em></p>
+
+    <h2>Security</h2>
+    <p>We use HTTPS. Where available, we apply restrictive browser and security policies and hardened DNS and network settings. Connections through Cloudflare can use hybrid post-quantum TLS key agreement if your browser supports it.</p>
+    <p>We avoid invasive browser fingerprinting by default and aim to give each service only the data it needs. Your browser, operating system, internet provider and DNS resolver are outside our control. We cannot guarantee complete anonymity or security.</p>
+
+    <h2>What we do not do</h2>
+    <p>We don't sell visitor data, build advertising profiles or track readers across unrelated websites. We don't collect personal information on the off chance it might be useful one day.</p>
+
+    <h2>Logs and retention</h2>
+    <p>Hosting, network and security logs may temporarily record IP addresses, timestamps, requested URLs, browser details and suspicious requests. We use these to operate the site, diagnose faults and investigate abuse. We do not use those logs as a second analytics system.</p>
+    <p>Comment-service rate-limit state normally expires after 60 seconds and duplicate-submission state after 5 minutes. Remark42 keeps up to 10 automatic daily backups. Application logs use size-based rotation rather than a fixed age limit.</p>
+    <p>We intend to retain raw Rybbit events for 60 days after validating the aggregate archive. The current raw-event retention period has not yet been confirmed for this draft.</p>
+    <p>Long-term aggregate metrics may be kept for historical comparison because the archive does not contain the visitor-level identifiers listed above.</p>
+    <p><em>Before publication, confirm the active Rybbit retention period and the criteria or periods for host and infrastructure logs, manual or off-site backups, and email correspondence. Do not shorten the Rybbit retention period until the historical backfill and source comparisons pass.</em></p>
+
+    <h2>Your information and rights</h2>
+    <p>Depending on your circumstances, data-protection law may give you rights to access, correct, delete, restrict or object to processing of personal data about you. Remark42 users should still have the comment system's export and deletion options. When the private channel is available, you can send privacy questions and requests through the VISCERIUM <ArticleLink href="/contact/">Contact page</ArticleLink>. If the private channel is unavailable, do not put personal information into a public issue report.</p>
+    <p>If we cannot link an analytics record to you, we may be unable to identify your record. We will not collect extra identifying information just to link you to data that we collected without your identity.</p>
+
+    <p>Where applicable, you also have the right to receive your personal data in a portable format and to withdraw consent at any time. You can object to processing based on legitimate interests, including analytics, where the right applies.</p>
+    <h2>Complaints</h2>
+    <p>You have the right to complain to the UK Information Commissioner's Office (ICO) about our handling of personal data. You can find its contact details and complaint process on the <ArticleLink href="https://ico.org.uk/make-a-complaint/">ICO website</ArticleLink>.</p>
+    <p><em>Before publication, establish a private channel for complaints and a process to acknowledge them within 30 days, investigate and communicate the outcome.</em></p>
+
+    <h2>Changes</h2>
+    <p>If we materially change how we handle data, we update this page and the date above.</p>
+  </article>
+</StarlightPage>
+
+<style>
+  #analytics {
+    scroll-margin-block-start: calc(var(--sl-nav-height, 4rem) + 1rem);
+  }
+
+  .analytics-preferences {
+    margin-inline-start: clamp(.75rem, 3vw, 2rem);
+  }
+
+  .analytics-preference {
+    min-block-size: 3rem;
+    max-inline-size: 28rem;
+    padding-block: .5rem;
+    border-block-start: 1px solid var(--codex-border);
+  }
+</style>
+
+<script>
+  import { analyticsOptOutKey } from '../lib/analytics-head.mjs';
+
+  const toggle = document.querySelector<HTMLInputElement>('#analytics-preference');
+  const status = document.querySelector('#analytics-preference-status');
+
+  if (toggle && status) {
+    function syncPreference() {
+      if (!toggle || !status) return;
+      try {
+        toggle.checked = localStorage.getItem(analyticsOptOutKey) === null;
+        status.textContent = toggle.checked ? 'Enabled' : 'Disabled';
+        toggle.disabled = false;
+      } catch {
+        toggle.checked = false;
+        toggle.disabled = true;
+        status.textContent = 'Browser storage is unavailable. Analytics are disabled.';
+      }
+    }
+
+    syncPreference();
+    toggle.addEventListener('change', () => {
+      try {
+        if (toggle.checked) localStorage.removeItem(analyticsOptOutKey);
+        else localStorage.setItem(analyticsOptOutKey, 'true');
+        location.reload();
+      } catch {
+        syncPreference();
+        status.textContent = 'Could not save your preference. Check your browser storage settings and try again.';
+      }
+    });
+    window.addEventListener('pageshow', syncPreference);
+    window.addEventListener('storage', (event) => {
+      if (event.key === analyticsOptOutKey || event.key === null) syncPreference();
+    });
+  }
+</script>

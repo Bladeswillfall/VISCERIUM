@@ -180,6 +180,7 @@ test.describe('mobile era context', () => {
 
     const geometry = await page.evaluate(() => {
       const toolbar = document.querySelector('[data-era-sidebar-toolbar]');
+      const startRow = document.querySelector('[data-sidebar-row="Start Here"] > a');
       const rootRow = document.querySelector('[data-sidebar-row="Degel System"] > details > summary');
       const rootLabel = rootRow?.querySelector('.large');
       const eraBranch = document.querySelector('[data-era-sidebar-branch="CITADEL"]');
@@ -190,6 +191,7 @@ test.describe('mobile era context', () => {
       const leafRow = eraBranch?.querySelector('[data-sidebar-row="Relationships"] > a');
 
       if (!(toolbar instanceof HTMLElement)
+        || !(startRow instanceof HTMLElement)
         || !(rootRow instanceof HTMLElement)
         || !(rootLabel instanceof HTMLElement)
         || !(eraBranch instanceof HTMLElement)
@@ -211,7 +213,9 @@ test.describe('mobile era context', () => {
       const fontSize = (node) => Number.parseFloat(getComputedStyle(node).fontSize);
 
       return {
-        toolbarGap: rootRow.getBoundingClientRect().top - toolbar.getBoundingClientRect().bottom,
+        toolbarGap: startRow.getBoundingClientRect().top - toolbar.getBoundingClientRect().bottom,
+        startRowGap: rootRow.getBoundingClientRect().top - startRow.getBoundingClientRect().bottom,
+        startRowHeight: startRow.getBoundingClientRect().height,
         maximumRowGap: Math.max(0, ...gaps),
         minimumRowHeight: Math.min(...heights),
         maximumRowHeight: Math.max(...heights),
@@ -226,7 +230,11 @@ test.describe('mobile era context', () => {
       };
     });
 
+    expect(geometry.toolbarGap).toBeGreaterThanOrEqual(0);
     expect(geometry.toolbarGap).toBeLessThanOrEqual(12);
+    expect(geometry.startRowGap).toBeGreaterThanOrEqual(0);
+    expect(geometry.startRowGap).toBeLessThanOrEqual(12);
+    expect(geometry.startRowHeight).toBeGreaterThanOrEqual(48);
     expect(geometry.maximumRowGap).toBeLessThanOrEqual(6);
     expect(geometry.minimumRowHeight).toBeGreaterThanOrEqual(40);
     expect(geometry.maximumRowHeight).toBeLessThanOrEqual(46);

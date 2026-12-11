@@ -1,0 +1,12 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import ExternalLinkMark from './ExternalLinkMark.astro';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+}
+
+const { href, ...attributes } = Astro.props;
+---
+
+<a href={href} {...attributes}><slot /><ExternalLinkMark href={href} /></a>

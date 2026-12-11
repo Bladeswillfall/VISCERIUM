@@ -36,14 +36,14 @@ const mainArticles = mainSidebar.filter((entry: any) => entry.type === 'link');
   </div>
 
   <div class="codex-sidebar-tree">
-    <div class="codex-sidebar-main">
-      <SidebarSublist sublist={mainGroups} />
-    </div>
     {mainArticles.length > 0 && (
       <div class="codex-sidebar-articles">
         <SidebarSublist sublist={mainArticles} />
       </div>
     )}
+    <div class="codex-sidebar-main">
+      <SidebarSublist sublist={mainGroups} />
+    </div>
   </div>
 
   {changelogSidebar.length > 0 && (
@@ -113,7 +113,7 @@ const mainArticles = mainSidebar.filter((entry: any) => entry.type === 'link');
     }
     .codex-sidebar-tree,
     .codex-sidebar-main { flex: 0 0 auto; }
-    .codex-sidebar-articles { margin-block-start: .28rem; }
+    .codex-sidebar-articles { margin-block-end: .28rem; }
     .codex-changelog-sidebar {
       margin-block-start: .5rem;
       padding: .45rem 0 0;

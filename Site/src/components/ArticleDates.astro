@@ -2,6 +2,11 @@
 import { getPublicationDates } from '../lib/publication-dates.ts';
 import { formatDate } from '../lib/i18n.mjs';
 
+interface Props {
+  document?: boolean;
+}
+
+const { document = false } = Astro.props;
 const { starlightRoute, t } = Astro.locals;
 const data = Astro.locals.starlightRoute.entry.data;
 const locale = starlightRoute.lang;
@@ -12,7 +17,7 @@ const sameDay = published && updated
 const showUpdated = Boolean(updated && (!published || !sameDay));
 const dateOptions: Intl.DateTimeFormatOptions = {
   day: 'numeric',
-  month: 'short',
+  month: document ? 'long' : 'short',
   year: 'numeric',
   timeZone: 'UTC',
 };
@@ -23,16 +28,16 @@ function dateTimeValue(date: Date) {
 ---
 
 {(published || updated) && (
-  <p class="codex-article-dates" aria-label={t('viscerium.article.datesLabel')}>
+  <p class:list={['codex-article-dates', document && 'codex-document-date']} aria-label={t('viscerium.article.datesLabel')}>
     {published && (
       <span>
-        {t('viscerium.article.published')} <time class="dt-published" datetime={dateTimeValue(published)}>{formatDate(published, locale, dateOptions)}</time>
+        {t('viscerium.article.published')}{document ? ':' : ''} <time class="dt-published" datetime={dateTimeValue(published)}>{formatDate(published, locale, dateOptions)}</time>
       </span>
     )}
     {published && showUpdated && <span aria-hidden="true">·</span>}
     {showUpdated && updated && (
       <span>
-        {t('viscerium.article.updated')} <time class="dt-updated" datetime={dateTimeValue(updated)}>{formatDate(updated, locale, dateOptions)}</time>
+        {document ? t('viscerium.article.lastUpdated') : t('viscerium.article.updated')} <time class="dt-updated" datetime={dateTimeValue(updated)}>{formatDate(updated, locale, dateOptions)}</time>
       </span>
     )}
   </p>
