@@ -36,8 +36,7 @@
   height: 1.15rem;
 }
 
-.reader-settings-trigger:hover,
-.reader-settings-close:hover {
+.reader-settings-trigger:hover {
   color: var(--sl-color-white);
   background: var(--sl-color-gray-6);
 }
@@ -52,31 +51,31 @@
 }
 
 .reader-settings-panel {
-  /* Local palette from the approved settings mock-up, not global theme overrides. */
+  /* Neutral controls with the shared Codex text and border palette. */
   --settings-base: var(--codex-palette-oled);
   --settings-group: #101010;
   --settings-heading: #161616;
-  --settings-text: #e0d9c8;
-  --settings-muted: #a9a9a9;
-  --settings-line: #303030;
+  --settings-text: var(--codex-palette-light);
+  --settings-muted: var(--codex-text-minor);
+  --settings-line: var(--codex-border);
   --settings-button: #222222;
-  --settings-button-text: #e0e0e0;
-  --settings-selected: #d2d1cd;
+  --settings-button-text: var(--codex-palette-light);
+  --settings-selected: #d2d2d2;
   --settings-selected-text: #101010;
   --settings-switch-off: #373737;
-  --settings-switch-thumb: #d2d1cd;
+  --settings-switch-thumb: #d2d2d2;
   --settings-switch-on-thumb: #080808;
-  --settings-switch-outline: #757575;
+  --settings-switch-outline: var(--codex-border-strong);
   position: absolute;
   z-index: calc(var(--codex-z-navigation, 100) + 5);
   inset-block-start: calc(100% + .55rem);
   inset-inline-end: 0;
   box-sizing: border-box;
-  width: min(25rem, calc(100vw - 1rem));
+  width: min(23rem, calc(100vw - 1rem));
   max-height: min(42rem, calc(100vh - 5rem));
   max-height: min(42rem, calc(100dvh - 5rem));
   overflow: auto;
-  padding: 1rem;
+  padding: .625rem;
   border: 1px solid var(--settings-line);
   border-radius: 0;
   background: var(--settings-base);
@@ -86,19 +85,17 @@
 
 :root[data-theme='light'] .reader-settings-panel {
   --settings-base: var(--codex-palette-page-light);
-  --settings-group: #c8c3b7;
-  --settings-heading: #c2bdb1;
-  --settings-text: #141414;
-  --settings-muted: #37342f;
-  --settings-line: #a49f93;
-  --settings-button: #d5cdbb;
-  --settings-button-text: #141414;
-  --settings-selected: #101010;
-  --settings-selected-text: #e4dcc9;
-  --settings-switch-off: #484137;
-  --settings-switch-thumb: #d4cbb6;
-  --settings-switch-on-thumb: #d4cbb6;
-  --settings-switch-outline: #484137;
+  --settings-group: #cecece;
+  --settings-heading: #c2c2c2;
+  --settings-text: var(--sl-color-white);
+  --settings-muted: var(--codex-palette-deep);
+  --settings-button: #dedede;
+  --settings-button-text: var(--codex-palette-deep);
+  --settings-selected: var(--codex-palette-ink);
+  --settings-selected-text: var(--codex-palette-light);
+  --settings-switch-off: #4a4a4a;
+  --settings-switch-on-thumb: #d2d2d2;
+  --settings-switch-outline: var(--codex-border);
 }
 
 .reader-settings-panel[hidden] {
@@ -110,14 +107,14 @@
   align-items: center;
   justify-content: space-between;
   gap: .75rem;
-  margin-bottom: 1rem;
+  margin-bottom: .375rem;
 }
 
 .reader-settings-heading h2 {
   margin: 0;
   color: var(--settings-text);
   font-family: var(--vc-font-ui, system-ui, sans-serif);
-  font-size: 1.3125rem;
+  font-size: 1.125rem;
   line-height: 1.25;
   font-weight: 700;
 }
@@ -129,6 +126,7 @@
   border-radius: .4375rem;
   background: var(--settings-button);
   color: var(--settings-button-text);
+  border: 1px solid var(--settings-line);
 }
 
 .reader-settings-close .codex-icon {
@@ -146,14 +144,15 @@
 }
 
 .reader-settings-section + .reader-settings-section {
-  margin-top: .75rem;
+  margin-top: .375rem;
 }
 
 .reader-settings-section legend {
   float: inline-start;
   box-sizing: border-box;
   width: 100%;
-  padding: .5625rem .75rem;
+  padding: .3125rem .625rem;
+  border-block-end: 1px solid var(--settings-line);
   background: var(--settings-heading);
   color: var(--settings-text);
   font-family: var(--vc-font-ui, system-ui, sans-serif);
@@ -167,7 +166,7 @@
   clear: both;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .375rem;
-  padding: .75rem;
+  padding: .375rem .625rem;
 }
 
 .reader-theme-options label {
@@ -244,9 +243,9 @@
 .reader-settings-section > .reader-settings-switch-row {
   position: relative;
   clear: both;
-  min-block-size: 4rem;
-  margin-inline: .75rem;
-  padding-block: .75rem;
+  min-block-size: 44px;
+  margin-inline: .625rem;
+  padding-block: .375rem;
 }
 
 .reader-settings-section > .reader-settings-switch-row + .reader-settings-switch-row {
@@ -320,8 +319,8 @@
 
 .reader-settings-note {
   clear: both;
-  margin: 0 .75rem !important;
-  padding-block: .625rem .75rem;
+  margin: 0 .625rem !important;
+  padding-block: .375rem .5rem;
   border-block-start: 1px solid var(--settings-line);
   color: var(--settings-muted) !important;
   font-family: var(--vc-font-ui, system-ui, sans-serif);
@@ -393,7 +392,7 @@ html[data-conceal-sensitive-media] [data-sensitive-media='true']:not([data-sensi
     inset-block-start: calc(var(--sl-nav-height, 3.5rem) + .5rem);
     inset-inline: .5rem;
     width: auto;
-    padding: .75rem;
+    padding: .5rem;
   }
 }
 
@@ -447,7 +446,7 @@ html[data-conceal-sensitive-media] [data-sensitive-media='true']:not([data-sensi
 }
 .reader-shortcut-reference {
   clear: both;
-  margin: 0 .75rem;
+  margin: 0 .625rem;
   border-block-start: 1px solid var(--settings-line);
   font-family: var(--vc-font-ui, system-ui, sans-serif);
   font-size: var(--sl-text-sm);
@@ -455,7 +454,7 @@ html[data-conceal-sensitive-media] [data-sensitive-media='true']:not([data-sensi
 .reader-shortcut-reference summary {
   display: list-item;
   min-block-size: 44px;
-  padding-block: .65rem;
+  padding-block: .5rem;
   cursor: pointer;
   color: var(--settings-text);
   font-weight: 600;
@@ -488,7 +487,7 @@ html[data-conceal-sensitive-media] [data-sensitive-media='true']:not([data-sensi
 }
 .reader-shortcut-reference p {
   margin: .5rem 0 0;
-  padding-block-end: .75rem;
+  padding-block-end: .5rem;
   font-size: var(--sl-text-xs);
   color: var(--settings-muted);
 }
