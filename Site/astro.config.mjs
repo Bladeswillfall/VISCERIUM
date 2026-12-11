@@ -10,6 +10,7 @@ import starlightTags from 'starlight-tags';
 import { buildSitemapLastmodMap, sitemapPathname } from './src/lib/sitemap-lastmod.ts';
 import { buildSidebar } from './sidebar.mjs';
 import siteConfig from './site.config.mjs';
+import { analyticsHead } from './src/lib/analytics-head.mjs';
 import { satteri } from '@astrojs/markdown-satteri';
 import { glossaryEntries, glossaryVariablesPlugin } from './src/lib/glossary.mjs';
 import { externalLinksPlugin } from './src/lib/external-links.mjs';
@@ -125,33 +126,6 @@ const socialHead = [
   { tag: 'meta', attrs: { name: 'twitter:image:alt', content: 'VISCERIUM Codex: one timeline, four eras, infinite stories.' } },
 ];
 
-const cloudflareAnalyticsToken = siteConfig.analytics?.cloudflare?.token ?? '';
-const cloudflareAnalyticsHead = siteConfig.analytics?.cloudflare?.enabled
-  ? [
-      {
-        tag: 'script',
-        attrs: {
-          type: 'module',
-          src: `https://static.cloudflareinsights.com/beacon.min.js?token=${encodeURIComponent(cloudflareAnalyticsToken)}`,
-        },
-      },
-    ]
-  : [];
-
-const rybbitAnalyticsHead = siteConfig.analytics?.rybbit?.enabled
-  ? [
-      {
-        tag: 'script',
-        attrs: {
-          src: `${siteConfig.analytics.rybbit.host}/api/script.js`,
-          'data-site-id': siteConfig.analytics.rybbit.siteId,
-          defer: true,
-          fetchpriority: 'low',
-        },
-      },
-    ]
-  : [];
-
 const searchVerificationHead = siteConfig.searchVerification?.google
   ? [
       {
@@ -266,7 +240,7 @@ export default defineConfig({
         starlightScrollToTop(),
       ],
       sidebar,
-      head: [...feedHead, ...fontHead, ...identityHead, ...webmentionHead, ...faviconHead, ...socialHead, ...cloudflareAnalyticsHead, ...rybbitAnalyticsHead, ...searchVerificationHead, ...readerPreferencesHead],
+      head: [...feedHead, ...fontHead, ...identityHead, ...webmentionHead, ...faviconHead, ...socialHead, ...analyticsHead(siteConfig.analytics), ...searchVerificationHead, ...readerPreferencesHead],
       social: githubSocial,
     }),
     sitemap({

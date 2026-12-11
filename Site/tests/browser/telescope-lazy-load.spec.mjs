@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import siteConfig from '../../site.config.mjs';
+import { analyticsHead } from '../../src/lib/analytics-head.mjs';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -108,4 +109,50 @@ test('footer pages render and mark external article links', async ({ page }) => 
       }
     }
   }
+});
+
+test('privacy preference stops configured analytics across page loads and can be reversed', async ({ page }) => {
+  const base = 'http://127.0.0.1:4321';
+  const [head] = analyticsHead({
+    rybbit: { enabled: true, host: 'https://analytics.example.test', siteId: 'test' },
+    cloudflare: { enabled: true, token: '00000000000000000000000000000000' },
+  });
+  const requests = [];
+  // Exercise the production loader with both providers configured, without sending real telemetry.
+  await page.route('https://analytics.example.test/**', async (route) => {
+    requests.push('rybbit');
+    await route.fulfill({ contentType: 'application/javascript', body: '' });
+  });
+  await page.route('https://static.cloudflareinsights.com/**', async (route) => {
+    requests.push('cloudflare');
+    await route.fulfill({ contentType: 'application/javascript', body: '', headers: { 'Access-Control-Allow-Origin': '*' } });
+  });
+  await page.route(base + '/**', async (route) => {
+    if (!route.request().isNavigationRequest()) return route.continue();
+    const response = await route.fetch();
+    const html = (await response.text()).replace(/<script\\b[^>]*id=["']usage-analytics-init["'][^>]*>[\\s\\S]*?<\\/script>/, '');
+    await route.fulfill({
+      response,
+      body: html.replace('</head>', '<script>' + head.content + '</script></head>'),
+    });
+  });
+
+  await page.goto(base + '/', { waitUntil: 'load' });
+  await expect.poll(() => [...new Set(requests)].sort()).toEqual(['cloudflare', 'rybbit']);
+  const link = page.getByRole('link', { name: 'Analytics preferences', exact: true });
+  await expect(link).toHaveAttribute('href', '/privacy/#analytics');
+  await page.goto(base + '/privacy/#analytics', { waitUntil: 'load' });
+  const toggle = page.getByRole('switch', { name: 'Usage analytics' });
+  await expect(toggle).toBeChecked();
+  requests.length = 0;
+  await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), toggle.click()]);
+  await expect(toggle).not.toBeChecked();
+  await expect(page.locator('#analytics-preference-status')).toHaveText('Disabled');
+  await page.goto(base + '/start-here/', { waitUntil: 'load' });
+  await page.goto(base + '/privacy/#analytics', { waitUntil: 'load' });
+  await expect(toggle).not.toBeChecked();
+  expect(requests).toEqual([]);
+  await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), toggle.click()]);
+  await expect(toggle).toBeChecked();
+  await expect.poll(() => [...new Set(requests)].sort()).toEqual(['cloudflare', 'rybbit']);
 });
