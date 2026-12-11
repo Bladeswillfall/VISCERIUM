@@ -17,7 +17,7 @@ for (const theme of ['light', 'dark']) {
     await toggle.focus();
     await page.keyboard.press('Space');
     await expect(toggle).toBeChecked();
-    const contrast = await toggle.evaluate((input) => {
+    await expect.poll(() => toggle.evaluate((input) => {
       const track = input.nextElementSibling;
       const canvas = document.createElement('canvas');
       canvas.width = canvas.height = 1;
@@ -36,8 +36,7 @@ for (const theme of ['light', 'dark']) {
         luminance(getComputedStyle(track, '::after').backgroundColor),
       ].sort((a, b) => b - a);
       return (colours[0] + .05) / (colours[1] + .05);
-    });
-    expect(contrast).toBeGreaterThanOrEqual(3);
+    })).toBeGreaterThanOrEqual(3);
     await expect(root).toHaveAttribute('data-dyslexia-reading', '');
     await expect(paragraph).toHaveCSS('font-family', /Arial/);
     await page.reload();
