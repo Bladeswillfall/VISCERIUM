@@ -139,3 +139,21 @@ test('default interface uses the bundled Atkinson face and the reading preset re
   await page.keyboard.press('Space');
   await expect(settings).toHaveCSS('font-family', /Atkinson Hyperlegible Next/);
 });
+
+test('settings theme buttons work without horizontal overflow on a narrow screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto(base + '/degel-system/errack/');
+  await page.locator('[data-reader-settings-trigger]').click();
+  const panel = page.getByRole('dialog', { name: 'Reader settings' });
+  await expect(panel).toBeVisible();
+  for (const theme of ['light', 'dark']) {
+    const radio = panel.locator(`[data-reader-theme-option][value="${theme}"]`);
+    await radio.locator('..').click();
+    await expect(radio).toBeChecked();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    expect(await panel.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+    for (const row of await panel.locator('.reader-settings-switch-row').all()) {
+      expect((await row.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    }
+  }
+});

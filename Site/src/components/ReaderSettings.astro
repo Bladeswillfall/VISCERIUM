@@ -45,10 +45,7 @@ const sensitiveMediaManifestJson = JSON.stringify(sensitiveMediaManifest).replac
     data-reader-settings-panel
   >
     <div class="reader-settings-heading">
-      <div>
-
-        <h2 id="reader-settings-title">{t('viscerium.settings.title')}</h2>
-      </div>
+      <h2 id="reader-settings-title">{t('viscerium.settings.title')}</h2>
       <button
         class="reader-settings-close"
         type="button"
@@ -60,10 +57,7 @@ const sensitiveMediaManifestJson = JSON.stringify(sensitiveMediaManifest).replac
     </div>
 
     <fieldset class="reader-settings-section" data-reader-theme-group>
-      <legend>
-        <CodexIcon spec="palette" class="reader-settings-section-icon" />
-        <span>{t('viscerium.settings.appearance')}</span>
-      </legend>
+      <legend>{t('viscerium.settings.appearance')}</legend>
       <div class="reader-theme-options">
         <label>
           <input type="radio" name="reader-theme" value="auto" data-reader-theme-option />
@@ -113,10 +107,7 @@ const sensitiveMediaManifestJson = JSON.stringify(sensitiveMediaManifest).replac
     </fieldset>
 
     <fieldset class="reader-settings-section">
-      <legend>
-        <CodexIcon spec="visibility" class="reader-settings-section-icon" />
-        <span>{t('viscerium.settings.content')}</span>
-      </legend>
+      <legend>{t('viscerium.settings.content')}</legend>
       <label class="reader-settings-switch-row">
         <span>
           <strong>{t('viscerium.settings.concealSensitive')}</strong>
