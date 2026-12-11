@@ -9,7 +9,7 @@ import articlePagesStylesheet from '../styles/article-pages.css?url';
   frontmatter={{
     title: 'Privacy',
     description: 'How VISCERIUM handles analytics, comments, browser storage, logs, security, and privacy requests.',
-    updated: new Date('2026-09-15'),
+    updated: new Date('2026-12-11'),
     pagefind: false,
     tableOfContents: false,
     giscus: false,
@@ -23,8 +23,12 @@ import articlePagesStylesheet from '../styles/article-pages.css?url';
 
     <p>You shouldn't have to tell us who you are just to read about Errack. You can read VISCERIUM without an account. This policy explains what information we collect, why we collect it and how long we keep it.</p>
 
+    <h2>Who is responsible</h2>
+    <p>VISCERIUM is an independently operated project. Its individual operator in the United Kingdom is responsible for deciding why and how personal data is processed and is the data controller.</p>
+    <p><em>Draft: confirm the controller's legal name and establish a working private privacy contact before publication.</em></p>
+
     <h2>Browsing the Codex</h2>
-    <p>When you browse the Codex, our hosting and security systems may temporarily process IP addresses, request times, requested URLs and browser details.</p>
+    <p>When you browse the Codex, our hosting and security systems may temporarily process IP addresses, request times, requested URLs and browser details. We use Cloudflare for public site hosting and security. Our self-hosted services run on an IONOS virtual server in the United Kingdom.</p>
 
     <h2>Analytics</h2>
     <p>VISCERIUM uses a self-hosted <ArticleLink href="https://rybbit.com/">Rybbit</ArticleLink> service to understand how people use the Codex. This includes pages read, referrals, browser and device types, approximate location and navigation patterns.</p>
@@ -47,11 +51,27 @@ import articlePagesStylesheet from '../styles/article-pages.css?url';
 
     <h2>Private contact</h2>
     <p>When the private contact form is enabled, it collects your name, email address, subject and message. It also sends the Turnstile response produced by the anti-abuse check. The form submits this data to a separate Cloudflare Worker.</p>
-    <p>Our documented requirements for the Worker are to verify the Turnstile response and validate the request and form fields. The Worker must not log message bodies or credentials. It must use Resend to deliver your message by email, with your email address as the reply address rather than the sender.</p>
+    <p>Our documented requirements for the Worker are to verify the Turnstile response and validate the request and form fields. The Worker must not log message bodies or credentials. It must use Resend to deliver your message by email, with your email address as the reply address rather than the sender. We use Proton Mail for email.</p>
     <p>BEFORE PUBLICATION: verify the live contact Worker and the retention periods that apply to Cloudflare, Resend and any related infrastructure logs; then replace this note with the verified details.</p>
 
     <h2>Open-web features</h2>
     <p>VISCERIUM can use <ArticleLink href="https://webmention.io/">Webmention.io</ArticleLink> to receive public references to Codex pages from other websites. Webmentions are not private messages.</p>
+
+    <h2>Support and payments</h2>
+    <p>VISCERIUM has not set up donation or payment processing. We will update this notice before introducing a payment service that handles personal data on our behalf.</p>
+
+    <h2>Why we process personal data</h2>
+    <p><em>Draft lawful bases, subject to assessment before publication:</em></p>
+    <ul>
+      <li>Legitimate interests: understanding and improving the Codex through analytics; operating and securing the site; providing and moderating comments, Kudos and public Webmentions; and responding to general enquiries.</li>
+      <li>Contract: responding to an enquiry where processing is necessary to take steps at your request before entering into a contract, or to perform a contract with you.</li>
+      <li>Legal obligation: processing required by applicable law.</li>
+    </ul>
+    <p><em>Before publication, assess necessity and impact for each legitimate interest, and confirm the separate rules for storage and access on readers' devices. Where consent is required, obtain it before the relevant processing and provide a way to withdraw it. Confirm that any analytics exception relied on includes a simple, free way to object.</em></p>
+
+    <h2>Who receives information</h2>
+    <p>Our service providers include Cloudflare for hosting, security and Turnstile; IONOS for the UK virtual server; Proton Mail for email; Resend for contact-form delivery when enabled; and Webmention.io when Webmentions are enabled. Comment sign-in can involve the provider you select. Rybbit, Remark42 and Metabase run on our own hosted infrastructure.</p>
+    <p><em>Draft: confirm the enabled sign-in providers, any other active processors, their processing locations and the safeguards for transfers outside the UK. A UK server alone does not establish that every service processes data only in the UK.</em></p>
 
     <h2>Security</h2>
     <p>We use HTTPS. Where available, we apply restrictive browser and security policies and hardened DNS and network settings. Connections through Cloudflare can use hybrid post-quantum TLS key agreement if your browser supports it.</p>
@@ -63,16 +83,18 @@ import articlePagesStylesheet from '../styles/article-pages.css?url';
     <h2>Logs and retention</h2>
     <p>Hosting, network and security logs may temporarily record IP addresses, timestamps, requested URLs, browser details and suspicious requests. We use these to operate the site, diagnose faults and investigate abuse. We do not use those logs as a second analytics system.</p>
     <p>Comment-service rate-limit state normally expires after 60 seconds and duplicate-submission state after 5 minutes. Remark42 keeps up to 10 automatic daily backups. Application logs use size-based rotation rather than a fixed age limit.</p>
-    <p>We currently retain raw Rybbit events while we check the aggregate archive. We intend to retain raw events for 60 days once the historical backfill is complete and the source-comparison checks pass.</p>
+    <p>We intend to retain raw Rybbit events for 60 days after validating the aggregate archive. The current raw-event retention period has not yet been confirmed for this draft.</p>
     <p>Long-term aggregate metrics may be kept for historical comparison because the archive does not contain the visitor-level identifiers listed above.</p>
-    <p>BEFORE PUBLICATION: do not enable the shorter Rybbit retention period until the historical backfill and source-comparison checks pass. Verify that the 60-day retention period is active. Set explicit time-based retention for host and infrastructure logs and any manual or off-site backups, then replace this note with the verified periods.</p>
+    <p><em>Before publication, confirm the active Rybbit retention period and the criteria or periods for host and infrastructure logs, manual or off-site backups, and email correspondence. Do not shorten the Rybbit retention period until the historical backfill and source comparisons pass.</em></p>
 
     <h2>Your information and rights</h2>
     <p>Depending on your circumstances, data-protection law may give you rights to access, correct, delete, restrict or object to processing of personal data about you. Remark42 users should still have the comment system's export and deletion options. When the private channel is available, you can send privacy questions and requests through the VISCERIUM <ArticleLink href="/contact/">Contact page</ArticleLink>. If the private channel is unavailable, do not put personal information into a public issue report.</p>
     <p>If we cannot link an analytics record to you, we may be unable to identify your record. We will not collect extra identifying information just to link you to data that we collected without your identity.</p>
 
-    <h2>Who is responsible</h2>
-    <p>BEFORE PUBLICATION: identify the person or organisation that actually decides why and how VISCERIUM processes personal data, and provide a reliable privacy contact route. Do not name VISCERIUM, NULL Holdings Ltd or another entity as the controller unless it actually is the controller. Do not publish a residential address merely to clear this note. If the final legal setup requires a postal or geographic address, resolve that before publication. Also identify the lawful basis for each processing purpose, confirm applicable recipients, international transfers and retention periods, and state the right to complain to the relevant supervisory authority.</p>
+    <p>Where applicable, you also have the right to receive your personal data in a portable format and to withdraw consent at any time. You can object to processing based on legitimate interests, including analytics, where the right applies.</p>
+    <h2>Complaints</h2>
+    <p>You have the right to complain to the UK Information Commissioner's Office (ICO) about our handling of personal data. You can find its contact details and complaint process on the <ArticleLink href="https://ico.org.uk/make-a-complaint/">ICO website</ArticleLink>.</p>
+    <p><em>Before publication, establish a private channel for complaints and a process to acknowledge them within 30 days, investigate and communicate the outcome.</em></p>
 
     <h2>Changes</h2>
     <p>If we materially change how we handle data, we update this page and the date above.</p>
