@@ -53,17 +53,17 @@
 .reader-settings-panel {
   /* Neutral controls with the shared Codex text and border palette. */
   --settings-base: var(--codex-palette-oled);
-  --settings-group: #101010;
-  --settings-heading: #161616;
+  --settings-group: #0c0c0c;
+  --settings-heading: #121212;
   --settings-text: var(--codex-palette-light);
   --settings-muted: var(--codex-text-minor);
   --settings-line: var(--codex-border);
-  --settings-button: #222222;
+  --settings-button: #1b1b1b;
   --settings-button-text: var(--codex-palette-light);
-  --settings-selected: #d2d2d2;
+  --settings-selected: var(--codex-palette-light);
   --settings-selected-text: #101010;
-  --settings-switch-off: #373737;
-  --settings-switch-thumb: #d2d2d2;
+  --settings-switch-off: #303030;
+  --settings-switch-thumb: var(--codex-palette-light);
   --settings-switch-on-thumb: #080808;
   --settings-switch-outline: var(--codex-border-strong);
   position: absolute;
@@ -94,6 +94,7 @@
   --settings-selected: var(--codex-palette-ink);
   --settings-selected-text: var(--codex-palette-light);
   --settings-switch-off: #4a4a4a;
+  --settings-switch-thumb: #d2d2d2;
   --settings-switch-on-thumb: #d2d2d2;
   --settings-switch-outline: var(--codex-border);
 }
