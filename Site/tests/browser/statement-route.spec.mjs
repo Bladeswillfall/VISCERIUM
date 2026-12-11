@@ -69,7 +69,7 @@ test('document headers align breadcrumbs, title, dates and article text', async 
     for (const route of routes) {
       const response = await page.goto(`${baseUrl}${route}`, { waitUntil: 'domcontentloaded' });
       expect(response?.status()).toBe(200);
-      const header = page.getByRole('heading', { level: 1 });
+      const header = page.getByRole('main').getByRole('heading', { level: 1 });
       const breadcrumb = page.locator('.codex-breadcrumbs');
       const date = page.locator('.codex-document-date');
       const divider = page.locator('.codex-document-divider');
