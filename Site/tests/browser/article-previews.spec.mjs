@@ -330,3 +330,32 @@ test('article cards navigate without spawning hover previews', async ({ page }) 
   await card.click();
   await expect(page).toHaveURL(new URL(destination, 'http://127.0.0.1:4321').href);
 });
+
+test('dynamically inserted lore links keep working preview controls and remove them when no longer eligible', async ({ page }) => {
+  await page.goto(source);
+  await expect(page.getByRole('button', { name: 'Preview Resonance', exact: true }).first()).toBeAttached();
+  await page.locator('main').evaluate((main, href) => {
+    const wrapper = document.createElement('p');
+    wrapper.id = 'dynamic-preview-fixture';
+    const link = document.createElement('a');
+    link.href = href;
+    const label = document.createElement('span');
+    label.textContent = 'Dynamic lore reference';
+    link.append(label);
+    wrapper.append(link);
+    main.append(wrapper);
+  }, target);
+  const wrapper = page.locator('#dynamic-preview-fixture');
+  const button = wrapper.getByRole('button', { name: 'Preview Resonance' });
+  await expect(button).toBeAttached();
+  await wrapper.getByText('Dynamic lore reference').hover();
+  const preview = page.getByRole('dialog', { name: 'Resonance' });
+  await expect(preview).toBeVisible();
+  await page.keyboard.press('Escape');
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await expect(preview).toBeVisible();
+  await wrapper.getByRole('link').evaluate((link) => { link.href = location.pathname; });
+  await expect(button).toHaveCount(0);
+  await expect(preview).toBeHidden();
+});
