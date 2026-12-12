@@ -36,6 +36,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Fixed
 
+- Restored the search control when the search index or scope metadata stalls, so readers can retry.
+
 - Prevented redundant article previews on article cards while retaining previews on ordinary article links.
 
 - Preserved concurrent creator checklist edits and analytics retry recovery, bounded comment link-safety caching, and patched vulnerable tooling dependencies.
