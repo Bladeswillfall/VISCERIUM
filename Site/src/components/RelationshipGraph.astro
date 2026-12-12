@@ -505,6 +505,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
 
     const currentLayout = () => layoutSelects[0]?.value === 'dagre' ? 'dagre' : 'cose';
     const currentRelation = () => relationFilters[0]?.value || '';
+    let layoutRelation = '';
 
     const runLayout = () => {
       const name = currentLayout();
@@ -512,6 +513,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
         ? { name: 'dagre', rankDir: 'LR', rankSep: 145, nodeSep: 86, edgeSep: 38, padding: 72, animate: false }
         : { name: 'cose', animate: false, padding: 72, nodeRepulsion: 16500, idealEdgeLength: 210, edgeElasticity: 80, gravity: 0.24, componentSpacing: 140 };
       cy.elements(':visible').layout(options).run();
+      layoutRelation = currentRelation();
       cy.fit(cy.elements(':visible'), 78);
     };
 
@@ -528,7 +530,10 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
           node.style('display', hasVisibleEdge ? 'element' : 'none');
         });
       });
-      runLayout();
+      // A complete network layout already contains positions for every filter.
+      // Hierarchies and layouts calculated on subsets still need reflow.
+      if (currentLayout() === 'cose' && !layoutRelation) cy.fit(cy.elements(':visible'), 78);
+      else runLayout();
     };
 
     relationFilters.forEach((control) => control.addEventListener('change', () => {
