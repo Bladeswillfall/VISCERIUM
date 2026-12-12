@@ -144,7 +144,7 @@ export function createTimelineCanvas({ container, model, axis, messages, directi
       items.flush?.();
       if (removedGroups.length) groups.remove(removedGroups);
       groups.flush?.();
-      timeline.redraw();
+      // DataSet changes already schedule a redraw. A full redraw dirties every item.
     },
     redraw() {
       timeline.redraw();
