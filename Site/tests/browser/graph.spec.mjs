@@ -133,6 +133,7 @@ async function inspectGraph(page, viewport, theme) {
     return response.json();
   });
   expect(graphData.nodes.length).toBeGreaterThan(1);
+  expect(graphData.nodes.every(({ id }) => Number.isFinite(graphData.positions?.[id]?.x) && Number.isFinite(graphData.positions?.[id]?.y))).toBe(true);
   expect(graphData.nodes.every((node) => node.kind === 'page')).toBe(true);
   expect(graphData.edges.every((edge) => edge.kind === 'link')).toBe(true);
   expect(graphData.nodes.some((node) => String(node.id).startsWith('tag:'))).toBe(false);
