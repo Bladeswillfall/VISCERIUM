@@ -42,6 +42,12 @@ npx --no-install playwright test tests/browser/runtime-profile.spec.mjs --browse
 
 The diagnostic collects Chromium CPU samples for timeline startup, a grouping change and an era change. It prints the top sampled functions and browser task, script, layout and style durations in milliseconds. These durations can overlap. Samples identify candidates for investigation, not exact function execution times. Bundled function names may be minified. The interaction windows include the browser action and an 800 ms settling period, so they are not INP measurements. Keep the CPU profile separate from the long-task baseline because profiling adds overhead.
 
+## Lighthouse reports
+
+When CI selects the runtime baseline spec, it also runs Lighthouse 13.8.0 against the six production-preview routes. This includes scheduled and full manual checks. CI uses its existing pinned Playwright Chromium image. The CLI uses mobile defaults and writes HTML and JSON reports to the `lighthouse-mobile` artifact for 14 days.
+
+Lighthouse is a pinned CLI tool in the npm execution cache, not a site dependency. CI disables package lifecycle scripts for this invocation. Lighthouse scores do not gate merges. Audit failures appear in the step log. These local reports are not PageSpeed Insights results or field measurements.
+
 ## Follow-up
 
 Use mobile Lighthouse and browser performance traces for the same routes. Measure graph filtering, timeline range changes, search opening and article previews. Compare before and after traces before adding timing gates. Investigate existing Rybbit Web Vitals collection before adding analytics instrumentation.
