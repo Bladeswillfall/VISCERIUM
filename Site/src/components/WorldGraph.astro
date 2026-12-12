@@ -95,6 +95,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 
 <script>
   import cytoscape from 'cytoscape';
+  import { networkLayout } from '../lib/site-graph-layout.mjs';
   import { renderIndexEraMarkers } from '../lib/alphabetical-index.mjs';
   const instances = new WeakMap<HTMLElement, () => void>();
   const interactionClasses = 'is-active is-neighbour is-context is-muted';
@@ -387,23 +388,20 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
       const pageEdges = graph.edges.filter((edge: any) => (
         edge.kind === 'link' && pageIds.has(edge.source) && pageIds.has(edge.target)
       ));
+      const hasPositions = pageNodes.length > 0 && pageNodes.every((node: any) => {
+        const position = graph.positions?.[node.id];
+        return Number.isFinite(position?.x) && Number.isFinite(position?.y);
+      });
       const networkElements = [
-        ...pageNodes.map((node: any) => ({ data: {
-          ...node,
-          eraMarker: node.eras?.length > 1 ? 'multiple' : node.eras?.[0] ?? 'General',
-        } })),
+        ...pageNodes.map((node: any) => ({
+          data: {
+            ...node,
+            eraMarker: node.eras?.length > 1 ? 'multiple' : node.eras?.[0] ?? 'General',
+          },
+          ...(hasPositions ? { position: graph.positions[node.id] } : {}),
+        })),
         ...pageEdges.map((edge: any, index: number) => ({ data: { id: `edge:${index}`, ...edge } })),
       ];
-      const networkLayout = {
-        name: 'cose',
-        animate: false,
-        randomize: true,
-        padding: 48,
-        nodeRepulsion: 9_000,
-        nodeOverlap: 40,
-        idealEdgeLength: 90,
-        gravity: .18,
-      };
       const cy = cytoscape({
         container: canvas,
         elements: networkElements,
@@ -412,7 +410,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
         maxZoom: 3.5,
         wheelSensitivity,
         boxSelectionEnabled: false,
-        layout: networkLayout,
+        layout: hasPositions ? { name: 'preset', padding: 48 } : networkLayout,
       });
       arrangeDisconnectedComponents(cy);
 

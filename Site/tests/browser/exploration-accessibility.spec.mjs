@@ -111,3 +111,46 @@ for (const reducedMotion of ['reduce', 'no-preference']) {
     ]);
   });
 }
+
+test('network filters preserve the positions of entities while hiding unrelated edges', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(`${preview}/relationships/`);
+  const root = page.locator('[data-relationship-explorer]');
+  await expect(root).toHaveAttribute('data-relationship-ready', 'true');
+  const toolbar = root.locator('.relationship-explorer__toolbar');
+  const filter = toolbar.locator('[data-relationship-filter]');
+  const layout = toolbar.locator('[data-relationship-layout]');
+  const canvas = root.locator('[data-relationship-canvas]');
+  const snapshot = () => canvas.evaluate((element) => {
+    const cy = element._cyreg.cy;
+    return {
+      nodes: Object.fromEntries(cy.nodes(':visible').map((node) => [node.id(), node.position()])),
+      edges: cy.edges(':visible').map((edge) => edge.data('type')),
+    };
+  });
+  const before = await snapshot();
+  const relation = before.edges.find((type) => before.edges.some((other) => other !== type));
+  expect(relation).toBeTruthy();
+  await filter.selectOption(relation);
+  const filtered = await snapshot();
+  expect(filtered.edges.length).toBeGreaterThan(0);
+  expect(filtered.edges.length).toBeLessThan(before.edges.length);
+  expect(filtered.edges.every((type) => type === relation)).toBe(true);
+  for (const [id, position] of Object.entries(filtered.nodes)) {
+    expect(position).toEqual(before.nodes[id]);
+  }
+  await filter.selectOption('');
+  expect(await snapshot()).toEqual(before);
+
+  // A layout calculated on a subset must restore a complete graph on clearing.
+  await filter.selectOption(relation);
+  await layout.selectOption('dagre');
+  await layout.selectOption('cose');
+  await filter.selectOption('');
+  const restored = await snapshot();
+  expect(Object.keys(restored.nodes).sort()).toEqual(Object.keys(before.nodes).sort());
+  expect(restored.edges).toEqual(before.edges);
+  await toolbar.getByRole('button', { name: 'Reset', exact: true }).click();
+  await expect(filter).toHaveValue('');
+  await expect(layout).toHaveValue('cose');
+});

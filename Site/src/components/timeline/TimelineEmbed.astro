@@ -38,5 +38,6 @@ const dataset = (datasets as Record<string, TimelineDataset>)[`../../data/timeli
     showMinimap={showMinimap}
     showLegend={showLegend}
     compact={compact}
+    deferMount={true}
   />
 ) : <p class="codex-warning">Unknown timeline: <code>{timelineId}</code>.</p>}
