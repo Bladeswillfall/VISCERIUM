@@ -17,6 +17,7 @@ type Props = {
   showMinimap?: boolean;
   showLegend?: boolean;
   compact?: boolean;
+  deferMount?: boolean;
 };
 
 const {
@@ -27,6 +28,7 @@ const {
   showMinimap = true,
   showLegend = true,
   compact = false,
+  deferMount = false,
 } = Astro.props as Props;
 
 const { t } = Astro.locals;
@@ -65,7 +67,7 @@ const serializedOptions = JSON.stringify(options).replace(/</g, '\\u003c');
 ---
 
 {dataset ? (
-  <div class="vc-timeline-shell not-content" data-vc-timeline-island>
+  <div class="vc-timeline-shell not-content" data-vc-timeline-island data-vc-timeline-deferred={deferMount ? '' : undefined}>
     <div data-vc-timeline-mount aria-live="polite"></div>
     <div
       class:list={['vc-timeline-skeleton', { 'is-compact': compact }]}
@@ -173,15 +175,28 @@ const serializedOptions = JSON.stringify(options).replace(/</g, '\\u003c');
     }
   }
 
+  const visibilityObserver = typeof IntersectionObserver === 'function'
+    ? new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const shell = entry.target as HTMLElement;
+          observer.unobserve(shell);
+          if (shell.isConnected && !shell.hasAttribute('data-vc-timeline-bound')) void mountTimelineShell(shell);
+        }
+      }, { rootMargin: '600px 0px' })
+    : undefined;
+
   function mountTimelines() {
     for (const shell of document.querySelectorAll<HTMLElement>('[data-vc-timeline-island]:not([data-vc-timeline-bound])')) {
-      void mountTimelineShell(shell);
+      if (visibilityObserver && shell.hasAttribute('data-vc-timeline-deferred')) visibilityObserver.observe(shell);
+      else void mountTimelineShell(shell);
     }
   }
 
   mountTimelines();
   document.addEventListener('astro:page-load', mountTimelines);
   document.addEventListener('astro:before-swap', () => {
+    visibilityObserver?.disconnect();
     for (const shell of document.querySelectorAll<HTMLElement>('[data-vc-timeline-island]')) {
       const state = timelineInstances.get(shell);
       if (!state) continue;
