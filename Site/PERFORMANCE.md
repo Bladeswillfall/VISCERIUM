@@ -31,6 +31,17 @@ The diagnostic runs each route in a fresh mobile-sized Chromium context with 4x 
 
 Run isolated repeats before comparing revisions. Keep the browser version, machine and configuration consistent. Shared-runner measurements are diagnostic, not hard timing gates. The baseline does not measure interaction latency, network-constrained loading or real-device performance.
 
+## Timeline CPU profile
+
+Run this separate diagnostic against the same production preview:
+
+```sh
+cd Site
+npx --no-install playwright test tests/browser/runtime-profile.spec.mjs --browser=chromium --workers=1 --reporter=line
+```
+
+The diagnostic collects Chromium CPU samples for timeline startup, a grouping change and an era change. It prints the top sampled functions and browser task, script, layout and style durations in milliseconds. These durations can overlap. Samples identify candidates for investigation, not exact function execution times. Bundled function names may be minified. The interaction windows include the browser action and an 800 ms settling period, so they are not INP measurements. Keep the CPU profile separate from the long-task baseline because profiling adds overhead.
+
 ## Follow-up
 
 Use mobile Lighthouse and browser performance traces for the same routes. Measure graph filtering, timeline range changes, search opening and article previews. Compare before and after traces before adding timing gates. Investigate existing Rybbit Web Vitals collection before adding analytics instrumentation.
