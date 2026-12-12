@@ -90,8 +90,11 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
 
       <div class="relationship-explorer__frame">
         <div class="relationship-explorer__canvas" data-relationship-canvas></div>
+        <p class="relationship-explorer__pending">
+          <a href="#relationship-list">{t('viscerium.relationship.showList')}</a>
+        </p>
 
-        <section class="relationship-explorer__list" data-relationship-list aria-label={t('viscerium.relationship.listLabel')}>
+        <section id="relationship-list" class="relationship-explorer__list" data-relationship-list aria-label={t('viscerium.relationship.listLabel')}>
           <div class="relationship-list__header">
 
             <p>{t('viscerium.relationship.listDescription')}</p>
