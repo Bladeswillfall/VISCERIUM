@@ -330,7 +330,7 @@
     padding: .36rem .5rem;
     border: 1px solid var(--calendar-border-strong);
     border-radius: .38rem;
-    background: var(--codex-surface-raised);
+    background: var(--codex-surface-raised-color);
     color: var(--sl-color-white);
     font-size: .66rem;
     font-weight: 550;
