@@ -7,14 +7,14 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 test('Telescope is the only enabled search provider and loads on demand', () => {
   const config = read('../astro.config.mjs');
   const header = read('../src/components/CodexHeader.astro');
-  const adapter = read('../src/scripts/telescope-scope.js');
+  const adapter = read('../src/scripts/search/telescope-scope.js');
   const searchRoute = read('../src/pages/pages.json.ts');
   const continuity = read('../scripts/generate-continuity-pages.mjs');
   const eraTags = read('../scripts/generate-era-tag-pages.mjs');
 
   assert.match(config, /pagefind:\s*false/);
   assert.doesNotMatch(config, /starlightTelescope/);
-  assert.match(header, /import '\.\.\/scripts\/telescope-scope\.js'/);
+  assert.match(header, /import '\.\.\/scripts\/search\/telescope-scope\.js'/);
   assert.match(adapter, /import\('starlight-telescope\/styles\/telescope\.css\?raw'\)/);
   assert.match(adapter, /ensureTelescopeStyles/);
   assert.match(adapter, /import\('starlight-telescope\/libs\/telescope-search'\)/);

@@ -1,7 +1,7 @@
 ---
-import '../styles/relationships.css';
-import '../styles/exploration-pages.css';
-import { DEFAULT_LOCALE } from '../../site.config.mjs';
+import '../../styles/relationships.css';
+import '../../styles/exploration-pages.css';
+import { DEFAULT_LOCALE } from '../../../site.config.mjs';
 
 type RelationshipNode = {
   id: string;
@@ -208,7 +208,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
     explorationMobileQuery,
     setExplorationSearchStatus,
     showExplorationDialog,
-  } from '../lib/exploration-ui.mjs';
+  } from '../../lib/exploration-ui.mjs';
 
   cytoscape.use(dagre);
 

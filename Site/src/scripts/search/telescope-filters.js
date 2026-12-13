@@ -1,4 +1,4 @@
-import { telescopeFacetOptions } from '../lib/telescope-scope.mjs';
+import { telescopeFacetOptions } from '../../lib/search/telescope-scope.mjs';
 
 const eraOptions = [['context', 'Current context'], ['all', 'All eras'],
   ...['CITADEL', 'SMOG', 'NEARSIGHT', 'ENTROPY'].map((era) => [era, era + ' + Universal']),

@@ -1,10 +1,10 @@
 ---
-import '../styles/graph.css';
-import IndexTree from './IndexTree.astro';
-import LocalIcon from './LocalIcon.astro';
-import { INDEX_TREE_ROOT } from '../lib/index-tree.mjs';
-import { renderAlphabeticalIndex, renderIndexEraMarkers } from '../lib/alphabetical-index.mjs';
-import { HISTORICAL_ERAS } from '../lib/era-context.mjs';
+import '../../styles/graph.css';
+import IndexTree from '../IndexTree.astro';
+import LocalIcon from '../LocalIcon.astro';
+import { INDEX_TREE_ROOT } from '../../lib/index-tree.mjs';
+import { renderAlphabeticalIndex, renderIndexEraMarkers } from '../../lib/alphabetical-index.mjs';
+import { HISTORICAL_ERAS } from '../../lib/era-context.mjs';
 
 type WorldGraphNode = {
   id: string;
@@ -95,8 +95,8 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
 
 <script>
   import cytoscape from 'cytoscape';
-  import { networkLayout } from '../lib/site-graph-layout.mjs';
-  import { renderIndexEraMarkers } from '../lib/alphabetical-index.mjs';
+  import { networkLayout } from '../../lib/graphs/site-graph-layout.mjs';
+  import { renderIndexEraMarkers } from '../../lib/alphabetical-index.mjs';
   const instances = new WeakMap<HTMLElement, () => void>();
   const interactionClasses = 'is-active is-neighbour is-context is-muted';
   const readyStatus = 'Interactive graph ready. Use pointer or arrow keys to explore pages.';
