@@ -615,20 +615,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
       clearKeyboardTarget();
       updateContext();
     });
-    canvas.addEventListener('keydown', (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        clearSelection();
-        return;
-      }
-      if (event.key === 'Enter' || event.key === ' ') {
-        if (!keyboardTarget) return;
-        event.preventDefault();
-        selectTarget(keyboardTarget);
-        return;
-      }
-      if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+    const moveKeyboardTarget = (event: KeyboardEvent) => {
       const targets: Target[] = [
         ...cy.nodes(':visible').toArray().sort((a, b) => a.data('title').localeCompare(b.data('title'), locale)),
         ...cy.edges(':visible').toArray().sort((a, b) => targetLabel(a).localeCompare(targetLabel(b), locale)),
@@ -648,6 +635,23 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
       }
       updateContext();
       if (keyboardStatus) keyboardStatus.textContent = targetLabel(keyboardTarget);
+    };
+
+    canvas.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        clearSelection();
+        return;
+      }
+      if (event.key === 'Enter' || event.key === ' ') {
+        if (!keyboardTarget) return;
+        event.preventDefault();
+        selectTarget(keyboardTarget);
+        return;
+      }
+      if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+      moveKeyboardTarget(event);
     });
 
     const relationFilters = [...root.querySelectorAll<HTMLSelectElement>('[data-relationship-filter]')];
