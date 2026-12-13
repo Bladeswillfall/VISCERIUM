@@ -297,6 +297,7 @@
   "viscerium.relationship.network": "Network",
   "viscerium.relationship.hierarchy": "Hierarchy",
   "viscerium.relationship.interactiveLabel": "Interactive VISCERIUM relationship graph",
+  "viscerium.relationship.keyboardHint": "Use arrow keys to browse entities and relationships, Enter to select, and Escape to clear.",
   "viscerium.relationship.listLabel": "Relationship list",
   "viscerium.relationship.structured": "Structured relationships",
   "viscerium.relationship.listDescription": "Browse relationships as a list.",
