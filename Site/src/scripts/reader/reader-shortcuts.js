@@ -1,4 +1,4 @@
-import { readerShortcutFor } from '../lib/reader-shortcuts.mjs';
+import { readerShortcutFor } from '../../lib/reader/reader-shortcuts.mjs';
 
 function blockedTarget(target) {
   if (!(target instanceof Element)) return true;

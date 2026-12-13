@@ -551,7 +551,7 @@
   margin: 0;
   padding: 1rem;
   border: 1px solid var(--codex-border);
-  background: var(--codex-surface-raised);
+  background: var(--codex-surface-raised-color);
 }
 
 .vc-timeline-index-card:first-child {

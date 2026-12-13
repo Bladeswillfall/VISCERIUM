@@ -444,11 +444,12 @@ Change the authoritative source instead of editing generated output.
 | World Anvil migration UX | `VISCERIUM-Workshop/Vault/Drafts/Inbox/World Anvil Migration Review.md` and `Site/scripts/apply-worldanvil-base-triage.mjs` |
 | Public content transformation | `Site/scripts/sync-public-notes.mjs` |
 | Public build orchestration | `Site/scripts/build-content.mjs` |
-| Search | `Site/src/scripts/telescope-scope.js` and Telescope integration |
+| Search | `Site/src/scripts/search/telescope-scope.js` and Telescope integration |
 | Canonical chronology | `Site/src/lib/timeline/` and `Site/src/lib/calendar/` |
 | StoryLine integration | `Tools/obsidian-viscerium-timelines/` and StoryLine adapter |
-| Atlas | `Site/scripts/generate-map-data.mjs` and `WorldMap.astro` |
+| Atlas | `Site/scripts/generate-map-data.mjs` and `Site/src/components/maps/WorldMap.astro` |
 | Relationships | `Site/scripts/generate-relationship-data.mjs` |
+| Feature code | `Site/src/components/{maps,graphs,search,reader}/`, with matching feature folders under `Site/src/lib/` and `Site/src/scripts/` where needed. Keep shared utilities and route entry points in their existing layers. |
 | Website layout | `Site/src/components/` and `Site/src/styles/` |
 | Deployment | `Site/site.config.mjs`, `Site/astro.config.mjs`, and Cloudflare Pages settings |
 

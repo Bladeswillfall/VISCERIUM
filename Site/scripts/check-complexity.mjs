@@ -20,7 +20,7 @@ const LEGACY_COMPLEXITY_CEILINGS = new Map([
   ['Site/sidebar.mjs', 21],
   ['Site/src/components/IonSidebarSublist.astro', 30],
   ['Site/src/components/StorytellerSwitcher.astro', 22],
-  ['Site/src/components/WorldMap.astro', 51],
+  ['Site/src/components/maps/WorldMap.astro', 51],
   ['Site/src/lib/timeline/compiler.mjs', 30],
   ['Site/src/lib/timeline/renderer.mjs', 25],
   ['Site/src/scripts/codex-shell.js', 33],
