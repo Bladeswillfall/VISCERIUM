@@ -1,8 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
-import CodexIcon from './CodexIcon.astro';
-import { readerShortcuts } from '../lib/reader-shortcuts.mjs';
+import CodexIcon from '../CodexIcon.astro';
+import { readerShortcuts } from '../../lib/reader/reader-shortcuts.mjs';
 
 const { t } = Astro.locals;
 const docs = await getCollection('docs');
@@ -102,6 +102,14 @@ const sensitiveMediaManifestJson = JSON.stringify(sensitiveMediaManifest).replac
         <input type="checkbox" role="switch" aria-label="Dyslexia-friendly reading" data-reader-dyslexia-toggle />
         <span class="reader-settings-switch" aria-hidden="true"></span>
       </label>
+      <label class="reader-settings-switch-row reader-settings-accessibility-row">
+        <span>
+          <strong>Article previews</strong>
+          <small>Show a short preview of linked articles.</small>
+        </span>
+        <input type="checkbox" role="switch" aria-label="Article previews" data-reader-previews-toggle />
+        <span class="reader-settings-switch" aria-hidden="true"></span>
+      </label>
     </fieldset>
 
     <fieldset class="reader-settings-section">
@@ -153,5 +161,5 @@ const sensitiveMediaManifestJson = JSON.stringify(sensitiveMediaManifest).replac
 </viscerium-reader-settings>
 
 <script>
-  import '../scripts/reader-settings.js';
+  import '../../scripts/reader/reader-settings.js';
 </script>

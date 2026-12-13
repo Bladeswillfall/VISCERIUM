@@ -207,12 +207,57 @@ const visibleSublist = sidebarGroupContent(sublist).visibleEntries;
     font-size: inherit !important;
   }
 
-  .codex-sidebar-layout .sidebar-list a:hover,
-  .codex-sidebar-layout .sidebar-list a:focus-visible,
-  .codex-sidebar-layout .sidebar-list summary:hover,
-  .codex-sidebar-layout .sidebar-list summary:focus-visible {
-    background: color-mix(in oklch, var(--codex-accent) 6%, transparent);
+  /* Depth is revealed on interaction, never painted behind an entire branch. */
+  .codex-sidebar-layout .sidebar-list {
+    --sidebar-hover-value: #4f4f4f;
+    background: #0000;
+  }
+
+  .codex-sidebar-layout .sidebar-list[data-sidebar-depth='0'] { --sidebar-hover-value: #222; }
+  .codex-sidebar-layout .sidebar-list[data-sidebar-depth='1'] { --sidebar-hover-value: #2b2b2b; }
+  .codex-sidebar-layout .sidebar-list[data-sidebar-depth='2'] { --sidebar-hover-value: #343434; }
+  .codex-sidebar-layout .sidebar-list[data-sidebar-depth='3'] { --sidebar-hover-value: #3d3d3d; }
+  .codex-sidebar-layout .sidebar-list[data-sidebar-depth='4'] { --sidebar-hover-value: #464646; }
+
+  #starlight__sidebar .codex-sidebar-layout .sidebar-list :is(a, summary) {
+    background-color: #0000;
+    transition: background-color 700ms ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    #starlight__sidebar .codex-sidebar-layout .sidebar-list :is(a, summary):hover {
+      background-color: var(--sidebar-hover-value);
+      color: var(--sl-color-white);
+      transition-duration: 180ms;
+    }
+  }
+
+  #starlight__sidebar .codex-sidebar-layout .sidebar-list :is(a, summary):focus-visible {
+    background-color: var(--sidebar-hover-value);
     color: var(--sl-color-white);
+    transition-duration: 180ms;
+  }
+
+  .codex-sidebar-layout details:has([aria-current='page']) > summary {
+    color: var(--sl-color-white);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #starlight__sidebar .codex-sidebar-layout .sidebar-list :is(a, summary) {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    #starlight__sidebar .codex-sidebar-layout .sidebar-list :is(a, summary):is(:hover, :focus-visible) {
+      background-color: Highlight;
+      color: HighlightText;
+    }
+
+    #starlight__sidebar .codex-sidebar-layout .sidebar-list [aria-current='page'] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
   }
 
   .codex-sidebar-layout .sidebar-list .group-label,
@@ -278,7 +323,6 @@ const visibleSublist = sidebarGroupContent(sublist).visibleEntries;
   }
 
   .codex-sidebar-layout .sidebar-list [aria-current='page'] {
-    background: color-mix(in oklch, var(--codex-accent) 8%, transparent);
     box-shadow: inset 2px 0 0 var(--sl-color-accent-high);
     color: var(--sl-color-accent-high);
     font-weight: 650;
@@ -346,7 +390,6 @@ const visibleSublist = sidebarGroupContent(sublist).visibleEntries;
       border: 0 !important;
       border-block-start: 0 !important;
       border-radius: .2rem !important;
-      background: transparent !important;
     }
 
     .sidebar-content .codex-sidebar-layout .top-level > li > .ion-expandable-group > summary,

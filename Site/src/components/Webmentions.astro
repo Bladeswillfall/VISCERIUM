@@ -1,4 +1,5 @@
 ---
+import ExternalLinkMark from './ExternalLinkMark.astro';
 import siteConfig from '../../site.config.mjs';
 
 const config = siteConfig.webmentions;
@@ -42,7 +43,7 @@ const messages = {
       </p>
       <p>
         <a href="https://indieweb.org/Webmention" target="_blank" rel="noreferrer">
-          What is a Webmention?
+          What is a Webmention?<ExternalLinkMark href="https://indieweb.org/Webmention" />
         </a>
       </p>
     </div>

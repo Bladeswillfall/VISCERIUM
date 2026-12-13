@@ -1,5 +1,6 @@
 ---
 title: "Isen"
+pronunciation: "/ˈiːsən/"
 description: "Isen is a distinctive form of Resonance that allows its practitioners to manipulate thermal energy at the lower end of the temperature spectrum, able to control cold gas, solids, and liquids alike."
 updated: 2026-11-28
 status: published

@@ -2,7 +2,7 @@
   .codex-surface {
     border: 0;
     border-radius: var(--codex-radius);
-    background: var(--codex-surface-raised);
+    background: var(--codex-surface-raised-color);
   }
 
   .codex-surface > :first-child,

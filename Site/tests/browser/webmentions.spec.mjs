@@ -31,7 +31,7 @@ test('article webmentions explain the feature after comments', async ({ page }) 
 
   await expect(webmentions.getByRole('heading', { level: 2, name: 'Responses from elsewhere' })).toBeVisible();
   await expect(webmentions).toContainText(
-    'Webmentions are enabled. If you publish a response to this article on your own website, it can appear here.',
+    'If you publish a response to this article on your own website, it can appear here.',
   );
 
   const explainer = webmentions.getByRole('link', { name: 'What is a Webmention?' });

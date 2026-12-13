@@ -5,13 +5,13 @@ const citadelUrl = 'http://127.0.0.1:4321/eras/citadel/';
 
 test.use({ viewport: { width: 1280, height: 900 } });
 
-test('homepage does not load smart tooltip positioning code', async ({ page }) => {
+test('homepage does not load the smart tooltip runtime', async ({ page }) => {
   const requestedPaths = [];
   page.on('request', (request) => requestedPaths.push(new URL(request.url()).pathname));
 
   await page.goto(homeUrl, { waitUntil: 'networkidle' });
 
-  expect(requestedPaths.some((pathname) => pathname.includes('floating-position'))).toBe(false);
+  expect(requestedPaths.some((pathname) => pathname.includes('smart-tooltips'))).toBe(false);
   await expect(page.locator('.codex-smart-tooltip')).toHaveCount(0);
 });
 

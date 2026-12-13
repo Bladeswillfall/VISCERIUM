@@ -1,7 +1,7 @@
 ---
-import '../styles/relationships.css';
-import '../styles/exploration-pages.css';
-import { DEFAULT_LOCALE } from '../../site.config.mjs';
+import '../../styles/relationships.css';
+import '../../styles/exploration-pages.css';
+import { DEFAULT_LOCALE } from '../../../site.config.mjs';
 
 type RelationshipNode = {
   id: string;
@@ -89,9 +89,14 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
       </div>
 
       <div class="relationship-explorer__frame">
-        <div class="relationship-explorer__canvas" data-relationship-canvas></div>
+        <div class="relationship-explorer__canvas" data-relationship-canvas role="region" tabindex="0" aria-label={`${t('viscerium.relationship.interactiveLabel')}. ${t('viscerium.relationship.keyboardHint')}`}></div>
+        <p class="relationship-explorer__preview" data-relationship-preview aria-hidden="true" hidden></p>
+        <p class="codex-sr-only" role="status" data-relationship-keyboard-status></p>
+        <p class="relationship-explorer__pending">
+          <a href="#relationship-list">{t('viscerium.relationship.showList')}</a>
+        </p>
 
-        <section class="relationship-explorer__list" data-relationship-list aria-label={t('viscerium.relationship.listLabel')}>
+        <section id="relationship-list" class="relationship-explorer__list" data-relationship-list aria-label={t('viscerium.relationship.listLabel')}>
           <div class="relationship-list__header">
 
             <p>{t('viscerium.relationship.listDescription')}</p>
@@ -203,7 +208,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
     explorationMobileQuery,
     setExplorationSearchStatus,
     showExplorationDialog,
-  } from '../lib/exploration-ui.mjs';
+  } from '../../lib/exploration-ui.mjs';
 
   cytoscape.use(dagre);
 
@@ -423,6 +428,30 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
             opacity: 1,
           },
         },
+        {
+          selector: 'node.is-context',
+          style: { 'border-color': accent },
+        },
+        {
+          selector: 'node.is-active',
+          style: { 'border-color': text, 'border-width': 2.5 },
+        },
+        {
+          selector: 'edge.is-context',
+          style: {
+            width: 1.7,
+            'line-color': accent,
+            'line-opacity': 1,
+            'target-arrow-color': accent,
+            color: text,
+          },
+        },
+        {
+          selector: 'edge.is-active',
+          style: { width: 2.5, 'font-weight': 600 },
+        },
+        { selector: 'node.is-muted', style: { opacity: .24 } },
+        { selector: 'edge.is-muted', style: { opacity: .12 } },
       ],
       layout: {
         name: 'cose',
@@ -488,11 +517,142 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
       }
     };
 
-    const renderNodeDetails = (node: cytoscape.NodeSingular) => showDetails(buildNodeDetails(node));
-    const renderEdgeDetails = (edge: cytoscape.EdgeSingular) => showDetails(buildEdgeDetails(edge));
+    type Target = cytoscape.NodeSingular | cytoscape.EdgeSingular;
+    const preview = root.querySelector<HTMLElement>('[data-relationship-preview]');
+    const keyboardStatus = root.querySelector<HTMLElement>('[data-relationship-keyboard-status]');
+    const canHover = window.matchMedia('(any-hover: hover)');
+    let hovered: Target | null = null;
+    let selected: Target | null = null;
+    let keyboardTarget: Target | null = null;
 
-    cy.on('tap', 'node', (event) => renderNodeDetails(event.target));
-    cy.on('tap', 'edge', (event) => renderEdgeDetails(event.target));
+    const targetLabel = (target: Target) => {
+      if (target.isNode()) {
+        return [target.data('title'), pretty(target.data('type'))].filter(Boolean).join(' · ');
+      }
+      const edge = target as cytoscape.EdgeSingular;
+      const path = `${edge.source().data('title')} ${edge.data('directed') ? '→' : '↔'} ${edge.target().data('title')}`;
+      return `${edge.data('label') || pretty(edge.data('type')) || messages.relationship}: ${path}`;
+    };
+
+    const updateContext = () => {
+      const active = hovered ?? keyboardTarget ?? selected;
+      cy.batch(() => {
+        cy.elements().removeClass('is-muted is-context is-active');
+        if (!active?.visible()) return;
+        const edges = active.isNode()
+          ? (active as cytoscape.NodeSingular).connectedEdges(':visible')
+          : cy.collection(active as cytoscape.EdgeSingular);
+        const context = edges.union(edges.connectedNodes()).union(active);
+        cy.elements(':visible').difference(context).addClass('is-muted');
+        context.addClass('is-context');
+        active.addClass('is-active');
+      });
+      if (preview) {
+        const target = hovered ?? keyboardTarget;
+        preview.hidden = !target?.visible();
+        if (target?.visible()) preview.textContent = targetLabel(target);
+      }
+      canvas.style.cursor = hovered ? 'pointer' : '';
+    };
+
+    const clearHover = () => {
+      if (!hovered) return;
+      hovered = null;
+      updateContext();
+    };
+
+    const clearKeyboardTarget = () => {
+      keyboardTarget = null;
+      if (keyboardStatus) keyboardStatus.textContent = '';
+    };
+
+    const selectTarget = (target: Target) => {
+      hovered = null;
+      clearKeyboardTarget();
+      selected = target;
+      cy.batch(() => {
+        cy.elements().unselect();
+        target.select();
+      });
+      updateContext();
+      showDetails(target.isNode()
+        ? buildNodeDetails(target as cytoscape.NodeSingular)
+        : buildEdgeDetails(target as cytoscape.EdgeSingular));
+    };
+
+    const clearSelection = () => {
+      hovered = null;
+      selected = null;
+      clearKeyboardTarget();
+      cy.elements().unselect();
+      updateContext();
+      if (details) {
+        const hint = document.createElement('p');
+        hint.className = 'relationship-explorer__details-hint';
+        hint.textContent = messages.selectHint;
+        details.replaceChildren(hint);
+      }
+      if (inspector?.open) inspector.close();
+    };
+
+    cy.on('mouseover', 'node, edge', (event) => {
+      if (!canHover.matches || event.originalEvent?.buttons || hovered?.id() === event.target.id()) return;
+      hovered = event.target;
+      updateContext();
+    });
+    cy.on('mouseout', 'node, edge', (event) => {
+      if (hovered?.id() === event.target.id()) clearHover();
+    });
+    cy.on('grab pan zoom', clearHover);
+    canvas.addEventListener('pointerleave', clearHover);
+    cy.on('tap', 'node, edge', (event) => selectTarget(event.target));
+    cy.on('tap', (event) => {
+      if (event.target === cy) clearSelection();
+    });
+
+    canvas.addEventListener('blur', () => {
+      if (!keyboardTarget) return;
+      clearKeyboardTarget();
+      updateContext();
+    });
+    const moveKeyboardTarget = (event: KeyboardEvent) => {
+      const targets: Target[] = [
+        ...cy.nodes(':visible').toArray().sort((a, b) => a.data('title').localeCompare(b.data('title'), locale)),
+        ...cy.edges(':visible').toArray().sort((a, b) => targetLabel(a).localeCompare(targetLabel(b), locale)),
+      ];
+      if (!targets.length) return;
+      event.preventDefault();
+      const index = targets.findIndex((target) => target.id() === (keyboardTarget ?? selected)?.id());
+      const backwards = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? targets.length - 1
+        : index < 0 ? (backwards ? targets.length - 1 : 0)
+        : (index + (backwards ? -1 : 1) + targets.length) % targets.length;
+      hovered = null;
+      keyboardTarget = targets[next];
+      const bounds = keyboardTarget.renderedBoundingBox();
+      if (bounds.x1 < 0 || bounds.y1 < 0 || bounds.x2 > canvas.clientWidth || bounds.y2 > canvas.clientHeight) {
+        cy.center(keyboardTarget);
+      }
+      updateContext();
+      if (keyboardStatus) keyboardStatus.textContent = targetLabel(keyboardTarget);
+    };
+
+    canvas.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        clearSelection();
+        return;
+      }
+      if (event.key === 'Enter' || event.key === ' ') {
+        if (!keyboardTarget) return;
+        event.preventDefault();
+        selectTarget(keyboardTarget);
+        return;
+      }
+      if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+      moveKeyboardTarget(event);
+    });
 
     const relationFilters = [...root.querySelectorAll<HTMLSelectElement>('[data-relationship-filter]')];
     const layoutSelects = [...root.querySelectorAll<HTMLSelectElement>('[data-relationship-layout]')];
@@ -505,13 +665,16 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
 
     const currentLayout = () => layoutSelects[0]?.value === 'dagre' ? 'dagre' : 'cose';
     const currentRelation = () => relationFilters[0]?.value || '';
+    let layoutRelation = '';
 
     const runLayout = () => {
+      clearHover();
       const name = currentLayout();
       const options = name === 'dagre'
         ? { name: 'dagre', rankDir: 'LR', rankSep: 145, nodeSep: 86, edgeSep: 38, padding: 72, animate: false }
         : { name: 'cose', animate: false, padding: 72, nodeRepulsion: 16500, idealEdgeLength: 210, edgeElasticity: 80, gravity: 0.24, componentSpacing: 140 };
       cy.elements(':visible').layout(options).run();
+      layoutRelation = currentRelation();
       cy.fit(cy.elements(':visible'), 78);
     };
 
@@ -528,7 +691,14 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
           node.style('display', hasVisibleEdge ? 'element' : 'none');
         });
       });
-      runLayout();
+      hovered = null;
+      clearKeyboardTarget();
+      if (selected && !selected.visible()) clearSelection();
+      else updateContext();
+      // A complete network layout already contains positions for every filter.
+      // Hierarchies and layouts calculated on subsets still need reflow.
+      if (currentLayout() === 'cose' && !layoutRelation) cy.fit(cy.elements(':visible'), 78);
+      else runLayout();
     };
 
     relationFilters.forEach((control) => control.addEventListener('change', () => {
@@ -563,8 +733,6 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
         relationFilters.forEach((control) => { control.value = ''; });
         applyRelationFilter();
       }
-      cy.elements().unselect();
-      node.select();
       const zoom = Math.max(cy.zoom(), 1.15);
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         cy.center(node);
@@ -572,7 +740,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
       } else {
         cy.animate({ center: { eles: node }, zoom, duration: 280 });
       }
-      renderNodeDetails(node);
+      selectTarget(node);
     };
 
     const bindSearch = (searchShell: HTMLElement) => {
@@ -639,15 +807,9 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
       root.querySelectorAll<HTMLElement>('[data-relationship-search-shell]').forEach((shell) => {
         setExplorationSearchStatus(shell, null, messages, locale);
       });
-      cy.elements().style('display', 'element').unselect();
+      cy.elements().style('display', 'element');
+      clearSelection();
       runLayout();
-      if (details) {
-        const hint = document.createElement('p');
-        hint.className = 'relationship-explorer__details-hint';
-        hint.textContent = messages.selectHint;
-        details.replaceChildren(hint);
-      }
-      if (inspector?.open) inspector.close();
     };
     root.querySelectorAll<HTMLButtonElement>('[data-relationship-reset]').forEach((button) => button.addEventListener('click', resetExplorer));
 
