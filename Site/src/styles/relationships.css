@@ -156,6 +156,7 @@
 }
 
 .relationship-explorer__frame {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(18rem, 23rem);
   min-height: clamp(42rem, calc(100dvh - 16rem), 64rem);
@@ -171,6 +172,39 @@
   min-width: 0;
   min-height: clamp(42rem, calc(100dvh - 16rem), 64rem);
   background: var(--relationship-canvas);
+  cursor: grab;
+}
+
+.relationship-explorer__canvas:active {
+  cursor: grabbing;
+}
+
+.relationship-explorer__canvas:focus-visible {
+  outline: 2px solid var(--codex-accent);
+  outline-offset: -2px;
+}
+
+.relationship-explorer__preview {
+  position: absolute;
+  grid-area: 1 / 1;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  z-index: 2;
+  max-inline-size: calc(100% - 2rem);
+  margin: 0;
+  padding: .55rem .75rem;
+  border: 1px solid var(--codex-border);
+  border-radius: var(--codex-radius);
+  background: var(--codex-surface-raised-color);
+  color: var(--relationship-node-text);
+  font-family: var(--vc-font-ui);
+  font-size: var(--sl-text-sm);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.relationship-explorer__preview[hidden] {
+  display: none;
 }
 
 .relationship-explorer__list {
