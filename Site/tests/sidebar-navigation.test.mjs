@@ -182,17 +182,3 @@ test('homepage has no first-load reveal and still supports the sidebar rail', ()
   assert.equal(existsSync(new URL('../src/styles/homepage-reveal.css', import.meta.url)), false);
 });
 
-test('mobile page table of contents is owned by the responsive runtime', () => {
-  const shell = read('../src/scripts/codex-shell.js');
-  const navigation = read('../src/styles/navigation.css');
-
-  assert.match(navigation, /@media \(min-width: 72rem\)/);
-  assert.match(navigation, /--sl-mobile-toc-height: 0rem/);
-  assert.match(shell, /const tocDesktopQuery = window\.matchMedia\('\(min-width: 72rem\)'\)/);
-  assert.match(shell, /document\.getElementById\('starlight__on-this-page--mobile'\)/);
-  assert.match(shell, /summary\?\.closest\('nav'\)/);
-  assert.match(shell, /navigation\.style\.setProperty\('display', 'none', 'important'\)/);
-  assert.match(shell, /navigation\.style\.removeProperty\('display'\)/);
-  assert.match(shell, /new MutationObserver\(\(\) => runtime\.syncMobileToc\(\)\)/);
-  assert.match(shell, /runtime\.mobileTocObserver\.observe\(document\.body, \{ childList: true, subtree: true \}\)/);
-});

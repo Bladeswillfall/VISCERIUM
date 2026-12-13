@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildSiteGraph, hasAuthoredIndexContent } from '../src/lib/site-graph.mjs';
+import { computeIndexPositions } from '../src/lib/site-graph-layout.mjs';
 
 test('builds compact page and link graph data while keeping tags as page metadata', () => {
   const graph = buildSiteGraph([
@@ -128,4 +129,14 @@ test('Index keeps all declared eras for articles outside an era folder', () => {
   } }]);
   assert.deepEqual(graph.nodes[0].eras, ['SMOG', 'ENTROPY']);
   assert.deepEqual(graph.tree.nodes.find((node) => node.id === '/history/').eras, ['SMOG', 'ENTROPY']);
+});
+
+test('build-time Index layout assigns finite positions to every published node', () => {
+  const positions = computeIndexPositions({
+    nodes: [{ id: '/alpha/' }, { id: '/beta/' }, { id: '/isolated/' }],
+    edges: [{ source: '/alpha/', target: '/beta/' }],
+  });
+  assert.deepEqual(Object.keys(positions).sort(), ['/alpha/', '/beta/', '/isolated/']);
+  assert.ok(Object.values(positions).every(({ x, y }) => Number.isFinite(x) && Number.isFinite(y)));
+  assert.notDeepEqual(positions['/alpha/'], positions['/beta/']);
 });

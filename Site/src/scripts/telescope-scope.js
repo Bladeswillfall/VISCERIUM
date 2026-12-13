@@ -6,6 +6,7 @@ import { createTelescopeFilters, syncTelescopeFilters } from './telescope-filter
   const root = document.documentElement;
   const historicalEras = ['CITADEL', 'SMOG', 'NEARSIGHT', 'ENTROPY'];
   const metadataUrl = '/telescope-scope.json';
+  const readinessTimeoutMs = 10_000;
   const defaultFacets = () => ({ era: 'context', category: '', type: '' });
   runtime.facets ??= defaultFacets();
   const changeFacet = (name, value) => {
@@ -134,7 +135,7 @@ import { createTelescopeFilters, syncTelescopeFilters } from './telescope-filter
 
   runtime.loadMetadata ??= async () => {
     if (!runtime.metadataPromise) {
-      runtime.metadataPromise = fetch(metadataUrl, { cache: 'force-cache' })
+      runtime.metadataPromise = fetch(metadataUrl, { cache: 'force-cache', signal: AbortSignal.timeout(readinessTimeoutMs) })
         .then((response) => {
           if (!response.ok) throw new Error(`Telescope scope metadata returned ${response.status}`);
           return response.json();
@@ -237,12 +238,15 @@ import { createTelescopeFilters, syncTelescopeFilters } from './telescope-filter
       return false;
     }
 
-    while (true) {
+    const deadline = performance.now() + readinessTimeoutMs;
+    while (performance.now() < deadline) {
       const controller = telescopeController();
       if (!controller) return false;
       if (controller.isLoading === false) return runtime.apply();
       await new Promise((resolve) => setTimeout(resolve, 50));
     }
+    console.error('[VISCERIUM] Telescope index did not become ready.');
+    return false;
   };
 
   runtime.open ??= async () => {

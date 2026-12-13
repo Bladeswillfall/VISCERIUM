@@ -177,11 +177,13 @@ test('mobile On this page control only appears below the desktop breakpoint', as
   const mobileToc = page.locator('#starlight__on-this-page--mobile');
 
   await page.goto('http://127.0.0.1:4321/start-here/', { waitUntil: 'networkidle' });
-  await expect(mobileToc).toBeHidden();
+  const navigation = mobileToc.locator('xpath=ancestor::nav[1]');
+  await expect(navigation).toBeHidden();
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.reload({ waitUntil: 'networkidle' });
   await expect(mobileToc).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(navigation).toBeHidden();
 });
 
 test('article TOC stays available between the sidebar and reference-rail breakpoints', async ({ page }) => {
@@ -231,4 +233,21 @@ test('desktop Codex grain texture is painted from the committed asset', async ({
   expect(grain.display).not.toBe('none');
   expect(grain.opacity).toBeGreaterThan(0);
   expect(grain.pointerEvents).toBe('none');
+});
+
+test('the mobile table of contents respects the breakpoint without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 900 },
+    javaScriptEnabled: false,
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:4321/degel-system/errack/');
+    const toc = page.locator('#starlight__on-this-page--mobile');
+    await expect(toc.locator('xpath=ancestor::nav[1]')).toBeHidden();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(toc).toBeVisible();
+  } finally {
+    await context.close();
+  }
 });

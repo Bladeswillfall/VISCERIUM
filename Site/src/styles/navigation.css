@@ -342,6 +342,11 @@ html[data-codex-desktop-sidebar] .codex-page-sidebar .sl-container {
     --sl-mobile-toc-height: 0rem;
   }
 
+  /* Hide the containing landmark at the same breakpoint, without a DOM observer. */
+  nav:has(#starlight__on-this-page--mobile) {
+    display: none !important;
+  }
+
   mobile-starlight-toc,
   #starlight__mobile-toc {
     block-size: 0 !important;

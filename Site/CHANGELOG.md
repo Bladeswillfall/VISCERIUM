@@ -30,11 +30,17 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Changed
 
+- Relationship network filters retain entity positions when the complete network layout is available, so filtering does not rearrange the graph.
+
 - Refined the open sidebar with a black navigation background in both themes, progressively lighter greys on hover and slower fade-out.
 
 - Simplified public Codex copy and navigation labels. Removed timeline demonstration prose from lore, developer-facing calendar and Atlas explanations, and unavailable support channels.
 
 ### Fixed
+
+- Reserve the mobile relationship graph space while it loads so the relationship list does not jump down the page.
+
+- Restored the search control when the search index or scope metadata stalls, so readers can retry.
 
 - Prevented redundant article previews on article cards while retaining previews on ordinary article links.
 

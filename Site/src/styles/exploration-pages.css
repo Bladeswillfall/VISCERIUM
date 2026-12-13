@@ -204,6 +204,28 @@
   margin-top: 0;
 }
 
+.relationship-explorer__pending {
+  display: none;
+}
+
+/* Reserve the mobile graph row before the renderer loads. The list stays
+   reachable if the module fails, and no-script readers keep the list first. */
+@media (max-width: 48rem) and (scripting: enabled) {
+  .codex-exploration-page .relationship-explorer:not([data-relationship-ready]) .relationship-explorer__canvas {
+    display: block !important;
+  }
+
+  .codex-exploration-page .relationship-explorer:not([data-relationship-ready]) .relationship-explorer__pending {
+    display: block;
+    grid-area: 1 / 1;
+    align-self: center;
+    justify-self: center;
+    z-index: 1;
+    margin: 1rem;
+    text-align: center;
+  }
+}
+
 .relationship-explorer__list {
   min-width: 0;
   overflow: auto;
