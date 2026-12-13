@@ -154,3 +154,90 @@ test('network filters preserve the positions of entities while hiding unrelated 
   await expect(filter).toHaveValue('');
   await expect(layout).toHaveValue('cose');
 });
+
+test('relationship context follows hover, selection and keyboard navigation without rearranging nodes', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.route('**/relationships/', async (route) => {
+    const response = await route.fetch();
+    const html = (await response.text()).replace(
+      /(<script[^>]*data-relationship-payload[^>]*>)([\s\S]*?)(<\/script>)/,
+      (_, opening, json, closing) => {
+        const payload = JSON.parse(json);
+        const [first, second] = [...new Set(payload.edges.map((edge) => edge.type))];
+        payload.nodes = ['A', 'B', 'C', 'D'].map((title) => ({ id: title, title: 'Review ' + title, type: 'faction' }));
+        payload.edges = [
+          { id: 'ab', source: 'A', target: 'B', label: 'Alliance', type: first, directed: true },
+          { id: 'cd', source: 'C', target: 'D', label: 'Rivalry', type: second },
+        ];
+        return opening + JSON.stringify(payload) + closing;
+      },
+    );
+    await route.fulfill({ response, body: html });
+  });
+  await page.goto(`${preview}/relationships/`);
+  const root = page.locator('[data-relationship-explorer]');
+  await expect(root).toHaveAttribute('data-relationship-ready', 'true');
+  const canvas = root.locator('[data-relationship-canvas]');
+  const toolbar = root.locator('.relationship-explorer__toolbar');
+  const hint = root.locator('[data-relationship-preview]');
+  const details = root.locator('[data-relationship-details]');
+  const filter = toolbar.locator('[data-relationship-filter]');
+  await canvas.scrollIntoViewIfNeeded();
+  const point = (id) => canvas.evaluate((element, id) => {
+    const item = element._cyreg.cy.$id(id);
+    const position = item.isNode() ? item.renderedPosition() : item.renderedMidpoint();
+    const rect = element.getBoundingClientRect();
+    return { x: rect.left + position.x, y: rect.top + position.y };
+  }, id);
+  const snapshot = () => canvas.evaluate((element) => {
+    const cy = element._cyreg.cy;
+    return {
+      active: cy.elements('.is-active').map((item) => item.id()).sort(),
+      muted: cy.elements('.is-muted').map((item) => item.id()).sort(),
+      context: cy.elements('.is-context').map((item) => item.id()).sort(),
+      positions: Object.fromEntries(cy.nodes().map((node) => [node.id(), node.position()])),
+    };
+  });
+  const before = await snapshot();
+  const a = await point('A');
+  await page.mouse.move(a.x, a.y);
+  await expect(hint).toHaveText('Review A · Faction');
+  await expect(hint).toBeVisible();
+  await expect.poll(snapshot).toEqual({
+    active: ['A'], context: ['A', 'B', 'ab'], muted: ['C', 'D', 'cd'], positions: before.positions,
+  });
+  await page.mouse.click(a.x, a.y);
+  await expect(details.getByRole('heading')).toHaveText('Review A');
+  const edge = await point('cd');
+  await page.mouse.move(edge.x, edge.y);
+  await expect(hint).toHaveText('Rivalry: Review C ↔ Review D');
+  await expect.poll(snapshot).toMatchObject({ active: ['cd'], context: ['C', 'D', 'cd'], positions: before.positions });
+  await expect(details.getByRole('heading')).toHaveText('Review A');
+  await page.mouse.move(1, 1);
+  await expect(hint).toBeHidden();
+  await expect.poll(snapshot).toMatchObject({ active: ['A'], positions: before.positions });
+  await canvas.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(hint).toHaveText('Review B · Faction');
+  await expect(root.locator('[data-relationship-keyboard-status]')).toHaveText('Review B · Faction');
+  await page.keyboard.press('Enter');
+  await expect(details.getByRole('heading')).toHaveText('Review B');
+  await page.keyboard.press('End');
+  await expect(hint).toHaveText('Rivalry: Review C ↔ Review D');
+  await page.keyboard.press('Enter');
+  await expect(details.getByRole('heading')).toHaveText('Rivalry');
+  await page.keyboard.press('Escape');
+  await expect.poll(snapshot).toMatchObject({ active: [], context: [], muted: [], positions: before.positions });
+  await expect(hint).toBeHidden();
+  await toolbar.locator('[data-relationship-layout]').selectOption('dagre');
+  await canvas.scrollIntoViewIfNeeded();
+  const hierarchyNode = await point('A');
+  await page.mouse.move(hierarchyNode.x, hierarchyNode.y);
+  await expect(hint).toHaveText('Review A · Faction');
+  await page.mouse.click(hierarchyNode.x, hierarchyNode.y);
+  const otherType = await canvas.evaluate((element) => element._cyreg.cy.$id('cd').data('type'));
+  await filter.selectOption(otherType);
+  await expect.poll(snapshot).toMatchObject({ active: [], context: [], muted: [] });
+  await expect(hint).toBeHidden();
+  await expect(details.getByRole('heading')).toHaveCount(0);
+});

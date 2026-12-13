@@ -42,7 +42,6 @@
     --codex-accent-soft: #c8bfa82e;
     --codex-surface: #48413747;
     --codex-surface-raised-color: #211f1b;
-    --codex-surface-raised: var(--codex-surface-raised-color);
     --codex-surface-accent: #8880701a;
     --codex-border: var(--codex-palette-deep);
     --codex-border-strong: var(--codex-palette-mid);
@@ -75,9 +74,6 @@
     --codex-warning: var(--codex-warning-base);
     --codex-info: var(--codex-info-base);
     --codex-important: var(--codex-important-base);
-    --codex-red: var(--codex-danger);
-    --codex-blue: var(--codex-info);
-    --codex-green: var(--codex-success);
 
     /* Starlight and Pagefind mappings. */
     --sl-color-bg: var(--codex-page-bg);
@@ -99,7 +95,7 @@
     --sl-color-gray-6: var(--codex-palette-ink);
     --sl-color-black: var(--codex-palette-oled);
     --sl-color-red-low: #35000f;
-    --sl-color-red: var(--codex-red);
+    --sl-color-red: var(--codex-danger);
     --sl-color-red-high: var(--codex-danger-high);
     --sl-color-purple-low: #240b35;
     --sl-color-purple: var(--codex-important);
@@ -194,7 +190,6 @@
     --codex-accent-soft: #4841373d;
     --codex-surface: #c8bfa866;
     --codex-surface-raised-color: var(--codex-palette-light);
-    --codex-surface-raised: var(--codex-surface-raised-color);
     --codex-border: var(--codex-palette-deep);
     --codex-border-strong: var(--codex-palette-oled);
     --codex-sidebar-toggle-bg: #000000e6;
@@ -241,7 +236,7 @@
     --sl-color-gray-7: var(--codex-palette-mid);
     --sl-color-black: var(--codex-palette-light);
     --sl-color-red-low: var(--codex-danger-base);
-    --sl-color-red: var(--codex-red);
+    --sl-color-red: var(--codex-danger);
     --sl-color-red-high: var(--codex-danger-high);
     --sl-color-purple-low: var(--codex-important-base);
     --sl-color-purple: var(--codex-important);

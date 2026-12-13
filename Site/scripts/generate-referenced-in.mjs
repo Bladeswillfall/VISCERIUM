@@ -9,7 +9,7 @@ import {
   toPosixPath,
 } from '../src/lib/codex-paths.mjs';
 
-import { hasAuthoredIndexContent } from '../src/lib/site-graph.mjs';
+import { hasAuthoredIndexContent } from '../src/lib/graphs/site-graph.mjs';
 
 const defaultDocsDir = path.resolve(process.cwd(), 'src/content/docs');
 const markdownExtensions = /\.(md|mdx)$/i;

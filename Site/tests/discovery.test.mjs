@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { discoveryCategory, relatedReading } from '../src/lib/discovery.mjs';
-import { filterTelescopeFacets, telescopeFacetOptions } from '../src/lib/telescope-scope.mjs';
+import { filterTelescopeFacets, telescopeFacetOptions } from '../src/lib/search/telescope-scope.mjs';
 
 const article = (id, data = {}) => ({ id, data: { title: id.split('/').at(-1), status: 'published', type: 'article', ...data } });
 test('categories follow route folders and existing era sidebar taxonomy', () => {

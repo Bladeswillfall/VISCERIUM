@@ -30,6 +30,10 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Changed
 
+- Reorganised the Codex sidebar with Start Here at the top, Interyears under Eras, cultural calendars under Calendar, and site information separated from lore navigation.
+
+- Highlight connected entities and relationships on hover or keyboard navigation in the relationship explorer. Selection stays visible after the pointer leaves.
+
 - Relationship network filters retain entity positions when the complete network layout is available, so filtering does not rearrange the graph.
 
 - Refined the open sidebar with a black navigation background in both themes, progressively lighter greys on hover and slower fade-out.

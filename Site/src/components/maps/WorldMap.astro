@@ -1,8 +1,8 @@
 ---
-import '../styles/maps.css';
-import '../styles/exploration-pages.css';
-import { DEFAULT_LOCALE } from '../../site.config.mjs';
-import { attributionRouteForAsset } from '../lib/image-attribution.ts';
+import '../../styles/maps.css';
+import '../../styles/exploration-pages.css';
+import { DEFAULT_LOCALE } from '../../../site.config.mjs';
+import { attributionRouteForAsset } from '../../lib/image-attribution.ts';
 
 type AtlasMarker = {
   title?: string;
@@ -214,7 +214,7 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
   import 'leaflet.control.layers.tree';
   import 'leaflet.control.layers.tree/L.Control.Layers.Tree.css';
   import Fuse from 'fuse.js';
-  import { historicalMarker } from '../lib/atlas-historical-markers.mjs';
+  import { historicalMarker } from '../../lib/maps/atlas-historical-markers.mjs';
   import {
     bindExplorationDialog,
     bindExplorationFocus,
@@ -222,7 +222,7 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
     explorationMobileQuery,
     setExplorationSearchStatus,
     showExplorationDialog,
-  } from '../lib/exploration-ui.mjs';
+  } from '../../lib/exploration-ui.mjs';
 
   type AtlasMarker = {
     title?: string;
