@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { historicalMarker } from '../src/lib/atlas-historical-markers.mjs';
+import { historicalMarker } from '../src/lib/maps/atlas-historical-markers.mjs';
 
 test('CITADEL landmarks have distinct unframed ink symbols', () => {
   const kinds = ['hamlet', 'village', 'town', 'city', 'capital', 'fortification', 'castle', 'tower', 'keep', 'bridge', 'shrine', 'mill'];

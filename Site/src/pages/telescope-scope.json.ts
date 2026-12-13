@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { pageEra, validEntityId } from '../lib/era-context.mjs';
 import { discoveryCategory } from '../lib/discovery.mjs';
-import { telescopeMetadataKey } from '../lib/telescope-scope.mjs';
+import { telescopeMetadataKey } from '../lib/search/telescope-scope.mjs';
 
 export const prerender = true;
 
