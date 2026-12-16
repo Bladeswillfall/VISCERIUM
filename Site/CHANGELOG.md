@@ -30,6 +30,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Changed
 
+- Clarified the Codex homepage introduction and cross-era reading suggestions. Simplified recent article metadata.
+
 - Reorganised the Codex sidebar with Start Here at the top, Interyears under Eras, cultural calendars under Calendar, and site information separated from lore navigation.
 
 - Highlight connected entities and relationships on hover or keyboard navigation in the relationship explorer. Selection stays visible after the pointer leaves.
@@ -41,6 +43,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 - Simplified public Codex copy and navigation labels. Removed timeline demonstration prose from lore, developer-facing calendar and Atlas explanations, and unavailable support channels.
 
 ### Fixed
+
+- Made Start Here artwork credits keyboard-accessible, hid inactive reading choices when JavaScript is unavailable, and allowed readers to clear selections. Preserved keyboard activation of recent articles after a cancelled drag.
 
 - Reserve the mobile relationship graph space while it loads so the relationship list does not jump down the page.
 

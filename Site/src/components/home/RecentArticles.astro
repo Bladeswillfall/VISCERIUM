@@ -17,9 +17,8 @@ type RecentArticle = {
 };
 
 const marks = { CITADEL: 'I', SMOG: 'II', NEARSIGHT: 'III', ENTROPY: 'IV', Universal: '✦' } as const;
-const articles = (getRecentArticles(await getCollection('docs')) as RecentArticle[]).map((article, index) => ({
+const articles = (getRecentArticles(await getCollection('docs')) as RecentArticle[]).map((article) => ({
   ...article,
-  ordinal: String(index + 1).padStart(2, '0'),
   eraMark: marks[article.era],
   eraClass: `record--${article.era.toLowerCase()}`,
 }));
@@ -55,7 +54,6 @@ const articles = (getRecentArticles(await getCollection('docs')) as RecentArticl
         </span>
         <span class="record__content">
           <span class="record__line">
-            <span class="record__ordinal">{article.ordinal}</span>
             <span class="record__date">{article.kind}<time datetime={article.date.toISOString()}>{formatter.format(article.date)}</time></span>
           </span>
           <span class="record__type">{article.type}</span>
@@ -63,8 +61,8 @@ const articles = (getRecentArticles(await getCollection('docs')) as RecentArticl
           {article.description && <span class="record__description">{article.description}</span>}
         </span>
         <span class="record__bottom">
-          <span class="record__era">{article.era === 'Universal' ? 'UNIVERSAL' : `${article.era} / ERA ${article.eraMark}`}</span>
-          <span class="record__action">Read article <span aria-hidden="true">↗</span></span>
+          <span class="record__era">{article.era === 'Universal' ? 'UNIVERSAL' : article.era}</span>
+          <span class="record__action">Read article</span>
         </span>
       </a>
     </li>
@@ -189,9 +187,11 @@ const articles = (getRecentArticles(await getCollection('docs')) as RecentArticl
       track.addEventListener('dragstart', event => { if (isRail()) event.preventDefault(); });
       track.addEventListener('click', event => {
         if (!suppressClick) return;
+        suppressClick = false;
+        // Keyboard and assistive technology activation must not be swallowed after a drag.
+        if (event.detail === 0) return;
         event.preventDefault();
         event.stopPropagation();
-        suppressClick = false;
       }, true);
       toggle.addEventListener('click', () => {
         stopDrag();
