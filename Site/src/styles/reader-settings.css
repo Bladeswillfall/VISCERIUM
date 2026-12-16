@@ -19,7 +19,7 @@
   display: inline-grid;
   place-items: center;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--vc-control-radius);
   background: transparent;
   color: var(--sl-color-gray-2);
   cursor: pointer;
@@ -117,7 +117,7 @@
 }
 
 .reader-settings-section + .reader-settings-section {
-  margin-top: 1.4rem;
+  margin-top: var(--vc-space-24);
 }
 
 .reader-settings-section legend {
@@ -205,7 +205,7 @@
   align-items: center;
   justify-content: center;
   gap: .38rem;
-  min-height: 2.35rem;
+  min-height: var(--vc-touch-target);
   padding: .5rem .4rem;
   border: 1px solid transparent;
   border-radius: .42rem;
@@ -241,7 +241,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
     'copy switch';
-  gap: .8rem;
+  gap: var(--vc-space-12);
   align-items: center;
   cursor: pointer;
 }

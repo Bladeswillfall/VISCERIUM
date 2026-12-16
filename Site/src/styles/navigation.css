@@ -137,7 +137,7 @@
 
   .sidebar-content a,
   .sidebar-content summary {
-    border-radius: 0;
+    border-radius: var(--vc-control-radius);
   }
 
   .sidebar-content a:hover,
@@ -185,7 +185,7 @@
     padding: .55rem .45rem .35rem !important;
     border: 0 !important;
     border-block-start: 1px solid color-mix(in oklch, var(--codex-accent) 12%, transparent) !important;
-    border-radius: 0 !important;
+    border-radius: var(--vc-control-radius) !important;
   }
 
   .sidebar .top-level > li:first-child + li .ion-expandable-group > summary,

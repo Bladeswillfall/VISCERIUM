@@ -15,7 +15,14 @@ test('mobile header controls expose 44px targets and remain interactive', async 
     expect(box).not.toBeNull();
     expect(box.width).toBeGreaterThanOrEqual(44);
     expect(box.height).toBeGreaterThanOrEqual(44);
+    const radius = await target.evaluate((node) => parseFloat(getComputedStyle(node).borderTopLeftRadius));
+    expect(radius).toBeGreaterThan(0);
   }
+
+  const primary = page.getByRole('link', { name: 'Start here', exact: true }).filter({ visible: true }).first();
+  await expect(primary).toBeVisible();
+  const primaryRadius = await primary.evaluate((node) => parseFloat(getComputedStyle(node).borderTopLeftRadius));
+  expect(primaryRadius).toBeGreaterThan(0);
 
   await settingsButton.click();
   await expect(settingsPanel).toBeVisible();

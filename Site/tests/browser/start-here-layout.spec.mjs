@@ -189,6 +189,55 @@ test('breadcrumb choices keep consistent geometry while era choices carry distin
   expect(spread(routeHeights)).toBeLessThanOrEqual(2);
 });
 
+test.describe('Start Here touch selections', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  for (const theme of ['dark', 'light']) {
+    test(`touch choices update suggested reading in ${theme} mode`, async ({ page }) => {
+      await page.goto(startHereUrl, { waitUntil: 'domcontentloaded' });
+      await page.evaluate((value) => { document.documentElement.dataset.theme = value; }, theme);
+      const route = page.locator('[data-route-result]');
+      const era = page.locator('[data-breadcrumb-group="era"]');
+      const citadel = era.getByRole('button', { name: /CITADEL/ });
+      const smog = era.getByRole('button', { name: /SMOG/ });
+      const world = page.getByRole('button', { name: /The thing outside/ });
+      const thread = page.getByRole('button', { name: /Resonance/ });
+      const hasSelectionOutline = (button) => button.evaluate((element) => {
+        const indicator = getComputedStyle(element, '::after');
+        return indicator.content !== 'none' && indicator.content !== 'normal'
+          && indicator.borderTopStyle === 'solid' && parseFloat(indicator.borderTopWidth) >= 2;
+      });
+
+      expect(await hasSelectionOutline(citadel)).toBe(false);
+      await citadel.tap();
+      await expect(citadel).toHaveAttribute('aria-pressed', 'true');
+      expect(await hasSelectionOutline(citadel)).toBe(true);
+      await expect(route.locator('a[href="/eras/citadel/"]')).toBeVisible();
+
+      await smog.tap();
+      await expect(smog).toHaveAttribute('aria-pressed', 'true');
+      await expect(citadel).toHaveAttribute('aria-pressed', 'false');
+      expect(await hasSelectionOutline(citadel)).toBe(false);
+      expect(await hasSelectionOutline(smog)).toBe(true);
+      await expect(route.locator('a[href="/eras/smog/"]')).toBeVisible();
+      await expect(route.locator('a[href="/eras/citadel/"]')).toHaveCount(0);
+
+      await world.tap();
+      await expect(world).toHaveAttribute('aria-pressed', 'true');
+      await thread.tap();
+      await expect(thread).toHaveAttribute('aria-pressed', 'true');
+      await expect(smog).toHaveAttribute('aria-pressed', 'true');
+      await expect(world).toHaveAttribute('aria-pressed', 'true');
+      for (const selected of [smog, world, thread]) {
+        expect(await hasSelectionOutline(selected)).toBe(true);
+      }
+      await expect(route.getByRole('link')).toHaveCount(3);
+      await expect(route.locator('a[href="/eras/nearsight/events/the-kraal-nine-signal-return/"]')).toBeVisible();
+      await expect(route.locator('a[href="/eras/citadel/events/the-breaking-of-lorndale/"]')).toBeVisible();
+    });
+  }
+});
+
 test('Start Here suppresses article social and discussion modules', async ({ page }) => {
   await page.goto(startHereUrl, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.start-here-primer')).toBeVisible();

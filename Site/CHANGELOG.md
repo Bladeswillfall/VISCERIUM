@@ -30,6 +30,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Changed
 
+- Refined Codex spacing, narrowed ordinary article prose and rounded interactive controls. Simplified the homepage and contact form layouts ([#350](https://github.com/Bladeswillfall/VISCERIUM/pull/350)).
+
 - Reorganised the Codex sidebar with Start Here at the top, Interyears under Eras, cultural calendars under Calendar, and site information separated from lore navigation.
 
 - Highlight connected entities and relationships on hover or keyboard navigation in the relationship explorer. Selection stays visible after the pointer leaves.
@@ -41,6 +43,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 - Simplified public Codex copy and navigation labels. Removed timeline demonstration prose from lore, developer-facing calendar and Atlas explanations, and unavailable support channels.
 
 ### Fixed
+
+- Made selected Start Here reading choices visibly distinct on touch devices in both themes.
 
 - Reserve the mobile relationship graph space while it loads so the relationship list does not jump down the page.
 

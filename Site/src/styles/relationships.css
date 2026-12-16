@@ -89,7 +89,7 @@
   width: 100%;
   min-height: 2.7rem;
   border: 1px solid var(--codex-border);
-  border-radius: var(--codex-radius);
+  border-radius: var(--vc-control-radius);
   padding: .58rem .72rem;
   background: var(--codex-surface-raised-color);
   color: var(--sl-color-white);

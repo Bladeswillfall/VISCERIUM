@@ -272,7 +272,7 @@
   justify-content: center;
   gap: .6rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--vc-control-radius);
   cursor: pointer;
   font-family: var(--vc-font-ui);
   font-weight: 800;
@@ -284,9 +284,9 @@
 
 .contact-secondary-action {
   width: fit-content;
-  min-height: 2.35rem;
-  margin-top: 1.25rem;
-  padding: .55rem .85rem;
+  min-height: var(--vc-touch-target);
+  margin-top: var(--vc-space-24);
+  padding: var(--vc-space-8) var(--vc-space-16);
   font-size: .66rem;
   transition: gap 150ms ease, background 150ms ease;
 }
@@ -311,6 +311,8 @@
 
 .contact-form-shell {
   min-width: 0;
+  width: 100%;
+  max-width: 35rem;
   background: var(--contact-void);
   color: var(--contact-fixed-body);
 }
@@ -348,19 +350,19 @@
 .contact-form {
   display: grid;
   gap: 0;
-  padding: clamp(1.4rem, 3vw, 2.7rem);
+  padding: clamp(var(--vc-space-16), 3vw, var(--vc-space-32));
 }
 
 .contact-field-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.2rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
 }
 
 .contact-field {
   display: grid;
-  gap: .45rem;
-  margin-bottom: 1.3rem;
+  gap: var(--vc-space-8);
+  margin-bottom: var(--vc-space-24);
 }
 
 .contact-field label {
@@ -384,8 +386,9 @@
 .contact-field textarea {
   width: 100%;
   border: 0;
-  border-radius: 0;
-  padding: .82rem .9rem;
+  border-radius: var(--vc-control-radius);
+  min-height: var(--vc-touch-target);
+  padding: var(--vc-space-12) var(--vc-space-16);
   background: var(--codex-palette-ink);
   color: var(--contact-fixed-text);
   font-family: var(--vc-font-ui);
@@ -434,9 +437,9 @@
 }
 
 .contact-send-button {
-  min-height: 3.1rem;
+  min-height: var(--vc-space-48);
   flex: 0 0 auto;
-  padding: .75rem 1.15rem;
+  padding: var(--vc-space-12) var(--vc-space-24);
   background: var(--contact-fixed-text);
   color: var(--contact-void);
   font-size: .71rem;

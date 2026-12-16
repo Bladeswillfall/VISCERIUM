@@ -42,6 +42,17 @@ test('generic UI changes run only the core functional browser checks', () => {
   }
 });
 
+test('shared UI and Start Here changes include the Start Here browser spec', () => {
+  for (const file of [
+    'Site/src/styles/typography.css',
+    'Site/src/styles/article-layout.css',
+    'Site/src/styles/start-here-pages.css',
+    'Site/src/components/start-here/StartHerePrimer.astro',
+  ]) {
+    assert.ok(selectPlan([file]).browserSpecs.includes('tests/browser/start-here-layout.spec.mjs'), file);
+  }
+});
+
 test('feature changes run only their functional browser specs', () => {
   assert.deepEqual(selectPlan(['Site/src/components/graphs/WorldGraph.astro']), {
     checks: only('build', 'browser'),

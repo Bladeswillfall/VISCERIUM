@@ -642,6 +642,16 @@
   border-radius: .7rem;
 }
 
+/* Keep selection distinct from hover and the keyboard focus outline. */
+.start-here-primer .start-choice[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 2px solid var(--start-text);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
 .start-here-primer .start-route-card {
   border-radius: .7rem;
 }

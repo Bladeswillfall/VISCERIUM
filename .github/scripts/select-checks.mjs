@@ -11,6 +11,7 @@ export const BROWSER_SPECS = Object.freeze({
   core: Object.freeze([
     'tests/browser/sidebar-navigation.spec.mjs',
     'tests/browser/mobile-accessibility.spec.mjs',
+    'tests/browser/start-here-layout.spec.mjs',
   ]),
   graph: Object.freeze(['tests/browser/graph.spec.mjs']),
   timeline: Object.freeze(['tests/browser/timeline-smoke.spec.mjs']),
