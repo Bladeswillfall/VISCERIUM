@@ -331,3 +331,41 @@ test('light mode keeps accessible editorial contrast with raster maps', async ({
     expect(ratios.action).toBeGreaterThanOrEqual(4.5);
   }
 });
+
+
+test('readers can clear optional choices without losing other recommendations', async ({ page }) => {
+  await page.goto(startHereUrl, { waitUntil: 'domcontentloaded' });
+  const era = page.getByRole('button', { name: 'ENTROPY Orbit & revelation' });
+  const resonance = page.getByRole('button', { name: 'Resonance Power, ritual & cost' });
+  const results = page.locator('[data-route-result]');
+  await era.focus();
+  await era.press('Space');
+  await resonance.click();
+  await expect(results.getByRole('link', { name: /ENTROPY/ })).toHaveCount(1);
+  await expect(results.getByRole('link', { name: /The Breaking of Lorndale/ })).toHaveCount(1);
+  await era.focus();
+  await era.press('Space');
+  await expect(era).toHaveAttribute('aria-pressed', 'false');
+  await expect(resonance).toHaveAttribute('aria-pressed', 'true');
+  await expect(results.getByRole('link', { name: /ENTROPY/ })).toHaveCount(0);
+  await expect(results.getByRole('link', { name: /The Breaking of Lorndale/ })).toHaveCount(1);
+  await resonance.click();
+  await expect(results).toContainText('Choose a topic above');
+});
+
+test.describe('Start Here without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('direct reading and artwork attribution remain available', async ({ page }) => {
+    await page.goto(startHereUrl, { waitUntil: 'domcontentloaded' });
+    const primer = page.locator('.start-here-primer');
+    await expect(primer.locator('.start-choice').first()).toBeHidden();
+    await expect(primer.getByRole('navigation', { name: 'Fixed routes into the Codex' }).getByRole('link', { name: 'Complete timeline' })).toBeVisible();
+    for (const name of ['Okse flag attribution', 'Krass flag attribution', 'Resonance artwork attribution']) {
+      const link = primer.getByRole('link', { name, exact: true });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('href', /attribution/);
+      await link.focus();
+      await expect(link).toBeFocused();
+    }
+  });
+});

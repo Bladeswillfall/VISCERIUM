@@ -477,6 +477,7 @@
 .start-story-scale__copy { width: min(100%, 68rem); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 5vw, 4rem); }
 
 .start-route { padding-block: clamp(6rem, 10vw, 10rem) clamp(7rem, 11vw, 11rem); scroll-margin-top: calc(var(--sl-nav-height) + 2rem); }
+.start-here-primer [data-reading-choices][hidden] { display: none !important; }
 .start-route__intro { width: min(100%, 62rem); }
 .start-route__result { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: .7rem; }
 .start-route__empty { grid-column: 1 / -1; padding: 1.4rem 0; border-top: 1px solid var(--start-line); color: var(--start-muted); }

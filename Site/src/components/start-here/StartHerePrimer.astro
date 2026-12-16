@@ -103,7 +103,7 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
     </div>
   </section>
 
-  <section class="start-breadcrumb" aria-labelledby="breadcrumb-era-title">
+  <section class="start-breadcrumb" data-reading-choices hidden aria-labelledby="breadcrumb-era-title">
     <div class="start-shell start-breadcrumb__inner">
       <div class="start-breadcrumb__prompt">
         <span>01</span>
@@ -143,12 +143,8 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
 
   <section class="start-culture" aria-labelledby="start-culture-title">
     <div class="start-culture__flags" aria-hidden="true">
-      <a href={attributionRouteForAsset(okseFlag)} tabindex="-1">
-        <img class="start-culture__flag start-culture__flag--okse" src={okseFlag} alt="" loading="lazy" />
-      </a>
-      <a href={attributionRouteForAsset(krassFlag)} tabindex="-1">
-        <img class="start-culture__flag start-culture__flag--krass" src={krassFlag} alt="" loading="lazy" referrerpolicy="no-referrer" />
-      </a>
+      <img class="start-culture__flag start-culture__flag--okse" src={okseFlag} alt="" loading="lazy" />
+      <img class="start-culture__flag start-culture__flag--krass" src={krassFlag} alt="" loading="lazy" referrerpolicy="no-referrer" />
     </div>
     <div class="start-shell start-culture__copy">
 
@@ -157,10 +153,14 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
       <p>
         A farmer in CITADEL, a factory worker in SMOG, a Pathfinder in NEARSIGHT and a ship crew in ENTROPY all inhabit the same history from radically different distances. The cosmic struggle matters because ordinary people keep having lives underneath it.
       </p>
+      <p>
+        <a class="start-inline-link" href={attributionRouteForAsset(okseFlag)}>Okse flag attribution</a>
+        · <a class="start-inline-link" href={attributionRouteForAsset(krassFlag)}>Krass flag attribution</a>
+      </p>
     </div>
   </section>
 
-  <section class="start-breadcrumb start-breadcrumb--quiet" aria-labelledby="breadcrumb-world-title">
+  <section class="start-breadcrumb start-breadcrumb--quiet" data-reading-choices hidden aria-labelledby="breadcrumb-world-title">
     <div class="start-shell start-breadcrumb__inner">
       <div class="start-breadcrumb__prompt">
         <span>02</span>
@@ -212,9 +212,7 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
 
   <section class="start-wyrd" id="start-resonance" aria-labelledby="start-wyrd-title">
     <div class="start-wyrd__graphic" aria-hidden="true">
-      <a class="start-attribution-link" href={attributionRouteForAsset(resonanceTrail)} tabindex="-1">
-        <img src={resonanceTrail} alt="" loading="lazy" referrerpolicy="no-referrer" />
-      </a>
+      <img src={resonanceTrail} alt="" loading="lazy" referrerpolicy="no-referrer" />
       <span class="start-wyrd__stone"></span>
     </div>
     <div class="start-shell start-wyrd__content">
@@ -233,6 +231,7 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
             Its presence is sensory: bass through the chest, surfaces trembling out of rhythm, prismatic fringes bending around impossible forces. The body of the Resonant is part of the act. Power has exertion, risk and aftermath.
           </p>
           <a class="start-inline-link" href="/eras/citadel/events/the-breaking-of-lorndale/">Experience Resonance in Lorndale <span aria-hidden="true">→</span></a>
+          <p><a class="start-inline-link" href={attributionRouteForAsset(resonanceTrail)}>Resonance artwork attribution</a></p>
         </div>
       </div>
     </div>
@@ -251,7 +250,7 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
     </div>
   </section>
 
-  <section class="start-breadcrumb start-breadcrumb--last" aria-labelledby="breadcrumb-thread-title">
+  <section class="start-breadcrumb start-breadcrumb--last" data-reading-choices hidden aria-labelledby="breadcrumb-thread-title">
     <div class="start-shell start-breadcrumb__inner">
       <div class="start-breadcrumb__prompt">
         <span>03</span>
@@ -269,8 +268,8 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
   <section class="start-route start-shell" id="your-route" aria-labelledby="your-route-title">
 
     <h2 id="your-route-title">Your suggested reading</h2>
-    <p class="start-lead start-route__intro">Choose your interests above to find articles to read next.</p>
-    <div class="start-route__result" data-route-result aria-live="polite">
+    <p class="start-lead start-route__intro" data-reading-choices hidden>Suggestions can span eras. Select a choice again to clear it.</p>
+    <div class="start-route__result" data-route-result data-reading-choices hidden aria-live="polite">
       <div class="start-route__empty"><strong>Choose a topic above to see suggested articles.</strong></div>
     </div>
     <nav class="start-route__fallback" aria-label="Fixed routes into the Codex">
@@ -286,8 +285,6 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
   const root = document.querySelector('[data-start-here-primer]');
 
   if (root instanceof HTMLElement && root.dataset.initialised !== 'true') {
-    root.dataset.initialised = 'true';
-
     type BreadcrumbGroup = 'world' | 'era' | 'thread';
     type Destination = { title: string; href: string; copy: string };
 
@@ -358,16 +355,19 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
           const value = button.dataset.value;
           if (!value) return;
 
+          const next = selections[group] === value ? null : value;
           groupElement.querySelectorAll<HTMLButtonElement>('.start-choice').forEach((other) => {
-            const selected = other === button;
+            const selected = next !== null && other === button;
             other.classList.toggle('is-selected', selected);
             other.setAttribute('aria-pressed', selected ? 'true' : 'false');
           });
 
-          selections[group] = value;
+          selections[group] = next;
           renderRoute();
         });
       });
     });
+    root.dataset.initialised = 'true';
+    root.querySelectorAll<HTMLElement>('[data-reading-choices]').forEach((element) => { element.hidden = false; });
   }
 </script>

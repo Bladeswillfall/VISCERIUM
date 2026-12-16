@@ -147,3 +147,26 @@ test('homepage stays full-width at mobile, tablet and desktop sizes', async ({ p
     expect(bounds.scrollWidth).toBeLessThanOrEqual(width + 1);
   }
 });
+
+
+test('keyboard activation still opens an article after a cancelled drag', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 800 });
+  await page.goto(homepage, { waitUntil: 'domcontentloaded' });
+  const track = page.locator('#recent-track');
+  await expect(page.locator('#recent-next')).toBeVisible();
+  await track.scrollIntoViewIfNeeded();
+  const bounds = await track.boundingBox();
+  const x = bounds.x + Math.min(bounds.width - 35, 660);
+  const y = bounds.y + 90;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 280, y, { steps: 9 });
+  await track.dispatchEvent('pointercancel');
+  // Activate a link before another pointerdown can clear the cancelled drag state.
+  const article = track.locator('.record').first();
+  const href = await article.getAttribute('href');
+  await article.focus();
+  await article.press('Enter');
+  await expect(page).toHaveURL(new URL(href, homepage).href);
+  await page.mouse.up();
+});
