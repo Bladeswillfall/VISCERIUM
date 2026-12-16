@@ -33,6 +33,13 @@
   }
 }
 
+/* Limit ordinary prose without shrinking authored grids, images or data tools. */
+.sl-markdown-content.codex-editorial-article > :is(p, ul, ol, dl):not(:has(figure, img, table, .cx-row, .cx-cols)) {
+  max-inline-size: var(--vc-prose-measure);
+  font-size: max(1rem, var(--sl-text-body));
+  line-height: 1.7;
+}
+
 @media (min-width: 72rem) {
   /*
    * Pin only the article TOC. Image/reference metadata above it and backlinks

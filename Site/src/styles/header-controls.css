@@ -99,7 +99,7 @@ header.header {
   flex: 0 0 auto;
   width: 2.5rem;
   height: 2.5rem;
-  border-radius: 0 !important;
+  border-radius: var(--vc-control-radius) !important;
   padding: 0;
   background: var(--sl-color-bg-nav, var(--sl-color-black));
   color: var(--sl-color-gray-2);
@@ -203,7 +203,7 @@ html[data-codex-mobile-header][data-codex-mobile-header-hidden]:has(#starlight__
   max-width: none !important;
   height: 2.5rem;
   justify-content: center !important;
-  border-radius: 0 !important;
+  border-radius: var(--vc-control-radius) !important;
   padding: 0 !important;
   background: var(--sl-color-bg-nav, var(--sl-color-black)) !important;
   background-image: none !important;

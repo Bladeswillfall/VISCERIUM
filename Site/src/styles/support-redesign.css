@@ -646,7 +646,7 @@ body:has(.support-page) .sl-markdown-content .support-card {
   overflow: clip;
   border: 0;
   border-bottom: 1px solid var(--support-line);
-  border-radius: 0;
+  border-radius: var(--vc-control-radius);
   text-decoration: none;
 }
 
@@ -747,7 +747,7 @@ body:has(.support-page) .support-contact p {
 
 body:has(.support-page) .support-contact__action {
   border-color: var(--support-accent);
-  border-radius: 999px;
+  border-radius: var(--vc-control-radius);
   background: var(--support-accent);
   color: var(--support-bg) !important;
 }

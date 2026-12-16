@@ -27,7 +27,7 @@
   min-block-size: 2.75rem;
   padding-inline: .85rem;
   border: 1px solid var(--world-graph-border);
-  border-radius: 0;
+  border-radius: var(--vc-control-radius);
   color: var(--world-graph-text);
   background: var(--world-graph-canvas);
   font: 700 .85rem/1 var(--vc-font-ui, system-ui, sans-serif);
@@ -119,7 +119,7 @@
   min-block-size: 2.75rem;
   padding-inline: .75rem;
   border: 1px solid var(--world-graph-border);
-  border-radius: 0;
+  border-radius: var(--vc-control-radius);
   background: var(--world-graph-canvas);
   color: var(--world-graph-text);
   font: 700 .85rem/1 var(--vc-font-ui, system-ui, sans-serif);
@@ -261,7 +261,7 @@
   margin: 0;
   padding: .45rem .6rem;
   border: 1px solid var(--world-graph-border);
-  border-radius: 0;
+  border-radius: var(--vc-control-radius);
   background: var(--world-graph-surface);
   color: var(--world-graph-text);
   font-size: .875rem;

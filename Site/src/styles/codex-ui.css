@@ -43,10 +43,10 @@
     align-items: center;
     justify-content: center;
     gap: .4rem;
-    min-height: 2.25rem;
-    padding: .45rem .8rem;
+    min-height: var(--vc-touch-target);
+    padding: var(--vc-space-8) var(--vc-space-16);
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--vc-control-radius);
     background: var(--codex-surface);
     color: var(--sl-color-gray-2);
     font-size: var(--sl-text-sm);
@@ -70,7 +70,7 @@
   /* Layout utilities generated from compact authoring tags in Vault/Lore. */
   .cx-cols,
   .cx-row {
-    --cx-gap: 1rem;
+    --cx-gap: var(--vc-space-16);
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--cx-gap);
@@ -101,9 +101,9 @@
   .cx-justify-evenly { justify-content: space-evenly; }
 
   .cx-card {
-    padding: 1rem;
+    padding: var(--vc-space-16);
     border: 1px solid var(--codex-border);
-    border-radius: .5rem;
+    border-radius: var(--codex-radius);
     background: var(--codex-surface-raised-color);
   }
 
@@ -167,6 +167,7 @@
   }
 
   .sl-markdown-content .sl-link-card {
+    border-radius: var(--vc-control-radius);
     transition: color .15s ease, background-color .15s ease, border-color .15s ease;
   }
 

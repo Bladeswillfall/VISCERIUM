@@ -126,7 +126,7 @@
 .atlas__reset {
   flex: none;
   border: 1px solid var(--codex-border);
-  border-radius: var(--codex-radius);
+  border-radius: var(--vc-control-radius);
   padding: .55rem .8rem;
   background: var(--codex-surface-raised-color);
   color: var(--sl-color-white);
@@ -173,7 +173,7 @@
 .atlas-search input {
   width: 100%;
   border: 1px solid var(--codex-border);
-  border-radius: var(--codex-radius);
+  border-radius: var(--vc-control-radius);
   padding: .65rem .75rem;
   background: var(--codex-surface-raised-color);
   color: var(--sl-color-white);
@@ -396,7 +396,7 @@
   max-width: calc(100% - 1.3rem);
   padding: .4rem .65rem;
   border: 1px solid var(--codex-border);
-  border-radius: var(--codex-radius);
+  border-radius: var(--vc-control-radius);
   background: var(--codex-surface-raised-color);
   color: var(--sl-color-white);
   font: 600 var(--sl-text-xs) var(--vc-font-ui);
