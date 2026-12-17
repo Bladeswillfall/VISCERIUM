@@ -38,10 +38,6 @@ const feedHead = [
   },
 ];
 
-const fontHead = [
-  { tag: 'link', attrs: { rel: 'stylesheet', href: '/fonts/codex.css' } },
-];
-
 const identityHead = siteConfig.identity?.githubProfileUrl
   ? [
       {
@@ -245,7 +241,7 @@ export default defineConfig({
         starlightScrollToTop(),
       ],
       sidebar,
-      head: [...feedHead, ...fontHead, ...identityHead, ...webmentionHead, ...faviconHead, ...socialHead, ...cloudflareAnalyticsHead, ...rybbitAnalyticsHead, ...searchVerificationHead, ...readerPreferencesHead],
+      head: [...feedHead, ...identityHead, ...webmentionHead, ...faviconHead, ...socialHead, ...cloudflareAnalyticsHead, ...rybbitAnalyticsHead, ...searchVerificationHead, ...readerPreferencesHead],
       social: githubSocial,
     }),
     sitemap({
