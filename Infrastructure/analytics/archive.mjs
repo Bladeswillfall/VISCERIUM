@@ -228,10 +228,27 @@ function optionalStringExpression(columns, name, prefix = '') {
   return columns.has(name) ? `${prefix}${name}` : "''";
 }
 
-function eventPropertiesExpression(columns, prefix = '') {
-  if (columns.has('props')) return `CAST(${prefix}props AS String)`;
-  if (columns.has('properties')) return `${prefix}properties`;
-  return "''";
+function eventPropertiesExpression(columns, pages) {
+  const source = columns.has('props') ? 'CAST(e.props AS String)'
+    : columns.has('properties') ? 'e.properties' : null;
+  if (!source || !columns.has('event_name')) return "''";
+
+  const allowedPaths = [...new Set(pages.flatMap((page) => page.pathnames ?? []))];
+  const allowedIds = [...new Set(pages.map((page) => page.community_id).filter(Boolean))];
+  const property = (key) => `JSONExtractString(${source}, ${sqlString(key)})`;
+  const allowed = (key, events, values) => {
+    if (!values.length) return "''";
+    const value = property(key);
+    return `if(e.event_name IN (${events.map(sqlString).join(', ')}) AND ${value} IN (${values.map(sqlString).join(', ')}), ${value}, '')`;
+  };
+  const entries = [
+    ['placement', allowed('placement', ['home_start_click'], ['hero'])],
+    ['era', allowed('era', ['home_era_click', 'home_recent_article_click'], ['CITADEL', 'SMOG', 'NEARSIGHT', 'ENTROPY', 'UNIVERSAL', 'Universal'])],
+    ['direction', allowed('direction', ['article_pagination_click'], ['previous', 'next'])],
+    ['target', `concat(${allowed('target', ['home_route_click'], ['start-here', 'degel-system', 'timeline'])}, ${allowed('target', ['article_pagination_click'], allowedPaths)})`],
+    ['community_id', allowed('community_id', ['kudos_add', 'kudos_remove', 'content_share'], allowedIds)],
+  ];
+  return `toJSONString(mapFilter((k, v) -> v != '', map(${entries.flatMap(([key, value]) => [sqlString(key), value]).join(', ')})))`;
 }
 
 function datacenterExpression(columns, prefix = '') {
@@ -283,12 +300,12 @@ export function buildPageStatsQuery({ columns, hostnames, start, end, pages }) {
   `;
 }
 
-export function buildInteractionStatsQuery({ columns, hostnames, start, end }) {
+export function buildInteractionStatsQuery({ columns, hostnames, start, end, pages = [] }) {
   const userExpr = sessionUserExpression(columns);
   const hosts = hostnameFilter(hostnames);
   const time = timeFilter(start, end);
   const eventName = optionalStringExpression(columns, 'event_name', 'e.');
-  const properties = eventPropertiesExpression(columns, 'e.');
+  const properties = eventPropertiesExpression(columns, pages);
   const tag = optionalStringExpression(columns, 'tag', 'e.');
   const datacenter = datacenterExpression(columns, 'e.');
   return `
@@ -732,7 +749,6 @@ function buildRows({
     shares: pageRows.reduce((sum, row) => sum + (row.shares ?? 0), 0),
   };
 
-  // ponytail: event properties are stored as an aggregate key. If site instrumentation starts sending user-entered or high-cardinality values, replace this with an allow-list before shortening raw Rybbit retention.
   const interactionRows = interactions.map((row) => ({
     ...period,
     event_type: row.event_type ?? '',

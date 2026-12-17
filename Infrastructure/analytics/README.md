@@ -26,7 +26,7 @@ For whole-site Rybbit reporting, the archive also stores:
 
 The archive does not copy visitor IDs, session IDs, IP addresses, city, latitude, longitude or full query strings into `viscerium_metrics`. It keeps only standard UTM campaign values from URL parameters. Rybbit Web Vital columns are not archived because production currently has no samples.
 
-Interaction properties are retained as an aggregate key because current VISCERIUM events use them for UI labels, routes, directions, era names and outbound targets. If instrumentation starts sending user-entered or high-cardinality values, replace that generic property retention with an allow-list before shortening raw Rybbit retention.
+The interaction query retains only recognised first-party event properties and approved values. It groups unknown properties together before calculating exact visitor and session counts. Pagination targets and community IDs must match the reporting manifest. Non-community pagination targets and unknown automatic event properties are not retained. Review raw pathnames, referrers, tags, event names and UTM values separately for personal information.
 
 `unique_visitors` and `unique_sessions` in the interaction, acquisition and traffic-dimension tables are exact only for the full stored row grain and period. Do not sum them after regrouping across dimensions. Pageviews, events and acquisition-session counts are additive where their stored rows are mutually exclusive.
 
@@ -185,6 +185,6 @@ The source Rybbit tables are read-only to these jobs. The only ClickHouse writes
 
 Remark42's recent-comment fetch is capped at 10,000 comments per archive window. The job fails rather than silently under-count if that limit is reached. If VISCERIUM approaches that volume, replace the recent-comment call with Remark42 export processing or a comment webhook counter.
 
-Interaction properties can create many aggregate rows if future instrumentation sends high-cardinality values. Keep event properties to small reporting dimensions or replace generic property storage with an allow-list before that happens.
+Update the property allow-list only when a new first-party reporting dimension has a documented purpose. Before changing production retention or rebuilding historical aggregates, follow the [privacy operations runbook](../PRIVACY_OPERATIONS.md).
 
 `content_share` is reserved in the schema and collector, but the current site has no share control that emits that event. Until one exists, `shares` remains zero.
