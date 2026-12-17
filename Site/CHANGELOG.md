@@ -42,6 +42,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Fixed
 
+- Serve Codex and artefact fonts from the site instead of sending browser requests to Google Fonts.
+
 - Reserve the mobile relationship graph space while it loads so the relationship list does not jump down the page.
 
 - Restored the search control when the search index or scope metadata stalls, so readers can retry.
