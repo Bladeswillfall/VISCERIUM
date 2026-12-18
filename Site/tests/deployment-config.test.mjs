@@ -148,10 +148,10 @@ test('Axe accessibility audit remains pinned for scheduled and manual runs', () 
   const lock = JSON.parse(read('../package-lock.json'));
   const workflow = read('../../.github/workflows/checks.yml');
 
-  assert.equal(pkg.devDependencies['@axe-core/playwright'], '4.13.0');
-  assert.equal(lock.packages[''].devDependencies['@axe-core/playwright'], '4.13.0');
-  assert.equal(lock.packages['node_modules/@axe-core/playwright'].version, '4.13.0');
-  assert.equal(lock.packages['node_modules/axe-core'].version, '4.13.0');
+  assert.equal(pkg.devDependencies['@axe-core/playwright'], '4.14.1');
+  assert.equal(lock.packages[''].devDependencies['@axe-core/playwright'], '4.14.1');
+  assert.equal(lock.packages['node_modules/@axe-core/playwright'].version, '4.14.1');
+  assert.equal(lock.packages['node_modules/axe-core'].version, '4.14.1');
 });
 
 test('aggregated changelog headings have unique IDs', () => {
