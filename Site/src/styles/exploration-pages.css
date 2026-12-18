@@ -94,7 +94,7 @@
   min-width: 2.75rem;
   min-height: 2.75rem;
   border: 0;
-  border-radius: var(--codex-radius);
+  border-radius: var(--codex-radius-control);
   background: transparent;
   color: var(--sl-color-white);
   font: 600 var(--sl-text-xs) var(--vc-font-ui);
@@ -270,7 +270,7 @@
   align-items: center;
   justify-content: center;
   border: 0;
-  border-radius: var(--codex-radius);
+  border-radius: var(--codex-radius-control);
   padding: .45rem .55rem;
   background: var(--codex-bg-soft);
   color: var(--sl-color-white);
