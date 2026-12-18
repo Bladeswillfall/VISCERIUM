@@ -25,9 +25,7 @@
   --start-accent: var(--sl-color-accent-high);
   --start-line: var(--sl-color-hairline-light);
   --start-void: var(--home-void);
-  --start-wide: 118rem;
   --start-reading: 66rem;
-  --start-gutter: clamp(1.25rem, 4vw, 5.5rem);
   --start-rail-x: clamp(.7rem, 1.85vw, 2.25rem);
   --start-rail-color: color-mix(in oklch, var(--start-accent) 44%, var(--start-line));
   --start-rail-bulge: clamp(2rem, 3.2vw, 3.8rem);
@@ -51,9 +49,9 @@
 .start-here-primer :where(a) { color: inherit; }
 
 .start-shell {
-  width: min(100%, var(--start-wide));
+  width: min(100%, var(--codex-editorial-width));
   margin-inline: auto;
-  padding-inline: var(--start-gutter);
+  padding-inline: var(--codex-editorial-gutter);
 }
 
 .start-eyebrow {
@@ -210,7 +208,7 @@
   min-width: 0;
   display: grid;
   place-items: center;
-  padding: clamp(1rem, 2vw, 2rem) var(--start-gutter);
+  padding: clamp(1rem, 2vw, 2rem) var(--codex-editorial-gutter);
   overflow: hidden;
   background:
     linear-gradient(90deg, color-mix(in oklch, var(--era-accent) 8%, var(--start-void)), var(--start-void));
@@ -1281,7 +1279,7 @@ body:has(.start-here-primer) .codex-webmentions {
 
 .start-here-primer > section.start-breadcrumb .start-breadcrumb__inner {
   padding-inline-start: max(
-    var(--start-gutter),
+    var(--codex-editorial-gutter),
     calc(var(--start-rail-x) + var(--start-rail-bulge) + 1.35rem)
   );
 }
@@ -1535,7 +1533,7 @@ body:has(.start-here-primer) .codex-webmentions {
 
   .start-here-primer > section.start-breadcrumb .start-breadcrumb__inner {
     padding-inline-start: max(
-      var(--start-gutter),
+      var(--codex-editorial-gutter),
       calc(var(--start-rail-x) + var(--start-rail-bulge) + 1rem)
     );
   }
