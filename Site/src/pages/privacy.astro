@@ -60,14 +60,14 @@ import articlePagesStylesheet from '../styles/article-pages.css?url';
     <p><em>Before publication: assess likely access by children, the applicable UK Children's Code and GDPR requirements, and any age restriction before introducing or claiming an age gate.</em></p>
 
     <h2 id="storage">Cookies and browser storage</h2>
-    <p>The Codex stores your analytics preference, sensitive-media preferences, remembered era and a Kudos identifier in your browser, among other site preferences and state. You can remove this local data by clearing VISCERIUM site data in your browser.</p>
+    <p>The Codex stores your analytics preference, sensitive-media preferences and remembered era in your browser, among other site preferences and state. If you give Kudos, the Codex also stores a Kudos identifier when browser storage is available. You can remove this local data by clearing VISCERIUM site data in your browser.</p>
     <p>Remark42 and any sign-in provider you choose may also use cookies or similar storage to keep you signed in. VISCERIUM does not use advertising cookies or advertising profiles.</p>
 
     <p>Reader settings remember choices such as theme, accessibility and era selection. Comment sign-in may use authentication cookies. The analytics preference remembers whether you want usage analytics. Clearing site data also clears that preference.</p>
     <p><em>Before publication: verify the complete storage inventory, purpose and lifetime, including Remark42, Turnstile, analytics and preview behaviour. Confirm which storage exceptions apply and which features require consent in each relevant jurisdiction.</em></p>
 
     <h2>Kudos</h2>
-    <p>The current site creates a random identifier in your browser when the Kudos component first loads and sends it to our Kudos API on the same site. The API uses a server secret to derive a keyed hash called an HMAC from the identifier. It does not store the browser identifier itself.</p>
+    <p>The Codex creates a random identifier when you first give Kudos, not when you simply read a page. It stores the identifier in your browser when browser storage is available and otherwise keeps it in memory for the page. The Kudos API receives the identifier when it is available. The API uses a server secret to derive a keyed hash called an HMAC from the identifier. It does not store the browser identifier itself.</p>
     <p>When you give a page Kudos, the database stores the page's community ID, the HMAC and the time you gave Kudos. Removing your Kudos deletes the matching record. Kudos records do not currently expire automatically. Clearing VISCERIUM site data removes the browser identifier but does not delete Kudos records already stored on the server.</p>
 
     <h2>Private contact</h2>
@@ -97,8 +97,8 @@ import articlePagesStylesheet from '../styles/article-pages.css?url';
     <p>Our service providers include Cloudflare for hosting, security and Turnstile; IONOS for the UK virtual server; Proton Mail for email; Resend for contact-form delivery when enabled; and Webmention.io when Webmentions are enabled. GitHub handles external comment sign-in. We will update this notice before enabling additional sign-in providers. Rybbit, Remark42 and Metabase run on our own hosted infrastructure.</p>
     <p><em>Draft: confirm any other active processors, their processing locations and the safeguards for transfers outside the UK. A UK server alone does not establish that every service processes data only in the UK.</em></p>
 
-    <p>Google Fonts currently serves some of the Codex's typefaces directly to your browser. The requests may disclose your IP address to Google. We intend to replace these requests with locally hosted fonts. Some comment links may be checked by Google Web Risk if that service is enabled.</p>
-    <p><em>Before publication: reconcile this disclosure with the font migration and verify the active reputation-check provider. Assess EU GDPR territorial scope, any representative requirement and applicable transfer safeguards.</em></p>
+    <p>The Codex and artefact typefaces are configured to load from VISCERIUM rather than from Google Fonts. Some comment links may be checked by Google Web Risk if that service is enabled.</p>
+    <p><em>Before publication: verify that the live site serves fonts locally without contacting Google Fonts, and verify the active reputation-check provider. Assess EU GDPR territorial scope, any representative requirement and applicable transfer safeguards.</em></p>
 
     <h2>Security</h2>
     <p>We use HTTPS. Where available, we apply restrictive browser and security policies and hardened DNS and network settings. Connections through Cloudflare can use hybrid post-quantum TLS key agreement if your browser supports it.</p>

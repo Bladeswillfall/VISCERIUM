@@ -39,34 +39,6 @@ const feedHead = [
   },
 ];
 
-const fontStylesheetUrl = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Nothing+You+Could+Do&family=Source+Serif+4:opsz,wght@8..60,400..900&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap';
-const fontHead = [
-  {
-    tag: 'link',
-    attrs: {
-      rel: 'preconnect',
-      href: 'https://fonts.googleapis.com',
-    },
-  },
-  {
-    tag: 'link',
-    attrs: {
-      rel: 'preconnect',
-      href: 'https://fonts.gstatic.com',
-      crossorigin: '',
-    },
-  },
-  {
-    tag: 'link',
-    attrs: {
-      rel: 'stylesheet',
-      href: fontStylesheetUrl,
-      media: 'print',
-      onload: "this.onload=null;this.media='all'",
-    },
-  },
-];
-
 const identityHead = siteConfig.identity?.githubProfileUrl
   ? [
       {
@@ -240,7 +212,7 @@ export default defineConfig({
         starlightScrollToTop(),
       ],
       sidebar,
-      head: [...feedHead, ...fontHead, ...identityHead, ...webmentionHead, ...faviconHead, ...socialHead, ...analyticsHead(siteConfig.analytics), ...searchVerificationHead, ...readerPreferencesHead],
+      head: [...feedHead, ...identityHead, ...webmentionHead, ...faviconHead, ...socialHead, ...analyticsHead(siteConfig.analytics), ...searchVerificationHead, ...readerPreferencesHead],
       social: githubSocial,
     }),
     sitemap({
