@@ -45,7 +45,7 @@ The block below is maintained from the existing npm package manifests. It record
 | Codex (`Site/`) | `xss` | runtime | `1.0.15` |
 | Codex (`Site/`) | `@astrojs/check` | development | `0.9.12` |
 | Codex (`Site/`) | `@axe-core/playwright` | development | `4.13.0` |
-| Codex (`Site/`) | `@playwright/test` | development | `1.63.0` |
+| Codex (`Site/`) | `@playwright/test` | development | `1.64.1` |
 | Codex (`Site/`) | `@types/leaflet` | development | `1.9.22` |
 | Codex (`Site/`) | `@typescript-eslint/parser` | development | `8.74.0` |
 | Codex (`Site/`) | `eslint` | development | `10.15.0` |
