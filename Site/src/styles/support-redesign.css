@@ -9,8 +9,6 @@
   --support-void: var(--home-void);
   --support-fixed-text: var(--home-text-fixed);
   --support-fixed-body: var(--home-text-soft-fixed);
-  --support-wide: 118rem;
-  --support-gutter: clamp(1.25rem, 4vw, 5.5rem);
   --support-line: color-mix(in oklch, var(--codex-palette-deep) 72%, transparent);
   display: block;
   min-width: 0;
@@ -46,9 +44,9 @@
 }
 
 .support-shell {
-  width: min(100%, var(--support-wide));
+  width: min(100%, var(--codex-editorial-width));
   margin-inline: auto;
-  padding-inline: var(--support-gutter);
+  padding-inline: var(--codex-editorial-gutter);
 }
 
 .support-eyebrow {
