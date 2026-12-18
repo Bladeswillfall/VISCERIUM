@@ -1,0 +1,41 @@
+---
+import ArticleLink from '../components/ArticleLink.astro';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import articlePagesStylesheet from '../styles/article-pages.css?url';
+---
+
+<StarlightPage
+  hasSidebar={false}
+  frontmatter={{
+    title: 'Community guidelines',
+    description: 'Rules for Codex discussions, reports, moderation and appeals.',
+    updated: new Date('2026-12-17'),
+    pagefind: false,
+    tableOfContents: false,
+    giscus: false,
+    head: [
+      { tag: 'link', attrs: { rel: 'stylesheet', href: articlePagesStylesheet } },
+      { tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } },
+    ],
+  }}
+>
+  <article class="sl-markdown-content" data-draft-footer-page>
+    <p><em>Draft for review. Confirm the participation age and reporting procedures before publication.</em></p>
+    <p>Comments are for discussion of the Codex, its stories and its world. Disagreement, criticism, strong language and mature discussion are welcome.</p>
+    <h2>Rules</h2>
+    <ul>
+      <li>Do not post spam, advertising, malicious or deceptive links, harassment, threats or personal information that is not yours to share.</li>
+      <li>Do not impersonate other people or VISCERIUM staff, or post material intended to disrupt the page or other readers.</li>
+      <li>Do not post unlawful material or infringe another person's rights. See our <ArticleLink href="/copyright/#copyright-complaints">copyright complaints procedure</ArticleLink>.</li>
+      <li>Comments do not support uploads, embedded media, or affiliate or shortened redirect links. Ordinary links are subject to safety checks and limits.</li>
+    </ul>
+    <p>Display names are not unique and do not establish authority.</p>
+    <h2>Reporting and moderation</h2>
+    <p>Report a harmful or unlawful comment through the comment reporting tools or the private <ArticleLink href="/contact/">Contact page</ArticleLink>. Identify the affected content and explain the problem. Do not include passwords, session tokens or unnecessary personal information.</p>
+    <p>Moderators may remove comments, block accounts, restrict a thread or apply temporary anti-abuse controls. Reports inform a review. They do not automatically determine the outcome. We aim to act proportionately and explain significant decisions where appropriate.</p>
+    <h2>Appeals</h2>
+    <p>If you believe a moderation action was mistaken, contact us privately. Identify the affected comment or account and explain why you disagree. We may correct or reverse the decision after review.</p>
+    <h2>Privacy</h2>
+    <p>The <ArticleLink href="/privacy/">Privacy notice</ArticleLink> explains how comments, sign-in and moderation information are processed.</p>
+  </article>
+</StarlightPage>

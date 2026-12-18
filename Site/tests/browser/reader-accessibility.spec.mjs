@@ -17,6 +17,26 @@ for (const theme of ['light', 'dark']) {
     await toggle.focus();
     await page.keyboard.press('Space');
     await expect(toggle).toBeChecked();
+    await expect.poll(() => toggle.evaluate((input) => {
+      const track = input.nextElementSibling;
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 1;
+      const context = canvas.getContext('2d');
+      function luminance(colour) {
+        context.fillStyle = colour;
+        context.fillRect(0, 0, 1, 1);
+        const rgb = [...context.getImageData(0, 0, 1, 1).data].slice(0, 3).map((channel) => {
+          const value = channel / 255;
+          return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+        });
+        return rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722;
+      }
+      const colours = [
+        luminance(getComputedStyle(track).backgroundColor),
+        luminance(getComputedStyle(track, '::after').backgroundColor),
+      ].sort((a, b) => b - a);
+      return (colours[0] + .05) / (colours[1] + .05);
+    })).toBeGreaterThanOrEqual(3);
     await expect(root).toHaveAttribute('data-dyslexia-reading', '');
     await expect(paragraph).toHaveCSS('font-family', /Arial/);
     await page.reload();
@@ -118,4 +138,51 @@ test('default interface uses the bundled Atkinson face and the reading preset re
   await expect(settings).toHaveCSS('font-family', /Arial/);
   await page.keyboard.press('Space');
   await expect(settings).toHaveCSS('font-family', /Atkinson Hyperlegible Next/);
+});
+
+test('settings theme buttons work without horizontal overflow on a narrow screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.goto(base + '/degel-system/errack/');
+  await page.locator('[data-reader-settings-trigger]').click();
+  const panel = page.getByRole('dialog', { name: 'Reader settings' });
+  await expect(panel).toBeVisible();
+  for (const theme of ['light', 'dark']) {
+    const radio = panel.locator(`[data-reader-theme-option][value="${theme}"]`);
+    await radio.locator('..').click();
+    await expect(radio).toBeChecked();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    expect(await panel.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true);
+    // Header colour aliases stay dark-themed even when the settings panel is light.
+    await expect.poll(() => panel.evaluate((node) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 1;
+      const context = canvas.getContext('2d');
+      function pixel(colour) {
+        context.clearRect(0, 0, 1, 1);
+        context.fillStyle = colour;
+        context.fillRect(0, 0, 1, 1);
+        return [...context.getImageData(0, 0, 1, 1).data];
+      }
+      function luminance(rgb) {
+        const [r, g, b] = rgb.slice(0, 3).map((channel) => {
+          const value = channel / 255;
+          return value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
+        });
+        return .2126 * r + .7152 * g + .0722 * b;
+      }
+      const labels = node.querySelectorAll('h2, legend, strong, small, summary, .reader-settings-note, .reader-theme-options > label > span');
+      return Array.from(labels, (label) => {
+        const foreground = luminance(pixel(getComputedStyle(label).color));
+        let background = pixel(getComputedStyle(label).backgroundColor);
+        for (let parent = label.parentElement; background[3] === 0 && parent; parent = parent.parentElement) {
+          background = pixel(getComputedStyle(parent).backgroundColor);
+        }
+        const back = luminance(background);
+        return (Math.max(foreground, back) + .05) / (Math.min(foreground, back) + .05);
+      }).reduce((minimum, ratio) => Math.min(minimum, ratio), Infinity);
+    })).toBeGreaterThanOrEqual(4.5);
+    for (const row of await panel.locator('.reader-settings-switch-row').all()) {
+      expect((await row.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    }
+  }
 });

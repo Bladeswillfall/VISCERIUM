@@ -61,3 +61,28 @@ test('Elias Vail signature remains visible, themed, and responsive', async ({ pa
   expect(await signature.evaluate((element) => getComputedStyle(element).opacity)).toBe('0.7');
   await expect(signature).toBeVisible();
 });
+
+test('document headers align breadcrumbs, title, dates and article text', async ({ page }) => {
+  const routes = ['/about/', '/privacy/', '/accessibility/', '/copyright/', '/policies/content-production/', '/statements/human-authorship-and-ai/'];
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of routes) {
+      const response = await page.goto(`${baseUrl}${route}`, { waitUntil: 'domcontentloaded' });
+      expect(response?.status()).toBe(200);
+      const header = page.getByRole('main').getByRole('heading', { level: 1 });
+      const breadcrumb = page.locator('.codex-breadcrumbs');
+      const date = page.locator('.codex-document-date');
+      const divider = page.locator('.codex-document-divider');
+      const opening = page.locator('main .sl-markdown-content p:visible').first();
+      for (const item of [header, breadcrumb, date, divider, opening]) await expect(item).toBeVisible();
+      const [h, b, d, r, o] = await Promise.all([header, breadcrumb, date, divider, opening].map((item) => item.boundingBox()));
+      expect(b.y + b.height).toBeLessThanOrEqual(h.y + 1);
+      expect(h.y + h.height).toBeLessThanOrEqual(d.y + 1);
+      expect(d.y + d.height).toBeLessThanOrEqual(r.y + 1);
+      expect(o.y).toBeGreaterThanOrEqual(r.y);
+      expect(o.y - r.y - r.height).toBeLessThanOrEqual(32);
+      for (const box of [b, d, r, o]) expect(Math.abs(box.x - h.x)).toBeLessThanOrEqual(2);
+      await expect(page.locator('.codex-article-dates')).toHaveCount(1);
+    }
+  }
+});

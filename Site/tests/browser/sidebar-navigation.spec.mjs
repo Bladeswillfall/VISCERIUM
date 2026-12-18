@@ -263,7 +263,8 @@ test('sidebar groups the reader entry point, world content and site information 
   ]);
   await expect(sidebar.locator('.codex-sidebar-main > ul > li[data-sidebar-row="Start Here"] > a')).toHaveAttribute('href', '/start-here/');
   const siteRows = sidebar.locator('.codex-sidebar-articles > ul > li');
-  expect((await siteRows.evaluateAll((rows) => rows.map((row) => row.getAttribute('data-sidebar-row')))).slice(0, 3)).toEqual(['Policies', 'Statements', 'Index']);
+  expect((await siteRows.evaluateAll((rows) => rows.map((row) => row.getAttribute('data-sidebar-row')))).slice(0, 2)).toEqual(['Policies', 'Statements']);
+  await expect(page.locator('.footer-wayfinder').getByRole('link', { name: 'Index', exact: true })).toHaveAttribute('href', '/index/');
   await expect(sidebar.locator('.codex-changelog-sidebar [data-sidebar-row="Releases"]')).toBeVisible();
 
   const calendar = sidebar.locator('.codex-sidebar-main > ul > li[data-sidebar-row="Calendar"]');

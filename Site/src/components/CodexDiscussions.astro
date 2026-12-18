@@ -15,7 +15,12 @@ const communityEnabled = resolveCommunityForPage(entry.data, entry.id);
     <div class="codex-discussions__inner">
       <h1>Community</h1>
       <Kudos />
-      {siteConfig.comments.enabled && <Comments />}
+      {siteConfig.comments.enabled && (
+        <>
+          <p>Before commenting, read our <a href="/community-guidelines/">Community guidelines</a> and <a href="/privacy/">Privacy notice</a>.</p>
+          <Comments />
+        </>
+      )}
       <ArchivedComments />
       <Webmentions />
     </div>
@@ -40,6 +45,11 @@ const communityEnabled = resolveCommunityForPage(entry.data, entry.id);
     .codex-discussions__inner {
       max-inline-size: 92rem;
       margin-inline: auto;
+    }
+
+    .codex-discussions__inner > p a {
+      color: inherit;
+      text-decoration: underline;
     }
 
     h1 {
