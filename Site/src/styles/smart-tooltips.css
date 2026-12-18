@@ -74,10 +74,8 @@ html.smart-tooltips-ready .era-primer__tip::after {
 
 /* Dictionary references share the floating engine, not the era-tip appearance. */
 .codex-smart-tooltip.is-glossary {
-  --glossary-tip-bg: #101010;
-  --glossary-tip-border: #333;
   background: var(--glossary-tip-bg);
-  color: #f5f5f5;
+  color: var(--glossary-tip-text);
   border: 1px solid var(--glossary-tip-border);
   border-radius: 4px;
   padding: .8rem .9rem;
@@ -92,13 +90,8 @@ html.smart-tooltips-ready .era-primer__tip::after {
   transition: none;
 }
 
-html[data-theme='dark'] .codex-smart-tooltip.is-glossary {
-  --glossary-tip-bg: #080808;
-  --glossary-tip-border: #555;
-}
-
 .codex-smart-tooltip.is-glossary .glossary-lexical {
-  color: #bdbdbd;
+  color: var(--glossary-tip-muted);
 }
 
 /* Extend the hit area across the gap so the pointer can enter the definition. */

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildSiteGraph, hasAuthoredIndexContent } from '../src/lib/site-graph.mjs';
-import { computeIndexPositions } from '../src/lib/site-graph-layout.mjs';
+import { buildSiteGraph, hasAuthoredIndexContent } from '../src/lib/graphs/site-graph.mjs';
+import { computeIndexPositions } from '../src/lib/graphs/site-graph-layout.mjs';
 
 test('builds compact page and link graph data while keeping tags as page metadata', () => {
   const graph = buildSiteGraph([

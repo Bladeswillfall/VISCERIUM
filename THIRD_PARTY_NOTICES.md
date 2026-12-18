@@ -169,11 +169,19 @@ The Codex typography uses open font families under the SIL Open Font License 1.1
 | [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next) | Atkinson Hyperlegible Next Project Authors | OFL-1.1 |
 | [IBM Plex Sans](https://github.com/IBM/plex) (specialist ENTROPY artefact typography) | IBM and IBM Plex project authors | OFL-1.1 |
 | [IBM Plex Mono](https://github.com/IBM/plex) | IBM and IBM Plex project authors | OFL-1.1 |
+| [Eagle Lake](https://github.com/google/fonts/tree/ff5f6bca9517e1875f133deba6cc680c1212a936/ofl/eaglelake) | Eagle Lake project authors | OFL-1.1 |
+| [Fondamento](https://github.com/google/fonts/tree/ff5f6bca9517e1875f133deba6cc680c1212a936/ofl/fondamento) | Fondamento project authors | OFL-1.1 |
+| [IM Fell English](https://github.com/google/fonts/tree/ff5f6bca9517e1875f133deba6cc680c1212a936/ofl/imfellenglish) | IM Fell English project authors | OFL-1.1 |
+| [Jim Nightshade](https://github.com/google/fonts/tree/ff5f6bca9517e1875f133deba6cc680c1212a936/ofl/jimnightshade) | Jim Nightshade project authors | OFL-1.1 |
 | Viscerium Reading Serif (derived from [Lora](https://github.com/cyrealtype/Lora-Cyrillic)) | Lora Project Authors | OFL-1.1 |
 
-Atkinson Hyperlegible Next is the default Codex interface face. The two self-hosted variable WOFF2 files in `Site/public/fonts/atkinson-hyperlegible-next/` are unmodified upstream files from [commit `7925f50`](https://github.com/googlefonts/atkinson-hyperlegible-next/tree/7925f50f649b3813257faf2f4c0b381011f434f1). The original licence is retained alongside the files and in [`LICENSES/OFL-1.1-Atkinson-Hyperlegible-Next.txt`](LICENSES/OFL-1.1-Atkinson-Hyperlegible-Next.txt).
+Atkinson Hyperlegible Next is the default Codex interface face. The two self-hosted variable WOFF2 files in `Site/public/fonts/versioned/atkinson-hyperlegible-next/` are unmodified upstream files from [commit `7925f50`](https://github.com/googlefonts/atkinson-hyperlegible-next/tree/7925f50f649b3813257faf2f4c0b381011f434f1). The original licence is retained in `Site/public/fonts/atkinson-hyperlegible-next/OFL.txt` and in [`LICENSES/OFL-1.1-Atkinson-Hyperlegible-Next.txt`](LICENSES/OFL-1.1-Atkinson-Hyperlegible-Next.txt).
 
 `Viscerium Reading Serif` is a VISCERIUM-specific WOFF2 derivative of Lora. The upstream family reserves the name `Lora`, so these modified subsets use a different primary family name. See [`LICENSES/OFL-1.1-Lora.txt`](LICENSES/OFL-1.1-Lora.txt) and [`LICENSES/Viscerium-Reading-Serif-NOTICE.md`](LICENSES/Viscerium-Reading-Serif-NOTICE.md).
+
+The remaining Codex and artefact families use unmodified WOFF2 webfont subsets from [Fontsource font-files commit `9f927e7`](https://github.com/fontsource/font-files/tree/9f927e70df154cfe78cef6f2f0bc83a00db36ea0/fonts). The vendored files are in `Site/public/fonts/versioned/`. Each binary matches the Git blob hash at that revision. The local filenames contain a prefix of that hash for cache invalidation. VISCERIUM does not modify or rename the embedded fonts.
+
+The original family licences from [Google Fonts commit `ff5f6bc`](https://github.com/google/fonts/tree/ff5f6bca9517e1875f133deba6cc680c1212a936/ofl) remain in `Site/public/fonts/<family>/OFL.txt`. Where the Fontsource distribution includes different licence text, `OFL-Fontsource.txt` retains that text as well. These are the web distributions, not a byte-for-byte conversion of the full upstream TrueType sources.
 
 Font names, reserved font names, copyright notices, and licence files must be preserved as required by the respective font packages.
 

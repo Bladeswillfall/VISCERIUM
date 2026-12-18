@@ -73,7 +73,7 @@
     display: inline-grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     border: 1px solid var(--codex-border);
-    background: var(--codex-surface-raised);
+    background: var(--codex-surface-raised-color);
   }
 
   .degel-system-view-switch button {
@@ -444,7 +444,7 @@
     min-height: 8rem;
     padding: 1rem;
     border: 1px solid var(--codex-border);
-    background: var(--codex-surface-raised);
+    background: var(--codex-surface-raised-color);
     color: inherit;
     text-decoration: none;
   }

@@ -1,4 +1,4 @@
-import { normaliseEra, validEntityId } from './era-context.mjs';
+import { normaliseEra, validEntityId } from '../era-context.mjs';
 
 export function normaliseTelescopePath(value) {
   return String(value ?? '')

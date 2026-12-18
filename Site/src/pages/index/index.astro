@@ -1,8 +1,8 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
-import WorldGraph from '../../components/WorldGraph.astro';
-import { buildSiteGraph } from '../../lib/site-graph.mjs';
+import WorldGraph from '../../components/graphs/WorldGraph.astro';
+import { buildSiteGraph } from '../../lib/graphs/site-graph.mjs';
 
 const graph = buildSiteGraph(await getCollection('docs'));
 ---

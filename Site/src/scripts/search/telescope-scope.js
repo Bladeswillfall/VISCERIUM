@@ -1,4 +1,4 @@
-import { filterTelescopePages, filterTelescopeFacets, telescopeScopeLabel } from '../lib/telescope-scope.mjs';
+import { filterTelescopePages, filterTelescopeFacets, telescopeScopeLabel } from '../../lib/search/telescope-scope.mjs';
 import { createTelescopeFilters, syncTelescopeFilters } from './telescope-filters.js';
 
 (() => {
@@ -158,7 +158,7 @@ import { createTelescopeFilters, syncTelescopeFilters } from './telescope-filter
         import('starlight-telescope/styles/telescope.css?raw'),
         import('starlight-telescope/libs/modal'),
         import('starlight-telescope/libs/telescope-search'),
-        import('../styles/telescope-header.css?raw'),
+        import('../../styles/telescope-header.css?raw'),
       ])
         .then(([styleModule, modalModule, searchModule, headerStyles]) => {
           ensureTelescopeStyles(`${styleModule.default}\n${headerStyles.default}`);

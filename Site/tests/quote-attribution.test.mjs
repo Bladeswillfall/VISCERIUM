@@ -39,12 +39,9 @@ test('quote attribution transform ignores fenced code', () => {
 });
 
 test('public typography loads and applies Nothing You Could Do to quote attributions', async () => {
-  const [astro, css] = await Promise.all([
-    fs.readFile(new URL('../astro.config.mjs', import.meta.url), 'utf8'),
-    fs.readFile(new URL('../src/styles/typography.css', import.meta.url), 'utf8'),
-  ]);
+  const css = await fs.readFile(new URL('../src/styles/typography.css', import.meta.url), 'utf8');
 
-  assert.match(astro, /family=Nothing\+You\+Could\+Do/);
+  assert.match(css, /@font-face\s*\{[^}]*font-family:\s*'Nothing You Could Do';[^}]*\/fonts\/versioned\/nothingyoucoulddo\//);
   assert.match(css, /--vc-font-signature:\s*'Nothing You Could Do'/);
   assert.match(css, /\.vc-quote-attribution[\s\S]*?font-family:\s*var\(--vc-font-signature\)/);
   assert.match(css, /\.vc-quote-attribution[\s\S]*?text-align:\s*end/);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readerShortcutFor, readerShortcuts } from '../src/lib/reader-shortcuts.mjs';
+import { readerShortcutFor, readerShortcuts } from '../src/lib/reader/reader-shortcuts.mjs';
 
 test('single-key shortcuts are opt-in and ignore modified or blocked events', () => {
   for (const shortcut of readerShortcuts) {

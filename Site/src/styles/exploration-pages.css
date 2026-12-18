@@ -83,7 +83,7 @@
   padding: .35rem;
   border: 1px solid color-mix(in oklch, var(--codex-border) 82%, transparent);
   border-radius: calc(var(--codex-radius) + .25rem);
-  background: color-mix(in oklch, var(--codex-surface-raised) 94%, transparent);
+  background: color-mix(in oklch, var(--codex-surface-raised-color) 94%, transparent);
   box-shadow: 0 .45rem 1.4rem color-mix(in oklch, var(--codex-shadow-color) 42%, transparent);
   backdrop-filter: blur(12px);
 }
@@ -94,7 +94,7 @@
   min-width: 2.75rem;
   min-height: 2.75rem;
   border: 0;
-  border-radius: var(--codex-radius);
+  border-radius: var(--codex-radius-control);
   background: transparent;
   color: var(--sl-color-white);
   font: 600 var(--sl-text-xs) var(--vc-font-ui);
@@ -136,7 +136,7 @@
   border: 1px solid var(--codex-border);
   border-radius: var(--codex-radius-lg);
   padding: .85rem;
-  background: color-mix(in oklch, var(--codex-surface-raised) 97%, transparent);
+  background: color-mix(in oklch, var(--codex-surface-raised-color) 97%, transparent);
   color: var(--sl-color-white);
   box-shadow: 0 1rem 3rem color-mix(in oklch, var(--codex-shadow-color) 62%, transparent);
   backdrop-filter: blur(16px);
@@ -181,7 +181,7 @@
   border-bottom: 0;
   border-radius: var(--codex-radius-lg) var(--codex-radius-lg) 0 0;
   padding: .7rem 1rem calc(1rem + env(safe-area-inset-bottom));
-  background: color-mix(in oklch, var(--codex-surface-raised) 98%, transparent);
+  background: color-mix(in oklch, var(--codex-surface-raised-color) 98%, transparent);
   color: var(--sl-color-white);
   box-shadow: 0 -1rem 3rem color-mix(in oklch, var(--codex-shadow-color) 62%, transparent);
 }
@@ -270,7 +270,7 @@
   align-items: center;
   justify-content: center;
   border: 0;
-  border-radius: var(--codex-radius);
+  border-radius: var(--codex-radius-control);
   padding: .45rem .55rem;
   background: var(--codex-bg-soft);
   color: var(--sl-color-white);

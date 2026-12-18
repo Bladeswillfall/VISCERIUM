@@ -5,7 +5,7 @@ import {
   normaliseTelescopePath,
   telescopeMetadataKey,
   telescopeScopeLabel,
-} from '../src/lib/telescope-scope.mjs';
+} from '../src/lib/search/telescope-scope.mjs';
 
 const pages = [
   { title: 'Citadel Cow', path: 'eras/citadel/fauna/cow' },
