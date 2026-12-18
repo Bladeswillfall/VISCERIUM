@@ -28,7 +28,7 @@
   min-block-size: 44px;
   margin: 0;
   padding: .5rem .9rem;
-  border-radius: .35rem;
+  border-radius: var(--codex-radius-control);
   color: var(--search-muted);
   background: transparent;
   font-family: var(--sl-font-system);
@@ -50,7 +50,7 @@
   right: var(--search-gutter);
   width: 44px;
   height: 44px;
-  border-radius: .35rem;
+  border-radius: var(--codex-radius-control);
   color: var(--search-muted);
   transition: none;
 }
@@ -151,7 +151,7 @@
   background: transparent;
   color: var(--search-ink);
   border: 0;
-  border-radius: .35rem;
+  border-radius: var(--codex-radius-control);
   font: 500 .8rem/1.4 var(--sl-font-system);
   cursor: pointer;
 }

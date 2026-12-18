@@ -106,7 +106,8 @@ function installWindowControls(panel, view, listen, pin, onMaximise) {
 export function installArticlePreviews(article, entries, prepareSensitiveMedia) {
   const doc = article.ownerDocument;
   const view = doc.defaultView;
-  const buttons = [];
+  const buttons = new Map();
+  const buttonLinks = new WeakMap();
   const events = new AbortController();
   const listen = (target, type, handler, options = {}) =>
     target.addEventListener(type, handler, { ...options, signal: events.signal });
@@ -209,6 +210,7 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
     meta.className = 'codex-preview-meta';
     meta.textContent = [...new Set([entry.category, entry.era].filter(Boolean))].join(' · ');
     const description = doc.createElement('p');
+    description.className = 'codex-preview-description';
     description.textContent = entry.description || '';
     if (meta.textContent) summary.append(meta);
     if (description.textContent) summary.append(description);
@@ -345,38 +347,75 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
     if (explicit) readButton.focus({ preventScroll: true });
   }
 
-  for (const link of article.querySelectorAll('a[href]')) {
-    if (!link.textContent.trim() || link.querySelector('img, svg') || link.hasAttribute('download')) continue;
-    const route = previewRoute(link.getAttribute('href'), view.location.href);
-    const entry = route && Object.hasOwn(entries, route) ? entries[route] : undefined;
-    if (!entry) continue;
-    const button = doc.createElement('button');
-    button.type = 'button';
-    button.className = 'codex-article-preview-trigger';
-    button.innerHTML = renderIconMarkup('visibility');
-    button.title = 'Preview ' + entry.title;
-    button.setAttribute('aria-label', 'Preview ' + entry.title);
-    button.setAttribute('aria-haspopup', 'dialog');
-    button.setAttribute('aria-controls', panel.id);
-    button.setAttribute('aria-expanded', 'false');
-    link.after(button);
-    buttons.push(button);
-    listen(button, 'click', () => show(link, button, route, entry, true));
-    listen(link, 'pointerenter', (event) => {
-      if (event.pointerType === 'touch' || pinned) return;
+  function syncLinks() {
+    const links = [...article.querySelectorAll('main a[href], .codex-sidebar-card a[href], .codex-referenced-in a[href]')]
+      .filter((link) => !link.closest('nav, [role="navigation"], [data-smart-tooltip], .codex-article-preview, .record, .home-era-card, .home-route-card, .start-route-card, [data-codex-storyteller-content], [role="menu"], [role="tablist"]')
+        && link.textContent.trim() && !link.querySelector('img') && !link.hasAttribute('download'));
+    const eligible = new Map(links.map((link) => [link, previewRoute(link.getAttribute('href'), view.location.href)])
+      .filter(([, route]) => route && Object.hasOwn(entries, route)));
+    for (const [link, record] of buttons) {
+      if (eligible.get(link) === record.route && record.button.parentNode === link.parentNode) continue;
       clearTimeout(timer);
-      timer = setTimeout(() => show(link, button, route, entry), 650);
-    });
-    listen(link, 'pointerleave', scheduleHide);
-    listen(link, 'focus', () => {
-      if (!suppressFocus) show(link, button, route, entry);
-    });
-    listen(link, 'blur', scheduleHide);
-    listen(button, 'blur', scheduleHide);
-    listen(button, 'pointerenter', () => clearTimeout(timer));
-    listen(button, 'pointerleave', scheduleHide);
+      if (active?.button === record.button) hide();
+      buttonLinks.delete(record.button);
+      record.button.remove();
+      buttons.delete(link);
+    }
+    for (const [link, route] of eligible) {
+      if (buttons.has(link)) continue;
+      const entry = entries[route];
+      const button = doc.createElement('button');
+      button.type = 'button';
+      button.className = 'codex-article-preview-trigger';
+      button.innerHTML = renderIconMarkup('visibility');
+      button.title = 'Preview ' + entry.title;
+      button.setAttribute('aria-label', 'Preview ' + entry.title);
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.setAttribute('aria-controls', panel.id);
+      button.setAttribute('aria-expanded', 'false');
+      link.after(button);
+      buttons.set(link, { button, route });
+      buttonLinks.set(button, link);
+    }
   }
-  if (!buttons.length) return () => events.abort();
+  // One set of listeners covers both initial and dynamically inserted links.
+  // Pointer enter/leave and focus/blur do not bubble, so use capture.
+  listen(article, 'click', (event) => {
+    const button = event.target.closest?.('.codex-article-preview-trigger');
+    const link = buttonLinks.get(button);
+    const record = buttons.get(link);
+    if (record) show(link, button, record.route, entries[record.route], true);
+  });
+  listen(article, 'pointerenter', (event) => {
+    if (buttonLinks.has(event.target)) {
+      clearTimeout(timer);
+      return;
+    }
+    const link = event.target;
+    const record = buttons.get(link);
+    if (!record || event.pointerType === 'touch' || pinned) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => show(link, record.button, record.route, entries[record.route]), 650);
+  }, { capture: true });
+  listen(article, 'focus', (event) => {
+    const link = event.target;
+    const record = buttons.get(link);
+    if (record && !suppressFocus) show(link, record.button, record.route, entries[record.route]);
+  }, { capture: true });
+  const leaveTrigger = (event) => {
+    if (buttons.has(event.target) || buttonLinks.has(event.target)) scheduleHide();
+  };
+  listen(article, 'pointerleave', leaveTrigger, { capture: true });
+  listen(article, 'blur', leaveTrigger, { capture: true });
+
+  // Dynamic maps, timelines and graph panels insert and replace ordinary links.
+  const observer = new MutationObserver((records) => {
+    if (records.some((record) => !panel.contains(record.target) &&
+      (record.type === 'attributes' || [...record.addedNodes, ...record.removedNodes].some((node) =>
+        node !== panel && node.nodeType === 1 && (node.matches('a[href]') || node.querySelector('a[href]')))))) syncLinks();
+  });
+  syncLinks();
+  observer.observe(article, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
   doc.body.append(panel);
   const cleanupWindow = installWindowControls(panel, view, listen, () => setPinned(true), syncReadingMode);
   listen(readButton, 'click', openReader);
@@ -398,10 +437,12 @@ export function installArticlePreviews(article, entries, prepareSensitiveMedia) 
         !active.button.contains(event.target) && !panel.contains(event.target)) hide();
   });
   return () => {
+    observer.disconnect();
     hide();
     cleanupWindow();
     events.abort();
     panel.remove();
-    buttons.forEach((button) => button.remove());
+    buttons.forEach(({ button }) => { button.remove(); });
+    buttons.clear();
   };
 }

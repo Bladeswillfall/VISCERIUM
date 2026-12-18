@@ -44,6 +44,29 @@ test('Telescope keeps the first open request while its index is slow', async ({ 
   await expect(dialog).toBeVisible({ timeout: 6000 });
 });
 
+test('Telescope releases the search trigger when its index stalls and accepts a retry', async ({ page }) => {
+  let release;
+  const pending = new Promise((resolve) => { release = resolve; });
+  await page.route('**/pages.json', async (route) => {
+    await pending;
+    await route.continue();
+  });
+
+  await page.goto('http://127.0.0.1:4321/', { waitUntil: 'domcontentloaded' });
+  const button = page.locator('[data-codex-header-search] button[data-open-modal]');
+  const dialog = page.locator('#telescope-dialog');
+  try {
+    await button.click();
+    await expect(button).toBeDisabled();
+    await expect(button).toBeEnabled({ timeout: 15_000 });
+    await expect(dialog).toBeHidden();
+  } finally {
+    release();
+  }
+  await button.click();
+  await expect(dialog).toBeVisible({ timeout: 15_000 });
+});
+
 test('mobile footer keeps readable text and full-size route targets in light mode', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('starlight-theme', 'light'));
   await page.goto('http://127.0.0.1:4321/', { waitUntil: 'networkidle' });

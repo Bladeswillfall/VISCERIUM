@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 
-const worldMapUrl = new URL('../src/components/WorldMap.astro', import.meta.url);
+const worldMapUrl = new URL('../src/components/maps/WorldMap.astro', import.meta.url);
 const timelineUrl = new URL('../src/components/timeline/TimelineApp.astro', import.meta.url);
-const relationshipUrl = new URL('../src/components/RelationshipGraph.astro', import.meta.url);
+const relationshipUrl = new URL('../src/components/graphs/RelationshipGraph.astro', import.meta.url);
 
 test('Atlas keeps a readable marker index outside the Leaflet canvas', async () => {
   const source = await fs.readFile(worldMapUrl, 'utf8');

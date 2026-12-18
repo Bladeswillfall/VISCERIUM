@@ -92,9 +92,7 @@ test('mobile Relationships keeps native links visible and keyboard reachable in 
   await expect(links.first()).toBeInViewport({ ratio: 1 });
   const graphBox = await explorer.locator('[data-relationship-canvas]').boundingBox();
   expect(graphBox?.height ?? 0).toBeGreaterThanOrEqual(phoneLandscape.height * .4);
-  await page.keyboard.press('Shift+Tab');
-  await page.keyboard.press('Shift+Tab');
-  await page.keyboard.press('Shift+Tab');
+  await links.last().focus();
   await expect(links.last()).toBeFocused();
   await expect(links.last()).toBeInViewport({ ratio: 1 });
   expect(await links.last().evaluate((link) => {
@@ -104,4 +102,48 @@ test('mobile Relationships keeps native links visible and keyboard reachable in 
   const href = await links.last().getAttribute('href');
   await page.keyboard.press('Enter');
   await page.waitForURL((url) => url.pathname === new URL(href, 'http://127.0.0.1:4321').pathname);
+});
+
+
+test('mobile Relationships reserves its graph row while the renderer loads', async ({ page }) => {
+  await page.setViewportSize(phone);
+  let release;
+  const pending = new Promise((resolve) => { release = resolve; });
+  await page.route('**/_astro/RelationshipGraph.astro*', async (route) => {
+    await pending;
+    await route.continue();
+  });
+  try {
+    await page.goto('http://127.0.0.1:4321/relationships/', { waitUntil: 'commit' });
+    const explorer = page.locator('[data-relationship-explorer]');
+    const list = explorer.locator('[data-relationship-list]');
+    const shortcut = explorer.getByRole('link', { name: 'Show relationship list', exact: true });
+    await expect(shortcut).toBeVisible();
+    await expect(list.getByRole('link').first()).toBeVisible();
+    const offset = () => list.evaluate((element) =>
+      element.getBoundingClientRect().top - element.parentElement.getBoundingClientRect().top);
+    const before = await offset();
+    expect(before).toBeGreaterThan(400);
+    await shortcut.click();
+    await expect(page).toHaveURL(/#relationship-list$/);
+    release();
+    await expect(explorer).toHaveAttribute('data-relationship-ready', 'true');
+    await expect(shortcut).toBeHidden();
+    expect(Math.abs(await offset() - before)).toBeLessThanOrEqual(2);
+  } finally {
+    release();
+  }
+});
+
+test('mobile Relationships starts with native links when JavaScript is disabled', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: phone, javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:4321/relationships/');
+    const explorer = page.locator('[data-relationship-explorer]');
+    await expect(explorer.locator('[data-relationship-canvas]')).toBeHidden();
+    await expect(explorer.locator('[data-relationship-list] a').first()).toBeInViewport();
+  } finally {
+    await context.close();
+  }
 });

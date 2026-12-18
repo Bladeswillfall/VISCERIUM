@@ -295,3 +295,67 @@ test('scroll masking follows reader overflow and respects reduced motion', async
   await body.evaluate(element => { element.querySelector('.sl-markdown-content').replaceChildren('Short article'); });
   await expect(body).toHaveCSS('mask-image', 'none');
 });
+
+
+test('glossary article links preview the published destination and clamp long descriptions', async ({ page }) => {
+  const description = 'An article description with enough words to wrap across many lines. '.repeat(20);
+  await page.route('**/article-previews.json', (route) => route.fulfill({ json: {
+    '/the-wyrd/muld/': { title: 'Muld', description },
+  } }));
+  await page.goto('http://127.0.0.1:4321/glossary/');
+  const link = page.getByRole('link', { name: 'Read article: Muld' });
+  await expect(page.getByRole('button', { name: 'Preview Muld', exact: true })).toBeAttached();
+  await page.getByRole('button', { name: 'Preview Muld', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  const preview = page.getByRole('dialog', { name: 'Muld' });
+  await expect(preview).toBeVisible();
+  const copy = preview.locator('.codex-preview-description');
+  await expect(copy).toHaveText(description.trim());
+  expect(await copy.evaluate((element) => element.scrollHeight > element.clientHeight)).toBe(true);
+  await expect(preview.getByRole('button', { name: 'Expand preview' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await link.click();
+  await expect(page).toHaveURL(/\/the-wyrd\/muld\/$/);
+});
+
+test('article cards navigate without spawning hover previews', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4321/');
+  const card = page.locator('#recent-articles a.record').first();
+  await expect(card).toBeAttached();
+  const destination = await card.getAttribute('href');
+  await expect(card.locator('.codex-article-preview-trigger')).toHaveCount(0);
+  await card.hover();
+  await page.waitForTimeout(750);
+  await expect(page.locator('#codex-article-preview')).toBeHidden();
+  await card.click();
+  await expect(page).toHaveURL(new URL(destination, 'http://127.0.0.1:4321').href);
+});
+
+test('dynamically inserted lore links keep working preview controls and remove them when no longer eligible', async ({ page }) => {
+  await page.goto(source);
+  await expect(page.getByRole('button', { name: 'Preview Resonance', exact: true }).first()).toBeAttached();
+  await page.locator('main').evaluate((main, href) => {
+    const wrapper = document.createElement('p');
+    wrapper.id = 'dynamic-preview-fixture';
+    const link = document.createElement('a');
+    link.href = href;
+    const label = document.createElement('span');
+    label.textContent = 'Dynamic lore reference';
+    link.append(label);
+    wrapper.append(link);
+    main.append(wrapper);
+  }, target);
+  const wrapper = page.locator('#dynamic-preview-fixture');
+  const button = wrapper.getByRole('button', { name: 'Preview Resonance' });
+  await expect(button).toBeAttached();
+  await wrapper.getByText('Dynamic lore reference').hover();
+  const preview = page.getByRole('dialog', { name: 'Resonance' });
+  await expect(preview).toBeVisible();
+  await page.keyboard.press('Escape');
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await expect(preview).toBeVisible();
+  await wrapper.getByRole('link').evaluate((link) => { link.href = location.pathname; });
+  await expect(button).toHaveCount(0);
+  await expect(preview).toBeHidden();
+});

@@ -1,5 +1,6 @@
 ---
 title: Vindr
+pronunciation: "/vindr/"
 description: Vindr, one of the five fundamental forms of Resonance, embodies the very essence of air and atmosphere.
 updated: 2026-11-28
 status: published

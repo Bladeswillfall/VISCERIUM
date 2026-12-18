@@ -16,12 +16,12 @@
 
   .sl-markdown-content a {
     text-decoration-line: underline;
-    text-decoration-thickness: .08em;
+    text-decoration-thickness: .15em;
     text-underline-offset: .18em;
   }
 
   .sl-markdown-content a:is(:hover, :focus-visible) {
-    text-decoration-thickness: .14em;
+    color: var(--sl-color-white);
   }
 
   :where(a[href], button, summary, input, select, textarea, [tabindex]:not([tabindex='-1'])):focus-visible {
@@ -90,3 +90,10 @@
   }
 }
 
+/* Inline destination marker; does not change the link target. */
+.codex-external-mark {
+  display: inline-block;
+  margin-inline-start: .18em;
+  font-size: .85em;
+  text-decoration: none;
+}
