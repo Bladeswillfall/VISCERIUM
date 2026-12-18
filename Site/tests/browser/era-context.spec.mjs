@@ -180,6 +180,7 @@ test.describe('mobile era context', () => {
 
     const geometry = await page.evaluate(() => {
       const toolbar = document.querySelector('[data-era-sidebar-toolbar]');
+      const firstRow = document.querySelector('[data-sidebar-row="Start Here"] > a');
       const rootRow = document.querySelector('[data-sidebar-row="Degel System"] > details > summary');
       const rootLabel = rootRow?.querySelector('.large');
       const eraBranch = document.querySelector('[data-era-sidebar-branch="CITADEL"]');
@@ -190,6 +191,7 @@ test.describe('mobile era context', () => {
       const leafRow = eraBranch?.querySelector('[data-sidebar-row="Relationships"] > a');
 
       if (!(toolbar instanceof HTMLElement)
+        || !(firstRow instanceof HTMLElement)
         || !(rootRow instanceof HTMLElement)
         || !(rootLabel instanceof HTMLElement)
         || !(eraBranch instanceof HTMLElement)
@@ -211,7 +213,7 @@ test.describe('mobile era context', () => {
       const fontSize = (node) => Number.parseFloat(getComputedStyle(node).fontSize);
 
       return {
-        toolbarGap: rootRow.getBoundingClientRect().top - toolbar.getBoundingClientRect().bottom,
+        toolbarGap: firstRow.getBoundingClientRect().top - toolbar.getBoundingClientRect().bottom,
         maximumRowGap: Math.max(0, ...gaps),
         minimumRowHeight: Math.min(...heights),
         maximumRowHeight: Math.max(...heights),

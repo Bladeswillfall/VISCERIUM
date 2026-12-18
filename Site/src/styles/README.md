@@ -62,5 +62,7 @@ Astro component and Starlight styles can be emitted in a different order from th
 - Era-specific tokens and overrides belong in `era-styles.css`, loaded last globally.
 - Keep a feature in one clearly named sheet unless it has a genuine shared and full-interface split, as the calendar does.
 - Keep shared colours in `color-tokens.css` and section provenance comments inside consolidated files.
+- Use `--codex-radius-control` for ordinary action buttons and `--codex-radius-pill` for intentional pills. Keep structural radius tokens at zero. Shared timeline CSS uses a fallback for the Obsidian renderer.
+- Reuse the `--codex-space-*` tokens for common UI spacing. Full-width editorial pages share width and gutter tokens in `editorial-shell.css`. Preserve bespoke spacing and responsive rules.
 - Use the existing semantic token when it already expresses the required role. Keep theme, era, renderer and Starlight mappings where they represent separate contracts. Do not introduce a second name for an identical role.
 - Explain non-obvious third-party and cascade requirements. Do not add CSS `@import` aggregators.

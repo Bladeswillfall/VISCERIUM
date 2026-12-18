@@ -1,4 +1,8 @@
 @layer starlight.core {
+  :where(button, input[type='button'], input[type='submit'], input[type='reset']) {
+    border-radius: var(--codex-radius-control);
+  }
+
   .codex-surface {
     border: 0;
     border-radius: var(--codex-radius);
@@ -34,7 +38,7 @@
     border: 1px solid color-mix(in oklch, var(--codex-warning) 45%, transparent);
     border-inline-start: 4px solid var(--codex-warning);
     border-radius: var(--codex-radius);
-    padding: .75rem 1rem;
+    padding: var(--codex-space-md) var(--codex-space-lg);
     background: color-mix(in oklch, var(--codex-warning) 10%, transparent);
   }
 
@@ -43,10 +47,10 @@
     align-items: center;
     justify-content: center;
     gap: .4rem;
-    min-height: 2.25rem;
+    min-block-size: 2.75rem;
     padding: .45rem .8rem;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--codex-radius-pill);
     background: var(--codex-surface);
     color: var(--sl-color-gray-2);
     font-size: var(--sl-text-sm);
@@ -70,11 +74,11 @@
   /* Layout utilities generated from compact authoring tags in Vault/Lore. */
   .cx-cols,
   .cx-row {
-    --cx-gap: 1rem;
+    --cx-gap: var(--codex-space-lg);
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--cx-gap);
-    margin-block: 1.5rem;
+    margin-block: var(--codex-space-xl);
   }
 
   .cx-col,
@@ -86,7 +90,7 @@
     margin-block: 0 !important;
   }
 
-  .cx-compact { margin-block: .75rem; }
+  .cx-compact { margin-block: var(--codex-space-md); }
   .cx-bleed { width: 100%; max-width: none; }
   .cx-center { margin-inline: auto; }
   .cx-align-start { align-items: start; }
@@ -101,7 +105,7 @@
   .cx-justify-evenly { justify-content: space-evenly; }
 
   .cx-card {
-    padding: 1rem;
+    padding: var(--codex-space-lg);
     border: 1px solid var(--codex-border);
     border-radius: .5rem;
     background: var(--codex-surface-raised-color);
@@ -115,7 +119,7 @@
     margin-bottom: 0;
   }
 
-  .cx-card-compact { padding: .75rem; }
+  .cx-card-compact { padding: var(--codex-space-md); }
   .cx-card-muted { background: var(--codex-surface); }
   .cx-card-accent { border-color: var(--sl-color-accent); }
   .cx-card-warning { border-color: color-mix(in oklch, var(--codex-warning) 45%, transparent); }
@@ -163,7 +167,7 @@
 @layer ion {
   .sl-markdown-content :is(.card, .sl-link-card) {
     border-radius: var(--codex-radius);
-    padding: 1.5rem;
+    padding: var(--codex-space-xl);
   }
 
   .sl-markdown-content .sl-link-card {

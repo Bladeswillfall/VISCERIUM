@@ -89,14 +89,19 @@
   width: 100%;
   min-height: 2.7rem;
   border: 1px solid var(--codex-border);
-  border-radius: var(--codex-radius);
   padding: .58rem .72rem;
   background: var(--codex-surface-raised-color);
   color: var(--sl-color-white);
   font-family: var(--vc-font-ui);
 }
 
+.relationship-search input,
+.relationship-control select {
+  border-radius: var(--codex-radius);
+}
+
 .relationship-explorer__reset {
+  border-radius: var(--codex-radius-control);
   width: auto;
   cursor: pointer;
 }

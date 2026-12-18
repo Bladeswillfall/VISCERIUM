@@ -54,6 +54,14 @@
     --codex-nav-hover: var(--codex-palette-ink);
     --codex-radius: 0;
     --codex-radius-lg: 0;
+    --codex-radius-control: .5rem;
+    --codex-radius-pill: 999px;
+
+    /* Common UI spacing. Bespoke layout values stay with their owners. */
+    --codex-space-sm: .5rem;
+    --codex-space-md: .75rem;
+    --codex-space-lg: 1rem;
+    --codex-space-xl: 1.5rem;
 
     /* World Graph renderer palette. */
     /* ponytail: Cytoscape 3.34 needs legacy sRGB values. Use progressive
@@ -103,6 +111,12 @@
     --sl-border: var(--codex-palette-deep);
     --pagefind-ui-border: var(--codex-palette-deep);
     --pagefind-ui-primary: var(--sl-color-accent);
+
+    /* Glossary tooltip palette: always a dark surface. */
+    --glossary-tip-bg: #101010;
+    --glossary-tip-border: #333;
+    --glossary-tip-text: #f5f5f5;
+    --glossary-tip-muted: #bdbdbd;
 
     /* Calendar palette. */
     --calendar-surface: var(--codex-surface);
@@ -175,6 +189,11 @@
     --degel-rock-light: #b2a797;
     --degel-rock-mid: #7d766d;
     --degel-rock-dark: #6b6764;
+  }
+
+  :root[data-theme='dark'] {
+    --glossary-tip-bg: #080808;
+    --glossary-tip-border: #555;
   }
 
   :root[data-theme='light'] {
