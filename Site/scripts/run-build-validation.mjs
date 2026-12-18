@@ -8,7 +8,7 @@ const COMMANDS = {
   ],
   post: [
     ['npm', ['run', 'validate:icons']],
-    ['node', ['--test', 'tests/i18n-output.postbuild.mjs']],
+    ['node', ['--test', 'tests/i18n-output.postbuild.mjs', 'tests/glossary-output.postbuild.mjs']],
     ['npm', ['run', 'security:artifacts']],
     ['npm', ['run', 'performance:check']],
   ],
@@ -17,7 +17,7 @@ const COMMANDS = {
 const CLOUDFLARE_COMMANDS = {
   pre: [],
   post: [
-    ['node', ['--test', 'tests/i18n-output.postbuild.mjs']],
+    ['node', ['--test', 'tests/i18n-output.postbuild.mjs', 'tests/glossary-output.postbuild.mjs']],
     ['npm', ['run', 'security:artifacts']],
   ],
 };

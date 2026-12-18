@@ -144,7 +144,7 @@ test('generated map tile artifacts stay out of Git', async () => {
 });
 
 test('Atlas renderer prefers generated tiles and retains the original image overlay fallback', async () => {
-  const renderer = await readSite('src/components/WorldMap.astro');
+  const renderer = await readSite('src/components/maps/WorldMap.astro');
   assert.match(renderer, /L\.tileLayer\(tiles\.urlTemplate/);
   assert.match(renderer, /minNativeZoom:\s*Number\(tiles\.minNativeZoom\)/);
   assert.match(renderer, /maxNativeZoom:\s*Number\(tiles\.maxNativeZoom\)/);

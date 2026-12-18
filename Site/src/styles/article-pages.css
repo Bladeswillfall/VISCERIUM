@@ -113,15 +113,20 @@
   }
 
   body:not(:has(.home-gateway)) .codex-sidebar-image-link {
+    display: flex;
     width: 100%;
+    justify-content: center;
   }
 
   body:not(:has(.home-gateway)) .codex-sidebar-image {
     display: block;
-    width: 100%;
+    width: auto;
+    max-width: 100%;
+    height: auto;
     max-height: 17rem;
     margin-inline: auto;
     object-fit: contain;
+    object-position: center;
     background: transparent;
   }
 
@@ -229,6 +234,20 @@
   Starlight's content-flow styles are layered, so these unlayered rules
   establish the final contract for ordinary long-form articles.
 */
+/* Icon headings need a real row. Starlight's later content layer otherwise
+   makes wrapped headings inline for its anchor links. Keep H2's own gap below. */
+:is(h1, h2, h3, h4, h5, h6):has(> .codex-heading-icon) {
+  display: flex;
+  align-items: center;
+  gap: .42em;
+}
+
+/* Keep Starlight's sibling permalink beside the subsection, not on a new line. */
+.sl-heading-wrapper:has(> :is(h3, h4, h5, h6) > .codex-heading-icon) {
+  display: flex;
+  align-items: center;
+}
+
 /* Article heading hierarchy. H2 uses the line below, never a notch. */
 .sl-markdown-content:not(:has(.home-gateway)) h1 {
   margin-block: 3.5rem 1.25rem;
@@ -271,6 +290,35 @@ body:not(:has(.home-gateway)) .sl-markdown-content ul > li::marker {
 
 body:not(:has(.home-gateway)) .sl-markdown-content ul ul > li::marker {
   content: '◇  ';
+}
+
+/* Centre ordinary article diamonds in the existing list gutter and first line box.
+   Keep native list semantics and leave specialised component lists alone. */
+body:has(.codex-page-classifier--article) .sl-markdown-content:not(.vc-release-content) ul:not([class]):not(.not-content *) > li:not([class]) {
+  position: relative;
+}
+
+body:has(.codex-page-classifier--article) .sl-markdown-content:not(.vc-release-content) ul:not([class]):not(.not-content *) > li:not([class])::marker {
+  content: '';
+}
+
+body:has(.codex-page-classifier--article) .sl-markdown-content:not(.vc-release-content) ul:not([class]):not(.not-content *) > li:not([class])::before {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+  inline-size: .36em;
+  block-size: .36em;
+  inset-block-start: calc(.5lh - .18em);
+  inset-inline-start: calc(-.675rem - .18em);
+  color: var(--sl-color-accent-high);
+  border: 1px solid currentColor;
+  background: currentColor;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+body:has(.codex-page-classifier--article) .sl-markdown-content:not(.vc-release-content) ul ul:not([class]):not(.not-content *) > li:not([class])::before {
+  background: transparent;
 }
 
 /* Starlight's heading wrapper owns section spacing; headings reset local margins. */
@@ -337,6 +385,15 @@ body:not(:has(.home-gateway)) .sl-markdown-content h2 > .codex-heading-icon {
   margin-inline-end: 0;
   color: var(--sl-color-accent-high);
   font-size: .8em;
+}
+
+/* Hang top-level article section icons in the desktop reading gutter.
+   Cancel the icon width and flex gap so heading text aligns with the prose. */
+@media (min-width: 72rem) {
+  body:has(.codex-page-classifier--article) .sl-markdown-content > h2 > .codex-heading-icon,
+  body:has(.codex-page-classifier--article) .sl-markdown-content > .sl-heading-wrapper > h2 > .codex-heading-icon {
+    margin-inline-start: calc(-1.25em - .52rem);
+  }
 }
 
 /* Structural subsection: compact, tracked and clearly subordinate to H2. */
@@ -432,17 +489,14 @@ body:not(:has(.home-gateway)) .codex-sidebar-art-caption {
 
 /* Generic Markdown media safety.
    Constrains remote images and Obsidian-resolved assets to the article lane. */
-.sl-markdown-content img,
-.sl-markdown-content picture,
-.sl-markdown-content video,
-.sl-markdown-content canvas,
-.sl-markdown-content svg {
+.sl-markdown-content :is(img, picture, video, canvas, svg):not(.atlas__canvas *) {
   display: block;
   max-width: 100%;
   height: auto;
 }
 
-.sl-markdown-content img {
+/* Leaflet owns raster and vector geometry inside the Atlas canvas. */
+.sl-markdown-content img:not(.atlas__canvas *) {
   margin-block: 1rem;
   border-radius: var(--codex-radius);
 }
@@ -454,10 +508,13 @@ body:not(:has(.home-gateway)) .codex-sidebar-art-caption {
 
 .codex-header-image {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  height: auto;
   max-height: 18rem;
-  margin: 0;
+  margin: 0 auto;
   object-fit: contain;
+  object-position: center;
   border: 0;
   border-radius: var(--codex-radius);
   box-shadow: none;
@@ -472,3 +529,33 @@ body:not(:has(.home-gateway)) .codex-sidebar-art-caption {
 .codex-image-attribution-page .sl-markdown-content:not([hidden]) {
   display: none;
 }
+
+/*
+ * Standard article H3/H4 sections inherit the authored vc-indent rhythm,
+ * without changing H2s, composed pages, or manually indented callouts.
+ * The content script marks the complete sibling range through the next H2.
+ * Keep this unlayered: Starlight's unlayered flow margins override core-layer rules.
+ */
+.sl-markdown-content.codex-editorial-article > [data-codex-section-indent='1'] {
+  --vc-subsection-indent: 2.25rem;
+}
+
+.sl-markdown-content.codex-editorial-article > [data-codex-section-indent='2'] {
+  --vc-subsection-indent: 4.5rem;
+}
+
+.sl-markdown-content.codex-editorial-article > [data-codex-section-indent] {
+  margin-inline-start: var(--vc-subsection-indent);
+  max-inline-size: calc(100% - var(--vc-subsection-indent));
+}
+
+@media (max-width: 48rem) {
+  .sl-markdown-content.codex-editorial-article > [data-codex-section-indent='1'] {
+    --vc-subsection-indent: 1.125rem;
+  }
+
+  .sl-markdown-content.codex-editorial-article > [data-codex-section-indent='2'] {
+    --vc-subsection-indent: 2.25rem;
+  }
+}
+

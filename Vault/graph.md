@@ -5,7 +5,7 @@ status: private
 
 # Published Site Graph
 
-The Astro/Starlight site builds a custom Cytoscape World Graph from links between published codex pages. The graph is available at `/graph/`. Article backlinks remain a separate generated feature.
+The Astro/Starlight site builds the Index at `/index/` from published lore notes. Network mode shows authored links, tree mode shows the content hierarchy, and the alphabetical index lists the same entries. The former `/graph/` route redirects to the Index. Article backlinks remain a separate generated feature.
 
 ## How to prepare notes in Obsidian
 

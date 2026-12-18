@@ -25,10 +25,9 @@ The block below is maintained from the existing npm package manifests. It record
 <!-- DEPENDENCIES:DIRECT:START -->
 | Project | Package | Scope | Declared version |
 | --- | --- | --- | --- |
-| Codex (`Site/`) | `@astrojs/mdx` | runtime | `^8.1.2` |
 | Codex (`Site/`) | `@astrojs/sitemap` | runtime | `3.7.4` |
 | Codex (`Site/`) | `@astrojs/starlight` | runtime | `^0.42.8` |
-| Codex (`Site/`) | `astro` | runtime | `^7.4.4` |
+| Codex (`Site/`) | `astro` | runtime | `^7.4.7` |
 | Codex (`Site/`) | `cytoscape` | runtime | `3.34.3` |
 | Codex (`Site/`) | `cytoscape-dagre` | runtime | `4.0.1` |
 | Codex (`Site/`) | `fuse.js` | runtime | `7.5.0` |
@@ -43,17 +42,20 @@ The block below is maintained from the existing npm package manifests. It record
 | Codex (`Site/`) | `starlight-telescope` | runtime | `^2.0.0` |
 | Codex (`Site/`) | `vis-data` | runtime | `8.0.6` |
 | Codex (`Site/`) | `vis-timeline` | runtime | `8.5.6` |
+| Codex (`Site/`) | `xss` | runtime | `1.0.15` |
 | Codex (`Site/`) | `@astrojs/check` | development | `0.9.12` |
 | Codex (`Site/`) | `@axe-core/playwright` | development | `4.13.0` |
 | Codex (`Site/`) | `@playwright/test` | development | `1.63.0` |
 | Codex (`Site/`) | `@types/leaflet` | development | `1.9.22` |
-| Codex (`Site/`) | `eslint` | development | `10.11.0` |
+| Codex (`Site/`) | `@typescript-eslint/parser` | development | `8.74.0` |
+| Codex (`Site/`) | `eslint` | development | `10.15.0` |
+| Codex (`Site/`) | `eslint-plugin-astro` | development | `3.2.3` |
 | Codex (`Site/`) | `typescript` | development | `6.0.3` |
 | Obsidian timelines plugin | `moment` | runtime | `2.31.0` |
 | Obsidian timelines plugin | `vis-data` | runtime | `8.0.6` |
 | Obsidian timelines plugin | `vis-timeline` | runtime | `8.5.5` |
 | Obsidian timelines plugin | `esbuild` | development | `^0.28.2` |
-| Obsidian timelines plugin | `obsidian` | development | `^1.8.7` |
+| Obsidian timelines plugin | `obsidian` | development | `^1.14.4` |
 
 #### Approved npm lifecycle scripts
 
@@ -86,6 +88,7 @@ The lockfiles remain authoritative for exact resolved and transitive versions. T
 | [Leaflet type definitions](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/leaflet) (`@types/leaflet`) | TypeScript declarations for Leaflet used by Astro Check | MIT |
 | [Leaflet.Control.Layers.Tree](https://github.com/jjimenezshaw/Leaflet.Control.Layers.Tree) (`leaflet.control.layers.tree`) | Hierarchical map-layer controls | BSD-3-Clause |
 | [vis-timeline](https://github.com/visjs/vis-timeline) | Interactive timeline rendering | Apache-2.0 OR MIT |
+| [xss](https://github.com/MoeKit/xss) | Sanitises rendered HTML in article previews | MIT |
 | [vis-data](https://github.com/visjs/vis-data) | Shared timeline data sets for the Codex and Obsidian plugin | Apache-2.0 OR MIT |
 | [Moment.js](https://github.com/moment/moment) (`moment`) | Timeline date handling using the separately installed patched dependency | MIT |
 | [Fuse.js](https://github.com/krisk/Fuse.js) (`fuse.js`) | Fuzzy search | Apache-2.0 |
@@ -94,7 +97,9 @@ The lockfiles remain authoritative for exact resolved and transitive versions. T
 | [axe-core Playwright](https://github.com/dequelabs/axe-core-npm) (`@axe-core/playwright`) | Automated accessibility testing of the public Codex | MPL-2.0 |
 | [Astro Check](https://github.com/withastro/astro/tree/main/packages/language-tools/astro-check) (`@astrojs/check`) | Astro and TypeScript diagnostics during site validation | MIT |
 | [TypeScript](https://github.com/microsoft/TypeScript) (`typescript`) | TypeScript compiler API used by Astro Check | Apache-2.0 |
-| [ESLint](https://github.com/eslint/eslint) (`eslint`) | Cyclomatic-complexity checks for repository JavaScript | MIT |
+| [ESLint](https://github.com/eslint/eslint) (`eslint`) | Complexity and correctness checks for repository source | MIT |
+| [ESLint Plugin Astro](https://github.com/ota-meshi/eslint-plugin-astro) (`eslint-plugin-astro`) | Astro frontmatter, templates and client-script linting | MIT |
+| [TypeScript ESLint parser](https://github.com/typescript-eslint/typescript-eslint) (`@typescript-eslint/parser`) | Parse TypeScript source directly for ESLint | MIT |
 | [esbuild](https://github.com/evanw/esbuild) | First-party Obsidian plugin bundling | MIT |
 | [Obsidian API](https://github.com/obsidianmd/obsidian-api) | Type definitions and API surface for first-party plugins | MIT |
 
@@ -130,6 +135,7 @@ Selected `data.json` files remain tracked when they define an intentional VISCER
 | [Journal Bases](https://github.com/dsebastien/obsidian-journal-base) | Sébastien Dubois / dsebastien | MIT |
 | [Iconic](https://community.obsidian.md/plugins/iconic) | Holo / gfxholo | MIT-0; bundled icon and Unicode resources have separate notices upstream |
 | [TTRPG Tools - Maps](https://community.obsidian.md/plugins/zoom-map) | Johannes Schwartz / Jareika | MIT |
+| [Xyl's Starmap](https://community.obsidian.md/plugins/xyls-starmap) | xylhazlhztarr | CC BY-NC-ND 4.0 reported by community directories; check upstream before redistributing or embedding code |
 | [Advanced Tables](https://community.obsidian.md/plugins/table-editor-obsidian) | Tony Grosinger | GPL-3.0 |
 | [Chronos Timeline](https://community.obsidian.md/plugins/chronos) | Claire Froelich / clairefro | MIT |
 | [Dataview](https://github.com/blacksmithgu/obsidian-dataview) | blacksmithgu and contributors | MIT |
@@ -158,16 +164,30 @@ The Codex typography uses open font families under the SIL Open Font License 1.1
 | Font family | Copyright project | Licence |
 | --- | --- | --- |
 | [Cinzel](https://github.com/googlefonts/Cinzel) | Cinzel project authors | OFL-1.1 |
+| [Nothing You Could Do](https://fonts.google.com/specimen/Nothing+You+Could+Do) | Kimberly Geswein / Nothing You Could Do project | OFL-1.1 |
 | [Source Serif 4](https://github.com/adobe-fonts/source-serif) | Adobe and Source Serif project authors | OFL-1.1 |
-| [IBM Plex Sans](https://github.com/IBM/plex) | IBM and IBM Plex project authors | OFL-1.1 |
+| [Atkinson Hyperlegible Next](https://github.com/googlefonts/atkinson-hyperlegible-next) | Atkinson Hyperlegible Next Project Authors | OFL-1.1 |
+| [IBM Plex Sans](https://github.com/IBM/plex) (specialist ENTROPY artefact typography) | IBM and IBM Plex project authors | OFL-1.1 |
 | [IBM Plex Mono](https://github.com/IBM/plex) | IBM and IBM Plex project authors | OFL-1.1 |
+| [Eagle Lake](https://github.com/google/fonts/tree/ff5f6bca9517e1875f133deba6cc680c1212a936/ofl/eaglelake) | Eagle Lake project authors | OFL-1.1 |
+| [Fondamento](https://github.com/google/fonts/tree/ff5f6bca9517e1875f133deba6cc680c1212a936/ofl/fondamento) | Fondamento project authors | OFL-1.1 |
+| [IM Fell English](https://github.com/google/fonts/tree/ff5f6bca9517e1875f133deba6cc680c1212a936/ofl/imfellenglish) | IM Fell English project authors | OFL-1.1 |
+| [Jim Nightshade](https://github.com/google/fonts/tree/ff5f6bca9517e1875f133deba6cc680c1212a936/ofl/jimnightshade) | Jim Nightshade project authors | OFL-1.1 |
 | Viscerium Reading Serif (derived from [Lora](https://github.com/cyrealtype/Lora-Cyrillic)) | Lora Project Authors | OFL-1.1 |
 
+Atkinson Hyperlegible Next is the default Codex interface face. The two self-hosted variable WOFF2 files in `Site/public/fonts/versioned/atkinson-hyperlegible-next/` are unmodified upstream files from [commit `7925f50`](https://github.com/googlefonts/atkinson-hyperlegible-next/tree/7925f50f649b3813257faf2f4c0b381011f434f1). The original licence is retained in `Site/public/fonts/atkinson-hyperlegible-next/OFL.txt` and in [`LICENSES/OFL-1.1-Atkinson-Hyperlegible-Next.txt`](LICENSES/OFL-1.1-Atkinson-Hyperlegible-Next.txt).
+
 `Viscerium Reading Serif` is a VISCERIUM-specific WOFF2 derivative of Lora. The upstream family reserves the name `Lora`, so these modified subsets use a different primary family name. See [`LICENSES/OFL-1.1-Lora.txt`](LICENSES/OFL-1.1-Lora.txt) and [`LICENSES/Viscerium-Reading-Serif-NOTICE.md`](LICENSES/Viscerium-Reading-Serif-NOTICE.md).
+
+The remaining Codex and artefact families use unmodified WOFF2 webfont subsets from [Fontsource font-files commit `9f927e7`](https://github.com/fontsource/font-files/tree/9f927e70df154cfe78cef6f2f0bc83a00db36ea0/fonts). The vendored files are in `Site/public/fonts/versioned/`. Each binary matches the Git blob hash at that revision. The local filenames contain a prefix of that hash for cache invalidation. VISCERIUM does not modify or rename the embedded fonts.
+
+The original family licences from [Google Fonts commit `ff5f6bc`](https://github.com/google/fonts/tree/ff5f6bca9517e1875f133deba6cc680c1212a936/ofl) remain in `Site/public/fonts/<family>/OFL.txt`. Where the Fontsource distribution includes different licence text, `OFL-Fontsource.txt` retains that text as well. These are the web distributions, not a byte-for-byte conversion of the full upstream TrueType sources.
 
 Font names, reserved font names, copyright notices, and licence files must be preserved as required by the respective font packages.
 
 ## External marks and assets
+
+The local `Site/public/icons/fauna.svg` is the unmodified [Font Awesome Free 6.7.2 solid paw glyph](https://fontawesome.com/icons/paw?f=classic&s=solid), copyright 2024 Fonticons, Inc., under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Only the local filename changes. The original SVG licence comment is retained.
 
 | Asset | Role in VISCERIUM | Upstream licence |
 | --- | --- | --- |

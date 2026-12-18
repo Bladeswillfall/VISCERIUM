@@ -199,7 +199,7 @@ test('Okse Dominion shows its attributed World Anvil archive without changing ot
   await expect(archive.locator('li')).toHaveCount(3);
   await expect(archive.locator('li').nth(1)).toContainText('In reply to K.S. Bishoff');
   await expect(archive.locator('li').nth(0)).toContainText('Summary');
-  await expect(archive.getByRole('link', { name: 'World Anvil (opens in a new tab)' }))
+  await expect(archive.getByRole('link', { name: 'World Anvil (external website) (opens in a new tab)', exact: true }))
     .toHaveAttribute('href', 'https://www.worldanvil.com/');
   await expect(archive.getByRole('link', { name: /Original Okse Dominion article/ }))
     .toHaveAttribute('href', 'https://www.worldanvil.com/w/viscerium/a/okse-dominion-article');

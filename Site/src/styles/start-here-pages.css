@@ -25,9 +25,7 @@
   --start-accent: var(--sl-color-accent-high);
   --start-line: var(--sl-color-hairline-light);
   --start-void: var(--home-void);
-  --start-wide: 118rem;
   --start-reading: 66rem;
-  --start-gutter: clamp(1.25rem, 4vw, 5.5rem);
   --start-rail-x: clamp(.7rem, 1.85vw, 2.25rem);
   --start-rail-color: color-mix(in oklch, var(--start-accent) 44%, var(--start-line));
   --start-rail-bulge: clamp(2rem, 3.2vw, 3.8rem);
@@ -51,9 +49,9 @@
 .start-here-primer :where(a) { color: inherit; }
 
 .start-shell {
-  width: min(100%, var(--start-wide));
+  width: min(100%, var(--codex-editorial-width));
   margin-inline: auto;
-  padding-inline: var(--start-gutter);
+  padding-inline: var(--codex-editorial-gutter);
 }
 
 .start-eyebrow {
@@ -210,7 +208,7 @@
   min-width: 0;
   display: grid;
   place-items: center;
-  padding: clamp(1rem, 2vw, 2rem) var(--start-gutter);
+  padding: clamp(1rem, 2vw, 2rem) var(--codex-editorial-gutter);
   overflow: hidden;
   background:
     linear-gradient(90deg, color-mix(in oklch, var(--era-accent) 8%, var(--start-void)), var(--start-void));
@@ -513,13 +511,18 @@
 @media (max-width: 62rem) {
   .start-era-band { min-height: 30rem; grid-template-columns: 1fr; }
   .start-era-band__map { position: absolute; inset: 0; }
-  /* Override the generic .sl-markdown-content img height:auto rule. */
-  .start-here-primer .start-era-band__image {
+  /* Outrank the shared Markdown image rules, including their :not() specificity.
+     These maps fill the panel rather than follow an inline image's natural ratio. */
+  .start-here-primer .start-era-band__map > img.start-era-band__image {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     max-width: none;
+    max-height: none;
+    aspect-ratio: auto;
+    margin-block: 0;
+    border-radius: 0;
     object-fit: cover;
     mask-image: linear-gradient(to bottom,
       transparent 0%, color-mix(in srgb, var(--codex-palette-oled) 10%, transparent) 2%,
@@ -1276,7 +1279,7 @@ body:has(.start-here-primer) .codex-webmentions {
 
 .start-here-primer > section.start-breadcrumb .start-breadcrumb__inner {
   padding-inline-start: max(
-    var(--start-gutter),
+    var(--codex-editorial-gutter),
     calc(var(--start-rail-x) + var(--start-rail-bulge) + 1.35rem)
   );
 }
@@ -1426,6 +1429,15 @@ body:has(.start-here-primer) .codex-webmentions {
   opacity: .94;
 }
 
+/* Overlaid maps on narrow screens already fill the entire band. Keep their
+   edges stationary during hover/focus, including simulated touch hover. */
+@media (max-width: 62rem) {
+  .start-here-primer .start-era-band:hover .start-era-band__image,
+  .start-here-primer .start-era-band:focus-visible .start-era-band__image {
+    scale: 1;
+  }
+}
+
 .start-here-primer .start-era-band:hover .start-era-band__action,
 .start-here-primer .start-era-band:focus-visible .start-era-band__action {
   transform: translateX(.35rem);
@@ -1521,7 +1533,7 @@ body:has(.start-here-primer) .codex-webmentions {
 
   .start-here-primer > section.start-breadcrumb .start-breadcrumb__inner {
     padding-inline-start: max(
-      var(--start-gutter),
+      var(--codex-editorial-gutter),
       calc(var(--start-rail-x) + var(--start-rail-bulge) + 1rem)
     );
   }
@@ -2012,3 +2024,4 @@ body:has(.start-here-primer) .codex-webmentions {
 [data-breadcrumb-group='era'] .start-choice:is(:hover, :focus-visible, .is-selected) {
   border-color: var(--ba) !important;
 }
+

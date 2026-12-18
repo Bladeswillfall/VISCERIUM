@@ -788,17 +788,18 @@ function writeRows(task, rows) {
   const literal = sqlString(task.key);
   const kind = sqlString(task.kind);
   execClickHouse(`
-    ALTER TABLE ${tables.page} DELETE WHERE period_start = toDate(${literal}) AND period_kind = ${kind} SETTINGS mutations_sync = 2;
     ALTER TABLE ${tables.site} DELETE WHERE period_start = toDate(${literal}) AND period_kind = ${kind} SETTINGS mutations_sync = 2;
+    ALTER TABLE ${tables.page} DELETE WHERE period_start = toDate(${literal}) AND period_kind = ${kind} SETTINGS mutations_sync = 2;
     ALTER TABLE ${tables.interaction} DELETE WHERE period_start = toDate(${literal}) AND period_kind = ${kind} SETTINGS mutations_sync = 2;
     ALTER TABLE ${tables.acquisition} DELETE WHERE period_start = toDate(${literal}) AND period_kind = ${kind} SETTINGS mutations_sync = 2;
     ALTER TABLE ${tables.trafficDimension} DELETE WHERE period_start = toDate(${literal}) AND period_kind = ${kind} SETTINGS mutations_sync = 2;
   `);
   insertClickHouse(tables.page, rows.pageRows);
-  insertClickHouse(tables.site, [rows.siteRow]);
   insertClickHouse(tables.interaction, rows.interactionRows);
   insertClickHouse(tables.acquisition, rows.acquisitionRows);
   insertClickHouse(tables.trafficDimension, rows.trafficDimensionRows);
+  // Catch-up uses the site row as the completion marker for all five tables.
+  insertClickHouse(tables.site, [rows.siteRow]);
 }
 
 async function archiveTask({ task, config, columns, pages, snapshots, dryRun }) {

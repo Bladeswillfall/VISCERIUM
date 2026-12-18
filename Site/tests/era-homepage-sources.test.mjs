@@ -55,7 +55,19 @@ test('CITADEL homepage links to its canonical Atlas map rather than the WorldAnv
   assert.equal(mapSource.data.image, '/assets/maps/Errack-CITADEL.webp');
   assert.equal(mapSource.data.mapMarkers, 'Assets/Maps/Errack-CITADEL.canonical.markers.json');
   assert.equal(eraSource.data.eraPrimer.map.href, `/maps/${mapSource.data.mapId}/`);
-  assert.deepEqual(markerSource.markers, []);
+  assert.ok(Array.isArray(markerSource.markers));
+  const valenheim = markerSource.markers.find((marker) => marker.link?.endsWith('/Valenheim'));
+  assert.ok(valenheim, 'The canonical sidecar includes the Valenheim marker.');
+  assert.ok(Number.isFinite(valenheim.x) && valenheim.x >= 0 && valenheim.x <= 1);
+  assert.ok(Number.isFinite(valenheim.y) && valenheim.y >= 0 && valenheim.y <= 1);
+  const okse = markerSource.drawings?.find((drawing) =>
+    drawing.kind === 'polygon' && drawing.style?.regionLink === 'Okse Dominion');
+  assert.ok(okse, 'The canonical sidecar includes the Okse Dominion region.');
+  assert.ok(okse.polygon.length >= 3);
+  for (const point of okse.polygon) {
+    assert.ok(Number.isFinite(point.x) && point.x >= 0 && point.x <= 1);
+    assert.ok(Number.isFinite(point.y) && point.y >= 0 && point.y <= 1);
+  }
 });
 
 for (const [era, id] of [['SMOG', 'smog'], ['NEARSIGHT', 'nearsight']]) {

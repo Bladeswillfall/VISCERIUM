@@ -21,7 +21,7 @@ test('the Okse Dominion source retains its developed faction-hub structure', asy
     'Behind the Shield',
     'Faces of the Dominion',
   ]) {
-    assert.match(source, new RegExp(`^## ${heading}$`, 'm'), `expected Okse section: ${heading}`);
+    assert.match(source, new RegExp(String.raw`^## (?:\[Icon:[^\]\r\n]+\] )?${heading}$`, 'm'), `expected Okse section: ${heading}`);
   }
 
   for (const destination of [

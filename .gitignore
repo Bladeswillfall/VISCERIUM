@@ -102,3 +102,24 @@ Vault/.trash/
 Vault/Assets/Unpublished/
 Vault/Archive/
 Vault/System/Imports/
+
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# Local Council development tooling
+/.council/
+/.council-venv/
+/council_runtime/
+/council.py
+/requirements-council.txt
+/slop.advisory.md
+
+# Local AI agent skills
+/.agents/skills/
+/.claude/skills/
+/.codex/skills/
+/.github/skills/
+/skills-lock.json
+
+# Device-local vault backup snapshots
+/Vault/.easy-git-backup/

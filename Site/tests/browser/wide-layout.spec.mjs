@@ -36,7 +36,7 @@ test('wide article pages keep the main, community, and footer lanes aligned', as
 });
 
 test('World Graph fills the wide lane and grows with viewport height', async ({ page }) => {
-  await page.goto(`${preview}/graph/`, { waitUntil: 'networkidle' });
+  await page.goto(`${preview}/index/`, { waitUntil: 'networkidle' });
 
   const graph = page.locator('[data-world-graph]');
   await expect(graph).toHaveAttribute('data-world-graph-ready', 'true');

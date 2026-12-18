@@ -9,3 +9,5 @@ VISCERIUM redistributes selected Material Symbols Sharp and Material Symbols Rou
 - Licence: `LICENSES/Material-Symbols-Apache-2.0.txt`
 
 VISCERIUM renames selected upstream glyph files to match its existing semantic icon names. Brand and project logo assets are not Material Symbols.
+
+The locally drawn `radiation.svg` trefoil is also not an upstream Material Symbols glyph.
