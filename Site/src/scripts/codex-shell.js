@@ -213,7 +213,6 @@
   const root = document.documentElement;
   const runtime = window.__visceriumSidebar ??= {};
   const desktopQuery = window.matchMedia('(min-width: 800px)');
-  const tocDesktopQuery = window.matchMedia('(min-width: 72rem)');
 
   const setCollapsed = (button, collapsed) => {
     root.classList.toggle('codex-sidebar-collapsed', collapsed);
@@ -223,27 +222,12 @@
     if (icon) icon.textContent = collapsed ? '☰' : '←';
   };
 
-  runtime.syncMobileToc = () => {
-    const summary = document.getElementById('starlight__on-this-page--mobile');
-    const navigation = summary?.closest('nav');
-    if (!navigation) return;
-
-    if (tocDesktopQuery.matches) {
-      navigation.style.setProperty('display', 'none', 'important');
-      navigation.setAttribute('aria-hidden', 'true');
-    } else {
-      navigation.style.removeProperty('display');
-      navigation.removeAttribute('aria-hidden');
-    }
-  };
-
   runtime.sync = (resetCollapsed = false) => {
     const button = document.querySelector('[data-codex-sidebar-toggle]');
     const sidebar = document.getElementById('starlight__sidebar');
     const hasDesktopSidebar = Boolean(sidebar && desktopQuery.matches);
 
     root.toggleAttribute('data-codex-desktop-sidebar', hasDesktopSidebar);
-    runtime.syncMobileToc();
 
     if (!button) return;
 
@@ -272,16 +256,6 @@
   if (!runtime.desktopQueryBound) {
     desktopQuery.addEventListener('change', () => runtime.sync(true));
     runtime.desktopQueryBound = true;
-  }
-
-  if (!runtime.tocDesktopQueryBound) {
-    tocDesktopQuery.addEventListener('change', runtime.syncMobileToc);
-    runtime.tocDesktopQueryBound = true;
-  }
-
-  if (!runtime.mobileTocObserver) {
-    runtime.mobileTocObserver = new MutationObserver(() => runtime.syncMobileToc());
-    runtime.mobileTocObserver.observe(document.body, { childList: true, subtree: true });
   }
 
   runtime.sync(true);

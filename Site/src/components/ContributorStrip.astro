@@ -1,4 +1,7 @@
 ---
+import ExternalLinkMark from './ExternalLinkMark.astro';
+import siteConfig from '../../site.config.mjs';
+import { isExternalWebLink } from '../lib/external-links.mjs';
 import contributorAssets from '../data/contributor-avatars.json';
 import contributorRegistry from '../data/contributors.json';
 import { buildRoleSegments, normalizeRole, normalizeRoles } from '../lib/contributors.mjs';
@@ -81,7 +84,7 @@ const collapsedLimit = Math.max(1, Number(contributorRegistry.collapsedLimit) ||
                   name: contributor.name,
                   roles,
                   interpolation: { escapeValue: false },
-                }) + (contributor.legacyWorldAnvil ? ` ${t('viscerium.contributors.worldAnvilCredit')}` : '')}
+                }) + (contributor.legacyWorldAnvil ? ` ${t('viscerium.contributors.worldAnvilCredit')}` : '') + (isExternalWebLink(contributor.url, siteConfig.site) ? ' (external website)' : '')}
               >
                 <span class="contributor-avatar-wrap">
                   {segments.length > 0 && (
@@ -110,7 +113,7 @@ const collapsedLimit = Math.max(1, Number(contributorRegistry.collapsedLimit) ||
                   />
                 </span>
                 <span class="contributor-copy">
-                  <strong>{contributor.name}</strong>
+                  <strong>{contributor.name}<ExternalLinkMark href={contributor.url} /></strong>
                   <small>
                     {roles}
                     {contributor.legacyWorldAnvil && (

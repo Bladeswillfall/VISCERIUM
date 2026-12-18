@@ -10,6 +10,10 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Added
 
+- Added The Archive, an automatically populated artwork mosaic and artifact index with category, era and creator filters. Artwork retains its original proportions and links to its attribution record.
+
+- Added external website indicators to Codex prose and component-authored text links, with accessible destination labels.
+
 - Extended article previews to lore links across Codex content, with five-line compact descriptions. Glossary definitions for article-backed terms now use existing article frontmatter; standalone definitions are maintained in Vault/Glossary.md.
 
 - Added reusable glossary variables with dictionary-style tooltips, optional pronunciation and grammatical fields, a searchable glossary and an authoring guide, with examples in the Resonance and Muld articles.
@@ -26,11 +30,29 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Changed
 
+- Standardised ordinary Codex and timeline action buttons at a half-rem corner radius while retaining square fields and intentional pills. Consolidated shared stylesheet values.
+
+- Reorganised the Codex sidebar with Start Here at the top, Interyears under Eras, cultural calendars under Calendar, and site information separated from lore navigation.
+
+- Highlight connected entities and relationships on hover or keyboard navigation in the relationship explorer. Selection stays visible after the pointer leaves.
+
+- Relationship network filters retain entity positions when the complete network layout is available, so filtering does not rearrange the graph.
+
 - Refined the open sidebar with a black navigation background in both themes, progressively lighter greys on hover and slower fade-out.
 
 - Simplified public Codex copy and navigation labels. Removed timeline demonstration prose from lore, developer-facing calendar and Atlas explanations, and unavailable support channels.
 
 ### Fixed
+
+- Serve Codex and artefact fonts from the site instead of sending browser requests to Google Fonts.
+
+- Avoid creating a persistent Kudos visitor identifier when a reader only views the public appreciation count.
+
+- Reserve the mobile relationship graph space while it loads so the relationship list does not jump down the page.
+
+- Restored the search control when the search index or scope metadata stalls, so readers can retry.
+
+- Prevented redundant article previews on article cards while retaining previews on ordinary article links.
 
 - Preserved concurrent creator checklist edits and analytics retry recovery, bounded comment link-safety caching, and patched vulnerable tooling dependencies.
 - Consolidated image attribution helpers, deferred unused sidebar indexing and expanded complexity checks to Astro and TypeScript source.

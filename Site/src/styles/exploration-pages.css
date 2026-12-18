@@ -83,7 +83,7 @@
   padding: .35rem;
   border: 1px solid color-mix(in oklch, var(--codex-border) 82%, transparent);
   border-radius: calc(var(--codex-radius) + .25rem);
-  background: color-mix(in oklch, var(--codex-surface-raised) 94%, transparent);
+  background: color-mix(in oklch, var(--codex-surface-raised-color) 94%, transparent);
   box-shadow: 0 .45rem 1.4rem color-mix(in oklch, var(--codex-shadow-color) 42%, transparent);
   backdrop-filter: blur(12px);
 }
@@ -94,7 +94,7 @@
   min-width: 2.75rem;
   min-height: 2.75rem;
   border: 0;
-  border-radius: var(--codex-radius);
+  border-radius: var(--codex-radius-control);
   background: transparent;
   color: var(--sl-color-white);
   font: 600 var(--sl-text-xs) var(--vc-font-ui);
@@ -136,7 +136,7 @@
   border: 1px solid var(--codex-border);
   border-radius: var(--codex-radius-lg);
   padding: .85rem;
-  background: color-mix(in oklch, var(--codex-surface-raised) 97%, transparent);
+  background: color-mix(in oklch, var(--codex-surface-raised-color) 97%, transparent);
   color: var(--sl-color-white);
   box-shadow: 0 1rem 3rem color-mix(in oklch, var(--codex-shadow-color) 62%, transparent);
   backdrop-filter: blur(16px);
@@ -181,7 +181,7 @@
   border-bottom: 0;
   border-radius: var(--codex-radius-lg) var(--codex-radius-lg) 0 0;
   padding: .7rem 1rem calc(1rem + env(safe-area-inset-bottom));
-  background: color-mix(in oklch, var(--codex-surface-raised) 98%, transparent);
+  background: color-mix(in oklch, var(--codex-surface-raised-color) 98%, transparent);
   color: var(--sl-color-white);
   box-shadow: 0 -1rem 3rem color-mix(in oklch, var(--codex-shadow-color) 62%, transparent);
 }
@@ -202,6 +202,28 @@
 .exploration-sheet .relationship-explorer__details h2,
 .exploration-sheet [data-relationship-inspector-content] h2 {
   margin-top: 0;
+}
+
+.relationship-explorer__pending {
+  display: none;
+}
+
+/* Reserve the mobile graph row before the renderer loads. The list stays
+   reachable if the module fails, and no-script readers keep the list first. */
+@media (max-width: 48rem) and (scripting: enabled) {
+  .codex-exploration-page .relationship-explorer:not([data-relationship-ready]) .relationship-explorer__canvas {
+    display: block !important;
+  }
+
+  .codex-exploration-page .relationship-explorer:not([data-relationship-ready]) .relationship-explorer__pending {
+    display: block;
+    grid-area: 1 / 1;
+    align-self: center;
+    justify-self: center;
+    z-index: 1;
+    margin: 1rem;
+    text-align: center;
+  }
 }
 
 .relationship-explorer__list {
@@ -248,7 +270,7 @@
   align-items: center;
   justify-content: center;
   border: 0;
-  border-radius: var(--codex-radius);
+  border-radius: var(--codex-radius-control);
   padding: .45rem .55rem;
   background: var(--codex-bg-soft);
   color: var(--sl-color-white);
