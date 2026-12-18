@@ -8,7 +8,7 @@ This is an operational checklist for the UK, EU and US legal audit. It does not 
 2. Inspect a clean browser session with dummy values on the contact form, search and comments. Confirm no input values, drafts, personal URLs or credentials enter analytics requests. Inspect the enabled tracking fields and storage in the browser.
 3. Test the analytics preference in PR #146 with both configured providers. Verify that opting out stops collection after reload. Check storage-disabled and private browsing states.
 4. Establish the lawful basis and device-storage exception for each active technology. If the statistical exception cannot be relied on, require prior consent for optional analytics. Check EU member-state rules separately. Do not claim that cookieless or self-hosted analytics is exempt.
-5. Confirm the retention period for raw Rybbit events. The Privacy draft proposes 60 days. Complete the existing backfill and source-comparison checks before changing raw retention. Record the actual deployed period.
+5. Confirm the retention period for raw Rybbit events. The Privacy draft no longer pre-commits to the earlier 60-day target. Complete the existing backfill and source-comparison checks before changing raw retention, then keep individual-level information only for the period justified by the analytics route actually used. Record the actual deployed period.
 
 For the new property allow-list, first run the archive against an isolated ClickHouse copy. Compare interaction totals and exact unique counts at the new grouping grain. Review Metabase reports that use event properties. The new query deliberately drops unknown properties and unrecognised targets. It does not change raw events. Do not merge until the owner accepts the reporting changes.
 
