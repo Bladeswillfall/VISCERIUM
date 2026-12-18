@@ -58,21 +58,23 @@ for (const era of eraPages) {
     await expect(editPage).toHaveAttribute('href', /github\.com\/Bladeswillfall\/VISCERIUM\/edit\/main\/Vault\/Lore\//);
 
     const map = primer.locator('.era-primer__map');
-    await expect(map).toHaveAttribute('href', era.mapHref);
+    await expect(map.locator('.era-primer__map-label')).toHaveAttribute('href', era.mapHref);
+    await expect(map.locator('.era-primer__map-action')).toHaveAttribute('href', era.mapHref);
+    await expect(map.locator('.era-primer__map-art')).toHaveAttribute('href', /\/attribution\//);
     await expect(map.locator('img')).toHaveAttribute('src', era.map);
 
     const geometry = await primer.evaluate((element) => {
       const mapElement = element.querySelector('.era-primer__map');
       const essentials = [...element.querySelectorAll('.era-primer__essential')];
       const powers = [...element.querySelectorAll('.era-primer__power')];
-      const eyebrow = element.querySelector('.era-primer__eyebrow');
+      const link = element.querySelector('.era-primer__record-links a');
       if (
         !(mapElement instanceof HTMLElement)
         || !(essentials[0] instanceof HTMLElement)
         || !(essentials[1] instanceof HTMLElement)
         || !(powers[0] instanceof HTMLElement)
         || !(powers[1] instanceof HTMLElement)
-        || !(eyebrow instanceof HTMLElement)
+        || !(link instanceof HTMLElement)
       ) return null;
 
       const mapRect = mapElement.getBoundingClientRect();
@@ -82,7 +84,7 @@ for (const era of eraPages) {
         secondEssentialMarginTop: getComputedStyle(essentials[1]).marginTop,
         firstPowerMarginTop: getComputedStyle(powers[0]).marginTop,
         secondPowerMarginTop: getComputedStyle(powers[1]).marginTop,
-        accent: getComputedStyle(eyebrow).color,
+        accent: getComputedStyle(link).color,
       };
     });
 
@@ -112,7 +114,7 @@ test('the four primers use distinct era accents', async ({ page }) => {
 
   for (const era of eraPages) {
     await page.goto(eraUrl(era.id), { waitUntil: 'domcontentloaded' });
-    const accent = await page.locator(`[data-era-primer="${era.id}"] .era-primer__eyebrow`).first().evaluate(
+    const accent = await page.locator(`[data-era-primer="${era.id}"] .era-primer__record-links a`).first().evaluate(
       (element) => getComputedStyle(element).color,
     );
     accents.push(accent);
@@ -157,12 +159,15 @@ test('CITADEL retains its supplied map and flat editorial information blocks', a
 
 test('CITADEL map opens the canonical Atlas entry', async ({ page }) => {
   await page.goto(eraUrl('citadel'), { waitUntil: 'domcontentloaded' });
-  await page.locator('[data-era-primer="citadel"] .era-primer__map').click();
+  await page.locator('[data-era-primer="citadel"] .era-primer__map-action').click();
 
   await expect(page).toHaveURL(`${preview}/maps/errack-citadel/`);
   await expect(page.getByRole('heading', { name: 'Errack — CITADEL', level: 1 })).toBeVisible();
-  await expect(page.locator('[data-atlas]')).toBeVisible();
-  await expect(page.locator('.atlas__empty-note')).toContainText('no positioned markers');
+  const atlas = page.locator('[data-atlas]');
+  await expect(atlas).toBeVisible();
+  await expect(atlas).toHaveAttribute('data-atlas-ready', 'true');
+  await expect(atlas.locator('.atlas__empty-note')).toHaveCount(0);
+  await expect(atlas.locator('.leaflet-marker-icon[title="Valenheim"]')).toHaveCount(1);
 });
 
 test('CITADEL power cards use canonical nation links and linked header artwork', async ({ page }) => {

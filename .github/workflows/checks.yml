@@ -388,6 +388,39 @@ jobs:
           if-no-files-found: warn
           retention-days: 1
 
+      - name: Mobile Lighthouse diagnostics
+        id: lighthouse
+        if: contains(needs.changes.outputs.browser_specs, 'tests/browser/runtime-performance.spec.mjs')
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          HOME: /root
+          CI: 'true'
+        run: |
+          export CHROME_PATH="$(node --input-type=module -e "import { chromium } from '@playwright/test'; console.log(chromium.executablePath())")"
+          test -x "$CHROME_PATH"
+          mkdir -p "$RUNNER_TEMP/lighthouse"
+          # Install only in the npm exec cache, not in the site dependency tree.
+          npm exec --yes --ignore-scripts --package=lighthouse@13.8.0 -- bash -e -c '
+            for route in / /the-wyrd/muld/ /index/ /relationships/ /maps/errack-citadel/ /timelines/super/; do
+              name=$(printf "%s" "$route" | tr "/" "-" | sed "s/^-//;s/-$//")
+              name=${name:-home}
+              lighthouse "http://127.0.0.1:4321$route" \
+                --only-categories=performance --quiet --no-enable-error-reporting \
+                --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+                --output=json --output=html --output-path="$RUNNER_TEMP/lighthouse/$name"
+            done
+          '
+
+      - name: Upload Lighthouse reports
+        if: always() && (steps.lighthouse.outcome == 'success' || steps.lighthouse.outcome == 'failure')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-mobile
+          path: ${{ runner.temp }}/lighthouse/
+          if-no-files-found: warn
+          retention-days: 14
+
   contact:
     needs: [changes, build]
     if: needs.changes.outputs.contact == 'true'

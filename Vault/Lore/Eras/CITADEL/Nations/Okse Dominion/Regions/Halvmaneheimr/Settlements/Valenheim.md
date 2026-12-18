@@ -37,6 +37,7 @@ published:
 updated: 2026-09-15
 status: published
 type: location
+titleIcon: location
 development_level: developed
 location_kind: settlement
 era: CITADEL
@@ -134,7 +135,7 @@ community_id: e486f65b-f9f8-4023-8e47-5aab2c518c31
 >
 > — [[Frode Altoren]]
 
-## The Black Crown
+## [Icon:location] The Black Crown
 
 Valenheim does not announce itself with towers. The road narrows between white slopes, pines thin beneath the wind and the sky compresses between the shoulders of the [[Halvmane Mountains]]. Then the basin opens and the south is sealed by black stone so long the eye mistakes it for geology. A goat-horn blown from [[Mestrvirki]] carries across the snow before the gate is visible; somewhere below the road, a taglharpa can sound close enough to touch.
 
@@ -150,7 +151,7 @@ The gates have accumulated the same mess. Marks of [[Vordr the Warden]] and [[Vi
 
 At [[Uxagrind]], a corpse cage hangs beneath both gods.
 
-## Six Faces of the Same City
+## [Icon:map] Six Faces of the Same City
 
 Valenheim is easier to remember by smell, incline and who is allowed to stand still than by any map. Petitioners, merchants, levy clerks, wounded soldiers, noble households and foreign envoys pass through the same gates, but they do not inhabit the same city. Imported cloth stays clean because somebody else washes it. Rope cuts a porter's palms. Smiths carry burns. Soldiers carry old limps. Prisoners carry iron.
 
@@ -324,7 +325,7 @@ Then a ragged clerk produces the right [[Maelihus]] seal and everyone gets out o
 >
 > *Virkivarmr* is the Sudrvellir word for anyone giving brave advice from behind Mestrvirki. Priests dislike the expression, which has done wonders for its popularity.
 
-## Stone Beneath Stone
+## [Icon:event] Stone Beneath Stone
 
 The [[Okse Dominion]] did not find an empty valley. It inherited one already argued over by the dead.
 
@@ -375,7 +376,7 @@ A Steinnbendir can make one part of Valenheim stranger. They cannot make it new.
 >
 > The named disasters matter because thousands of unnamed failures do not. Roofs collapse without a winter being named after them. Barges sink. Babies die. A kiln cracks. A storehouse burns. A bridge pier needs rebuilding one stone at a time. Most of Valenheim's history is not catastrophe. It is repair.
 
-## What Feeds the City
+## [Icon:bar-chart] What Feeds the City
 
 Valenheim's strength is described in stone. Its real vulnerability floats.
 
@@ -436,7 +437,7 @@ Valenheim's wars begin long before battlefields. They begin with stores.
 >
 > Nobody misses which word comes first.
 
-## Behind the Wall
+## [Icon:weapons-armour] Behind the Wall
 
 [[Mestrvirki]] is protection, workplace, neighbourhood, shrine, prison wall and threat depending on where a person is standing. Its inhabited stretches contain granaries, smithies, cisterns, signal rooms, armouries and families who have lived inside military stone for generations. The [[Valenheim City Guard]] is only one machine among garrisons, household troops, levies, engineers and the wider army.
 
@@ -456,7 +457,7 @@ Nobody whistles.
 
 CITADEL Valenheim does not understand the [[Myrkild]] as one coherent thing. It does not need the correct explanation every time. It needs enough people to hear the bell and close the fucking door.
 
-## Beneath the Two Eyes
+## [Icon:spark] Beneath the Two Eyes
 
 Valenheim claims to live beneath two principles. Vordr is vigilance, protection, ambition and war; Visi justice, prudence, empathy and memory. Oksmun tradition calls them siblings of balance, giving Valenheim two languages for every decision it already wanted to make.
 
@@ -498,7 +499,7 @@ Vordr's altar is larger.
 >
 > Darker things travel south from Rauthrbak Min. Sevenfold marks of the [[Heptad Synod]] appear on confiscated objects. A few northern-road cellars host private suppers for officials and wealthy men who have learned to call suffering revelation when they are not the ones bleeding.
 
-## Power That Must Be Counted
+## [Icon:wyrd] Power That Must Be Counted
 
 The Okse admire [[Muld|Muld Resonants]] and fear them for the same reason: they are useful enough to build around and dangerous enough to count.
 
@@ -520,7 +521,7 @@ A noble can call registration patronage and hire a tutor. A poor household may w
 
 Either can put somebody on the north road.
 
-## The City Oksmun Actually Live In
+## [Icon:character] The City Oksmun Actually Live In
 
 Most Valenheimers are not nobles, Resonants or heroes. They are cold, busy and late for something.
 
@@ -548,7 +549,7 @@ Human warmth exists everywhere.
 
 Institutional comfort does not.
 
-## What the Wall Leaves Behind
+## [Icon:relationships] What the Wall Leaves Behind
 
 Ask five Valenheimers what keeps the city alive and they will insult one another before reaching six answers. A priest says vigilance. A merchant says the river. A smith says skilled hands. A noble says order. A farmer says food. A prisoner on the northern road is unlikely to be asked.
 
@@ -568,60 +569,60 @@ By evening there will be another.
 
 <!-- viscerium:storyteller:start -->
 
-## Storyteller View
+## [Icon:codex] Storyteller View
 
 > [!note] Storyteller principle
 > Treat Valenheim as a lived capital whose systems are always visible at street level. Comfort, brutality, superstition and ordinary affection should overlap rather than take turns.
 
-## Entering Valenheim
+## [Icon:location] Entering Valenheim
 
 Give the visitor one dominant image first: [[Mestrvirki]] mistaken for geology, then the details that ruin its cleanliness—repair scaffolds, household smoke, cages, charms and people living inside military stone.
 
 Do not let the wall remain a backdrop. Let carts queue beneath it, masons chip frost-damaged joints, children use old military stairs as shortcuts and families complain about smoke from rooms that were never designed as homes. Monumentality becomes more convincing when the reader can see who keeps it from falling apart.
 
-## Move Through Status
+## [Icon:character] Move Through Status
 
 The same city changes with rank. At Brattrstein, blood freezes in gutters. At [[Fagrvatnhlid]], servants remove filth before residents see it. Show that change spatially instead of explaining inequality from above.
 
 Remember that capital traffic complicates local status. A ragged petitioner may carry a Jarl's seal; a foreign envoy may be rich and temporarily powerless; a clerk from the [[Maelihus]] can ruin a merchant's week with ink. Rank matters, but so do jurisdiction, paperwork and whose problem has become the state's problem.
 
-## Use Named Places
+## [Icon:map] Use Named Places
 
 Anchor scenes to recognisable micro-locations: [[Klofinn Kjolr]], [[Hrimbru]], [[Blalaug]], [[Niu Krokar]], [[Tviaugahof]] or [[Hljodbogi]]. Reuse them until characters develop opinions about them. Let the native name stand without translating it every time; the city should not sound as though it is naming itself for an outside reader.
 
-## Let Systems Become Scenery
+## [Icon:profession] Let Systems Become Scenery
 
 Do not explain a profession merely because it exists. Show what it leaves behind. Tanners mean bark, lime, stinking water, hide scraps and leather straps. Smiths mean charcoal carts, slag, quench water and men waiting on repairs. A mine means rope, timber, lamps, cheap boots, food and wagons moving in both directions.
 
 Trace mundane dependencies until they create places. A bridge creates tolls, repair crews and queues. A waterfall creates unloading, storage and road haulage. A winter shortage creates laws that outlive the shortage. Once the systems are visible, a broken axle or missing salt cask can carry stakes without an army appearing.
 
-## Use the Layers
+## [Icon:event] Use the Layers
 
 Valenheim should look inhabited by more than the present. Let old walls become house foundations, abandoned defensive works become drains, blocked arches become shrines and forgotten riverworks dictate where a street can run. Avoid placing all of this in ruins at the edge of the city. The past is strongest when somebody is cooking dinner against it.
 
 Verticality should follow pressure. Walls, slopes, old foundations and expensive ground force people upward, inward and over one another. A room above a workshop, a bridge between upper floors or a stair that belongs to four households is more useful than a deliberately theatrical “vertical district” because the shape has a reason.
 
-## Let Belief Accumulate
+## [Icon:spark] Let Belief Accumulate
 
 Runes, ribbons, teeth, soot-marks and bone charms should be ordinary visual language. Formal doctrine belongs at the Hof; survival belief belongs everywhere else. Contradictory practices are a feature, not an error.
 
-## The Northern Road
+## [Icon:transportation] The Northern Road
 
 A Rauthrbak procession can remain background until somebody recognises a face in it. The horror is strongest when the baker continues serving customers while chains pass outside.
 
 Remember that the same road carries provisions north and products south. Coercion has a supply chain. Let respectable merchants, carters and officials participate in it without needing to think of themselves as villains.
 
-## Myrkild Without Combat
+## [Icon:myrkild] Myrkild Without Combat
 
 Use bell codes, burnt carcasses, locked grates, sudden gate closures, changed livestock, suspicious symptoms and inherited taboos. A [[Myrkild]] does not have to appear for Myrkild pressure to dominate a scene.
 
 Keep the boundary between person and monster uncertain. The horror may be literal infection, a loved one hiding a change, or a perfectly healthy official making an appalling decision because they believe the alternative is worse. Do not let supernatural corruption become an excuse that absolves human cruelty.
 
-## Competing Valenheims
+## [Icon:relationships] Competing Valenheims
 
 Different people should believe different things about why the city survives and what it is becoming. Soldiers may credit the wall, merchants the river, engineers the works, traditionalists Torrad, labourers their own backs. Treat these as sincere partial truths rather than a single authorial answer. Ideology should emerge from material interests, history and lived experience.
 
-## Resonance as Infrastructure
+## [Icon:wyrd] Resonance as Infrastructure
 
 The [[Hljodbogi]] and [[Vokugrunnr]] are useful because they make Muld legacy tangible. A character can cross, inspect, worship, damage or exploit them without receiving a lecture on Resonance.
 
@@ -629,13 +630,13 @@ Keep Resonance exceptional enough to preserve scale. A [[Steinnbendir]] moving s
 
 Do the same with professions. A [[Svartskjoldr]] should arrive smelling of oil and worrying about sparks; an Ulfrvaldr may be recognised by old bite scars before the wolves appear; a Steinnbendir is somebody a mason can admire, resent and still desperately need. Use the names first. Let behaviour teach the reader what they mean.
 
-## Keep Voices Messy
+## [Icon:character] Keep Voices Messy
 
 Mix official proclamations, rude graffiti, children's rhymes, market complaints, dirty jokes, prices, boring rules and things nobody can agree on. Profanity should belong to speakers and situations, not be sprinkled mechanically. Let stupid concerns interrupt profound ones.
 
 A scene becomes more Valenheim when the funeral has to make room for a dung cart, the priest loses an argument with a fishwife, or somebody complains about towel charges during a discussion of divine balance.
 
-## End on an Image
+## [Icon:image] End on an Image
 
 When possible, stop before explaining the theme. A ribbon retied after officials cut it down often says more than another paragraph about resistance, memory or mercy.
 

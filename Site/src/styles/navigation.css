@@ -31,9 +31,17 @@
     gap: .42em;
   }
 
+  /* A fixed icon slot, scaled by the heading's font size, like fa-fw. */
+  :is(.codex-title-icon, .codex-heading-icon) {
+    flex: 0 0 auto;
+    inline-size: 1.25em;
+    block-size: 1em;
+    align-self: center;
+  }
+
   .codex-title-icon {
     color: var(--sl-color-accent-high);
-    font-size: .78em;
+    font-size: .8em;
   }
 
   .codex-breadcrumbs {
@@ -72,10 +80,8 @@
 
   .sl-markdown-content :is(h1, h2, h3, h4, h5, h6) > .codex-heading-icon,
   .content-panel :is(h1, h2, h3, h4, h5, h6) > .codex-heading-icon {
-    margin-inline-end: .42em;
     color: var(--sl-color-accent-high);
     font-size: .8em;
-    vertical-align: .02em;
   }
 
   .sl-markdown-content :is(h3, h4, h5, h6) > .codex-heading-icon,
@@ -180,7 +186,6 @@
     border: 0 !important;
     border-block-start: 1px solid color-mix(in oklch, var(--codex-accent) 12%, transparent) !important;
     border-radius: 0 !important;
-    background: transparent !important;
   }
 
   .sidebar .top-level > li:first-child + li .ion-expandable-group > summary,
@@ -286,6 +291,7 @@ html[data-codex-desktop-sidebar] #starlight__sidebar {
   width: var(--codex-sidebar-overlay-width);
   inline-size: var(--codex-sidebar-overlay-width);
   max-inline-size: calc(100vw - 3.75rem);
+  background-color: var(--codex-nav-bg);
   overflow-y: auto;
   transform: translateX(0);
   opacity: 1;
@@ -336,6 +342,11 @@ html[data-codex-desktop-sidebar] .codex-page-sidebar .sl-container {
     --sl-mobile-toc-height: 0rem;
   }
 
+  /* Hide the containing landmark at the same breakpoint, without a DOM observer. */
+  nav:has(#starlight__on-this-page--mobile) {
+    display: none !important;
+  }
+
   mobile-starlight-toc,
   #starlight__mobile-toc {
     block-size: 0 !important;
@@ -364,23 +375,6 @@ html[data-codex-desktop-sidebar] .codex-page-sidebar .sl-container {
 /* Sidebar and article navigation own their Starlight overrides. */
 @layer ion {
   #starlight__sidebar {
-    --codex-accent: var(--codex-nav-text);
-    --codex-accent-high: var(--codex-nav-text);
-    --codex-border: var(--codex-nav-border);
-    --sl-color-text: var(--codex-nav-text);
-    --sl-color-accent: var(--codex-nav-text);
-    --sl-color-accent-high: var(--codex-nav-text);
-    --sl-color-white: var(--codex-nav-text);
-    --sl-color-gray-1: var(--codex-nav-text);
-    --sl-color-gray-2: var(--codex-nav-text);
-    --sl-color-gray-3: var(--codex-nav-muted);
-    --sl-color-gray-4: var(--codex-nav-muted);
-    --sl-color-gray-5: var(--codex-nav-border);
-    --sl-color-gray-6: var(--codex-nav-hover);
-    --sl-color-black: var(--codex-nav-bg);
-    --sl-color-hairline: var(--codex-nav-border);
-    --sl-color-hairline-light: var(--codex-nav-border);
-    --sl-border: var(--codex-nav-border);
     background-color: var(--sl-color-bg-sidebar);
     border-inline-end: 1px solid var(--codex-nav-border);
   }
@@ -389,10 +383,6 @@ html[data-codex-desktop-sidebar] .codex-page-sidebar .sl-container {
     font-family: var(--vc-font-mono);
     font-weight: 400;
     font-size: var(--sl-text-md);
-  }
-
-  starlight-toc a {
-    padding-inline: calc(1rem * var(--depth)) var(--pad-inline) !important;
   }
 
   nav[aria-labelledby='starlight__on-this-page--mobile'] a {

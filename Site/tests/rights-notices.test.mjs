@@ -93,7 +93,7 @@ test('README badges communicate the mixed licensing model', () => {
 
 test('Brainmade is the canonical human-authorship mark', () => {
   const policy = read('Vault/Lore/Policies/CONTENT-PRODUCTION.md');
-  assert.match(policy, /## Brainmade mark/);
+  assert.match(policy, /^## (?:\[Icon:[^\]\r\n]+\] )?Brainmade mark$/m);
   assert.match(policy, /\[Brainmade mark\]\(https:\/\/brainmade\.org\/\)/);
   assert.doesNotMatch(policy, /Human Made mark|hinokodo\.itch\.io\/human-made/);
   assert.ok(fs.existsSync(path.join(repo, 'Site/public/assets/policies/brainmade.svg')));

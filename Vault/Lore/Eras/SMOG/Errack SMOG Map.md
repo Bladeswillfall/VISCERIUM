@@ -3,6 +3,7 @@ title: 'Errack: SMOG'
 description: The canonical Atlas map of Errack during the SMOG era.
 status: published
 type: map
+titleIcon: map
 era: SMOG
 mapId: errack-smog
 image: /assets/maps/Errack-SMOG.webp
@@ -47,6 +48,6 @@ view:
 ```
 <!-- obsidian-only:end -->
 
-## Map scope
+## [Icon:map] Map scope
 
 This is the era-level map linked from the SMOG homepage. Regional and settlement maps should be created as separate Atlas maps and linked from this map as nested entries when they are ready.

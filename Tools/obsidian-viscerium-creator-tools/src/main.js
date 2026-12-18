@@ -1,4 +1,4 @@
-const { ItemView, Modal, Notice, Plugin, Setting, SuggestModal, TFile, normalizePath } = require('obsidian');
+const { ItemView, Modal, Notice, Plugin, Setting, SuggestModal, TFile, getFrontMatterInfo, normalizePath, parseYaml, stringifyYaml } = require('obsidian');
 
 const HISTORICAL_ERAS = ['CITADEL', 'SMOG', 'NEARSIGHT', 'ENTROPY'];
 const ERA_VALUES = [...HISTORICAL_ERAS, 'Universal'];
@@ -298,6 +298,26 @@ function sameIssueSet(left, right) {
   if (left.length !== right.length) return false;
   const rightSet = new Set(right);
   return left.every((issue) => rightSet.has(issue));
+}
+
+function mirrorImportIssues(markdown) {
+  const tasks = parseImportReview(markdown).tasks.filter((task) => task.issue);
+  if (!tasks.length) return markdown;
+  const info = getFrontMatterInfo(markdown);
+  if (!info.exists) return markdown;
+  const frontmatter = parseYaml(info.frontmatter);
+  if (!frontmatter || typeof frontmatter !== 'object' || Array.isArray(frontmatter)) return markdown;
+  const current = issuesFor(frontmatter);
+  const next = new Set(current);
+  for (const { issue, checked } of tasks) {
+    if (checked) next.delete(issue);
+    else next.add(issue);
+  }
+  const nextList = [...next];
+  if (sameIssueSet(current, nextList)) return markdown;
+  frontmatter.import_issues = nextList;
+  const prefix = markdown.startsWith('\ufeff') ? '\ufeff' : '';
+  return `${prefix}---\n${stringifyYaml(frontmatter)}---\n${markdown.slice(info.contentStart)}`;
 }
 
 class ChoiceModal extends SuggestModal {
@@ -1623,40 +1643,27 @@ module.exports = class VisceriumCreatorToolsPlugin extends Plugin {
     await this.showImportReview(importFile, true);
   }
 
-  async syncImportIssueMirror(file, parsedReview = null) {
+  async syncImportIssueMirror(file) {
     if (!this.isWorldAnvilImport(file) || this.syncingImportIssues.has(file.path)) return false;
-    const parsed = parsedReview ?? parseImportReview(await this.app.vault.cachedRead(file));
-    if (!parsed.tasks.length) return false;
-    const taskStates = new Map(parsed.tasks.filter((task) => task.issue).map((task) => [task.issue, task.checked]));
-    if (!taskStates.size) return false;
-    const current = issuesFor(this.frontmatter(file));
-    const next = new Set(current);
-    for (const [issue, checked] of taskStates) {
-      if (checked) next.delete(issue);
-      else next.add(issue);
-    }
-    const nextList = [...next];
-    if (sameIssueSet(current, nextList)) return false;
-
     this.syncingImportIssues.add(file.path);
     try {
-      await this.app.fileManager.processFrontMatter(file, (data) => {
-        data.import_issues = nextList;
+      let changed = false;
+      await this.app.vault.process(file, (markdown) => {
+        const after = mirrorImportIssues(markdown);
+        changed = after !== markdown;
+        return after;
       });
+      return changed;
     } finally {
       this.syncingImportIssues.delete(file.path);
     }
-    return true;
   }
 
   async toggleImportReviewTask(file, taskIndex, checked) {
-    const before = await this.app.vault.read(file);
-    const parsed = parseImportReview(before);
-    const task = parsed.tasks[taskIndex];
-    if (!task) return;
-    const after = setImportReviewTask(before, taskIndex, checked);
-    if (after !== before) await this.app.vault.modify(file, after);
-    await this.syncImportIssueMirror(file, parseImportReview(after));
+    await this.app.vault.process(file, (markdown) => {
+      if (!parseImportReview(markdown).tasks[taskIndex]) return markdown;
+      return mirrorImportIssues(setImportReviewTask(markdown, taskIndex, checked));
+    });
   }
 
   async reviewQueue() {
@@ -1733,12 +1740,12 @@ module.exports = class VisceriumCreatorToolsPlugin extends Plugin {
     }).filter((record) => record.entityId);
   }
 
-  suggestedEntityId(file) {
+  suggestedEntityId(file, records = this.entityIdRecords()) {
     const frontmatter = this.frontmatter(file);
     const existing = String(frontmatter.entity_id ?? '').trim();
     if (existing) return existing;
     const base = slugify(frontmatter.title ?? file.basename);
-    const used = new Set(this.entityIdRecords().map((record) => record.entityId));
+    const used = new Set(records.map((record) => record.entityId));
     if (!used.has(base)) return base;
     for (let code = 97; code <= 122; code += 1) {
       const candidate = `${base}-${String.fromCharCode(code)}`;
@@ -1751,15 +1758,17 @@ module.exports = class VisceriumCreatorToolsPlugin extends Plugin {
 
   async setEntityId(file) {
     const era = normaliseEra(this.frontmatter(file).era);
+    // One prompt can validate on every keystroke. Snapshot records for its lifetime.
+    const records = this.entityIdRecords();
     const value = await new TextPromptModal(this.app, {
       title: 'Continuity entity ID',
       label: 'Stable ID',
-      value: this.suggestedEntityId(file),
+      value: this.suggestedEntityId(file, records),
       placeholder: 'okse-dominion-b',
       validate: (candidate) => {
         if (!candidate) return '';
         if (!ENTITY_ID_PATTERN.test(candidate)) return 'Use lowercase kebab-case only, e.g. okse-dominion-b.';
-        const family = this.entityIdRecords().filter((record) => record.file.path !== file.path && record.entityId === candidate);
+        const family = records.filter((record) => record.file.path !== file.path && record.entityId === candidate);
         const collision = family.find((record) => era && record.era === era);
         if (collision) return `${candidate} already has a ${era} edition at ${collision.file.path}.`;
         if (era === 'Universal' && family.some((record) => record.era && record.era !== 'Universal')) {

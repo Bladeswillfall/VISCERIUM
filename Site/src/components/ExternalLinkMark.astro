@@ -1,0 +1,15 @@
+---
+import siteConfig from '../../site.config.mjs';
+import { isExternalWebLink } from '../lib/external-links.mjs';
+
+interface Props {
+  href: string | undefined;
+  class?: string;
+}
+
+const { href, class: className } = Astro.props;
+---
+
+{isExternalWebLink(href, siteConfig.site) && (
+  <><span class:list={['codex-external-mark', className]} aria-hidden="true">↗</span><span class="codex-sr-only"> (external website)</span></>
+)}

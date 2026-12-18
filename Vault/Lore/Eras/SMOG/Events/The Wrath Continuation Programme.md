@@ -6,6 +6,7 @@ published: 2026-10-02
 updated: 2026-10-02
 status: published
 type: event
+titleIcon: event
 era: SMOG
 headerImage:
 calendarDate:
@@ -46,25 +47,25 @@ related:
 
 %% Working chronology pin. Date is deliberately approximate and remains editable until the wider chronology is reconciled. Do not infer a continuous research programme from neighbouring pins. %%
 
-## Summary
+## [Icon:article] Summary
 
 The programme continued under tighter secrecy after public termination.
 
-## Context and Course
+## [Icon:event] Context and Course
 
 Catastrophe data allowed researchers to compare why some subjects survived longer than others. The underlying Myrkild consumption remained unsolved.
 
-## Consequences and Memory
+## [Icon:status] Consequences and Memory
 
 Derivative treatments widened into more ordinary military use while living-strain work became rarer, more secretive and more dangerous.
 
-## Related
+## [Icon:relationships] Related
 
 This pin belongs to a local research lineage. Similar work elsewhere may be unknown to its participants and only connected retrospectively by later scholars.
 
 <!-- viscerium:storyteller:start -->
 
-## Storyteller View
+## [Icon:codex] Storyteller View
 
 Treat this as a thread to pull later, not a complete account. Preserve uncertainty around institutions, personnel, locations and exact dates until those stories are developed.
 

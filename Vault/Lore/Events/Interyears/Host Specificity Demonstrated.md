@@ -6,6 +6,7 @@ published: 2026-10-02
 updated: 2026-10-02
 status: published
 type: event
+titleIcon: event
 
 headerImage:
 calendarDate:
@@ -46,25 +47,25 @@ related:
 
 %% Working chronology pin. Date is deliberately approximate and remains editable until the wider chronology is reconciled. Do not infer a continuous research programme from neighbouring pins. %%
 
-## Summary
+## [Icon:article] Summary
 
 Researchers found that a Kildhornd did more than weaken Myrkild: it adapted its output to the body carrying it.
 
-## Context and Course
+## [Icon:event] Context and Course
 
 Earlier transplant attempts had produced rejection, uncontrolled growth or host death. The new result explained why an organ taken from one body could not simply be installed in another.
 
-## Consequences and Memory
+## [Icon:status] Consequences and Memory
 
 The problem changed from transplantation to preparation: future researchers would try to prime living tissue for a chosen host before implantation.
 
-## Related
+## [Icon:relationships] Related
 
 This pin belongs to a local research lineage. Similar work elsewhere may be unknown to its participants and only connected retrospectively by later scholars.
 
 <!-- viscerium:storyteller:start -->
 
-## Storyteller View
+## [Icon:codex] Storyteller View
 
 Treat this as a thread to pull later, not a complete account. Preserve uncertainty around institutions, personnel, locations and exact dates until those stories are developed.
 

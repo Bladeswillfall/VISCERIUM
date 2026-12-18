@@ -19,6 +19,15 @@ test('mobile header controls expose 44px targets and remain interactive', async 
 
   await settingsButton.click();
   await expect(settingsPanel).toBeVisible();
+  const pillControls = settingsPanel.locator('.reader-settings-switch').or(settingsButton);
+  for (const control of await pillControls.all()) {
+    const isPill = await control.evaluate((element) => {
+      const { width, height } = element.getBoundingClientRect();
+      const radius = Number.parseFloat(getComputedStyle(element).borderTopLeftRadius);
+      return Math.min(width, height) > 0 && radius >= Math.min(width, height) / 2;
+    });
+    expect(isPill).toBe(true);
+  }
   await settingsButton.click();
   await expect(settingsPanel).toBeHidden();
 
@@ -77,7 +86,7 @@ test('footer hides empty metadata but preserves article edit links', async ({ pa
   for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 900 });
 
-    for (const path of ['/maps/', '/graph/', '/support/', '/404.html']) {
+    for (const path of ['/maps/', '/index/', '/support/', '/404.html']) {
       await page.goto(`http://127.0.0.1:4321${path}`, { waitUntil: 'domcontentloaded' });
       await expect(footerMeta).toHaveCount(1);
       expect(await footerMeta.locator('*').count()).toBe(0);

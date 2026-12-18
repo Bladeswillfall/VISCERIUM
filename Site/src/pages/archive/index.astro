@@ -1,0 +1,246 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getCollection } from 'astro:content';
+import imageVariants from '../../data/image-variants.json';
+import { archiveArtwork, archiveArtifacts } from '../../lib/archive.mjs';
+
+const pages = await getCollection('docs');
+const artwork = archiveArtwork(pages, imageVariants.images);
+const artifacts = archiveArtifacts(pages);
+const eras = [...new Set([...artwork, ...artifacts].flatMap(item => item.eras))].sort();
+const creators = [...new Set(artwork.map(item => item.creator))].sort();
+const categories = [...new Set([...artwork.map(item => item.category), ...(artifacts.length ? ['Artifacts'] : [])])].sort();
+---
+<StarlightPage frontmatter={{ title: 'The Archive', description: 'Browse published artwork, cartography and historical documents from VISCERIUM.', explorationPage: true, tableOfContents: false, giscus: false }}>
+  <section class="archive not-content" data-archive>
+    <h1 id="_top">The Archive</h1>
+    <p>Artwork, heraldry, maps and artifacts from the Codex. Select a piece to view its attribution or read the original document.</p>
+    <div class="archive-filters" data-archive-filters hidden>
+      <label>Category
+        <select data-filter="category">
+          <option value="">All categories</option>
+          {categories.map(category => <option value={category}>{category}</option>)}
+        </select>
+      </label>
+      <label>Era
+        <select data-filter="era">
+          <option value="">All eras</option>
+          {eras.map(era => <option value={era}>{era}</option>)}
+          <option value="unknown">Not recorded</option>
+        </select>
+      </label>
+      <label>Creator
+        <select data-filter="creator">
+          <option value="">All creators</option>
+          {creators.map(creator => <option value={creator}>{creator}</option>)}
+        </select>
+      </label>
+      <p data-archive-count role="status"></p>
+    </div>
+    <div class="archive-mosaic" id="archive-artwork" data-archive-mosaic aria-label="Artwork">
+      {artwork.map(item => (
+        <article class="archive-tile" data-archive-item data-category={item.category} data-eras={item.eras.join('|')} data-creator={item.creator}
+          data-ratio={item.width / item.height} style={`--archive-ratio:${item.width / item.height}; --archive-basis:${Math.min(1000, item.width / item.height * 220)}px`}>
+          <figure data-sensitive-media={item.sensitive ? 'true' : undefined} data-sensitive-warnings={item.warnings.join(',')}>
+            <a href={item.href}>
+              <span class="archive-image">
+                <img src={item.src} srcset={item.srcset || undefined} sizes="auto, (max-width: 40rem) 100vw, 50vw"
+                  width={item.width} height={item.height} alt={item.alt} loading="lazy" decoding="async" />
+              </span>
+              <span class="archive-caption">{item.title}</span>
+            </a>
+          </figure>
+          <p class="archive-credit">{item.creator}</p>
+        </article>
+      ))}
+    </div>
+    <button class="archive-more" type="button" data-archive-more aria-controls="archive-artwork" hidden>Load more artwork</button>
+    {artifacts.length > 0 && (
+      <section class="archive-documents" data-archive-documents>
+        <h2>Artifacts</h2>
+        <ul>
+          {artifacts.map(item => (
+            <li data-archive-item data-category="Artifacts" data-eras={item.eras.join('|')} data-creator="">
+              <a href={item.href}>{item.title}</a>
+              <span>{[item.date, item.article].filter(Boolean).join(' · ')}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <p data-archive-empty hidden>No items match these filters.</p>
+  </section>
+</StarlightPage>
+
+<script>
+  import { mosaicWidths } from '../../lib/archive.mjs';
+
+  const batchSize = 24;
+
+  function prepareImageLoading(mosaic: HTMLElement) {
+    // Native lazy loading owns requests. A pending background never hides the image.
+    function settle(event: Event) {
+      const image = event.target;
+      if (!(image instanceof HTMLImageElement)) return;
+      if (image.dataset.archiveImage !== 'pending') return;
+      image.dataset.archiveImage = event.type === 'load' ? 'loaded' : 'failed';
+    }
+
+    mosaic.addEventListener('load', settle, true);
+    mosaic.addEventListener('error', settle, true);
+    for (const image of mosaic.querySelectorAll('img')) {
+      if (!image.complete) image.dataset.archiveImage = 'pending';
+    }
+  }
+
+  function initialiseArchive() {
+    const root = document.querySelector<HTMLElement>('[data-archive]');
+    if (!root || root.dataset.ready) return;
+    const mosaic = root.querySelector<HTMLElement>('[data-archive-mosaic]');
+    const filters = root.querySelector<HTMLElement>('[data-archive-filters]');
+    const more = root.querySelector<HTMLButtonElement>('[data-archive-more]');
+    if (!mosaic || !filters || !more) return;
+    root.dataset.ready = 'true';
+    const items = [...root.querySelectorAll<HTMLElement>('[data-archive-item]')];
+    const tiles = [...mosaic.querySelectorAll<HTMLElement>('[data-ratio]')];
+    const selects = [...filters.querySelectorAll<HTMLSelectElement>('select')];
+    const count = root.querySelector<HTMLElement>('[data-archive-count]');
+    const empty = root.querySelector<HTMLElement>('[data-archive-empty]');
+    const documents = root.querySelector<HTMLElement>('[data-archive-documents]');
+    let matchingItems = items;
+    let limit = batchSize;
+    let measuredWidth = 0;
+    let visibleTiles: HTMLElement[] = [];
+    prepareImageLoading(mosaic);
+
+    // Older browsers can still use the CSS transition without compositing hints.
+    if ('ontransitionrun' in mosaic && 'ontransitioncancel' in mosaic) {
+      const trackMotion = (event: TransitionEvent) => {
+        const wrapper = event.target;
+        if (!(wrapper instanceof HTMLElement) || !wrapper.classList.contains('archive-image') || event.propertyName !== 'transform') return;
+        wrapper.toggleAttribute('data-archive-animating', event.type === 'transitionrun');
+      };
+      mosaic.addEventListener('transitionrun', trackMotion);
+      mosaic.addEventListener('transitionend', trackMotion);
+      mosaic.addEventListener('transitioncancel', trackMotion);
+    }
+
+    function layout() {
+      if (!mosaic) return;
+      const width = mosaic.clientWidth;
+      if (width <= 0) return;
+      measuredWidth = width;
+      const gap = parseFloat(getComputedStyle(mosaic).columnGap) || 0;
+      const widths = mosaicWidths(visibleTiles.map(tile => Number(tile.dataset.ratio)), width, width < 480 ? 150 : 220, gap);
+      visibleTiles.forEach((tile, index) => tile.style.setProperty('--archive-width', widths[index] + 'px'));
+    }
+
+    function renderResults() {
+      if (!more) return;
+      const matches = new Set(matchingItems);
+      let remaining = limit;
+      let visible = 0;
+      // ponytail: all records remain in static HTML for the no-JS fallback.
+      // If a large collection makes parsing or accumulated tiles expensive,
+      // move to paginated static routes rather than adding a virtual scroll engine.
+      for (const item of items) {
+        item.hidden = !matches.has(item) || (item.hasAttribute('data-ratio') && remaining-- <= 0);
+        if (!item.hidden) visible++;
+      }
+      visibleTiles = tiles.filter(tile => !tile.hidden);
+      more.hidden = visible === matchingItems.length;
+      if (documents) documents.hidden = !matchingItems.some(item => item.dataset.category === 'Artifacts');
+      if (count) count.textContent = visible < matchingItems.length
+        ? 'Showing ' + visible + ' of ' + matchingItems.length + ' items'
+        : visible + (visible === 1 ? ' item' : ' items');
+      if (empty) empty.hidden = visible > 0;
+      layout();
+    }
+
+    function filter() {
+      const [category, era, creator] = selects.map(select => select.value);
+      matchingItems = items.filter(item => {
+        const matchesEra = !era || (era === 'unknown' ? !item.dataset.eras : item.dataset.eras?.split('|').includes(era));
+        return (!category || item.dataset.category === category) && matchesEra && (!creator || item.dataset.creator === creator);
+      });
+      limit = batchSize;
+      renderResults();
+    }
+
+    more.addEventListener('click', () => {
+      const next = matchingItems.filter(item => item.hasAttribute('data-ratio'))[limit];
+      limit += batchSize;
+      renderResults();
+      next?.querySelector('a')?.focus();
+    });
+
+    const observer = new ResizeObserver(() => {
+      if (mosaic.clientWidth !== measuredWidth) layout();
+    });
+    observer.observe(mosaic);
+    document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
+    filters.addEventListener('change', filter);
+    filters.hidden = false;
+    filter();
+  }
+
+  initialiseArchive();
+  document.addEventListener('astro:page-load', initialiseArchive);
+</script>
+
+<style>
+  .archive { font-family: var(--vc-font-ui); }
+  .archive h1 { font-family: var(--vc-font-display); font-weight: 400; }
+  .archive > p { max-width: 65ch; margin-block: .75rem 1.5rem; }
+  .archive-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1rem; margin-block: 1.5rem; }
+  .archive-filters label { display: grid; gap: .25rem; min-width: 0; flex: 1 1 10rem; }
+  .archive-filters select { width: 100%; min-height: 44px; padding: .4rem; font: inherit; color: var(--sl-color-white); background: var(--sl-color-bg); border: 1px solid var(--codex-border-strong); }
+  .archive-filters p { margin: 0; align-self: center; color: var(--sl-color-gray-3); }
+  .archive-mosaic { display: flex; flex-wrap: wrap; align-items: start; gap: 1rem .5rem; }
+  .archive-tile { flex: 0 0 var(--archive-width, var(--archive-basis)); max-width: 100%; min-width: 0; }
+  .archive-tile figure { position: relative; margin: 0; }
+  .archive-tile a { display: block; color: inherit; text-decoration: none; }
+  .archive-image { display: block; }
+  .archive-tile img { display: block; width: 100%; height: auto; aspect-ratio: var(--archive-ratio); object-fit: contain; margin: 0; }
+  .archive-tile img[data-archive-image='pending'] {
+    background-color: color-mix(in oklch, var(--sl-color-gray-3) 15%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .archive-tile img[data-archive-image='loaded'] { animation: archive-image-load 260ms ease-out; }
+    @keyframes archive-image-load { from { opacity: .6; } to { opacity: 1; } }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .archive-tile figure { overflow: visible; }
+    .archive-tile .archive-image {
+      /* Animate a stable composited wrapper, not the responsive image or link. */
+      pointer-events: none;
+      transform: scale(1);
+      transition: transform 260ms cubic-bezier(.25, .46, .45, .94) 100ms;
+    }
+    .archive-tile .archive-image[data-archive-animating] {
+      will-change: transform;
+    }
+    .archive-tile a:hover .archive-image:has(img:not([data-archive-image='pending'], [data-archive-image='failed'])) {
+      transform: scale(1.02);
+      transition: transform 220ms cubic-bezier(.25, .46, .45, .94);
+    }
+    :global(html[data-conceal-sensitive-media]) .archive-tile figure[data-sensitive-media='true']:not([data-sensitive-media-revealed]) {
+      overflow: hidden;
+    }
+    :global(html[data-conceal-sensitive-media]) .archive-tile figure[data-sensitive-media='true']:not([data-sensitive-media-revealed]) .archive-image {
+      transform: none;
+      will-change: auto;
+      transition: none;
+    }
+  }
+  .archive-more { display: block; margin: 1.5rem auto; min-height: 44px; padding: .6rem 1.25rem; font: inherit; color: var(--sl-color-white); background: var(--sl-color-bg); border: 1px solid var(--codex-border-strong); cursor: pointer; }
+  .archive-more:is(:hover, :focus-visible) { color: var(--sl-color-accent-high); }
+  .archive-caption { display: block; margin-top: .4rem; font-weight: 600; overflow-wrap: anywhere; }
+  .archive-tile a:is(:hover, :focus-visible) .archive-caption { text-decoration: underline; }
+  .archive-credit { margin: 0; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); overflow-wrap: anywhere; }
+  .archive-documents { margin-top: 2rem; }
+  .archive-documents ul { list-style: none; padding: 0; }
+  .archive-documents li { padding-block: .65rem; }
+  .archive-documents li span { display: block; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+  .archive [hidden] { display: none !important; }
+</style>

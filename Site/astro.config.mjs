@@ -1,16 +1,18 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
-import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 import starlightChangelogs, { makeChangelogsSidebarLinks } from 'starlight-changelogs';
 import starlightLinksValidator from 'starlight-links-validator';
 import starlightScrollToTop from 'starlight-scroll-to-top';
 import starlightTags from 'starlight-tags';
-import { buildSitemapLastmodMap, sitemapPathname } from './src/lib/sitemap-lastmod.mjs';
+import { buildSitemapLastmodMap, sitemapPathname } from './src/lib/sitemap-lastmod.ts';
 import { buildSidebar } from './sidebar.mjs';
 import siteConfig from './site.config.mjs';
+import { satteri } from '@astrojs/markdown-satteri';
+import { glossaryEntries, glossaryVariablesPlugin } from './src/lib/glossary.mjs';
+import { externalLinksPlugin } from './src/lib/external-links.mjs';
 
 const siteDir = path.dirname(fileURLToPath(import.meta.url));
 const sitemapLastmodByPathname = await buildSitemapLastmodMap(path.join(siteDir, 'src/content/docs'));
@@ -32,34 +34,6 @@ const feedHead = [
       type: 'application/atom+xml',
       title: `${siteConfig.feeds?.title ?? siteConfig.title} Atom`,
       href: '/atom.xml',
-    },
-  },
-];
-
-const fontStylesheetUrl = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@400&family=Source+Serif+4:opsz,wght@8..60,400..900&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap';
-const fontHead = [
-  {
-    tag: 'link',
-    attrs: {
-      rel: 'preconnect',
-      href: 'https://fonts.googleapis.com',
-    },
-  },
-  {
-    tag: 'link',
-    attrs: {
-      rel: 'preconnect',
-      href: 'https://fonts.gstatic.com',
-      crossorigin: '',
-    },
-  },
-  {
-    tag: 'link',
-    attrs: {
-      rel: 'stylesheet',
-      href: fontStylesheetUrl,
-      media: 'print',
-      onload: "this.onload=null;this.media='all'",
     },
   },
 ];
@@ -171,6 +145,12 @@ const readerPreferencesHead = [
         if (localStorage.getItem('viscerium-conceal-sensitive-media') === 'true') {
           document.documentElement.setAttribute('data-conceal-sensitive-media', '');
         }
+        if (localStorage.getItem('viscerium-dyslexia-reading') === 'true') {
+          document.documentElement.setAttribute('data-dyslexia-reading', '');
+        }
+        if (localStorage.getItem('viscerium-single-key-shortcuts') === 'true') {
+          document.documentElement.setAttribute('data-reader-shortcuts', '');
+        }
       } catch {}
     `,
   },
@@ -184,6 +164,9 @@ const githubSocial = siteConfig.githubRepoUrl
   : [];
 
 const sidebar = [
+  { label: 'Index', link: '/index/' },
+  { label: 'The Archive', link: '/archive/' },
+  { label: 'Glossary', link: '/glossary/' },
   ...(await buildSidebar()),
   {
     label: 'Releases',
@@ -207,6 +190,8 @@ const sidebar = [
 
 export default defineConfig({
   site: siteConfig.site,
+  markdown: { processor: satteri({ mdastPlugins: [glossaryVariablesPlugin()], hastPlugins: [externalLinksPlugin(siteConfig.site)] }) },
+  redirects: { '/graph/': { destination: '/index/', status: 301 } },
   experimental: {
     incrementalBuild: true,
     parallelPrerender: { workers: 2 },
@@ -249,13 +234,14 @@ export default defineConfig({
       },
       editLink: githubEditLink,
       plugins: [
-        starlightLinksValidator(),
+        // Custom Astro page anchors are checked against built HTML in the postbuild test.
+        starlightLinksValidator({ exclude: glossaryEntries.map(({ id }) => `/glossary/#${id}`) }),
         starlightTags({ onInlineTagsNotFound: 'create' }),
         starlightChangelogs(),
         starlightScrollToTop(),
       ],
       sidebar,
-      head: [...feedHead, ...fontHead, ...identityHead, ...webmentionHead, ...faviconHead, ...socialHead, ...cloudflareAnalyticsHead, ...rybbitAnalyticsHead, ...searchVerificationHead, ...readerPreferencesHead],
+      head: [...feedHead, ...identityHead, ...webmentionHead, ...faviconHead, ...socialHead, ...cloudflareAnalyticsHead, ...rybbitAnalyticsHead, ...searchVerificationHead, ...readerPreferencesHead],
       social: githubSocial,
     }),
     sitemap({
@@ -265,6 +251,5 @@ export default defineConfig({
         return item;
       },
     }),
-    mdx(),
   ],
 });

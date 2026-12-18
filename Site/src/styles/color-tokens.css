@@ -42,7 +42,6 @@
     --codex-accent-soft: #c8bfa82e;
     --codex-surface: #48413747;
     --codex-surface-raised-color: #211f1b;
-    --codex-surface-raised: var(--codex-surface-raised-color);
     --codex-surface-accent: #8880701a;
     --codex-border: var(--codex-palette-deep);
     --codex-border-strong: var(--codex-palette-mid);
@@ -55,6 +54,14 @@
     --codex-nav-hover: var(--codex-palette-ink);
     --codex-radius: 0;
     --codex-radius-lg: 0;
+    --codex-radius-control: .5rem;
+    --codex-radius-pill: 999px;
+
+    /* Common UI spacing. Bespoke layout values stay with their owners. */
+    --codex-space-sm: .5rem;
+    --codex-space-md: .75rem;
+    --codex-space-lg: 1rem;
+    --codex-space-xl: 1.5rem;
 
     /* World Graph renderer palette. */
     /* ponytail: Cytoscape 3.34 needs legacy sRGB values. Use progressive
@@ -75,9 +82,6 @@
     --codex-warning: var(--codex-warning-base);
     --codex-info: var(--codex-info-base);
     --codex-important: var(--codex-important-base);
-    --codex-red: var(--codex-danger);
-    --codex-blue: var(--codex-info);
-    --codex-green: var(--codex-success);
 
     /* Starlight and Pagefind mappings. */
     --sl-color-bg: var(--codex-page-bg);
@@ -99,7 +103,7 @@
     --sl-color-gray-6: var(--codex-palette-ink);
     --sl-color-black: var(--codex-palette-oled);
     --sl-color-red-low: #35000f;
-    --sl-color-red: var(--codex-red);
+    --sl-color-red: var(--codex-danger);
     --sl-color-red-high: var(--codex-danger-high);
     --sl-color-purple-low: #240b35;
     --sl-color-purple: var(--codex-important);
@@ -107,6 +111,12 @@
     --sl-border: var(--codex-palette-deep);
     --pagefind-ui-border: var(--codex-palette-deep);
     --pagefind-ui-primary: var(--sl-color-accent);
+
+    /* Glossary tooltip palette: always a dark surface. */
+    --glossary-tip-bg: #101010;
+    --glossary-tip-border: #333;
+    --glossary-tip-text: #f5f5f5;
+    --glossary-tip-muted: #bdbdbd;
 
     /* Calendar palette. */
     --calendar-surface: var(--codex-surface);
@@ -181,6 +191,11 @@
     --degel-rock-dark: #6b6764;
   }
 
+  :root[data-theme='dark'] {
+    --glossary-tip-bg: #080808;
+    --glossary-tip-border: #555;
+  }
+
   :root[data-theme='light'] {
     color-scheme: light;
     --codex-page-bg: var(--codex-palette-page-light);
@@ -194,7 +209,6 @@
     --codex-accent-soft: #4841373d;
     --codex-surface: #c8bfa866;
     --codex-surface-raised-color: var(--codex-palette-light);
-    --codex-surface-raised: var(--codex-surface-raised-color);
     --codex-border: var(--codex-palette-deep);
     --codex-border-strong: var(--codex-palette-oled);
     --codex-sidebar-toggle-bg: #000000e6;
@@ -241,7 +255,7 @@
     --sl-color-gray-7: var(--codex-palette-mid);
     --sl-color-black: var(--codex-palette-light);
     --sl-color-red-low: var(--codex-danger-base);
-    --sl-color-red: var(--codex-red);
+    --sl-color-red: var(--codex-danger);
     --sl-color-red-high: var(--codex-danger-high);
     --sl-color-purple-low: var(--codex-important-base);
     --sl-color-purple: var(--codex-important);

@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
 import {
   buildAcquisitionStatsQuery,
   buildInteractionStatsQuery,
@@ -146,4 +148,35 @@ test('Rybbit archive queries preserve interactions, session acquisition and coar
   assert.match(traffic, /e\.device_type AS device_type/);
   assert.match(traffic, /e\.country AS country/);
   assert.match(traffic, /uniqExact\(e\.session_id\)/);
+});
+
+test('an archive insert failure leaves its period eligible for automatic retry', () => {
+  const source = readFileSync(new URL('../../Infrastructure/analytics/archive.mjs', import.meta.url), 'utf8');
+  const writeRowsSource = source.slice(source.indexOf('function writeRows('), source.indexOf('async function archiveTask('));
+  const tables = ['page_periods', 'interaction_periods', 'acquisition_periods', 'traffic_dimension_periods'];
+  for (const failedTable of tables) {
+    const inserted = new Set();
+    let fail = true;
+    const writeRows = vm.runInNewContext(`${writeRowsSource}\nwriteRows`, {
+      sqlString: JSON.stringify,
+      execClickHouse: (sql) => {
+        assert.match(sql, /^\s*ALTER TABLE viscerium_metrics\.site_periods DELETE/);
+        inserted.clear();
+      },
+      insertClickHouse: (table) => {
+        const name = table.split('.').at(-1);
+        if (fail && name === failedTable) throw new Error('injected insert failure');
+        inserted.add(name);
+      },
+    });
+    const task = { kind: 'monthly', key: '2026-10-01' };
+    const rows = { pageRows: [{}], siteRow: {}, interactionRows: [{}], acquisitionRows: [{}], trafficDimensionRows: [{}] };
+    assert.throws(() => writeRows(task, rows), /injected insert failure/);
+    assert.equal(inserted.has('site_periods'), false, failedTable);
+    assert.ok(monthlyCatchupTasks(['2026-08-01', '2026-09-01'], '2026-11-04').some((item) => item.key === task.key));
+    assert.ok(dailyCatchupTasks('2026-09-30', '2026-10-01').some((item) => item.key === task.key));
+    fail = false;
+    writeRows(task, rows);
+    assert.deepEqual([...inserted], [...tables, 'site_periods']);
+  }
 });

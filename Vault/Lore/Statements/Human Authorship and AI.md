@@ -3,6 +3,7 @@ title: Human Authorship, AI & the Tools We Use
 description: Creator commentary on the thinking behind VISCERIUM's Content & Production Statement.
 status: published
 type: article
+titleIcon: article
 date: 2026-10-07
 tags:
   - statement
@@ -25,7 +26,7 @@ I use AI-assisted *tools* in parts of VISCERIUM's technical development while ke
 
 The distinction is deliberate. I want to keep agency over the process: to understand why I am using a tool, remain responsible for the result, and be able to decide that a particular use is not worth its cost. I don't have a settled answer to every ethical or environmental question around AI. This is where I stand today, based on what I understand now.
 
-## I want people to make VISCERIUM
+## [Icon:character] I want people to make VISCERIUM
 A person's choice of one name over another, the sentence rewritten five times, or an artist interpreting something differently from how I imagined it all leave fingerprints on creative work. I want those fingerprints in VISCERIUM. They are part of the work, not inefficiencies I want to remove. 
 
 > [!vc-indent]
@@ -44,7 +45,7 @@ The same is true of writing, and music, animation, sculpture, voice acting, phot
 When I commission an artist for VISCERIUM, I am not purchasing the most efficient route to an image.
 I want their image. Their interpretation of the character. Their hand in the work.
 
-## Tools change. Ambition follows.
+## [Icon:settings] Tools change. Ambition follows.
 Creative and technical work have always changed alongside their tools. Word processors changed writing, digital editing changed photography, search engines changed research, and development environments learned to complete code, identify mistakes and automate repetitive work.
 
 Generative AI belongs somewhere in that history, but its training, ownership, resource use and output raise questions I do not have to ask of an ordinary text editor.
@@ -79,7 +80,7 @@ AI-assisted technical tools can help me build, test, debug and maintain things I
 > A model can expose a problem I missed or invent one that was never there. It can produce useful code and broken code with remarkably similar confidence. Someone still has to decide what VISCERIUM accepts, and that responsibility remains human.
 >
 
-## Using AI and objecting to its industry are not opposites
+## [Icon:relationships] Using AI and objecting to its industry are not opposites
 A DACS survey of 1,000 artists and beneficiaries found that around a third were already using AI as a tool or to assist their work, while 74% were concerned about their work being used to train AI models.[7] That overlap makes sense to me. A creator can find a tool useful while objecting to how training data were acquired, how creative labour is treated, or who captures the value produced from it.
 
 Some harms come from the resource demands of computation itself. Others came from choices made in the rush to establish a new industry: scraping before obtaining permission, scaling before planning for the consequences, and building commercial value before settling questions of licensing and compensation. Those were commercial, political and policy choices, and I do not support them.
@@ -92,7 +93,7 @@ Where companies have already profited from unauthorised use, I think creators ar
 
 I cannot settle what that redress should look like here, but the existence of the technology does not erase the question. The EU Artificial Intelligence Act now requires providers of general-purpose AI models to maintain a policy for compliance with EU copyright law and to publish a sufficiently detailed summary of the content used to train those models.[3]
 
-## Safety without enclosure
+## [Icon:status] Safety without enclosure
 There is another part of this complex topic that I don't have clean answers for, and as such defer to those more knowledgeable than I. [B]
 
 AI systems are becoming more capable, more autonomous and harder to meaningfully contain.
@@ -120,7 +121,7 @@ But openness cannot mean refusing to acknowledge capability. There is a point wh
 > For VISCERIUM, that can be the difference between renting a workflow and owning enough of it to keep going when a provider changes direction.
 >
 
-## Choosing to stay human
+## [Icon:character] Choosing to stay human
 Ethan Mollick, someone considerably more enthusiastic about AI adoption than many of its critics, described a related problem in his 2026 essay *Choosing to Stay Human*.[9] He argues for deciding when and how to use AI, including when not to use it.
 
 A tool capable of assisting with almost any cognitive task can easily become the default. I do not want the question to drift from *Would this help?* to *Why wouldn't I use it?* without noticing.
@@ -161,7 +162,7 @@ Choosing not to automate something should remain a deliberate option.
 > I am still working through those questions, and my answers will probably change as the technology, evidence and alternatives change. I would rather leave that uncertainty visible than pretend to have a final position on an industry that is changing underneath us.
 >
 
-## Where I draw the line
+## [Icon:edit] Where I draw the line
 One part is much clearer to me: published VISCERIUM creative work remains human-made.
 
 I use technology to build and maintain the machinery around VISCERIUM, test software, analyse problems, organise information and challenge assumptions. A machine can tell me that I might be wrong; I still have to decide whether it is right.

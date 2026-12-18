@@ -6,6 +6,7 @@ published: 2026-10-02
 updated: 2026-10-02
 status: published
 type: event
+titleIcon: event
 era: SMOG
 headerImage:
 calendarDate:
@@ -46,25 +47,25 @@ related:
 
 %% Working chronology pin. Date is deliberately approximate and remains editable until the wider chronology is reconciled. Do not infer a continuous research programme from neighbouring pins. %%
 
-## Summary
+## [Icon:article] Summary
 
 Multiple living-strain subjects deteriorated during an experimental extension of their suppression window.
 
-## Context and Course
+## [Icon:event] Context and Course
 
 The catastrophe was not a simple broken-door accident. Active infestations, human subjects, secrecy, transport, underreported failures and institutional pressure combined into a cascading containment loss.
 
-## Consequences and Memory
+## [Icon:status] Consequences and Memory
 
 The surrounding population suffered extensive casualties. Publicly, the disaster discredited the programme. Privately, surviving data revealed why some subjects lasted longer than others.
 
-## Related
+## [Icon:relationships] Related
 
 This pin belongs to a local research lineage. Similar work elsewhere may be unknown to its participants and only connected retrospectively by later scholars.
 
 <!-- viscerium:storyteller:start -->
 
-## Storyteller View
+## [Icon:codex] Storyteller View
 
 Treat this as a thread to pull later, not a complete account. Preserve uncertainty around institutions, personnel, locations and exact dates until those stories are developed.
 
