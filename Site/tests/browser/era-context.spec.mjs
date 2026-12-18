@@ -233,7 +233,7 @@ test.describe('mobile era context', () => {
     expect(geometry.toolbarGap).toBeGreaterThanOrEqual(0);
     expect(geometry.toolbarGap).toBeLessThanOrEqual(12);
     expect(geometry.startRowGap).toBeGreaterThanOrEqual(0);
-    expect(geometry.startRowGap).toBeLessThanOrEqual(12);
+    expect(geometry.startRowGap).toBeLessThanOrEqual(13); // Includes the 1px Start Here divider.
     expect(geometry.startRowHeight).toBeGreaterThanOrEqual(48);
     expect(geometry.maximumRowGap).toBeLessThanOrEqual(6);
     expect(geometry.minimumRowHeight).toBeGreaterThanOrEqual(40);

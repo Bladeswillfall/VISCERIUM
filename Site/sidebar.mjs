@@ -112,6 +112,7 @@ function buildEntries(groups) {
 }
 
 function hideGeneratedDetailRoute(segments) {
+  if (segments[0] === 'events' && segments[1] === 'index') return true;
   if (segments[0] === 'entities' && !(segments.length === 2 && segments[1] === 'index')) return true;
   if (segments[0] === 'eras' && historicalEraSlugs.has(segments[1]) && segments[2] === 'tags') return true;
   return false;
@@ -164,27 +165,29 @@ function addHistoricalEraArticle(groups, segments, data, title, link) {
 
 function addGeneralArticle(groups, rawSegments, data, title, link) {
   let segments = rawSegments[0] === 'universal' ? rawSegments.slice(1) : rawSegments;
-  const root = segments[0];
-
-  // Start Here is added once at the top of the sidebar; policies live in the footer.
-  if (['index', 'start-here', 'policies'].includes(root)) return;
-
-  // Interyear events belong alongside the historical eras, not in a second Events root.
-  if (root === 'events' && ['interyears', 'index'].includes(segments[1])) {
-    segments = ['eras', 'interyears', ...segments.slice(segments[1] === 'interyears' ? 2 : 1)];
-  } else if (!rootSidebarSection(root)) {
-    // Keep uncategorised content reachable without creating new root folders.
-    segments = ['meta-content', ...segments];
+  if (segments[0] === 'events' && segments[1] === 'interyears') {
+    segments = ['eras', 'interyears', 'events', ...segments.slice(2)];
   }
+  // Keep the calendar overview route while exposing cultural calendars as children.
+  if (segments[0] === 'calendar' && segments.length === 1) {
+    addLink(ensureGroup(groups, 'calendar', 'root'), articleEntry(data, title, link, 'Overview', 0));
+    return true;
+  }
+  if (segments.length < 2) return false;
 
-  let group = ensureGroup(groups, segments[0], 'root');
+  const rootDefinition = rootSidebarSection(segments[0]);
+  const rootSegment = rootDefinition?.key ?? segments[0];
+  let group = ensureGroup(groups, rootSegment, 'root');
 
   for (const segment of segments.slice(1, -1)) {
     if (segment === 'index') continue;
     group = ensureGroup(group.groups, segment, group.childContext);
   }
 
-  addLink(group, articleEntry(data, title, link, segments.at(-1) === 'index' ? 'Overview' : title));
+  const label = segments.at(-1) === 'index' ? 'Overview'
+    : segments[0] === 'calendar' ? data.sidebar?.label ?? title : title;
+  addLink(group, articleEntry(data, title, link, label));
+  return true;
 }
 
 function seedCanonicalHierarchy(groups) {
@@ -226,6 +229,7 @@ export async function buildSidebar() {
   try {
     const files = await walk(docsDir.pathname);
     const groups = new Map();
+    const rootItems = [];
 
     seedCanonicalHierarchy(groups);
 
@@ -244,6 +248,17 @@ export async function buildSidebar() {
       const slug = data.slug ?? id;
       const link = slugToRoute(slug);
 
+      if (id === 'index') {
+        rootItems.unshift({
+          label: title,
+          link: '/',
+          order: -1,
+          attrs: { 'data-sidebar-icon': parseIconSpec(data.sidebarIcon ?? data.icon ?? 'home')?.name ?? 'home' },
+          badge: { text: 'Canon', variant: 'note' },
+        });
+        continue;
+      }
+
       if (segments[0] === 'eras' && segments[1] === 'index') {
         const erasGroup = ensureGroup(groups, 'eras', 'root');
         addLink(erasGroup, articleEntry(data, title, link, 'Overview', 0));
@@ -255,16 +270,19 @@ export async function buildSidebar() {
         continue;
       }
 
-      addGeneralArticle(groups, segments, data, title, link);
+      if (addGeneralArticle(groups, segments, data, title, link)) continue;
+      rootItems.push(articleEntry(data, title, link));
     }
 
     addExplorationLinks(groups);
 
+    const startHere = rootItems.filter((entry) => entry.link === '/start-here/');
     return [
-      { label: 'Start Here', link: '/start-here/', attrs: { 'data-sidebar-icon': 'home' } },
+      ...startHere.map(cleanLink),
       ...buildEntries(groups),
+      ...sortLinks(rootItems.filter((entry) => entry.link !== '/start-here/')).map(cleanLink),
     ];
   } catch {
-    return [{ label: 'Start Here', link: '/start-here/' }];
+    return [{ label: 'Start Here', link: '/' }];
   }
 }

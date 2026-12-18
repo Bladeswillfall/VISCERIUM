@@ -19,6 +19,15 @@ test('mobile header controls expose 44px targets and remain interactive', async 
 
   await settingsButton.click();
   await expect(settingsPanel).toBeVisible();
+  const pillControls = settingsPanel.locator('.reader-settings-switch').or(settingsButton);
+  for (const control of await pillControls.all()) {
+    const isPill = await control.evaluate((element) => {
+      const { width, height } = element.getBoundingClientRect();
+      const radius = Number.parseFloat(getComputedStyle(element).borderTopLeftRadius);
+      return Math.min(width, height) > 0 && radius >= Math.min(width, height) / 2;
+    });
+    expect(isPill).toBe(true);
+  }
   await settingsButton.click();
   await expect(settingsPanel).toBeHidden();
 
@@ -112,17 +121,18 @@ test('sidebar groups lore and keeps resources reachable', async ({ page }) => {
 
   const interyears = sidebar.locator('[data-sidebar-row="Eras"] [data-sidebar-row="Interyears"]');
   await expect(interyears.locator('a[href^="/events/interyears/"]').first()).toBeAttached();
-  const statements = sidebar.locator('[data-sidebar-row="Meta Content"] [data-sidebar-row="Statements"]');
+  const statements = sidebar.locator('.codex-sidebar-articles [data-sidebar-row="Statements"]');
   await expect(statements.locator('a[href="/statements/human-authorship-and-ai/"]')).toHaveCount(1);
-  await expect(sidebar.locator('a[href^="/policies/"], a[href="/index/"], a[href="/archive/"], a[href="/glossary/"]')).toHaveCount(0);
+  await expect(sidebar.locator('.codex-sidebar-main').locator('a[href^="/policies/"], a[href="/index/"], a[href="/archive/"], a[href="/glossary/"]')).toHaveCount(0);
   const rootRows = sidebar.locator('.codex-sidebar-tree .top-level > li');
   const labels = await rootRows.evaluateAll((rows) => rows.map((row) => row.getAttribute('data-sidebar-row')));
   expect(labels[0]).toBe('Start Here');
-  expect(labels[labels.indexOf('Meta Content') - 1]).toBe('Calendars');
+  expect(labels[labels.indexOf('Meta Content') - 1]).toBe('Calendar');
   await expect(rootRows.first().getByRole('link', { name: 'Start Here' })).toHaveAttribute('href', '/start-here/');
-  const calendars = sidebar.locator('[data-sidebar-row="Calendars"]');
+  const calendars = sidebar.locator('[data-sidebar-row="Calendar"]');
   await calendars.locator(':scope > details > summary').click();
-  await expect(calendars.locator('a[href="/calendar/"]')).toBeVisible();
+  // The footer links to the overview. Expanded groups omit the Overview row.
+  await expect(calendars.locator('[data-sidebar-row="Overview"]')).toHaveCount(0);
   await expect(calendars.locator('a[href="/calendar/okse/"]')).toBeVisible();
 
   await page.getByRole('button', { name: 'Hide sidebar' }).click();

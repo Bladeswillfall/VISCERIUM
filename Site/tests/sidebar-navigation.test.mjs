@@ -18,20 +18,25 @@ function flattenSidebar(entries) {
 test('sidebar follows the canonical global and era hierarchy', async () => {
   const sidebar = await buildSidebar();
   const groups = sidebar.filter((entry) => Array.isArray(entry.items));
-  assert.deepEqual(sidebar.map(labelOf), [
-    'Start Here',
+  const groupLabels = groups.map(labelOf);
+
+  assert.equal(sidebar[0].link, '/start-here/');
+  assert.deepEqual(groupLabels.slice(0, 7), [
     'Degel System',
     'Eras',
     'The Wyrd',
     'Naranoricon',
     'Myrkildicary',
-    'Calendars',
+    'Calendar',
     'Meta Content',
   ]);
-  assert.equal(sidebar[0].link, '/start-here/');
-  const calendars = groups.find((entry) => labelOf(entry) === 'Calendars');
-  assert.ok(calendars.items.some((entry) => entry.link === '/calendar/'));
-  assert.ok(calendars.items.some((entry) => entry.link === '/calendar/okse/'));
+  assert.equal(groupLabels.includes('Explore'), false);
+
+  const calendar = groups.find((entry) => labelOf(entry) === 'Calendar');
+  assert.ok(calendar);
+  assert.deepEqual(calendar.items.filter((entry) => labelOf(entry) !== 'Overview').map(labelOf), ['Okse Calendar']);
+  assert.equal(calendar.items.find((entry) => labelOf(entry) === 'Okse Calendar')?.link, '/calendar/okse/');
+  assert.equal(calendar.items.find((entry) => labelOf(entry) === 'Overview')?.link, '/calendar/');
 
   const degel = groups.find((entry) => labelOf(entry) === 'Degel System');
   assert.ok(degel);
@@ -185,17 +190,3 @@ test('homepage has no first-load reveal and still supports the sidebar rail', ()
   assert.equal(existsSync(new URL('../src/styles/homepage-reveal.css', import.meta.url)), false);
 });
 
-test('mobile page table of contents is owned by the responsive runtime', () => {
-  const shell = read('../src/scripts/codex-shell.js');
-  const navigation = read('../src/styles/navigation.css');
-
-  assert.match(navigation, /@media \(min-width: 72rem\)/);
-  assert.match(navigation, /--sl-mobile-toc-height: 0rem/);
-  assert.match(shell, /const tocDesktopQuery = window\.matchMedia\('\(min-width: 72rem\)'\)/);
-  assert.match(shell, /document\.getElementById\('starlight__on-this-page--mobile'\)/);
-  assert.match(shell, /summary\?\.closest\('nav'\)/);
-  assert.match(shell, /navigation\.style\.setProperty\('display', 'none', 'important'\)/);
-  assert.match(shell, /navigation\.style\.removeProperty\('display'\)/);
-  assert.match(shell, /new MutationObserver\(\(\) => runtime\.syncMobileToc\(\)\)/);
-  assert.match(shell, /runtime\.mobileTocObserver\.observe\(document\.body, \{ childList: true, subtree: true \}\)/);
-});

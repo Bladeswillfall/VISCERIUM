@@ -46,6 +46,29 @@ test('Telescope keeps the first open request while its index is slow', async ({ 
   await expect(dialog).toBeVisible({ timeout: 6000 });
 });
 
+test('Telescope releases the search trigger when its index stalls and accepts a retry', async ({ page }) => {
+  let release;
+  const pending = new Promise((resolve) => { release = resolve; });
+  await page.route('**/pages.json', async (route) => {
+    await pending;
+    await route.continue();
+  });
+
+  await page.goto('http://127.0.0.1:4321/', { waitUntil: 'domcontentloaded' });
+  const button = page.locator('[data-codex-header-search] button[data-open-modal]');
+  const dialog = page.locator('#telescope-dialog');
+  try {
+    await button.click();
+    await expect(button).toBeDisabled();
+    await expect(button).toBeEnabled({ timeout: 15_000 });
+    await expect(dialog).toBeHidden();
+  } finally {
+    release();
+  }
+  await button.click();
+  await expect(dialog).toBeVisible({ timeout: 15_000 });
+});
+
 test('mobile footer keeps readable text and full-size route targets in light mode', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('starlight-theme', 'light'));
   await page.goto('http://127.0.0.1:4321/', { waitUntil: 'networkidle' });
@@ -113,28 +136,33 @@ test('footer pages render and mark external article links', async ({ page }) => 
 
 test('privacy preference stops configured analytics across page loads and can be reversed', async ({ page }) => {
   const base = 'http://127.0.0.1:4321';
+  const token = '00000000000000000000000000000000';
   const [head] = analyticsHead({
     rybbit: { enabled: true, host: 'https://analytics.example.test', siteId: 'test' },
-    cloudflare: { enabled: true, token: '00000000000000000000000000000000' },
+    cloudflare: { enabled: true, token },
   });
   const requests = [];
-  // Exercise the production loader with both providers configured, without sending real telemetry.
-  await page.route('https://analytics.example.test/**', async (route) => {
+  // Only the local site and the two mocked providers should receive requests.
+  await page.route('**/*', (route) => {
+    return new URL(route.request().url()).origin === base ? route.continue() : route.abort();
+  });
+  await page.route('https://analytics.example.test/api/script.js', async (route) => {
     requests.push('rybbit');
     await route.fulfill({ contentType: 'application/javascript', body: '' });
   });
-  await page.route('https://static.cloudflareinsights.com/**', async (route) => {
+  await page.route(`https://static.cloudflareinsights.com/beacon.min.js?token=${token}`, async (route) => {
     requests.push('cloudflare');
     await route.fulfill({ contentType: 'application/javascript', body: '', headers: { 'Access-Control-Allow-Origin': '*' } });
   });
-  await page.route(base + '/**', async (route) => {
-    if (!route.request().isNavigationRequest()) return route.continue();
-    const response = await route.fetch();
-    const html = (await response.text()).replace(/<script\b[^>]*id=["']usage-analytics-init["'][^>]*>[\s\S]*?<\/script>/, '');
-    await route.fulfill({
-      response,
-      body: html.replace('</head>', '<script>' + head.content + '</script></head>'),
-    });
+  // Run the production loader on each navigation once document.head exists.
+  await page.addInitScript({
+    content: `
+      if (window === window.top && location.origin === ${JSON.stringify(base)}) {
+        document.addEventListener('DOMContentLoaded', () => {
+          ${head.content}
+        }, { once: true });
+      }
+    `,
   });
 
   await page.goto(base + '/', { waitUntil: 'load' });

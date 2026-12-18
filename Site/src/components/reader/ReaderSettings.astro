@@ -1,8 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
-import CodexIcon from './CodexIcon.astro';
-import { readerShortcuts } from '../lib/reader-shortcuts.mjs';
+import CodexIcon from '../CodexIcon.astro';
+import { readerShortcuts } from '../../lib/reader/reader-shortcuts.mjs';
 
 const { t } = Astro.locals;
 const docs = await getCollection('docs');
@@ -146,5 +146,5 @@ const sensitiveMediaManifestJson = JSON.stringify(sensitiveMediaManifest).replac
 </viscerium-reader-settings>
 
 <script>
-  import '../scripts/reader-settings.js';
+  import '../../scripts/reader/reader-settings.js';
 </script>
