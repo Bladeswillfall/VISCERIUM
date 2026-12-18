@@ -30,6 +30,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Changed
 
+- Standardised ordinary Codex and timeline action buttons at a half-rem corner radius while retaining square fields and intentional pills. Consolidated shared stylesheet values.
+
 - Reorganised the Codex sidebar with Start Here at the top, Interyears under Eras, cultural calendars under Calendar, and site information separated from lore navigation.
 
 - Highlight connected entities and relationships on hover or keyboard navigation in the relationship explorer. Selection stays visible after the pointer leaves.

@@ -19,6 +19,15 @@ test('mobile header controls expose 44px targets and remain interactive', async 
 
   await settingsButton.click();
   await expect(settingsPanel).toBeVisible();
+  const pillControls = settingsPanel.locator('.reader-settings-switch').or(settingsButton);
+  for (const control of await pillControls.all()) {
+    const isPill = await control.evaluate((element) => {
+      const { width, height } = element.getBoundingClientRect();
+      const radius = Number.parseFloat(getComputedStyle(element).borderTopLeftRadius);
+      return Math.min(width, height) > 0 && radius >= Math.min(width, height) / 2;
+    });
+    expect(isPill).toBe(true);
+  }
   await settingsButton.click();
   await expect(settingsPanel).toBeHidden();
 

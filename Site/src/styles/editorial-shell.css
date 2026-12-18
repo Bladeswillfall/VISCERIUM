@@ -1,3 +1,8 @@
+.editorial-page {
+  --codex-editorial-width: 118rem;
+  --codex-editorial-gutter: clamp(1.25rem, 4vw, 5.5rem);
+}
+
 /* Full-width editorial routes replace the article title and own their readable widths.
    Origin: support-redesign.css, support.css, start-here-layout.css. */
 .main-frame:has(.editorial-page) {
