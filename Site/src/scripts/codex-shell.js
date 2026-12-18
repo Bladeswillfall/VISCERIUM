@@ -105,9 +105,12 @@
       const fillEra = (template) => String(template || '').replaceAll('{era}', active || '');
       if (label) label.textContent = active ? fillEra(node.dataset.eraModeTemplate) : '';
       if (home && active) home.setAttribute('href', `/eras/${active.toLowerCase()}/`);
-      if (exit) exit.textContent = active
-        ? fillEra(node.dataset.eraExitTemplate)
-        : node.dataset.eraAll;
+      if (exit) {
+        exit.textContent = active
+          ? fillEra(node.dataset.eraExitTemplate)
+          : node.dataset.eraAll;
+        exit.closest('[data-era-exit]')?.setAttribute('aria-label', exit.textContent);
+      }
     });
     scopeTagLinks(active);
     document.dispatchEvent(new CustomEvent('viscerium:era-context', { detail: { era: active } }));
