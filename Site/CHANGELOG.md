@@ -44,6 +44,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Fixed
 
+- Avoid creating a persistent Kudos visitor identifier when a reader only views the public appreciation count.
+
 - Reserve the mobile relationship graph space while it loads so the relationship list does not jump down the page.
 
 - Restored the search control when the search index or scope metadata stalls, so readers can retry.
