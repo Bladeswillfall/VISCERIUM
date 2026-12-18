@@ -9,7 +9,7 @@ import articlePagesStylesheet from '../styles/article-pages.css?url';
   frontmatter={{
     title: 'Privacy',
     description: 'How VISCERIUM handles analytics, comments, browser storage, logs, security, and privacy requests.',
-    updated: new Date('2026-12-17'),
+    updated: new Date('2026-12-18'),
     pagefind: false,
     tableOfContents: false,
     giscus: false,
@@ -91,7 +91,7 @@ import articlePagesStylesheet from '../styles/article-pages.css?url';
       <li>Contract: responding to an enquiry where processing is necessary to take steps at your request before entering into a contract, or to perform a contract with you.</li>
       <li>Legal obligation: processing required by applicable law.</li>
     </ul>
-    <p><em>Before publication, assess necessity and impact for each legitimate interest, and confirm the separate rules for storage and access on readers' devices. Where consent is required, obtain it before the relevant processing and provide a way to withdraw it. Confirm that any analytics exception relied on includes a simple, free way to object.</em></p>
+    <p><em>Before publication, document the necessity and impact assessment for each legitimate interest. For analytics, rely on the PECR statistical-purposes exception only if the analytics are used solely to produce aggregate statistics to improve the Codex, individual-level information is kept no longer than the aggregation process needs, clear information is provided, and the browser control remains a simple, free way to object. Otherwise, obtain consent before optional analytics and provide a way to withdraw it.</em></p>
 
     <h2>Who receives information</h2>
     <p>Our service providers include Cloudflare for hosting, security and Turnstile; IONOS for the UK virtual server; Proton Mail for email; Resend for contact-form delivery when enabled; and Webmention.io when Webmentions are enabled. GitHub handles external comment sign-in. We will update this notice before enabling additional sign-in providers. Rybbit, Remark42 and Metabase run on our own hosted infrastructure.</p>
@@ -110,9 +110,9 @@ import articlePagesStylesheet from '../styles/article-pages.css?url';
     <h2>Logs and retention</h2>
     <p>Hosting, network and security logs may temporarily record IP addresses, timestamps, requested URLs, browser details and suspicious requests. We use these to operate the site, diagnose faults and investigate abuse. We do not use those logs as a second analytics system.</p>
     <p>Comment-service rate-limit state normally expires after 60 seconds and duplicate-submission state after 5 minutes. Remark42 keeps up to 10 automatic daily backups. Application logs use size-based rotation rather than a fixed age limit.</p>
-    <p>We intend to retain raw Rybbit events for 60 days after validating the aggregate archive. The current raw-event retention period has not yet been confirmed for this draft.</p>
+    <p>We have not finalised raw Rybbit event retention. We will not adopt the proposed 60-day target, or any other period, until the aggregate archive is validated and we have established how long individual-level information is actually needed for aggregation under the analytics rules we rely on. The current raw-event retention period has not yet been confirmed for this draft.</p>
     <p>Long-term aggregate metrics may be kept for historical comparison because the archive does not contain the visitor-level identifiers listed above.</p>
-    <p><em>Before publication, confirm the active Rybbit retention period and the criteria or periods for host and infrastructure logs, manual or off-site backups, and email correspondence. Do not shorten the Rybbit retention period until the historical backfill and source comparisons pass.</em></p>
+    <p><em>Before publication, confirm the active Rybbit retention period and the criteria or periods for host and infrastructure logs, manual or off-site backups, and email correspondence. Do not change the Rybbit retention period until the historical backfill and source comparisons pass, then set it to the shortest period justified by the analytics route actually used.</em></p>
 
     <h2>Your information and rights</h2>
     <p>Depending on your circumstances, data-protection law may give you rights to access, correct, delete, restrict or object to processing of personal data about you. Remark42 users should still have the comment system's export and deletion options. When the private channel is available, you can send privacy questions and requests through the VISCERIUM <ArticleLink href="/contact/">Contact page</ArticleLink>. If the private channel is unavailable, do not put personal information into a public issue report.</p>
