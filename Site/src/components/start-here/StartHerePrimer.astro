@@ -538,58 +538,59 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
 </div>
 
 <script>
-  const root = document.querySelector('[data-start-here-primer]');
+  const root = document.querySelector<HTMLElement>('[data-start-here-primer]');
 
-  if (root instanceof HTMLElement && root.dataset.initialised !== 'true') {
+  if (root && root.dataset.initialised !== 'true') {
     root.dataset.initialised = 'true';
 
-    const eraChoices = [...root.querySelectorAll('[data-era-choice]')];
-    const eraPanels = [...root.querySelectorAll('[data-era-panel]')];
-    const validEras = new Set(eraChoices.map((choice) => choice.getAttribute('data-era-choice')).filter(Boolean));
+    const eraChoices = [...root.querySelectorAll<HTMLElement>('[data-era-choice]')];
+    const eraPanels = [...root.querySelectorAll<HTMLElement>('[data-era-panel]')];
+    const eraIds = eraChoices
+      .map((choice) => choice.dataset.eraChoice)
+      .filter((value): value is string => Boolean(value));
+    const validEras = new Set(eraIds);
 
-    function setTopic(panel, topicId) {
-      const buttons = [...panel.querySelectorAll('[data-topic-button]')];
-      const topics = [...panel.querySelectorAll('[data-topic-panel]')];
+    function setTopic(panel: HTMLElement, topicId: string | null) {
+      if (!topicId) return;
+
+      const buttons = [...panel.querySelectorAll<HTMLButtonElement>('[data-topic-button]')];
+      const topics = [...panel.querySelectorAll<HTMLElement>('[data-topic-panel]')];
 
       buttons.forEach((button) => {
-        button.setAttribute('aria-pressed', String(button.getAttribute('data-topic-button') === topicId));
+        button.setAttribute('aria-pressed', String(button.dataset.topicButton === topicId));
       });
       topics.forEach((topic) => {
-        topic.hidden = topic.getAttribute('data-topic-panel') !== topicId;
+        topic.hidden = topic.dataset.topicPanel !== topicId;
       });
     }
 
-    function selectEra(eraId, shouldScroll = true) {
+    function selectEra(eraId: string, shouldScroll = true) {
       if (!validEras.has(eraId)) return;
 
       root.dataset.activeEra = eraId;
 
       eraChoices.forEach((choice) => {
-        const selected = choice.getAttribute('data-era-choice') === eraId;
+        const selected = choice.dataset.eraChoice === eraId;
         choice.classList.toggle('is-selected', selected);
         if (selected) choice.setAttribute('aria-current', 'true');
         else choice.removeAttribute('aria-current');
       });
 
-      let activePanel = null;
       eraPanels.forEach((panel) => {
-        const selected = panel.getAttribute('data-era-panel') === eraId;
-        panel.hidden = !selected;
-        if (selected) activePanel = panel;
+        panel.hidden = panel.dataset.eraPanel !== eraId;
       });
 
-      if (activePanel instanceof HTMLElement) {
-        const firstTopic = activePanel.querySelector('[data-topic-button]');
-        if (firstTopic instanceof HTMLElement) {
-          setTopic(activePanel, firstTopic.getAttribute('data-topic-button'));
-        }
+      const activePanel = eraPanels.find((panel) => panel.dataset.eraPanel === eraId) ?? null;
+      if (activePanel) {
+        const firstTopic = activePanel.querySelector<HTMLButtonElement>('[data-topic-button]');
+        setTopic(activePanel, firstTopic?.dataset.topicButton ?? null);
       }
 
       const url = new URL(window.location.href);
       url.searchParams.set('era', eraId);
       window.history.replaceState(null, '', url);
 
-      if (shouldScroll && activePanel instanceof HTMLElement) {
+      if (shouldScroll && activePanel) {
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         activePanel.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
       }
@@ -602,7 +603,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
           && (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
         ) return;
 
-        const eraId = choice.getAttribute('data-era-choice');
+        const eraId = choice.dataset.eraChoice;
         if (!eraId) return;
         event.preventDefault();
         selectEra(eraId);
@@ -613,13 +614,11 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
       const target = event.target;
       if (!(target instanceof Element)) return;
 
-      const button = target.closest('[data-topic-button]');
-      if (!(button instanceof HTMLButtonElement)) return;
+      const button = target.closest<HTMLButtonElement>('[data-topic-button]');
+      const panel = button?.closest<HTMLElement>('[data-era-panel]');
+      if (!button || !panel) return;
 
-      const panel = button.closest('[data-era-panel]');
-      const topicId = button.getAttribute('data-topic-button');
-      if (!(panel instanceof HTMLElement) || !topicId) return;
-      setTopic(panel, topicId);
+      setTopic(panel, button.dataset.topicButton ?? null);
     });
 
     const initialEra = new URL(window.location.href).searchParams.get('era');
