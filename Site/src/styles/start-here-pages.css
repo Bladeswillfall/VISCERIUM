@@ -152,7 +152,7 @@
 
 .start-hero__credit {
   position: absolute;
-  inset: auto 0 1.4rem auto;
+  inset: auto var(--codex-editorial-gutter) 1.4rem auto;
   color: color-mix(in oklch, var(--home-text-fixed) 68%, transparent) !important;
   font: 500 .72rem/1.4 var(--vc-font-ui);
   text-decoration: none;
@@ -260,7 +260,6 @@
 
 .start-era-choice[aria-pressed='true'] {
   --era-card-face: color-mix(in srgb, var(--start-era) 20%, var(--home-void));
-  box-shadow: inset 0 -.28rem 0 var(--era-card-ink);
 }
 
 .start-era-choice:focus-visible {
@@ -786,7 +785,7 @@ button.start-era-choice .start-era-choice__marker {
   }
 
   .start-hero h1 { font-size: clamp(3.6rem, 17vw, 6.4rem); }
-  .start-hero__credit { inset: auto 0 1rem auto; }
+  .start-hero__credit { inset: auto 1rem 1rem auto; }
 
   .start-intro__grid,
   .start-era-grid,
@@ -840,7 +839,7 @@ button.start-era-choice .start-era-choice__marker {
 }
 
 @media (forced-colors: active) {
-  .start-era-choice[aria-pressed='true'] { border-color: Highlight; }
+  .start-era-choice[aria-pressed='true'] { outline: 2px solid Highlight; outline-offset: -2px; }
   .start-era-choice[aria-pressed='true'] .start-era-choice__marker::after { background: Highlight; forced-color-adjust: none; }
   .start-topic-tab[aria-pressed='true'] { color: LinkText; text-decoration: underline; }
 }
