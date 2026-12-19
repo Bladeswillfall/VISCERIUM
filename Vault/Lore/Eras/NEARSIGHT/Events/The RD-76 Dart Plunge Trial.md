@@ -43,7 +43,7 @@ community_id: 13a8fe54-ec6b-42e1-8edf-ca07b3a6baf2
 
 # The RD-76 Dart Plunge Trial
 
-An RD-76 Dart completed a controlled near-orbital nose-down plunge and recovered under its own power.
+An [[RD-76 Dart]] completed a controlled near-orbital nose-down plunge and recovered under its own power.
 
 ## [Icon:transportation] What happened
 
