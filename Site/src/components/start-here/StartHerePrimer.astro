@@ -23,7 +23,7 @@ const eraData = [
     id: 'citadel',
     number: 'Era I',
     title: 'CITADEL',
-    chooser: 'Steel & folklore',
+    chooser: 'Steel & superstition',
     deck: 'A village, a road, a siege, a disputed inheritance. Resonance exists beside ordinary labour, politics and violence.',
     map: {
       src: '/assets/maps/variants/Errack-CITADEL-960.webp',
@@ -44,7 +44,7 @@ const eraData = [
     naranor: {
       title: 'Unknown in this age.',
       copy: 'Strange lights, impossible zones and disappearances point to a presence that CITADEL has no useful name for.',
-      aside: 'The reader knows the name Naranor. CITADEL does not.',
+      aside: 'There is no shared name for what lies behind the reports.',
     },
     topics: [
       {
@@ -101,9 +101,9 @@ const eraData = [
       aside: 'More firepower also gives humanity more ways to scale a bad answer.',
     },
     naranor: {
-      title: 'Signs of another war.',
-      copy: 'Myrkild deployment suggests they are fighting something beyond humanity. The evidence remains indirect.',
-      aside: 'The reader knows the name Naranor. SMOG has not confirmed it.',
+      title: 'Signs of another front.',
+      copy: 'Myrkild deployment suggests they are fighting something beyond humanity. The evidence is indirect and easy to bury.',
+      aside: 'Naranor remain unconfirmed.',
     },
     topics: [
       {
@@ -160,9 +160,9 @@ const eraData = [
       aside: 'Classification improves faster than certainty about their purpose.',
     },
     naranor: {
-      title: 'The anomaly has structure.',
+      title: 'The blind spot has structure.',
       copy: 'Satellites reveal sealed zones, failed approaches and objects in space that do not move naturally.',
-      aside: 'Humanity can observe the pattern before it can identify the Naranor behind it.',
+      aside: 'The pattern is visible before the actor behind it can be named.',
     },
     topics: [
       {
@@ -216,9 +216,9 @@ const eraData = [
       aside: 'Survival has made room for questions that extermination doctrine could ignore.',
     },
     naranor: {
-      title: 'Confirmed Naranor.',
+      title: 'Naranor confirmed.',
       copy: 'Bio-mechanical collectives assembled from Nareel operate through living mass, machinery, relays and vessels.',
-      aside: 'ENTROPY can finally name the presence earlier ages only saw in fragments.',
+      aside: 'Earlier anomalies now belong to a known nonhuman power.',
     },
     topics: [
       {
@@ -264,6 +264,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
       <h1 id="start-hero-title">Start Here</h1>
       <p class="start-hero__lead">VISCERIUM follows Errack from steel and superstition to orbital war.</p>
       <a class="start-button" href="#start-eras">Choose an era <span aria-hidden="true">↓</span></a>
+      <a class="start-hero__credit" href={attributionRouteForAsset('/assets/images/viscerium-banner.webp')}>Artwork credit</a>
     </div>
   </section>
 
@@ -272,12 +273,11 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
       <div>
         <h2 id="start-intro-title">Errack</h2>
         <p class="start-lead">
-          Kingdoms become republics, ritual becomes doctrine,
-          and warnings survive for centuries after the reasons behind them have been forgotten.
+          Kingdoms become republics and ritual becomes doctrine, while old warnings outlive the reasons behind them.
         </p>
         <p>
-          The setting changes scale without abandoning the people inside it: farmers, soldiers, workers, families and crews
-          live beneath forces they rarely understand in full. The later eras inherit the victories, mistakes and half-truths of the earlier ones.
+          Farmers, soldiers, workers, families and crews live beneath forces they rarely understand in full.
+          Each era inherits the victories, mistakes and half-truths of the one before it.
         </p>
         <a class="start-inline-link" href="/degel-system/errack/">Explore Errack <span aria-hidden="true">→</span></a>
       </div>
@@ -293,7 +293,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
   <section class="start-eras" id="start-eras" aria-labelledby="start-eras-title" tabindex="-1">
     <div class="start-shell">
       <h2 id="start-eras-title">Choose an era</h2>
-      <p class="start-eras__hint" hidden>Pick a card to preview that era here.</p>
+      <p class="start-eras__hint" hidden>Choose one to preview it here. The era primer carries the detail.</p>
       <div class="start-era-grid" role="group" aria-labelledby="start-eras-title">
         {eraData.map((era) => (
           <a
