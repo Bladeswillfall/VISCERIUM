@@ -30,6 +30,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Changed
 
+- Reworked Start Here into an image-led era gateway. Readers choose an era, then move through its powers, Myrkild/Naranor context and concise subject teasers with direct links into the matching era-primer sections.
+
 - Standardised ordinary Codex and timeline action buttons at a half-rem corner radius while retaining square fields and intentional pills. Consolidated shared stylesheet values.
 
 - Reorganised the Codex sidebar with Start Here at the top, Interyears under Eras, cultural calendars under Calendar, and site information separated from lore navigation.
