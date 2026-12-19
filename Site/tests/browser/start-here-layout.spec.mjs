@@ -105,6 +105,27 @@ test('era cards expose a choice before hover and show the active era', async ({ 
   await expect(page.locator('[data-era-panel="smog"]')).toBeVisible();
 });
 
+test('each era has its own atlas treatment and a chapter image', async ({ page }) => {
+  await page.goto(`${startHereUrl}?era=citadel`);
+  const cards = page.locator('button[data-era-choice]');
+  await expect(cards).toHaveCount(4);
+  const colours = await cards.evaluateAll((items) => items.map((card) => getComputedStyle(card).backgroundColor));
+  expect(new Set(colours).size).toBe(4);
+
+  for (const era of ['citadel', 'smog', 'nearsight', 'entropy']) {
+    await cards.filter({ hasText: era.toUpperCase() }).click();
+    const chapter = page.locator(`[data-era-panel="${era}"] .start-focus`);
+    await expect(chapter.getByRole('heading', { name: era.toUpperCase(), exact: true })).toBeVisible();
+    const art = chapter.locator('.start-focus__art');
+    await expect(art).toBeVisible();
+    if (era === 'entropy') {
+      await expect(art.locator('.start-map-mark')).toBeVisible();
+    } else {
+      await expect(art.locator('img')).toHaveAttribute('src', `/assets/maps/variants/Errack-${era.toUpperCase()}-960.webp`);
+    }
+  }
+});
+
 test('choosing an era reveals one focused primer and preserves precise era-primer handoffs', async ({ page }) => {
   await page.goto(startHereUrl, { waitUntil: 'domcontentloaded' });
 

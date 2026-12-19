@@ -337,12 +337,28 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
     {eraData.map((era) => (
       <section id={`start-era-panel-${era.id}`} class={`start-era-panel start-era-panel--${era.id}`} data-era-panel={era.id} hidden>
         <section class="start-focus" aria-labelledby={`start-focus-${era.id}`}>
-          <div class="start-shell start-focus__copy">
-            <p class="start-era-choice__number">{era.number}</p>
-            <h2 id={`start-focus-${era.id}`} tabindex="-1">{era.title}</h2>
-            <p class="start-focus__deck">{era.deck}</p>
-            <a class="start-section-link" href={eraRoutes[era.id]}>Read the {era.title} primer</a>
-            <a class="start-inline-link start-change-era" href="#start-eras">Change era <span aria-hidden="true">↑</span></a>
+          <div class="start-shell start-focus__layout">
+            <div class="start-focus__copy">
+              <p class="start-era-choice__number">{era.number}</p>
+              <h2 id={`start-focus-${era.id}`} tabindex="-1">{era.title}</h2>
+              <p class="start-focus__deck">{era.deck}</p>
+              <a class="start-section-link" href={eraRoutes[era.id]}>Read the {era.title} primer</a>
+              <a class="start-inline-link start-change-era" href="#start-eras">Change era <span aria-hidden="true">↑</span></a>
+            </div>
+            <div class="start-focus__art" aria-hidden="true">
+              {era.map ? (
+                <img
+                  src={era.map.src}
+                  srcset={era.map.srcset}
+                  sizes="(max-width: 44rem) 90vw, 52vw"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <ErrackMapMark />
+              )}
+            </div>
           </div>
         </section>
 
