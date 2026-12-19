@@ -14,7 +14,7 @@ const eraRoutes = {
 const assetRoot = 'https://wa-cdn.nyc3.cdn.digitaloceanspaces.com/user-data/production/4e045179-ba57-4130-8eed-cfdd0223c3d7/uploads/images';
 const nadirMark = `${assetRoot}/598b4c8d3d6aaae231daefd475d4888a.png`;
 const zenithMark = `${assetRoot}/0e0f4f66d44a0c03ce3ec042978a6a2f.png`;
-const resonanceTrail = `${assetRoot}/70c9317a764228e870cb7d68d604a64b.png`;
+const resonanceTrail = '/assets/images/resonance-trail.webp';
 const okseFlag = '/assets/images/1d6a04547df953b36f4d6f8ce73e91f2.webp';
 const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
 
@@ -65,7 +65,7 @@ const eraData = [
       },
       {
         id: 'knowledge',
-        label: 'What they know',
+        label: 'What people know',
         title: 'Survival knowledge comes first.',
         copy: 'Incursions recur. Resonants can reshape matter. Roads, walls and old warnings save lives. The deeper pattern remains unknown.',
         visual: 'marks',
@@ -124,7 +124,7 @@ const eraData = [
       },
       {
         id: 'knowledge',
-        label: 'What they know',
+        label: 'What people know',
         title: 'If it can be numbered, the state can use it.',
         copy: 'Ministries turn incidents into threat grades, production losses and procedures. More records do not make the record honest.',
         visual: 'marks',
@@ -183,7 +183,7 @@ const eraData = [
       },
       {
         id: 'knowledge',
-        label: 'What they know',
+        label: 'What people know',
         title: 'The model becomes policy before it becomes complete.',
         copy: 'Blackouts, subterranean signals and impossible replies show that the network has blind spots with agency.',
         visual: 'marks',
@@ -239,7 +239,7 @@ const eraData = [
       },
       {
         id: 'knowledge',
-        label: 'What they know',
+        label: 'What people know',
         title: 'The larger threat has a name.',
         copy: 'The Naranor are confirmed as organised nonhuman powers. Knowing that much does not reveal their full reach or history.',
         visual: 'marks',
@@ -257,28 +257,22 @@ const eraData = [
 const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as keyof typeof eraRoutes]}#${eraId}-primer-${section}`;
 ---
 
-<div class="start-here-primer editorial-page" data-start-here-primer>
+<div class="start-here-primer editorial-page not-content" data-start-here-primer>
   <section class="start-hero" aria-labelledby="start-hero-title">
-    <div class="start-hero__copy">
-      <p class="start-eyebrow">Start here</p>
-      <h1 id="start-hero-title">VISCERIUM</h1>
-      <p class="start-hero__tagline">One timeline. Four eras. Infinite stories.</p>
-      <p class="start-hero__lead">
-        A single wounded world carried from steel and superstition to orbital war. Kingdoms become republics,
-        ritual becomes science, and old warnings survive long after their meanings are forgotten.
-      </p>
-      <p class="start-hero__question">What will you discover first?</p>
-      <a class="start-button" href="#start-eras">Choose an era</a>
+    <div class="start-shell start-hero__copy">
+      <div class="start-hero__emblem" aria-hidden="true"></div>
+      <h1 id="start-hero-title">Start Here</h1>
+      <p class="start-hero__lead">VISCERIUM follows Errack from steel and superstition to orbital war.</p>
+      <a class="start-button" href="#start-eras">Choose an era <span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
   <section class="start-intro" aria-labelledby="start-intro-title">
     <div class="start-shell start-intro__grid">
       <div>
-        <p class="start-eyebrow">What is VISCERIUM?</p>
-        <h2 id="start-intro-title">A world that remembers.</h2>
+        <h2 id="start-intro-title">Errack</h2>
         <p class="start-lead">
-          VISCERIUM follows Errack through one continuous history. Kingdoms become republics, ritual becomes doctrine,
+          Kingdoms become republics, ritual becomes doctrine,
           and warnings survive for centuries after the reasons behind them have been forgotten.
         </p>
         <p>
@@ -290,71 +284,58 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
       <figure class="start-intro__image">
         <img src="/assets/images/errack.webp" alt="Errack, the inhabited world at the centre of VISCERIUM" loading="lazy" />
         <figcaption>
-          <a href={attributionRouteForAsset('/assets/images/errack.webp')}>Errack artwork attribution</a>
+          <a href={attributionRouteForAsset('/assets/images/errack.webp')}>Artwork credit</a>
         </figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="start-eras" id="start-eras" aria-labelledby="start-eras-title">
-    <header class="start-eras__head">
-      <p class="start-eyebrow">Choose where to enter</p>
-      <h2 id="start-eras-title">Four eras. One history.</h2>
-      <p>Select an era to keep the rest of this page within that period.</p>
-    </header>
-
-    <div class="start-era-grid">
-      {eraData.map((era) => (
-        <a
-          class={`start-era-choice start-era-choice--${era.id}`}
-          href={eraRoutes[era.id]}
-          data-era-choice={era.id}
-          aria-label={`Explore ${era.title}: ${era.chooser}`}
-        >
-          <span class="start-era-choice__visual" aria-hidden="true">
-            {era.map ? (
-              <img
-                src={era.map.src}
-                srcset={era.map.srcset}
-                sizes="(max-width: 44rem) 100vw, (max-width: 68rem) 50vw, 25vw"
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-            ) : (
-              <ErrackMapMark />
-            )}
-          </span>
-          <span class="start-era-choice__scrim" aria-hidden="true"></span>
-          <span class="start-era-choice__copy">
-            <span>{era.number}</span>
-            <strong>{era.title}</strong>
-            <small>{era.chooser}</small>
-            <span class="start-era-choice__summary">{era.deck}</span>
-            <em>Enter {era.title}</em>
-          </span>
-        </a>
-      ))}
+  <section class="start-eras" id="start-eras" aria-labelledby="start-eras-title" tabindex="-1">
+    <div class="start-shell">
+      <h2 id="start-eras-title">Choose an era</h2>
+      <div class="start-era-grid">
+        {eraData.map((era) => (
+          <a
+            class={`start-era-choice start-era-choice--${era.id}`}
+            href={eraRoutes[era.id]}
+            data-era-choice={era.id}
+            aria-labelledby={`start-era-label-${era.id} start-era-subtitle-${era.id}`}
+          >
+            <span class="start-era-choice__visual" aria-hidden="true">
+              {era.map ? (
+                <img
+                  src={era.map.src}
+                  srcset={era.map.srcset}
+                  sizes="(max-width: 44rem) 92vw, (max-width: 72rem) 45vw, 23vw"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <ErrackMapMark />
+              )}
+            </span>
+            <span class="start-era-choice__copy">
+              <span class="start-era-choice__number">{era.number}</span>
+              <strong id={`start-era-label-${era.id}`}>{era.title}</strong>
+              <small id={`start-era-subtitle-${era.id}`}>{era.chooser}</small>
+            </span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
-  <div class="start-era-detail" data-era-detail aria-live="polite">
+  <div class="start-era-detail" data-era-detail>
     {eraData.map((era) => (
       <section class={`start-era-panel start-era-panel--${era.id}`} data-era-panel={era.id} hidden>
         <section class="start-focus" aria-labelledby={`start-focus-${era.id}`}>
-          <div class="start-focus__visual" aria-hidden="true">
-            {era.map ? (
-              <img src={era.map.src} srcset={era.map.srcset} sizes="100vw" alt="" loading="lazy" decoding="async" />
-            ) : (
-              <img src="/assets/images/errack.webp" alt="" loading="lazy" />
-            )}
-          </div>
-          <div class="start-focus__scrim" aria-hidden="true"></div>
           <div class="start-shell start-focus__copy">
-            <p class="start-eyebrow">{era.number}</p>
-            <h2 id={`start-focus-${era.id}`}>{era.title}</h2>
+            <p class="start-era-choice__number">{era.number}</p>
+            <h2 id={`start-focus-${era.id}`} tabindex="-1">{era.title}</h2>
             <p class="start-focus__deck">{era.deck}</p>
-            <a class="start-button" href={eraRoutes[era.id]}>Open {era.title} primer</a>
+            <a class="start-section-link" href={eraRoutes[era.id]}>Read the {era.title} primer</a>
+            <a class="start-inline-link start-change-era" href="#start-eras">Change era <span aria-hidden="true">↑</span></a>
           </div>
         </section>
 
@@ -362,7 +343,6 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
           <div class="start-shell">
             <header class="start-section-head">
               <div>
-                <p class="start-eyebrow">Who shapes this age?</p>
                 <h2 id={`start-powers-${era.id}`}>Powers and factions</h2>
                 <p>{era.powersIntro}</p>
               </div>
@@ -372,32 +352,24 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
             </header>
 
             <div class="start-powers__body">
-              <div class="start-powers__visual" aria-hidden="true">
-                {era.id === 'citadel' ? (
-                  <>
-                    <a href={attributionRouteForAsset(okseFlag)} tabindex="-1">
-                      <img class="start-powers__flag start-powers__flag--okse" src={okseFlag} alt="" loading="lazy" />
-                    </a>
-                    <a href={attributionRouteForAsset(krassFlag)} tabindex="-1">
-                      <img class="start-powers__flag start-powers__flag--krass" src={krassFlag} alt="" loading="lazy" referrerpolicy="no-referrer" />
-                    </a>
-                  </>
-                ) : era.map ? (
-                  <img class="start-powers__map" src={era.map.src} alt="" loading="lazy" />
-                ) : (
-                  <img class="start-powers__map start-powers__map--world" src="/assets/images/errack.webp" alt="" loading="lazy" />
-                )}
-              </div>
+              {era.id === 'citadel' && (
+                <figure class="start-powers__visual">
+                  <img class="start-powers__flag" src={okseFlag} alt="Flag of the Okse Dominion" loading="lazy" />
+                  <img class="start-powers__flag" src={krassFlag} alt="Flag of the Krass Dominion" loading="lazy" />
+                  <figcaption>
+                    <a href={attributionRouteForAsset(okseFlag)}>Okse flag credit</a>
+                    <a href={attributionRouteForAsset(krassFlag)}>Krass flag credit</a>
+                  </figcaption>
+                </figure>
+              )}
 
               <div class="start-power-list">
                 {era.powers.map((power) => (
                   <article class="start-power">
-                    <span>{power.label}</span>
+                    {era.id !== 'citadel' && era.id !== 'smog' && <span>{power.label}</span>}
                     <h3>{power.title}</h3>
                     <p>{power.copy}</p>
-                    <a href={power.href ?? primerSection(era.id, 'powers')}>
-                      {power.href ? `Read ${power.title}` : `Powers of ${era.title}`} <span aria-hidden="true">→</span>
-                    </a>
+                    {power.href && <a href={power.href}>Read {power.title}</a>}
                   </article>
                 ))}
               </div>
@@ -409,61 +381,60 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
           <div class="start-shell">
             <header class="start-section-head">
               <div>
-                <p class="start-eyebrow">Beyond human politics</p>
                 <h2 id={`start-forces-${era.id}`}>Myrkild and Naranor</h2>
-                <p>Both persist across the timeline. Each era understands them differently.</p>
               </div>
               <a class="start-section-link" href={primerSection(era.id, 'knowledge')}>
                 What {era.title} knows <span aria-hidden="true">→</span>
               </a>
             </header>
-          </div>
 
-          <div class="start-force-grid">
-            <article class="start-force start-force--myrkild">
-              <a class="start-force__mark" href={attributionRouteForAsset(nadirMark)} aria-label="Image attribution: symbol associated with the Nadirs">
-                <img src={nadirMark} alt="" loading="lazy" referrerpolicy="no-referrer" />
-              </a>
-              <div class="start-force__copy">
-                <span>Myrkild</span>
-                <h3>{era.myrkild.title}</h3>
-                <p>{era.myrkild.copy}</p>
-                <small>{era.myrkild.aside}</small>
-                <a href={primerSection(era.id, 'essentials')}>Myrkild in {era.title} <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
+            <div class="start-force-grid">
+              <article class="start-force start-force--myrkild">
+                <figure class="start-force__mark">
+                  <img src={nadirMark} alt="Nadir mark" loading="lazy" referrerpolicy="no-referrer" />
+                  <figcaption><a href={attributionRouteForAsset(nadirMark)}>Nadir mark credit</a></figcaption>
+                </figure>
+                <div class="start-force__copy">
+                  <h3>Myrkild</h3>
+                  <p class="start-force__summary">{era.myrkild.title}</p>
+                  <p>{era.myrkild.copy}</p>
+                  <small>{era.myrkild.aside}</small>
+                  <a href={primerSection(era.id, 'essentials')}>Myrkild in {era.title} <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
 
-            <article class="start-force start-force--naranor">
-              <a class="start-force__mark" href={attributionRouteForAsset(zenithMark)} aria-label="Image attribution: symbol associated with the Zeniths">
-                <img src={zenithMark} alt="" loading="lazy" referrerpolicy="no-referrer" />
-              </a>
-              <div class="start-force__copy">
-                <span>Naranor</span>
-                <h3>{era.naranor.title}</h3>
-                <p>{era.naranor.copy}</p>
-                <small>{era.naranor.aside}</small>
-                <a href={primerSection(era.id, 'knowledge')}>Naranor in {era.title} <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
+              <article class="start-force start-force--naranor">
+                <figure class="start-force__mark">
+                  <img src={zenithMark} alt="Zenith mark" loading="lazy" referrerpolicy="no-referrer" />
+                  <figcaption><a href={attributionRouteForAsset(zenithMark)}>Zenith mark credit</a></figcaption>
+                </figure>
+                <div class="start-force__copy">
+                  <h3>Naranor</h3>
+                  <p class="start-force__summary">{era.naranor.title}</p>
+                  <p>{era.naranor.copy}</p>
+                  <small>{era.naranor.aside}</small>
+                  <a href={primerSection(era.id, 'knowledge')}>Naranor in {era.title} <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            </div>
           </div>
         </section>
 
         <section class="start-context" aria-labelledby={`start-context-${era.id}`}>
           <div class="start-shell">
-            <header class="start-section-head start-section-head--compact">
+            <header class="start-section-head">
               <div>
-                <p class="start-eyebrow">A little context</p>
-                <h2 id={`start-context-${era.id}`}>Choose what interests you.</h2>
-                <p>Each subject continues in the {era.title} primer.</p>
+                <h2 id={`start-context-${era.id}`}>Life in {era.title}</h2>
               </div>
             </header>
 
-            <div class="start-topic-tabs" role="group" aria-label={`Choose a ${era.title} primer topic`}>
+            <div class="start-topic-tabs" role="group" aria-labelledby={`start-context-${era.id}`}>
               {era.topics.map((topic, index) => (
                 <button
                   class="start-topic-tab"
                   type="button"
                   data-topic-button={topic.id}
+                  aria-controls={`start-topic-${era.id}-${topic.id}`}
                   aria-pressed={index === 0 ? 'true' : 'false'}
                 >
                   {topic.label}
@@ -473,16 +444,14 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
 
             <div class="start-topic-stage">
               {era.topics.map((topic, index) => (
-                <article class="start-topic" data-topic-panel={topic.id} hidden={index !== 0}>
+                <article class="start-topic" id={`start-topic-${era.id}-${topic.id}`} data-topic-panel={topic.id} hidden={index !== 0}>
                   <div class={`start-topic__visual start-topic__visual--${topic.visual}`} aria-hidden="true">
                     {topic.visual === 'map' && era.map ? (
                       <img src={era.map.src} alt="" loading="lazy" />
                     ) : topic.visual === 'world' ? (
                       <img src="/assets/images/errack.webp" alt="" loading="lazy" />
                     ) : topic.visual === 'resonance' ? (
-                      <a href={attributionRouteForAsset(resonanceTrail)} tabindex="-1">
-                        <img src={resonanceTrail} alt="" loading="lazy" referrerpolicy="no-referrer" />
-                      </a>
+                      <img src={resonanceTrail} alt="" loading="lazy" />
                     ) : (
                       <>
                         <img src={nadirMark} alt="" loading="lazy" referrerpolicy="no-referrer" />
@@ -490,14 +459,15 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
                       </>
                     )}
                   </div>
-                  <div class="start-topic__scrim" aria-hidden="true"></div>
                   <div class="start-topic__copy">
-                    <p class="start-eyebrow">{topic.label} / {era.title}</p>
                     <h3>{topic.title}</h3>
                     <p>{topic.copy}</p>
                     <a href={primerSection(era.id, topic.section)}>
-                      {topic.label} in {era.title} <span aria-hidden="true">→</span>
+                      {topic.id === 'knowledge' ? `What ${era.title} knows` : `${topic.label} in ${era.title}`} <span aria-hidden="true">→</span>
                     </a>
+                    {topic.visual === 'resonance' && (
+                      <a class="start-topic__credit" href={attributionRouteForAsset(resonanceTrail)}>Resonance artwork credit</a>
+                    )}
                   </div>
                 </article>
               ))}
@@ -507,10 +477,9 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
 
         <section class="start-reading" aria-labelledby={`start-reading-${era.id}`}>
           <div class="start-shell">
-            <header class="start-section-head start-section-head--compact">
+            <header class="start-section-head">
               <div>
-                <p class="start-eyebrow">From here</p>
-                <h2 id={`start-reading-${era.id}`}>Keep reading.</h2>
+                <h2 id={`start-reading-${era.id}`}>Keep reading</h2>
               </div>
             </header>
 
@@ -520,7 +489,6 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
                   <span>{item.label}</span>
                   <strong>{item.title}</strong>
                   <p>{item.copy}</p>
-                  <em>Read <span aria-hidden="true">→</span></em>
                 </a>
               ))}
             </div>
@@ -532,7 +500,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
 
   <noscript>
     <div class="start-shell start-noscript">
-      Choose an era above to continue to its primer. The interactive era detail on this page requires JavaScript.
+      Choose an era above to open its primer.
     </div>
   </noscript>
 </div>
@@ -544,7 +512,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
     const primer = root;
     primer.dataset.initialised = 'true';
 
-    const eraChoices = [...primer.querySelectorAll<HTMLElement>('[data-era-choice]')];
+    const eraChoices = [...primer.querySelectorAll<HTMLAnchorElement>('[data-era-choice]')];
     const eraPanels = [...primer.querySelectorAll<HTMLElement>('[data-era-panel]')];
     const eraIds = eraChoices
       .map((choice) => choice.dataset.eraChoice)
@@ -572,7 +540,6 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
 
       eraChoices.forEach((choice) => {
         const selected = choice.dataset.eraChoice === eraId;
-        choice.classList.toggle('is-selected', selected);
         if (selected) choice.setAttribute('aria-current', 'true');
         else choice.removeAttribute('aria-current');
       });
@@ -593,7 +560,8 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
 
       if (shouldScroll && activePanel) {
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        activePanel.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        activePanel.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+        activePanel.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
       }
     }
 

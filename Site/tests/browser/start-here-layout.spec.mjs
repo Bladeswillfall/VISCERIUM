@@ -77,6 +77,7 @@ test('era chooser reuses the published Start Here map assets', async ({ page }) 
     const image = page.locator(`[data-era-choice="${era}"] .start-era-choice__visual img`);
     await expect(image).toHaveAttribute('src', `/assets/maps/variants/Errack-${assetName}-960.webp`);
     await expect(image).toHaveAttribute('srcset', new RegExp(`Errack-${assetName}-480\\.webp 480w.*Errack-${assetName}-1600\\.webp 1600w`));
+    await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((element) => element.complete && element.naturalWidth > 0)).toBe(true);
   }
 
@@ -97,7 +98,7 @@ test('choosing an era reveals one focused primer and preserves precise era-prime
   await expect(page).toHaveURL(/\?era=citadel(?:#.*)?$/);
 
   const panel = page.locator('[data-era-panel="citadel"]');
-  await expect(panel.getByRole('link', { name: 'Open CITADEL primer' })).toHaveAttribute('href', '/eras/citadel/');
+  await expect(panel.getByRole('link', { name: 'Read the CITADEL primer' })).toHaveAttribute('href', '/eras/citadel/');
   await expect(panel.getByRole('link', { name: 'Powers of CITADEL' })).toHaveAttribute('href', '/eras/citadel/#citadel-primer-powers');
   await expect(panel.getByRole('link', { name: 'What CITADEL knows' })).toHaveAttribute('href', '/eras/citadel/#citadel-primer-knowledge');
   await expect(panel.getByRole('link', { name: 'Myrkild in CITADEL' })).toHaveAttribute('href', '/eras/citadel/#citadel-primer-essentials');
@@ -122,7 +123,7 @@ test('topic switcher changes the image-led context without duplicating the era p
   await expect(resonanceButton).toHaveAttribute('aria-pressed', 'true');
   await expect(worldButton).toHaveAttribute('aria-pressed', 'false');
   await expect(panel.locator('[data-topic-panel="resonance"]')).toBeVisible();
-  await expect(panel.locator('[data-topic-panel="resonance"] > .start-topic__copy > a')).toHaveAttribute(
+  await expect(panel.getByRole('link', { name: 'Resonance in NEARSIGHT' })).toHaveAttribute(
     'href',
     '/eras/nearsight/#nearsight-primer-essentials',
   );
@@ -135,7 +136,7 @@ test('topic switcher changes the image-led context without duplicating the era p
   );
 });
 
-test('individual powers link to articles while undeveloped powers fall back to the era powers section', async ({ page }) => {
+test('individual powers link to articles without repeating the overview link', async ({ page }) => {
   await page.goto(`${startHereUrl}?era=entropy`, { waitUntil: 'domcontentloaded' });
 
   const panel = page.locator('[data-era-panel="entropy"]');
@@ -145,6 +146,7 @@ test('individual powers link to articles while undeveloped powers fall back to t
     'href',
     '/eras/entropy/#entropy-primer-powers',
   );
+  await expect(panel.locator('.start-power-list').getByRole('link', { name: 'Powers of ENTROPY' })).toHaveCount(0);
   await expect(panel.getByRole('link', { name: 'Read Juggernaut Compact' })).toHaveAttribute(
     'href',
     '/eras/entropy/events/the-juggernaut-compact/',
@@ -160,6 +162,7 @@ test('narrow layout remains image-led without horizontal overflow', async ({ pag
   await page.goto(`${startHereUrl}?era=citadel`, { waitUntil: 'domcontentloaded' });
 
   await expect(page.locator('.start-era-choice')).toHaveCount(4);
+  await expect(page.locator('mobile-starlight-toc')).toBeHidden();
   await expect(page.locator('[data-era-panel="citadel"]')).toBeVisible();
 
   const state = await page.evaluate(() => ({
@@ -180,4 +183,74 @@ test('Start Here suppresses article social and discussion modules', async ({ pag
   await expect(page.locator('.codex-contributors')).toBeHidden();
   await expect(page.locator('.codex-webmentions')).toBeHidden();
   await expect(page.locator('giscus-comments')).toBeHidden();
+});
+
+test('all four eras work from the keyboard and respect reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => {
+    const scrollIntoView = HTMLElement.prototype.scrollIntoView;
+    HTMLElement.prototype.scrollIntoView = function (options) {
+      const era = this.dataset.eraPanel;
+      if (era && typeof options === 'object') this.dataset.scrollBehavior = options.behavior;
+      return scrollIntoView.call(this, options);
+    };
+  });
+  await page.goto(startHereUrl);
+
+  await page.getByRole('link', { name: 'Choose an era' }).click();
+  await expect(page).toHaveURL(/#start-eras$/);
+
+  for (const era of ['citadel', 'smog', 'nearsight', 'entropy']) {
+    const choice = page.locator(`[data-era-choice="${era}"]`);
+    const panel = page.locator(`[data-era-panel="${era}"]`);
+    await choice.focus();
+    await choice.press('Enter');
+    await expect(choice).toHaveAttribute('aria-current', 'true');
+    await expect(panel).toHaveAttribute('data-scroll-behavior', 'instant');
+    await expect(page.locator('[data-era-panel]:visible')).toHaveCount(1);
+    await expect(panel.getByRole('heading', { name: era.toUpperCase(), exact: true })).toBeFocused();
+
+    for (const topic of ['resonance', 'knowledge', 'world']) {
+      const button = panel.locator(`[data-topic-button="${topic}"]`);
+      await button.focus();
+      await button.press('Space');
+      await expect(button).toHaveAttribute('aria-pressed', 'true');
+      await expect(panel.locator('[data-topic-panel]:visible')).toHaveCount(1);
+      await expect(panel.locator(`[data-topic-panel="${topic}"]`)).toBeVisible();
+    }
+  }
+  await page.locator('[data-era-panel="entropy"]').getByRole('link', { name: 'Change era' }).click();
+  await expect(page.getByRole('region', { name: 'Choose an era' })).toBeFocused();
+});
+
+test('era links still navigate to primers without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  try {
+    await page.goto(startHereUrl);
+    await page.locator('[data-era-choice="smog"]').click();
+    await expect(page).toHaveURL(/\/eras\/smog\/$/);
+  } finally {
+    await context.close();
+  }
+});
+
+test('credits are reachable on the artwork and on the Resonance panel', async ({ page }) => {
+  await page.goto(`${startHereUrl}?era=citadel`);
+  const panel = page.locator('[data-era-panel="citadel"]');
+  for (const credit of [
+    panel.getByRole('link', { name: 'Okse flag credit' }),
+    panel.getByRole('link', { name: 'Krass flag credit' }),
+    panel.getByRole('link', { name: 'Nadir mark credit' }),
+    panel.getByRole('link', { name: 'Zenith mark credit' }),
+  ]) {
+    await expect(credit).toHaveAttribute('href', /^\/attribution\//);
+    await credit.click({ trial: true });
+    await credit.focus();
+    await expect(credit).toBeFocused();
+  }
+  await panel.getByRole('button', { name: 'Resonance' }).click();
+  const resonanceCredit = panel.getByRole('link', { name: 'Resonance artwork credit' });
+  await expect(resonanceCredit).toHaveAttribute('href', /^\/attribution\//);
+  await resonanceCredit.click({ trial: true });
 });
