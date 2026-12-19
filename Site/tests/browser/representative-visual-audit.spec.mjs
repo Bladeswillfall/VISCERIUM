@@ -41,10 +41,12 @@ for (const { theme, name, width, height } of [
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     await expect(page.locator('.start-here-primer')).toBeVisible();
 
-    await page.locator('[data-breadcrumb-group="era"] [data-value="citadel"]').click();
-    await page.locator('[data-breadcrumb-group="world"] [data-value="danger"]').click();
-    await page.locator('[data-breadcrumb-group="thread"] [data-value="resonance"]').click();
-    await expect(page.locator('.start-route-card')).toHaveCount(3);
+    await page.locator('[data-era-choice="citadel"]').click();
+    const citadelPanel = page.locator('[data-era-panel="citadel"]');
+    await expect(citadelPanel).toBeVisible();
+    await citadelPanel.locator('[data-topic-button="resonance"]').click();
+    await expect(citadelPanel.locator('[data-topic-panel="resonance"]')).toBeVisible();
+    await expect(citadelPanel.locator('.start-reading__item')).toHaveCount(3);
     expect(await page.evaluate(() => (
       document.documentElement.scrollWidth > document.documentElement.clientWidth + 1
     ))).toBe(false);
