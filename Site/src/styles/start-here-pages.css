@@ -155,11 +155,16 @@
 
 .start-here-primer figcaption a { color: inherit; }
 
-/* The maps read as four plates in an index, not four competing hero panels. */
+/* Atlas plates use the artwork to identify the choices, not as a text backdrop. */
 .start-eras {
   --start-title: var(--home-text-fixed);
   --start-link: var(--home-text-fixed);
   background: var(--home-void);
+  color: var(--home-text-soft-fixed);
+}
+
+.start-eras .start-eras__hint {
+  margin-block: .55rem 0;
   color: var(--home-text-soft-fixed);
 }
 
@@ -171,10 +176,37 @@
 }
 
 .start-era-choice {
+  --era-card-face: color-mix(in oklch, var(--home-void) 88%, var(--home-text-fixed));
+  --era-card-edge: color-mix(in oklch, var(--era-card-face) 66%, var(--home-text-fixed));
   display: grid;
   grid-template-rows: auto 1fr;
-  text-decoration: none;
+  min-inline-size: 0;
+  padding: 0;
+  border: 1px solid var(--era-card-edge);
+  border-radius: var(--codex-radius);
+  background: var(--era-card-face);
   color: var(--home-text-fixed);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.start-era-choice[aria-pressed='true'] {
+  --era-card-face: color-mix(in oklch, var(--start-era) 16%, var(--home-void));
+  --era-card-edge: color-mix(in oklch, var(--start-era) 55%, var(--home-text-fixed));
+}
+
+.start-era-choice:focus-visible { border-color: var(--home-text-fixed); }
+
+@media (hover: hover) {
+  .start-era-choice:hover {
+    background-color: color-mix(in oklch, var(--era-card-face) 82%, var(--home-text-fixed));
+    border-color: var(--home-text-fixed);
+  }
+
+  .start-era-choice:hover .start-era-choice__visual > :is(img, svg) { opacity: 1; }
 }
 
 .start-era-choice--citadel,
@@ -189,10 +221,18 @@
 .start-era-choice__visual {
   display: grid;
   place-items: center;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 2 / 1;
   background: color-mix(in oklch, var(--start-era) 12%, var(--home-void));
   overflow: hidden;
 }
+
+.start-era-choice__visual > :is(img, svg) {
+  opacity: .82;
+  transition: opacity 160ms ease;
+}
+
+.start-era-choice:focus-visible .start-era-choice__visual > :is(img, svg),
+.start-era-choice[aria-pressed='true'] .start-era-choice__visual > :is(img, svg) { opacity: 1; }
 
 .start-era-choice__visual img {
   inline-size: 100%;
@@ -212,9 +252,11 @@
 
 .start-era-choice__copy {
   display: grid;
-  align-content: start;
+  grid-template-rows: auto auto 1fr auto;
+  align-items: start;
   gap: .25rem;
-  padding: .85rem .55rem;
+  min-inline-size: 0;
+  padding: .85rem clamp(.65rem, 1.4vw, 1rem);
 }
 
 .start-era-choice__number {
@@ -233,15 +275,42 @@
   font-size: .92rem;
 }
 
-.start-era-choice:hover strong,
-.start-era-choice:focus-visible strong,
-.start-era-choice[aria-current='true'] strong {
-  text-decoration: underline;
-  text-underline-offset: .16em;
+.start-era-choice__action {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin-block-start: .65rem;
+  font: 700 .86rem/1.3 var(--vc-font-ui);
 }
 
-.start-era-choice[aria-current='true'] .start-era-choice__copy {
-  background: color-mix(in oklch, var(--start-era) 16%, var(--home-void));
+.start-era-choice__marker,
+.start-era-choice__choose,
+.start-era-choice__selected,
+button.start-era-choice .start-era-choice__open { display: none; }
+
+button.start-era-choice .start-era-choice__marker {
+  display: grid;
+  place-items: center;
+  inline-size: .9rem;
+  block-size: .9rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.start-era-choice[aria-pressed='false'] .start-era-choice__choose,
+.start-era-choice[aria-pressed='true'] .start-era-choice__selected { display: inline; }
+
+.start-era-choice[aria-pressed='true'] .start-era-choice__marker::after {
+  content: '';
+  inline-size: .4rem;
+  block-size: .4rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-era-choice,
+  .start-era-choice__visual > :is(img, svg) { transition: none; }
 }
 
 .start-focus {
@@ -463,9 +532,9 @@
   .start-force-grid,
   .start-topic,
   .start-reading__list { grid-template-columns: minmax(0, 1fr); }
-  .start-era-choice { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-rows: auto; }
-  .start-era-choice__copy { align-content: center; padding-inline-start: .8rem; }
-  .start-era-choice__visual { min-block-size: 5.5rem; }
+  .start-era-choice { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); grid-template-rows: auto; }
+  .start-era-choice__copy { grid-template-rows: auto; align-content: center; }
+  .start-era-choice__visual { aspect-ratio: auto; min-block-size: 5.5rem; }
   .start-power,
   .start-force,
   .start-reading__item { grid-template-rows: auto; grid-row: auto; }
@@ -474,6 +543,7 @@
 }
 
 @media (forced-colors: active) {
-  .start-era-choice[aria-current='true'] strong,
+  .start-era-choice[aria-pressed='true'] { border-color: Highlight; }
+  .start-era-choice[aria-pressed='true'] .start-era-choice__marker::after { background: Highlight; forced-color-adjust: none; }
   .start-topic-tab[aria-pressed='true'] { color: LinkText; text-decoration: underline; }
 }

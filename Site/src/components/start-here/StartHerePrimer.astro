@@ -293,7 +293,8 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
   <section class="start-eras" id="start-eras" aria-labelledby="start-eras-title" tabindex="-1">
     <div class="start-shell">
       <h2 id="start-eras-title">Choose an era</h2>
-      <div class="start-era-grid">
+      <p class="start-eras__hint" hidden>Pick a card to preview that era here.</p>
+      <div class="start-era-grid" role="group" aria-labelledby="start-eras-title">
         {eraData.map((era) => (
           <a
             class={`start-era-choice start-era-choice--${era.id}`}
@@ -319,6 +320,12 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
               <span class="start-era-choice__number">{era.number}</span>
               <strong id={`start-era-label-${era.id}`}>{era.title}</strong>
               <small id={`start-era-subtitle-${era.id}`}>{era.chooser}</small>
+              <span class="start-era-choice__action" aria-hidden="true">
+                <span class="start-era-choice__marker"></span>
+                <span class="start-era-choice__open">Open primer</span>
+                <span class="start-era-choice__choose">Choose</span>
+                <span class="start-era-choice__selected">Selected</span>
+              </span>
             </span>
           </a>
         ))}
@@ -328,7 +335,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
 
   <div class="start-era-detail" data-era-detail>
     {eraData.map((era) => (
-      <section class={`start-era-panel start-era-panel--${era.id}`} data-era-panel={era.id} hidden>
+      <section id={`start-era-panel-${era.id}`} class={`start-era-panel start-era-panel--${era.id}`} data-era-panel={era.id} hidden>
         <section class="start-focus" aria-labelledby={`start-focus-${era.id}`}>
           <div class="start-shell start-focus__copy">
             <p class="start-era-choice__number">{era.number}</p>
@@ -512,12 +519,30 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
     const primer = root;
     primer.dataset.initialised = 'true';
 
-    const eraChoices = [...primer.querySelectorAll<HTMLAnchorElement>('[data-era-choice]')];
     const eraPanels = [...primer.querySelectorAll<HTMLElement>('[data-era-panel]')];
-    const eraIds = eraChoices
-      .map((choice) => choice.dataset.eraChoice)
-      .filter((value): value is string => Boolean(value));
-    const validEras = new Set(eraIds);
+
+    // Keep working primer links in the HTML; only turn them into buttons once selection is available.
+    const eraChoices = [...primer.querySelectorAll<HTMLAnchorElement>('a[data-era-choice]')].map((link) => {
+      const eraId = link.dataset.eraChoice;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = link.className;
+      button.dataset.eraChoice = eraId;
+      button.setAttribute('aria-labelledby', link.getAttribute('aria-labelledby') ?? '');
+      button.setAttribute('aria-controls', `start-era-panel-${eraId}`);
+      button.setAttribute('aria-pressed', 'false');
+      button.append(...link.childNodes);
+      button.addEventListener('click', () => {
+        if (eraId) selectEra(eraId);
+      });
+      const focused = document.activeElement === link;
+      link.replaceWith(button);
+      if (focused) button.focus({ preventScroll: true });
+      return button;
+    });
+
+    const eraHint = primer.querySelector<HTMLElement>('.start-eras__hint');
+    if (eraHint) eraHint.hidden = false;
 
     function setTopic(panel: HTMLElement, topicId: string | null) {
       if (!topicId) return;
@@ -534,50 +559,32 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
     }
 
     function selectEra(eraId: string, shouldScroll = true) {
-      if (!validEras.has(eraId)) return;
+      const activePanel = eraPanels.find((panel) => panel.dataset.eraPanel === eraId);
+      if (!activePanel) return;
 
       primer.dataset.activeEra = eraId;
 
       eraChoices.forEach((choice) => {
-        const selected = choice.dataset.eraChoice === eraId;
-        if (selected) choice.setAttribute('aria-current', 'true');
-        else choice.removeAttribute('aria-current');
+        choice.setAttribute('aria-pressed', String(choice.dataset.eraChoice === eraId));
       });
 
       eraPanels.forEach((panel) => {
         panel.hidden = panel.dataset.eraPanel !== eraId;
       });
 
-      const activePanel = eraPanels.find((panel) => panel.dataset.eraPanel === eraId) ?? null;
-      if (activePanel) {
-        const firstTopic = activePanel.querySelector<HTMLButtonElement>('[data-topic-button]');
-        setTopic(activePanel, firstTopic?.dataset.topicButton ?? null);
-      }
+      const firstTopic = activePanel.querySelector<HTMLButtonElement>('[data-topic-button]');
+      setTopic(activePanel, firstTopic?.dataset.topicButton ?? null);
 
       const url = new URL(window.location.href);
       url.searchParams.set('era', eraId);
       window.history.replaceState(null, '', url);
 
-      if (shouldScroll && activePanel) {
+      if (shouldScroll) {
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         activePanel.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
         activePanel.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
       }
     }
-
-    eraChoices.forEach((choice) => {
-      choice.addEventListener('click', (event) => {
-        if (
-          event instanceof MouseEvent
-          && (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-        ) return;
-
-        const eraId = choice.dataset.eraChoice;
-        if (!eraId) return;
-        event.preventDefault();
-        selectEra(eraId);
-      });
-    });
 
     primer.addEventListener('click', (event) => {
       const target = event.target;
@@ -591,6 +598,6 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
     });
 
     const initialEra = new URL(window.location.href).searchParams.get('era');
-    if (initialEra && validEras.has(initialEra)) selectEra(initialEra, false);
+    if (initialEra) selectEra(initialEra, false);
   }
 </script>

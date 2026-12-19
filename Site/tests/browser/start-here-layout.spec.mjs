@@ -84,13 +84,34 @@ test('era chooser reuses the published Start Here map assets', async ({ page }) 
   await expect(page.locator('[data-era-choice="entropy"] .start-map-mark')).toHaveCount(1);
 });
 
+test('era cards expose a choice before hover and show the active era', async ({ page }) => {
+  await page.goto(startHereUrl);
+  const citadel = page.getByRole('button', { name: /CITADEL/ });
+  const smog = page.getByRole('button', { name: /SMOG/ });
+  const visual = citadel.locator('img');
+
+  await expect(citadel.locator('.start-era-choice__choose')).toBeVisible();
+  await expect(citadel).toHaveAttribute('aria-controls', 'start-era-panel-citadel');
+  await expect(visual).toHaveCSS('opacity', '0.82');
+  await citadel.hover();
+  await expect(visual).toHaveCSS('opacity', '1');
+  await expect(citadel).toHaveCSS('transform', 'none');
+
+  await citadel.click();
+  await expect(citadel.locator('.start-era-choice__selected')).toBeVisible();
+  await smog.click();
+  await expect(smog.locator('.start-era-choice__selected')).toBeVisible();
+  await expect(citadel.locator('.start-era-choice__choose')).toBeVisible();
+  await expect(page.locator('[data-era-panel="smog"]')).toBeVisible();
+});
+
 test('choosing an era reveals one focused primer and preserves precise era-primer handoffs', async ({ page }) => {
   await page.goto(startHereUrl, { waitUntil: 'domcontentloaded' });
 
-  const citadelChoice = page.locator('[data-era-choice="citadel"]');
+  const citadelChoice = page.getByRole('button', { name: /CITADEL/ });
   await citadelChoice.click();
 
-  await expect(citadelChoice).toHaveAttribute('aria-current', 'true');
+  await expect(citadelChoice).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('[data-era-panel="citadel"]')).toBeVisible();
   await expect(page.locator('[data-era-panel="smog"]')).toBeHidden();
   await expect(page.locator('[data-era-panel="nearsight"]')).toBeHidden();
@@ -204,8 +225,9 @@ test('all four eras work from the keyboard and respect reduced motion', async ({
     const choice = page.locator(`[data-era-choice="${era}"]`);
     const panel = page.locator(`[data-era-panel="${era}"]`);
     await choice.focus();
-    await choice.press('Enter');
-    await expect(choice).toHaveAttribute('aria-current', 'true');
+    await choice.press(era === 'smog' ? 'Space' : 'Enter');
+    await expect(choice).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-era-choice][aria-pressed="true"]')).toHaveCount(1);
     await expect(panel).toHaveAttribute('data-scroll-behavior', 'instant');
     await expect(page.locator('[data-era-panel]:visible')).toHaveCount(1);
     await expect(panel.getByRole('heading', { name: era.toUpperCase(), exact: true })).toBeFocused();
@@ -228,7 +250,8 @@ test('era links still navigate to primers without JavaScript', async ({ browser 
   const page = await context.newPage();
   try {
     await page.goto(startHereUrl);
-    await page.locator('[data-era-choice="smog"]').click();
+    await expect(page.getByRole('button', { name: /SMOG/ })).toHaveCount(0);
+    await page.getByRole('group', { name: 'Choose an era' }).getByRole('link', { name: /^SMOG/ }).click();
     await expect(page).toHaveURL(/\/eras\/smog\/$/);
   } finally {
     await context.close();
