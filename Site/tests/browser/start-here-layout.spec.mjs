@@ -61,6 +61,20 @@ test('Start Here owns the full editorial canvas without the ordinary article mas
   expect(geometry.gridTemplateColumns.split(' ').length).toBe(1);
 });
 
+test('hero uses the existing VISCERIUM banner as the page signature', async ({ page }) => {
+  await page.goto(startHereUrl, { waitUntil: 'domcontentloaded' });
+
+  const hero = page.locator('.start-hero');
+  await expect(hero).toBeVisible();
+
+  const backgroundImage = await hero.evaluate((element) => getComputedStyle(element, '::before').backgroundImage);
+  expect(backgroundImage).toContain('/assets/images/viscerium-banner.webp');
+
+  const credit = hero.getByRole('link', { name: 'Artwork credit' });
+  await expect(credit).toHaveAttribute('href', '/attribution/images/viscerium-banner-webp/');
+  await credit.click({ trial: true });
+});
+
 test('era chooser reuses the published Start Here map assets', async ({ page }) => {
   await page.goto(startHereUrl, { waitUntil: 'domcontentloaded' });
 
