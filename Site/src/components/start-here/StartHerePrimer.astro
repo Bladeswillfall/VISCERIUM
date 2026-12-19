@@ -262,7 +262,12 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
     <div class="start-hero__copy">
       <p class="start-eyebrow">Start here</p>
       <h1 id="start-hero-title">VISCERIUM</h1>
-      <p class="start-hero__lead">One world across four eras, from steel and superstition to orbital war.</p>
+      <p class="start-hero__tagline">One timeline. Four eras. Infinite stories.</p>
+      <p class="start-hero__lead">
+        A single wounded world carried from steel and superstition to orbital war. Kingdoms become republics,
+        ritual becomes science, and old warnings survive long after their meanings are forgotten.
+      </p>
+      <p class="start-hero__question">What will you discover first?</p>
       <a class="start-button" href="#start-eras">Choose an era</a>
     </div>
   </section>
@@ -271,9 +276,14 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
     <div class="start-shell start-intro__grid">
       <div>
         <p class="start-eyebrow">What is VISCERIUM?</p>
-        <h2 id="start-intro-title">Same world. Later consequences.</h2>
+        <h2 id="start-intro-title">A world that remembers.</h2>
         <p class="start-lead">
-          VISCERIUM follows Errack across four eras. Places, beliefs and old mistakes survive into later centuries under different names.
+          VISCERIUM follows Errack through one continuous history. Kingdoms become republics, ritual becomes doctrine,
+          and warnings survive for centuries after the reasons behind them have been forgotten.
+        </p>
+        <p>
+          The setting changes scale without abandoning the people inside it: farmers, soldiers, workers, families and crews
+          live beneath forces they rarely understand in full. The later eras inherit the victories, mistakes and half-truths of the earlier ones.
         </p>
         <a class="start-inline-link" href="/degel-system/errack/">Explore Errack <span aria-hidden="true">→</span></a>
       </div>
@@ -320,6 +330,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
             <span>{era.number}</span>
             <strong>{era.title}</strong>
             <small>{era.chooser}</small>
+            <span class="start-era-choice__summary">{era.deck}</span>
             <em>Enter {era.title}</em>
           </span>
         </a>
@@ -340,8 +351,9 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
           </div>
           <div class="start-focus__scrim" aria-hidden="true"></div>
           <div class="start-shell start-focus__copy">
-            <p class="start-eyebrow">{era.number} / {era.title}</p>
-            <h2 id={`start-focus-${era.id}`}>{era.deck}</h2>
+            <p class="start-eyebrow">{era.number}</p>
+            <h2 id={`start-focus-${era.id}`}>{era.title}</h2>
+            <p class="start-focus__deck">{era.deck}</p>
             <a class="start-button" href={eraRoutes[era.id]}>Open {era.title} primer</a>
           </div>
         </section>
@@ -578,7 +590,8 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
       window.history.replaceState(null, '', url);
 
       if (shouldScroll && activePanel instanceof HTMLElement) {
-        activePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        activePanel.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
       }
     }
 
