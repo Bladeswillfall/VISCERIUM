@@ -133,7 +133,9 @@ test('Rybbit archive queries preserve interactions, session acquisition and coar
 
   const interactions = buildInteractionStatsQuery(input);
   assert.match(interactions, /e\.type != 'pageview'/);
-  assert.match(interactions, /CAST\(e\.props AS String\) AS properties/);
+  assert.match(interactions, /toJSONString\(mapFilter/);
+  assert.match(interactions, /JSONExtractString\(CAST\(e\.props AS String\), 'placement'\)/);
+  assert.doesNotMatch(interactions, /CAST\(e\.props AS String\) AS properties/);
   assert.match(interactions, /uniqExact\(e\.session_id\)/);
   assert.match(interactions, /is_datacenter_asn = 1, 'yes', 'no'/);
 
