@@ -17,269 +17,512 @@ const zenithMark = `${assetRoot}/0e0f4f66d44a0c03ce3ec042978a6a2f.png`;
 const resonanceTrail = `${assetRoot}/70c9317a764228e870cb7d68d604a64b.png`;
 const okseFlag = '/assets/images/1d6a04547df953b36f4d6f8ce73e91f2.webp';
 const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
+
+const eraData = [
+  {
+    id: 'citadel',
+    number: 'Era I',
+    title: 'CITADEL',
+    chooser: 'Steel & folklore',
+    deck: 'A village, a road, a siege, a disputed inheritance. Resonance exists beside ordinary labour, politics and violence.',
+    map: {
+      src: '/assets/maps/variants/Errack-CITADEL-960.webp',
+      srcset: '/assets/maps/variants/Errack-CITADEL-480.webp 480w, /assets/maps/variants/Errack-CITADEL-960.webp 960w, /assets/maps/variants/Errack-CITADEL-1600.webp 1600w',
+    },
+    powersIntro: 'Crowns, councils, clans and republics divide Errack between them.',
+    powers: [
+      { label: 'Nation', title: 'Okse Dominion', copy: 'A mountain bulwark built around endurance, fortification and Vetruxi inheritance.', href: '/eras/citadel/nations/okse-dominion/' },
+      { label: 'Nation', title: 'Krass Dominion', copy: 'A highland dominion where tradition, cunning and knowledge of the land carry military weight.', href: '/eras/citadel/nations/krass-dominion/' },
+      { label: 'Nation', title: 'Republic of Askalia', copy: 'A mercantile republic where private interests press hard against public rule.', href: '/eras/citadel/nations/republic-of-askalia/' },
+      { label: 'Nation', title: 'Kingdom of Satol', copy: 'A fertile kingdom of farms, forests and contested roads.', href: '/eras/citadel/nations/kingdom-of-satol/' },
+    ],
+    myrkild: {
+      title: 'Monsters, blights and demons.',
+      copy: 'People meet Myrkild as local horrors rather than one coherent species. Roads fail, caravans vanish and fortified towns can become islands overnight.',
+      aside: 'The explanation may be wrong while the warning remains useful.',
+    },
+    naranor: {
+      title: 'Unknown in this age.',
+      copy: 'Strange lights, impossible zones and disappearances point to a presence that CITADEL has no useful name for.',
+      aside: 'The reader knows the name Naranor. CITADEL does not.',
+    },
+    topics: [
+      {
+        id: 'world',
+        label: 'Errack',
+        title: 'Terrain decides what can happen.',
+        copy: 'Travel follows roads, rivers, passes and weather. Military strength still depends on harvests, labour, trade and access.',
+        visual: 'map',
+        section: 'world',
+      },
+      {
+        id: 'resonance',
+        label: 'Resonance',
+        title: 'Ritual comes before theory.',
+        copy: 'People meet Resonance through inherited practice, religion, fear and local knowledge. Power takes effort and leaves a physical cost.',
+        visual: 'resonance',
+        section: 'essentials',
+      },
+      {
+        id: 'knowledge',
+        label: 'What they know',
+        title: 'Survival knowledge comes first.',
+        copy: 'Incursions recur. Resonants can reshape matter. Roads, walls and old warnings save lives. The deeper pattern remains unknown.',
+        visual: 'marks',
+        section: 'knowledge',
+      },
+    ],
+    reading: [
+      { label: 'Event', title: 'The Breaking of Lorndale', copy: 'Experience Resonance as catastrophe before later eras try to classify it.', href: '/eras/citadel/events/the-breaking-of-lorndale/' },
+      { label: 'Era primer', title: 'CITADEL', copy: 'Continue with the period, its powers and what people of the age understand.', href: eraRoutes.citadel },
+      { label: 'World', title: 'Errack', copy: 'Move outward into the planet beneath the history.', href: '/degel-system/errack/' },
+    ],
+  },
+  {
+    id: 'smog',
+    number: 'Era II',
+    title: 'SMOG',
+    chooser: 'Industry & war',
+    deck: 'Industry changes the scale of war and ordinary life. Older dangers become subjects of measurement, administration and industrial use.',
+    map: {
+      src: '/assets/maps/variants/Errack-SMOG-960.webp',
+      srcset: '/assets/maps/variants/Errack-SMOG-480.webp 480w, /assets/maps/variants/Errack-SMOG-960.webp 960w, /assets/maps/variants/Errack-SMOG-1600.webp 1600w',
+    },
+    powersIntro: 'States still matter, but factories, labour and Resonant institutions can stop a city or keep a front alive.',
+    powers: [
+      { label: 'Power', title: 'Industrial governments', copy: 'States tied together and divided by coal, rail, munitions and mass war.', href: null },
+      { label: 'Power', title: 'Furnace combines', copy: 'Industrial syndicates whose control of fuel, steel and housing becomes political power.', href: null },
+      { label: 'Power', title: 'Labour unions', copy: 'Workers able to halt machinery that both city and army depend upon.', href: null },
+      { label: 'Power', title: 'Resonant corps', copy: 'Conscripted specialists used as battlefield assets, industrial tools and countermeasures.', href: null },
+    ],
+    myrkild: {
+      title: 'Incursions become a military category.',
+      copy: 'Myrkild can be catalogued, fought and destroyed with concentrated industrial force, but their larger organisation remains disputed.',
+      aside: 'More firepower also gives humanity more ways to scale a bad answer.',
+    },
+    naranor: {
+      title: 'Signs of another war.',
+      copy: 'Myrkild deployment suggests they are fighting something beyond humanity. The evidence remains indirect.',
+      aside: 'The reader knows the name Naranor. SMOG has not confirmed it.',
+    },
+    topics: [
+      {
+        id: 'world',
+        label: 'Errack',
+        title: 'Industry redraws distance.',
+        copy: 'Rail, roads and factory cities compress some journeys while making ports, crossings and supply routes more important.',
+        visual: 'map',
+        section: 'world',
+      },
+      {
+        id: 'resonance',
+        label: 'Resonance',
+        title: 'Measurement arrives before understanding.',
+        copy: 'Practices once kept by ritual or custom become subjects of gauges, laboratories and state programmes.',
+        visual: 'resonance',
+        section: 'essentials',
+      },
+      {
+        id: 'knowledge',
+        label: 'What they know',
+        title: 'If it can be numbered, the state can use it.',
+        copy: 'Ministries turn incidents into threat grades, production losses and procedures. More records do not make the record honest.',
+        visual: 'marks',
+        section: 'knowledge',
+      },
+    ],
+    reading: [
+      { label: 'Event', title: 'The Nine-Stack Strike', copy: 'Enter the industrial age through labour, production and the machinery of war.', href: '/eras/smog/events/the-nine-stack-strike/' },
+      { label: 'Era primer', title: 'SMOG', copy: 'Continue with the period, its institutions and the front.', href: eraRoutes.smog },
+      { label: 'Timeline', title: 'Complete timeline', copy: 'See what SMOG inherits and what it leaves behind.', href: '/timelines/super/' },
+    ],
+  },
+  {
+    id: 'nearsight',
+    number: 'Era III',
+    title: 'NEARSIGHT',
+    chooser: 'Networks & certainty',
+    deck: 'Satellites, robotics and networks expose more of Errack. Better evidence still produces bad conclusions.',
+    map: {
+      src: '/assets/maps/variants/Errack-NEARSIGHT-960.webp',
+      srcset: '/assets/maps/variants/Errack-NEARSIGHT-480.webp 480w, /assets/maps/variants/Errack-NEARSIGHT-960.webp 960w, /assets/maps/variants/Errack-NEARSIGHT-1600.webp 1600w',
+    },
+    powersIntro: 'Multinational blocs and specialist forces compete over territory, logistics and the information surrounding a war.',
+    powers: [
+      { label: 'Faction', title: 'Allied Special Tactics Union', copy: 'A fast multinational specialist force built around advanced equipment and rapid intervention.', href: '/eras/nearsight/events/formation-of-astu/' },
+      { label: 'Bloc', title: 'Trans-Continental Socialist Confederation', copy: 'A continental power whose supporting armoured formations are designed to become mobile walls.', href: '/eras/nearsight/events/tcsc-bastion-doctrine-adopted/' },
+      { label: 'Coalition', title: 'Jade Current Compact', copy: 'An expeditionary coalition pairing modular military systems with strong civil and logistical compatibility.', href: '/eras/nearsight/events/first-jade-current-compact-deployment/' },
+      { label: 'Alliance', title: 'Aquillan Seas Trade Union', copy: 'A maritime and economic alliance built on trade, intelligence sharing and partner states.', href: null },
+    ],
+    myrkild: {
+      title: 'The enemy adapts faster than the model.',
+      copy: 'Myrkild are grouped by behaviour, morphology and signal pattern, then tracked through migration signatures and sensor networks.',
+      aside: 'Classification improves faster than certainty about their purpose.',
+    },
+    naranor: {
+      title: 'The anomaly has structure.',
+      copy: 'Satellites reveal sealed zones, failed approaches and objects in space that do not move naturally.',
+      aside: 'Humanity can observe the pattern before it can identify the Naranor behind it.',
+    },
+    topics: [
+      {
+        id: 'world',
+        label: 'Errack',
+        title: 'The planet is mapped, not mastered.',
+        copy: 'Remote sensing and modern infrastructure make Errack easier to observe and cross. Mapped ground can still be unsafe or badly understood.',
+        visual: 'map',
+        section: 'world',
+      },
+      {
+        id: 'resonance',
+        label: 'Resonance',
+        title: 'Countermeasures do not close the question.',
+        copy: 'Military and scientific institutions measure Resonance and build doctrine around it. Noise fields can disrupt an effect without explaining it.',
+        visual: 'resonance',
+        section: 'essentials',
+      },
+      {
+        id: 'knowledge',
+        label: 'What they know',
+        title: 'The model becomes policy before it becomes complete.',
+        copy: 'Blackouts, subterranean signals and impossible replies show that the network has blind spots with agency.',
+        visual: 'marks',
+        section: 'knowledge',
+      },
+    ],
+    reading: [
+      { label: 'Event', title: 'Kraal Nine Signal Return', copy: 'Start with evidence that refuses to fit the available explanation.', href: '/eras/nearsight/events/the-kraal-nine-signal-return/' },
+      { label: 'Era primer', title: 'NEARSIGHT', copy: 'Continue with its blocs, technologies and managed truths.', href: eraRoutes.nearsight },
+      { label: 'World', title: 'Errack', copy: 'See the planet those systems claim to understand.', href: '/degel-system/errack/' },
+    ],
+  },
+  {
+    id: 'entropy',
+    number: 'Era IV',
+    title: 'ENTROPY',
+    chooser: 'Orbit & revelation',
+    deck: 'The old struggle reaches orbit and deep space. Survival now depends on habitats, fleets and worlds.',
+    map: null,
+    powersIntro: 'Territory matters less than who can preserve life, move through the void and survive the loss of a world.',
+    powers: [
+      { label: 'Coalition', title: 'Imperium Coalition', copy: 'Former rivals combining military reach, industry and surviving orbital infrastructure.', href: null },
+      { label: 'Fleet power', title: 'Juggernaut Compact', copy: 'Independent fortress-fleets bound by mutual rescue, shared standards and contact protocols.', href: '/eras/entropy/events/the-juggernaut-compact/' },
+      { label: 'Migration', title: 'Pathfinder fleets', copy: 'Civilian-led exodus formations building redundant settlements beyond mapped war corridors.', href: '/eras/entropy/events/the-pathfinder-exodus/' },
+      { label: 'Nonhuman power', title: 'Naranor', copy: 'Bio-mechanical collectives whose relays and vessels operate beyond the scale human strategy expected.', href: '/eras/entropy/events/the-first-confirmed-naranor-relay/' },
+    ],
+    myrkild: {
+      title: 'The old enemy is no longer one thing.',
+      copy: 'Myrkild histories are now entangled with humanity. Some remain existential threats; others force legal and moral arguments earlier eras could avoid.',
+      aside: 'Survival has made room for questions that extermination doctrine could ignore.',
+    },
+    naranor: {
+      title: 'Confirmed Naranor.',
+      copy: 'Bio-mechanical collectives assembled from Nareel operate through living mass, machinery, relays and vessels.',
+      aside: 'ENTROPY can finally name the presence earlier ages only saw in fragments.',
+    },
+    topics: [
+      {
+        id: 'world',
+        label: 'Errack',
+        title: 'Habitability becomes geography.',
+        copy: 'The remaining habitable places carry more weight as Errack becomes harder to sustain. Access to orbit becomes part of survival.',
+        visual: 'world',
+        section: 'world',
+      },
+      {
+        id: 'resonance',
+        label: 'Resonance',
+        title: 'Resonance is infrastructure.',
+        copy: 'Transit, weapons, communications and altered bodies depend on engineered Resonant systems that humanity still did not create.',
+        visual: 'resonance',
+        section: 'essentials',
+      },
+      {
+        id: 'knowledge',
+        label: 'What they know',
+        title: 'The larger threat has a name.',
+        copy: 'The Naranor are confirmed as organised nonhuman powers. Knowing that much does not reveal their full reach or history.',
+        visual: 'marks',
+        section: 'knowledge',
+      },
+    ],
+    reading: [
+      { label: 'Event', title: 'First Confirmed Naranor Relay', copy: 'Meet the threat at the point where it can no longer be treated as rumour.', href: '/eras/entropy/events/the-first-confirmed-naranor-relay/' },
+      { label: 'Era primer', title: 'ENTROPY', copy: 'Continue with the coalition, exodus and wider Degel war.', href: eraRoutes.entropy },
+      { label: 'Timeline', title: 'Complete timeline', copy: 'Trace the decisions and failures that reach this point.', href: '/timelines/super/' },
+    ],
+  },
+] as const;
+
+const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as keyof typeof eraRoutes]}#${eraId}-primer-${section}`;
 ---
 
 <div class="start-here-primer editorial-page" data-start-here-primer>
   <section class="start-hero" aria-labelledby="start-hero-title">
-    <div class="start-hero__veil" aria-hidden="true"></div>
     <div class="start-hero__copy">
-
+      <p class="start-eyebrow">Start here</p>
       <h1 id="start-hero-title">VISCERIUM</h1>
-      <p class="start-hero__tagline">One timeline. Four eras. Infinite stories.</p>
-      <p class="start-hero__lead">
-        A single wounded world carried from steel and superstition to orbital war. Kingdoms become republics,
-        ritual becomes science, and old warnings survive long after their meanings are forgotten.
-      </p>
-      <p class="start-hero__question">What will you discover first?</p>
-      <a class="start-scroll-link" href="#start-timeline">Begin <span aria-hidden="true">↓</span></a>
+      <p class="start-hero__lead">One world across four eras, from steel and superstition to orbital war.</p>
+      <a class="start-button" href="#start-eras">Choose an era</a>
     </div>
   </section>
 
-  <section class="start-section start-timeline" id="start-timeline" aria-labelledby="start-timeline-title">
-    <div class="start-shell start-section__intro">
-
-      <h2 id="start-timeline-title">The four eras</h2>
-      <p class="start-lead">
-        CITADEL, SMOG, NEARSIGHT and ENTROPY are not alternate settings. They are four moments in one continuous history.
-        Every age inherits the victories, damage, institutions and lies of the one before it.
-      </p>
-    </div>
-
-    <div class="start-era-sequence" aria-label="The four eras of VISCERIUM">
-      <a class="start-era-band start-era-band--citadel" href={eraRoutes.citadel}>
-        <div class="start-era-band__map" aria-hidden="true">
-          <img class="start-era-band__image" src="/assets/maps/variants/Errack-CITADEL-960.webp"
-            srcset="/assets/maps/variants/Errack-CITADEL-480.webp 480w, /assets/maps/variants/Errack-CITADEL-960.webp 960w, /assets/maps/variants/Errack-CITADEL-1600.webp 1600w"
-            sizes="(max-width: 62rem) 100vw, 65vw" width="960" height="480"
-            alt="" loading="lazy" decoding="async" />
-        </div>
-        <div class="start-era-band__copy">
-          <span class="start-era-band__number">Era I</span>
-          <strong>CITADEL</strong>
-          <p>Steel, siegecraft and early gunpowder. Resonance is ritual, gift, curse or sorcery. Folklore is often survival knowledge wearing an old name.</p>
-          <span class="start-era-band__action">Enter CITADEL →</span>
-        </div>
-      </a>
-
-      <a class="start-era-band start-era-band--smog" href={eraRoutes.smog}>
-        <div class="start-era-band__map" aria-hidden="true">
-          <img class="start-era-band__image" src="/assets/maps/variants/Errack-SMOG-960.webp"
-            srcset="/assets/maps/variants/Errack-SMOG-480.webp 480w, /assets/maps/variants/Errack-SMOG-960.webp 960w, /assets/maps/variants/Errack-SMOG-1600.webp 1600w"
-            sizes="(max-width: 62rem) 100vw, 65vw" width="960" height="480"
-            alt="" loading="lazy" decoding="async" />
-        </div>
-        <div class="start-era-band__copy">
-          <span class="start-era-band__number">Era II</span>
-          <strong>SMOG</strong>
-          <p>Industry, combustion and mechanised war. Old rites acquire gauges, ministries and production quotas. Humanity learns to industrialise danger before it learns restraint.</p>
-          <span class="start-era-band__action">Enter SMOG →</span>
-        </div>
-      </a>
-
-      <a class="start-era-band start-era-band--nearsight" href={eraRoutes.nearsight}>
-        <div class="start-era-band__map" aria-hidden="true">
-          <img class="start-era-band__image" src="/assets/maps/variants/Errack-NEARSIGHT-960.webp"
-            srcset="/assets/maps/variants/Errack-NEARSIGHT-480.webp 480w, /assets/maps/variants/Errack-NEARSIGHT-960.webp 960w, /assets/maps/variants/Errack-NEARSIGHT-1600.webp 1600w"
-            sizes="(max-width: 62rem) 100vw, 65vw" width="960" height="480"
-            alt="" loading="lazy" decoding="async" />
-        </div>
-        <div class="start-era-band__copy">
-          <span class="start-era-band__number">Era III</span>
-          <strong>NEARSIGHT</strong>
-          <p>Satellites, robotics, networks and exoskeletons. Humanity can finally watch almost the whole planet at once, and mistakes greater visibility for complete understanding.</p>
-          <span class="start-era-band__action">Enter NEARSIGHT →</span>
-        </div>
-      </a>
-
-      <a class="start-era-band start-era-band--entropy" href={eraRoutes.entropy}>
-        <div class="start-era-band__map" aria-hidden="true"><ErrackMapMark /></div>
-        <div class="start-era-band__copy">
-          <span class="start-era-band__number">Era IV</span>
-          <strong>ENTROPY</strong>
-          <p>Vacuum warfare, altered flesh and deep-space reach. The old struggle escapes Errack, and the scale of what has always surrounded the Degel System becomes impossible to ignore.</p>
-          <span class="start-era-band__action">Enter ENTROPY →</span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <section class="start-breadcrumb" aria-labelledby="breadcrumb-era-title">
-    <div class="start-shell start-breadcrumb__inner">
-      <div class="start-breadcrumb__prompt">
-        <span>01</span>
-        <div><h3 id="breadcrumb-era-title">Which era interests you?</h3></div>
+  <section class="start-intro" aria-labelledby="start-intro-title">
+    <div class="start-shell start-intro__grid">
+      <div>
+        <p class="start-eyebrow">What is VISCERIUM?</p>
+        <h2 id="start-intro-title">Same world. Later consequences.</h2>
+        <p class="start-lead">
+          VISCERIUM follows Errack across four eras. Places, beliefs and old mistakes survive into later centuries under different names.
+        </p>
+        <a class="start-inline-link" href="/degel-system/errack/">Explore Errack <span aria-hidden="true">→</span></a>
       </div>
-      <div class="start-choice-row start-choice-row--four" data-breadcrumb-group="era">
-        <button class="start-choice" type="button" data-value="citadel" aria-pressed="false"><strong>CITADEL</strong><span>Steel & folklore</span></button>
-        <button class="start-choice" type="button" data-value="smog" aria-pressed="false"><strong>SMOG</strong><span>Industry & trenches</span></button>
-        <button class="start-choice" type="button" data-value="nearsight" aria-pressed="false"><strong>NEARSIGHT</strong><span>Networks & false certainty</span></button>
-        <button class="start-choice" type="button" data-value="entropy" aria-pressed="false"><strong>ENTROPY</strong><span>Orbit & revelation</span></button>
-      </div>
+      <figure class="start-intro__image">
+        <img src="/assets/images/errack.webp" alt="Errack, the inhabited world at the centre of VISCERIUM" loading="lazy" />
+        <figcaption>
+          <a href={attributionRouteForAsset('/assets/images/errack.webp')}>Errack artwork attribution</a>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="start-section start-place" id="start-world" aria-labelledby="start-place-title">
-    <div class="start-place__image" aria-hidden="true">
-      <img src="/assets/images/errack.webp" alt="" loading="lazy" />
-    </div>
-    <div class="start-shell start-place__copy">
+  <section class="start-eras" id="start-eras" aria-labelledby="start-eras-title">
+    <header class="start-eras__head">
+      <p class="start-eyebrow">Choose where to enter</p>
+      <h2 id="start-eras-title">Four eras. One history.</h2>
+      <p>Select an era to keep the rest of this page within that period.</p>
+    </header>
 
-      <h2 id="start-place-title">Errack</h2>
-      <p class="start-lead">
-        Errack is the heart of VISCERIUM: a life-sustaining world of savage beauty, ecological extremes and enduring human civilisation.
-      </p>
-      <p>
-        Jungles, highlands, deserts, archipelagos and storm-lashed cities stretch beneath twin moons and faint planetary rings. People farm, trade, pray, swear, fall in love, wage stupid wars and teach children warnings whose original reasons have been forgotten.
-      </p>
-      <p>
-        VISCERIUM is dark, but darkness only matters because there is something to lose. Wonder, culture, humour, ordinary work and stubborn hope are not relief from the setting; they are what gives its violence weight.
-      </p>
-      <a class="start-inline-link" href="/degel-system/errack/">Explore Errack <span aria-hidden="true">→</span></a>
-      <p>
-        <a class="start-inline-link" href={attributionRouteForAsset('/assets/images/errack.webp')}>Errack artwork attribution <span aria-hidden="true">→</span></a>
-      </p>
-    </div>
-  </section>
-
-  <section class="start-culture" aria-labelledby="start-culture-title">
-    <div class="start-culture__flags" aria-hidden="true">
-      <a href={attributionRouteForAsset(okseFlag)} tabindex="-1">
-        <img class="start-culture__flag start-culture__flag--okse" src={okseFlag} alt="" loading="lazy" />
-      </a>
-      <a href={attributionRouteForAsset(krassFlag)} tabindex="-1">
-        <img class="start-culture__flag start-culture__flag--krass" src={krassFlag} alt="" loading="lazy" referrerpolicy="no-referrer" />
-      </a>
-    </div>
-    <div class="start-shell start-culture__copy">
-
-      <h2 id="start-culture-title">People and cultures</h2>
-      <p class="start-lead">Civilisations rise, fracture, trade, marry, conquer and remember. Their banners outlive rulers; their customs outlive the reasons they began.</p>
-      <p>
-        A farmer in CITADEL, a factory worker in SMOG, a Pathfinder in NEARSIGHT and a ship crew in ENTROPY all inhabit the same history from radically different distances. The cosmic struggle matters because ordinary people keep having lives underneath it.
-      </p>
-    </div>
-  </section>
-
-  <section class="start-breadcrumb start-breadcrumb--quiet" aria-labelledby="breadcrumb-world-title">
-    <div class="start-shell start-breadcrumb__inner">
-      <div class="start-breadcrumb__prompt">
-        <span>02</span>
-        <div><h3 id="breadcrumb-world-title">What interests you most?</h3></div>
-      </div>
-      <div class="start-choice-row" data-breadcrumb-group="world">
-        <button class="start-choice" type="button" data-value="culture" aria-pressed="false"><strong>The people</strong><span>Nations, customs & ordinary lives</span></button>
-        <button class="start-choice" type="button" data-value="danger" aria-pressed="false"><strong>The thing outside</strong><span>Monsters, incursions & anomalies</span></button>
-        <button class="start-choice" type="button" data-value="inheritance" aria-pressed="false"><strong>The old warning</strong><span>History, memory & consequence</span></button>
-      </div>
-    </div>
-  </section>
-
-  <section class="start-section start-threat" id="start-threat" aria-labelledby="start-threat-title">
-    <div class="start-shell start-section__intro start-threat__intro">
-
-      <h2 id="start-threat-title">Threats to Errack</h2>
-      <p class="start-lead">
-        Across history, humanity repeatedly meets things it cannot explain cleanly. The safest place to begin is with what people inside each era can witness, survive and misunderstand.
-      </p>
-    </div>
-
-    <div class="start-threat-pair">
-      <article class="start-threat-beat start-threat-beat--myrkild">
-        <a href={attributionRouteForAsset(nadirMark)} aria-label="Image attribution: symbol associated with the Nadirs">
-          <img class="start-threat-beat__mark" src={nadirMark} alt="Symbol associated with the Nadirs" loading="lazy" referrerpolicy="no-referrer" />
+    <div class="start-era-grid">
+      {eraData.map((era) => (
+        <a
+          class={`start-era-choice start-era-choice--${era.id}`}
+          href={eraRoutes[era.id]}
+          data-era-choice={era.id}
+          aria-label={`Explore ${era.title}: ${era.chooser}`}
+        >
+          <span class="start-era-choice__visual" aria-hidden="true">
+            {era.map ? (
+              <img
+                src={era.map.src}
+                srcset={era.map.srcset}
+                sizes="(max-width: 44rem) 100vw, (max-width: 68rem) 50vw, 25vw"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <ErrackMapMark />
+            )}
+          </span>
+          <span class="start-era-choice__scrim" aria-hidden="true"></span>
+          <span class="start-era-choice__copy">
+            <span>{era.number}</span>
+            <strong>{era.title}</strong>
+            <small>{era.chooser}</small>
+            <em>Enter {era.title}</em>
+          </span>
         </a>
-        <div class="start-threat-beat__copy">
-
-          <h3>Myrkild</h3>
-          <p>Across the eras they are called beasts, blights, demons, organisms and incursions. Their forms adapt. Landscapes and bodies change around them. Local folklore may understand the danger long before any institution understands the cause.</p>
-          <p class="start-threat-beat__line">A CITADEL hunter can be right for the wrong reason. A NEARSIGHT analyst can be wrong with better instruments.</p>
-        </div>
-      </article>
-
-      <article class="start-threat-beat start-threat-beat--beyond">
-        <a href={attributionRouteForAsset(zenithMark)} aria-label="Image attribution: symbol associated with the Zeniths">
-          <img class="start-threat-beat__mark" src={zenithMark} alt="Symbol associated with the Zeniths" loading="lazy" referrerpolicy="no-referrer" />
-        </a>
-        <div class="start-threat-beat__copy">
-
-          <h3>Beyond the firelight</h3>
-          <p>Some evidence is too deliberate to fit the Myrkild. Impossible structures, repeating patterns and interventions become harder to dismiss as humanity's instruments improve.</p>
-          <p class="start-threat-beat__line">There are deeper answers in VISCERIUM. The introduction does not hand every century the knowledge of the last.</p>
-        </div>
-      </article>
+      ))}
     </div>
   </section>
 
-  <section class="start-wyrd" id="start-resonance" aria-labelledby="start-wyrd-title">
-    <div class="start-wyrd__graphic" aria-hidden="true">
-      <a class="start-attribution-link" href={attributionRouteForAsset(resonanceTrail)} tabindex="-1">
-        <img src={resonanceTrail} alt="" loading="lazy" referrerpolicy="no-referrer" />
-      </a>
-      <span class="start-wyrd__stone"></span>
+  <div class="start-era-detail" data-era-detail aria-live="polite">
+    {eraData.map((era) => (
+      <section class={`start-era-panel start-era-panel--${era.id}`} data-era-panel={era.id} hidden>
+        <section class="start-focus" aria-labelledby={`start-focus-${era.id}`}>
+          <div class="start-focus__visual" aria-hidden="true">
+            {era.map ? (
+              <img src={era.map.src} srcset={era.map.srcset} sizes="100vw" alt="" loading="lazy" decoding="async" />
+            ) : (
+              <img src="/assets/images/errack.webp" alt="" loading="lazy" />
+            )}
+          </div>
+          <div class="start-focus__scrim" aria-hidden="true"></div>
+          <div class="start-shell start-focus__copy">
+            <p class="start-eyebrow">{era.number} / {era.title}</p>
+            <h2 id={`start-focus-${era.id}`}>{era.deck}</h2>
+            <a class="start-button" href={eraRoutes[era.id]}>Open {era.title} primer</a>
+          </div>
+        </section>
+
+        <section class="start-powers" aria-labelledby={`start-powers-${era.id}`}>
+          <div class="start-shell">
+            <header class="start-section-head">
+              <div>
+                <p class="start-eyebrow">Who shapes this age?</p>
+                <h2 id={`start-powers-${era.id}`}>Powers and factions</h2>
+                <p>{era.powersIntro}</p>
+              </div>
+              <a class="start-section-link" href={primerSection(era.id, 'powers')}>
+                Powers of {era.title} <span aria-hidden="true">→</span>
+              </a>
+            </header>
+
+            <div class="start-powers__body">
+              <div class="start-powers__visual" aria-hidden="true">
+                {era.id === 'citadel' ? (
+                  <>
+                    <a href={attributionRouteForAsset(okseFlag)} tabindex="-1">
+                      <img class="start-powers__flag start-powers__flag--okse" src={okseFlag} alt="" loading="lazy" />
+                    </a>
+                    <a href={attributionRouteForAsset(krassFlag)} tabindex="-1">
+                      <img class="start-powers__flag start-powers__flag--krass" src={krassFlag} alt="" loading="lazy" referrerpolicy="no-referrer" />
+                    </a>
+                  </>
+                ) : era.map ? (
+                  <img class="start-powers__map" src={era.map.src} alt="" loading="lazy" />
+                ) : (
+                  <img class="start-powers__map start-powers__map--world" src="/assets/images/errack.webp" alt="" loading="lazy" />
+                )}
+              </div>
+
+              <div class="start-power-list">
+                {era.powers.map((power) => (
+                  <article class="start-power">
+                    <span>{power.label}</span>
+                    <h3>{power.title}</h3>
+                    <p>{power.copy}</p>
+                    <a href={power.href ?? primerSection(era.id, 'powers')}>
+                      {power.href ? `Read ${power.title}` : `Powers of ${era.title}`} <span aria-hidden="true">→</span>
+                    </a>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="start-forces" aria-labelledby={`start-forces-${era.id}`}>
+          <div class="start-shell">
+            <header class="start-section-head">
+              <div>
+                <p class="start-eyebrow">Beyond human politics</p>
+                <h2 id={`start-forces-${era.id}`}>Myrkild and Naranor</h2>
+                <p>Both persist across the timeline. Each era understands them differently.</p>
+              </div>
+              <a class="start-section-link" href={primerSection(era.id, 'knowledge')}>
+                What {era.title} knows <span aria-hidden="true">→</span>
+              </a>
+            </header>
+          </div>
+
+          <div class="start-force-grid">
+            <article class="start-force start-force--myrkild">
+              <a class="start-force__mark" href={attributionRouteForAsset(nadirMark)} aria-label="Image attribution: symbol associated with the Nadirs">
+                <img src={nadirMark} alt="" loading="lazy" referrerpolicy="no-referrer" />
+              </a>
+              <div class="start-force__copy">
+                <span>Myrkild</span>
+                <h3>{era.myrkild.title}</h3>
+                <p>{era.myrkild.copy}</p>
+                <small>{era.myrkild.aside}</small>
+                <a href={primerSection(era.id, 'essentials')}>Myrkild in {era.title} <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <article class="start-force start-force--naranor">
+              <a class="start-force__mark" href={attributionRouteForAsset(zenithMark)} aria-label="Image attribution: symbol associated with the Zeniths">
+                <img src={zenithMark} alt="" loading="lazy" referrerpolicy="no-referrer" />
+              </a>
+              <div class="start-force__copy">
+                <span>Naranor</span>
+                <h3>{era.naranor.title}</h3>
+                <p>{era.naranor.copy}</p>
+                <small>{era.naranor.aside}</small>
+                <a href={primerSection(era.id, 'knowledge')}>Naranor in {era.title} <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="start-context" aria-labelledby={`start-context-${era.id}`}>
+          <div class="start-shell">
+            <header class="start-section-head start-section-head--compact">
+              <div>
+                <p class="start-eyebrow">A little context</p>
+                <h2 id={`start-context-${era.id}`}>Choose what interests you.</h2>
+                <p>Each subject continues in the {era.title} primer.</p>
+              </div>
+            </header>
+
+            <div class="start-topic-tabs" role="group" aria-label={`Choose a ${era.title} primer topic`}>
+              {era.topics.map((topic, index) => (
+                <button
+                  class="start-topic-tab"
+                  type="button"
+                  data-topic-button={topic.id}
+                  aria-pressed={index === 0 ? 'true' : 'false'}
+                >
+                  {topic.label}
+                </button>
+              ))}
+            </div>
+
+            <div class="start-topic-stage">
+              {era.topics.map((topic, index) => (
+                <article class="start-topic" data-topic-panel={topic.id} hidden={index !== 0}>
+                  <div class={`start-topic__visual start-topic__visual--${topic.visual}`} aria-hidden="true">
+                    {topic.visual === 'map' && era.map ? (
+                      <img src={era.map.src} alt="" loading="lazy" />
+                    ) : topic.visual === 'world' ? (
+                      <img src="/assets/images/errack.webp" alt="" loading="lazy" />
+                    ) : topic.visual === 'resonance' ? (
+                      <a href={attributionRouteForAsset(resonanceTrail)} tabindex="-1">
+                        <img src={resonanceTrail} alt="" loading="lazy" referrerpolicy="no-referrer" />
+                      </a>
+                    ) : (
+                      <>
+                        <img src={nadirMark} alt="" loading="lazy" referrerpolicy="no-referrer" />
+                        <img src={zenithMark} alt="" loading="lazy" referrerpolicy="no-referrer" />
+                      </>
+                    )}
+                  </div>
+                  <div class="start-topic__scrim" aria-hidden="true"></div>
+                  <div class="start-topic__copy">
+                    <p class="start-eyebrow">{topic.label} / {era.title}</p>
+                    <h3>{topic.title}</h3>
+                    <p>{topic.copy}</p>
+                    <a href={primerSection(era.id, topic.section)}>
+                      {topic.label} in {era.title} <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section class="start-reading" aria-labelledby={`start-reading-${era.id}`}>
+          <div class="start-shell">
+            <header class="start-section-head start-section-head--compact">
+              <div>
+                <p class="start-eyebrow">From here</p>
+                <h2 id={`start-reading-${era.id}`}>Keep reading.</h2>
+              </div>
+            </header>
+
+            <div class="start-reading__list">
+              {era.reading.map((item) => (
+                <a class="start-reading__item" href={item.href}>
+                  <span>{item.label}</span>
+                  <strong>{item.title}</strong>
+                  <p>{item.copy}</p>
+                  <em>Read <span aria-hidden="true">→</span></em>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      </section>
+    ))}
+  </div>
+
+  <noscript>
+    <div class="start-shell start-noscript">
+      Choose an era above to continue to its primer. The interactive era detail on this page requires JavaScript.
     </div>
-    <div class="start-shell start-wyrd__content">
-
-      <h2 id="start-wyrd-title">Resonance</h2>
-      <div class="start-wyrd__grid">
-        <div>
-          <h3>Power is physical here.</h3>
-          <p class="start-lead">Resonance is vibration, pressure, distortion and consequence made intimate.</p>
-        </div>
-        <div>
-          <p>
-            Across history, humanity changes the vocabulary around it. Sorcerer becomes Resonant. Sacred chamber becomes laboratory. Folk warning becomes operating procedure. The force underneath those names still makes matter yield in ways matter should not.
-          </p>
-          <p>
-            Its presence is sensory: bass through the chest, surfaces trembling out of rhythm, prismatic fringes bending around impossible forces. The body of the Resonant is part of the act. Power has exertion, risk and aftermath.
-          </p>
-          <a class="start-inline-link" href="/eras/citadel/events/the-breaking-of-lorndale/">Experience Resonance in Lorndale <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="start-story-scale" aria-labelledby="start-scale-title">
-    <div class="start-story-scale__mark" aria-hidden="true">V</div>
-    <div class="start-shell start-story-scale__inner">
-
-      <h2 id="start-scale-title">The world is enormous. The stories do not have to be.</h2>
-      <p class="start-story-scale__statement">Most people in VISCERIUM will never meet a false god. They may spend their entire lives dealing with the consequences of somebody else's war with one.</p>
-      <div class="start-story-scale__copy">
-        <p>A Pathfinder trying to bring three people home can matter. A soldier surviving one trench can matter. A family racing a quarantine closure can matter. A crew deciphering one impossible transmission can matter.</p>
-        <p>The larger world continues around them. Nations bargain. Institutions fail. Old lies acquire new uniforms. Victories create consequences for people not yet born.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="start-breadcrumb start-breadcrumb--last" aria-labelledby="breadcrumb-thread-title">
-    <div class="start-shell start-breadcrumb__inner">
-      <div class="start-breadcrumb__prompt">
-        <span>03</span>
-        <div><h3 id="breadcrumb-thread-title">What would you like to read next?</h3></div>
-      </div>
-      <div class="start-choice-row start-choice-row--four" data-breadcrumb-group="thread">
-        <button class="start-choice" type="button" data-value="resonance" aria-pressed="false"><strong>Resonance</strong><span>Power, ritual & cost</span></button>
-        <button class="start-choice" type="button" data-value="incursion" aria-pressed="false"><strong>The incursions</strong><span>Myrkild & anomalies</span></button>
-        <button class="start-choice" type="button" data-value="world" aria-pressed="false"><strong>Errack</strong><span>Places, nations & life</span></button>
-        <button class="start-choice" type="button" data-value="history" aria-pressed="false"><strong>The timeline</strong><span>Causes & consequences</span></button>
-      </div>
-    </div>
-  </section>
-
-  <section class="start-route start-shell" id="your-route" aria-labelledby="your-route-title">
-
-    <h2 id="your-route-title">Your suggested reading</h2>
-    <p class="start-lead start-route__intro">Choose your interests above to find articles to read next.</p>
-    <div class="start-route__result" data-route-result aria-live="polite">
-      <div class="start-route__empty"><strong>Choose a topic above to see suggested articles.</strong></div>
-    </div>
-    <nav class="start-route__fallback" aria-label="Fixed routes into the Codex">
-      <span>Or explore directly:</span>
-      <a href="/degel-system/errack/">Errack</a>
-      <a href="/timelines/super/">Complete timeline</a>
-      <a href="/eras/citadel/events/the-breaking-of-lorndale/">The Breaking of Lorndale</a>
-    </nav>
-  </section>
+  </noscript>
 </div>
 
 <script>
@@ -288,86 +531,85 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
   if (root instanceof HTMLElement && root.dataset.initialised !== 'true') {
     root.dataset.initialised = 'true';
 
-    type BreadcrumbGroup = 'world' | 'era' | 'thread';
-    type Destination = { title: string; href: string; copy: string };
+    const eraChoices = [...root.querySelectorAll('[data-era-choice]')];
+    const eraPanels = [...root.querySelectorAll('[data-era-panel]')];
+    const validEras = new Set(eraChoices.map((choice) => choice.getAttribute('data-era-choice')).filter(Boolean));
 
-    const selections: Record<BreadcrumbGroup, string | null> = { world: null, era: null, thread: null };
-    const destinations: Record<BreadcrumbGroup, Record<string, Destination>> = {
-      era: {
-        citadel: { title: 'CITADEL', href: '/eras/citadel/', copy: 'Begin while the impossible is still carried through folklore, ritual, steel and local memory.' },
-        smog: { title: 'SMOG', href: '/eras/smog/', copy: 'Begin where inherited terrors are measured, institutionalised and fed into industrial war.' },
-        nearsight: { title: 'NEARSIGHT', href: '/eras/nearsight/', copy: 'Begin with a world confident that networks and sensors have finally made it legible.' },
-        entropy: { title: 'ENTROPY', href: '/eras/entropy/', copy: 'Begin after the struggle reaches orbit and old mysteries become problems of survival at system scale.' },
-      },
-      world: {
-        culture: { title: 'Errack', href: '/degel-system/errack/', copy: 'Ground the horror in the planet, places and people that give it something meaningful to threaten.' },
-        danger: { title: 'The Kraal Nine Signal Return', href: '/eras/nearsight/events/the-kraal-nine-signal-return/', copy: 'Start with contested evidence: a small incident that refuses to fit the explanation available to the people recording it.' },
-        inheritance: { title: 'The complete timeline', href: '/timelines/super/', copy: 'Trace the causal spine and watch warnings, discoveries and mistakes change form across the ages.' },
-      },
-      thread: {
-        resonance: { title: 'The Breaking of Lorndale', href: '/eras/citadel/events/the-breaking-of-lorndale/', copy: 'Meet Resonance as lived catastrophe before moving into later attempts to classify and standardise it.' },
-        incursion: { title: 'The Kraal Nine Signal Return', href: '/eras/nearsight/events/the-kraal-nine-signal-return/', copy: 'Follow an incident where Resonance, Myrkild and scientific evidence collide without producing an easy answer.' },
-        world: { title: 'Errack', href: '/degel-system/errack/', copy: 'Move outward into geography, nations and ordinary lives that make the setting more than its threats.' },
-        history: { title: 'The complete timeline', href: '/timelines/super/', copy: 'Follow what each age inherits from the one before it, including the things it misunderstands.' },
-      },
-    };
+    function setTopic(panel, topicId) {
+      const buttons = [...panel.querySelectorAll('[data-topic-button]')];
+      const topics = [...panel.querySelectorAll('[data-topic-panel]')];
 
-    const routeResult = root.querySelector('[data-route-result]');
-
-    function uniqueDestinations(items: Array<Destination | null>): Destination[] {
-      const seen = new Set<string>();
-      return items.filter((item): item is Destination => {
-        if (!item || seen.has(item.href)) return false;
-        seen.add(item.href);
-        return true;
+      buttons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.getAttribute('data-topic-button') === topicId));
+      });
+      topics.forEach((topic) => {
+        topic.hidden = topic.getAttribute('data-topic-panel') !== topicId;
       });
     }
 
-    function renderRoute() {
-      if (!(routeResult instanceof HTMLElement)) return;
-      const picks = uniqueDestinations([
-        selections.era ? destinations.era[selections.era] ?? null : null,
-        selections.thread ? destinations.thread[selections.thread] ?? null : null,
-        selections.world ? destinations.world[selections.world] ?? null : null,
-      ]);
+    function selectEra(eraId, shouldScroll = true) {
+      if (!validEras.has(eraId)) return;
 
-      if (picks.length === 0) {
-        routeResult.innerHTML = '<div class="start-route__empty"><strong>Choose a topic above to see suggested articles.</strong></div>';
-        return;
+      root.dataset.activeEra = eraId;
+
+      eraChoices.forEach((choice) => {
+        const selected = choice.getAttribute('data-era-choice') === eraId;
+        choice.classList.toggle('is-selected', selected);
+        if (selected) choice.setAttribute('aria-current', 'true');
+        else choice.removeAttribute('aria-current');
+      });
+
+      let activePanel = null;
+      eraPanels.forEach((panel) => {
+        const selected = panel.getAttribute('data-era-panel') === eraId;
+        panel.hidden = !selected;
+        if (selected) activePanel = panel;
+      });
+
+      if (activePanel instanceof HTMLElement) {
+        const firstTopic = activePanel.querySelector('[data-topic-button]');
+        if (firstTopic instanceof HTMLElement) {
+          setTopic(activePanel, firstTopic.getAttribute('data-topic-button'));
+        }
       }
 
-      routeResult.innerHTML = picks.map((item, index) => `
-        <a class="start-route-card" href="${item.href}">
-          <span>${String(index + 1).padStart(2, '0')}</span>
-          <strong>${item.title}</strong>
-          <p>${item.copy}</p>
-          <em>Continue →</em>
-        </a>
-      `).join('');
+      const url = new URL(window.location.href);
+      url.searchParams.set('era', eraId);
+      window.history.replaceState(null, '', url);
+
+      if (shouldScroll && activePanel instanceof HTMLElement) {
+        activePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
-    root.querySelectorAll('[data-breadcrumb-group]').forEach((groupElement) => {
-      if (!(groupElement instanceof HTMLElement)) return;
-      const rawGroup = groupElement.dataset.breadcrumbGroup;
-      if (!rawGroup || !(rawGroup in selections)) return;
-      const group = rawGroup as BreadcrumbGroup;
+    eraChoices.forEach((choice) => {
+      choice.addEventListener('click', (event) => {
+        if (
+          event instanceof MouseEvent
+          && (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        ) return;
 
-      groupElement.querySelectorAll<HTMLButtonElement>('.start-choice').forEach((button) => {
-        button.addEventListener('click', () => {
-          if (!(button instanceof HTMLButtonElement)) return;
-          const value = button.dataset.value;
-          if (!value) return;
-
-          groupElement.querySelectorAll<HTMLButtonElement>('.start-choice').forEach((other) => {
-            const selected = other === button;
-            other.classList.toggle('is-selected', selected);
-            other.setAttribute('aria-pressed', selected ? 'true' : 'false');
-          });
-
-          selections[group] = value;
-          renderRoute();
-        });
+        const eraId = choice.getAttribute('data-era-choice');
+        if (!eraId) return;
+        event.preventDefault();
+        selectEra(eraId);
       });
     });
+
+    root.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const button = target.closest('[data-topic-button]');
+      if (!(button instanceof HTMLButtonElement)) return;
+
+      const panel = button.closest('[data-era-panel]');
+      const topicId = button.getAttribute('data-topic-button');
+      if (!(panel instanceof HTMLElement) || !topicId) return;
+      setTopic(panel, topicId);
+    });
+
+    const initialEra = new URL(window.location.href).searchParams.get('era');
+    if (initialEra && validEras.has(initialEra)) selectEra(initialEra, false);
   }
 </script>
