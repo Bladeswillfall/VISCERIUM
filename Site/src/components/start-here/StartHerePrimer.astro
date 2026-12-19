@@ -541,10 +541,11 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
   const root = document.querySelector<HTMLElement>('[data-start-here-primer]');
 
   if (root && root.dataset.initialised !== 'true') {
-    root.dataset.initialised = 'true';
+    const primer = root;
+    primer.dataset.initialised = 'true';
 
-    const eraChoices = [...root.querySelectorAll<HTMLElement>('[data-era-choice]')];
-    const eraPanels = [...root.querySelectorAll<HTMLElement>('[data-era-panel]')];
+    const eraChoices = [...primer.querySelectorAll<HTMLElement>('[data-era-choice]')];
+    const eraPanels = [...primer.querySelectorAll<HTMLElement>('[data-era-panel]')];
     const eraIds = eraChoices
       .map((choice) => choice.dataset.eraChoice)
       .filter((value): value is string => Boolean(value));
@@ -567,7 +568,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
     function selectEra(eraId: string, shouldScroll = true) {
       if (!validEras.has(eraId)) return;
 
-      root.dataset.activeEra = eraId;
+      primer.dataset.activeEra = eraId;
 
       eraChoices.forEach((choice) => {
         const selected = choice.dataset.eraChoice === eraId;
@@ -610,7 +611,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
       });
     });
 
-    root.addEventListener('click', (event) => {
+    primer.addEventListener('click', (event) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
 
