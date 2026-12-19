@@ -141,7 +141,7 @@ test('individual powers link to articles while undeveloped powers fall back to t
   const panel = page.locator('[data-era-panel="entropy"]');
   await expect(panel).toBeVisible();
 
-  await expect(panel.getByRole('link', { name: 'Powers of ENTROPY', exact: true })).toHaveAttribute(
+  await expect(panel.locator('.start-powers .start-section-link')).toHaveAttribute(
     'href',
     '/eras/entropy/#entropy-primer-powers',
   );
