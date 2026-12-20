@@ -200,6 +200,7 @@
 .start-intro__image {
   position: absolute;
   z-index: 2;
+  pointer-events: none;
   inset-block-start: clamp(-15rem, -14vw, -10rem);
   inset-inline-end: clamp(-7rem, -6vw, -3rem);
   inline-size: min(66vw, 58rem);
@@ -216,6 +217,7 @@
   position: absolute;
   inset: auto 14% 4% auto;
   z-index: 3;
+  pointer-events: auto;
 }
 
 .start-here-primer figcaption {
