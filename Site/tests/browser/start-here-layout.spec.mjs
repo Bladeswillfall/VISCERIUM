@@ -70,6 +70,7 @@ test('Errack artwork breaks out of its grid column without creating page overflo
     const figure = document.querySelector('.start-intro__image');
     if (!(intro instanceof HTMLElement) || !(grid instanceof HTMLElement) || !(figure instanceof HTMLElement)) return null;
 
+    const introRect = intro.getBoundingClientRect();
     const gridRect = grid.getBoundingClientRect();
     const figureRect = figure.getBoundingClientRect();
 
@@ -79,13 +80,19 @@ test('Errack artwork breaks out of its grid column without creating page overflo
       figureWidth: figureRect.width,
       gridRight: gridRect.right,
       figureRight: figureRect.right,
+      introTop: introRect.top,
+      introBottom: introRect.bottom,
+      figureTop: figureRect.top,
+      figureBottom: figureRect.bottom,
     };
   });
 
   expect(geometry).not.toBeNull();
   expect(geometry.pageOverflow).toBe(false);
-  expect(geometry.figureWidth).toBeGreaterThan(geometry.gridWidth * .45);
+  expect(geometry.figureWidth).toBeGreaterThan(geometry.gridWidth * .55);
   expect(geometry.figureRight).toBeGreaterThan(geometry.gridRight);
+  expect(geometry.figureTop).toBeLessThan(geometry.introTop);
+  expect(geometry.figureBottom).toBeGreaterThan(geometry.introBottom);
 });
 
 test('hero uses the existing VISCERIUM banner as the page signature', async ({ page }) => {
@@ -135,16 +142,24 @@ test('era carousel supports direct manipulation and era deselection', async ({ p
   await expect(citadel).toHaveAttribute('aria-controls', 'start-era-panel-citadel');
 
   const before = await carousel.evaluate((element) => element.scrollLeft);
-  const box = await carousel.boundingBox();
-  expect(box).not.toBeNull();
-  await page.mouse.move(box.x + box.width * .72, box.y + box.height * .5);
+  const cardBox = await citadel.boundingBox();
+  expect(cardBox).not.toBeNull();
+  await page.mouse.move(cardBox.x + cardBox.width * .7, cardBox.y + cardBox.height * .5);
   await page.mouse.down();
-  await page.mouse.move(box.x + box.width * .38, box.y + box.height * .5, { steps: 8 });
+  await page.mouse.move(cardBox.x + cardBox.width * .15, cardBox.y + cardBox.height * .5, { steps: 8 });
   await page.mouse.up();
 
   await expect.poll(() => carousel.evaluate((element) => element.scrollLeft)).toBeGreaterThan(before + 60);
 
   const afterDrag = await carousel.evaluate((element) => element.scrollLeft);
+  const box = await carousel.boundingBox();
+  expect(box).not.toBeNull();
+
+  await page.mouse.move(box.x + box.width * .5, box.y + box.height - 2);
+  await page.mouse.down();
+  await expect(carousel).not.toHaveClass(/is-dragging/);
+  await page.mouse.up();
+
   await page.mouse.move(box.x + box.width * .5, box.y + box.height * .5);
   await page.mouse.wheel(0, 180);
   await expect.poll(() => carousel.evaluate((element) => element.scrollLeft)).toBeGreaterThan(afterDrag);

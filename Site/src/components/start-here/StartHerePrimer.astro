@@ -294,8 +294,9 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
     <div class="start-shell">
       <h2 id="start-eras-title">Choose an era</h2>
       <p class="start-eras__hint" hidden>Choose one to preview it here. The era primer carries the detail.</p>
-      <div class="start-era-grid" role="group" aria-labelledby="start-eras-title">
-        {eraData.map((era) => (
+      <div class="start-era-stage">
+        <div class="start-era-grid" role="group" aria-labelledby="start-eras-title">
+          {eraData.map((era) => (
           <a
             class={`start-era-choice start-era-choice--${era.id}`}
             href={eraRoutes[era.id]}
@@ -307,7 +308,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
                 <img
                   src={era.map.src}
                   srcset={era.map.srcset}
-                  sizes="(max-width: 44rem) 82vw, (max-width: 72rem) 72vw, 40vw"
+                  sizes="(max-width: 44rem) 70vw, (max-width: 72rem) 62vw, 24vw"
                   alt=""
                   loading="lazy"
                   decoding="async"
@@ -328,7 +329,8 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
               </span>
             </span>
           </a>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -580,10 +582,11 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
           const offset = Math.max(-1, Math.min(1, (choiceCentre - centre) / range));
           const distance = Math.abs(offset);
 
-          choice.style.setProperty('--era-rotate', `${offset * -42}deg`);
-          choice.style.setProperty('--era-depth', `${distance * -5.5}rem`);
-          choice.style.setProperty('--era-scale', String(1 - distance * .14));
-          choice.style.setProperty('--era-opacity', String(1 - distance * .28));
+          choice.style.setProperty('--era-shift', `${offset * -2.8}rem`);
+          choice.style.setProperty('--era-rotate', `${offset * -46}deg`);
+          choice.style.setProperty('--era-depth', `${distance * -3.25}rem`);
+          choice.style.setProperty('--era-scale', String(1 - distance * .06));
+          choice.style.setProperty('--era-opacity', String(1 - distance * .18));
           choice.style.setProperty('--era-layer', String(100 - Math.round(distance * 50)));
         });
       });
@@ -619,6 +622,9 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
 
       eraGrid.addEventListener('pointerdown', (event) => {
         if (event.pointerType !== 'mouse' || event.button !== 0) return;
+        const target = event.target;
+        if (!(target instanceof Element) || !target.closest('[data-era-choice]')) return;
+
         dragPointer = event.pointerId;
         dragStartX = event.clientX;
         dragStartScroll = eraGrid.scrollLeft;
