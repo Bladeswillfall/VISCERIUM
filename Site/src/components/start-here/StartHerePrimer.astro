@@ -575,11 +575,11 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
       carouselFrame = requestAnimationFrame(() => {
         carouselFrame = 0;
         const maxScroll = Math.max(0, eraGrid.scrollWidth - eraGrid.clientWidth);
-        const progress = maxScroll ? eraGrid.scrollLeft / maxScroll : 0;
-        const active = progress * (eraChoices.length - 1);
+        const centre = eraGrid.scrollLeft + eraGrid.clientWidth / 2;
 
-        eraChoices.forEach((choice, index) => {
-          const angle = Math.max(-32, Math.min(32, (index - active) * 16));
+        eraChoices.forEach((choice) => {
+          const offset = (choice.offsetLeft + choice.offsetWidth / 2 - centre) / choice.offsetWidth;
+          const angle = Math.max(-32, Math.min(32, offset * 16));
           choice.style.setProperty('--era-rotate', `${-angle}deg`);
           choice.style.setProperty('--era-depth', `${-Math.abs(angle) / 16}rem`);
         });
@@ -590,6 +590,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
 
     const centreEraChoice = (choice: HTMLElement, behavior: ScrollBehavior = 'smooth') => {
       if (!eraGrid) return;
+      eraGrid.classList.add('has-centred-choice');
       const target = choice.offsetLeft - (eraGrid.clientWidth - choice.offsetWidth) / 2;
       const maxScroll = eraGrid.scrollWidth - eraGrid.clientWidth;
       eraGrid.scrollTo({
@@ -706,7 +707,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
 
       primer.dataset.activeEra = eraId;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!shouldScroll) centreEraChoice(activeChoice, reduceMotion ? 'auto' : 'smooth');
+      centreEraChoice(activeChoice, reduceMotion ? 'auto' : 'smooth');
 
       eraChoices.forEach((choice) => {
         choice.setAttribute('aria-pressed', String(choice.dataset.eraChoice === eraId));
@@ -725,7 +726,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
 
       if (shouldScroll) {
         activePanel.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
-        activePanel.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
+        activePanel.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'nearest' });
       }
     }
 
