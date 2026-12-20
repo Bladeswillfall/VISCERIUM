@@ -594,8 +594,10 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
 
     const centreEraChoice = (choice: HTMLElement, behavior: ScrollBehavior = 'smooth') => {
       if (!eraGrid) return;
+      const target = choice.offsetLeft - (eraGrid.clientWidth - choice.offsetWidth) / 2;
+      const maxScroll = eraGrid.scrollWidth - eraGrid.clientWidth;
       eraGrid.scrollTo({
-        left: choice.offsetLeft - (eraGrid.clientWidth - choice.offsetWidth) / 2,
+        left: Math.max(0, Math.min(maxScroll, target)),
         behavior,
       });
     };
@@ -620,21 +622,24 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
         eraGrid.scrollLeft += event.deltaY;
       }, { passive: false });
 
-      eraGrid.addEventListener('pointerdown', (event) => {
-        if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      eraGrid.addEventListener('dragstart', (event) => {
+        if ((event.target as Element | null)?.closest('[data-era-choice]')) event.preventDefault();
+      });
+
+      eraGrid.addEventListener('mousedown', (event) => {
+        if (event.button !== 0) return;
         const target = event.target;
         if (!(target instanceof Element) || !target.closest('[data-era-choice]')) return;
 
-        dragPointer = event.pointerId;
         dragStartX = event.clientX;
         dragStartScroll = eraGrid.scrollLeft;
         dragged = false;
-        eraGrid.setPointerCapture(event.pointerId);
+        dragPointer = 1;
         eraGrid.classList.add('is-dragging');
       });
 
-      eraGrid.addEventListener('pointermove', (event) => {
-        if (event.pointerId !== dragPointer) return;
+      window.addEventListener('mousemove', (event) => {
+        if (dragPointer === null) return;
         const delta = event.clientX - dragStartX;
         if (Math.abs(delta) > 4) dragged = true;
         if (!dragged) return;
@@ -643,15 +648,12 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
         eraGrid.scrollLeft = dragStartScroll - delta;
       });
 
-      const finishDrag = (event: PointerEvent) => {
-        if (event.pointerId !== dragPointer) return;
+      window.addEventListener('mouseup', () => {
+        if (dragPointer === null) return;
         suppressClick = dragged;
         dragPointer = null;
         eraGrid.classList.remove('is-dragging');
-      };
-
-      eraGrid.addEventListener('pointerup', finishDrag);
-      eraGrid.addEventListener('pointercancel', finishDrag);
+      });
       eraGrid.addEventListener('click', (event) => {
         if (!suppressClick) return;
         suppressClick = false;
@@ -745,13 +747,6 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
     });
 
     const initialEra = new URL(window.location.href).searchParams.get('era');
-    if (initialEra) {
-      selectEra(initialEra, false);
-    } else if (eraGrid && eraChoices[0]) {
-      requestAnimationFrame(() => {
-        eraGrid.scrollLeft = Math.max(0, eraChoices[0].offsetLeft - 16);
-        queueCarouselUpdate();
-      });
-    }
+    if (initialEra) selectEra(initialEra, false);
   }
 </script>

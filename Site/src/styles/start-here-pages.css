@@ -270,15 +270,15 @@
 }
 
 .start-era-grid {
-  --era-card-width: clamp(15.5rem, 24vw, 22rem);
+  --era-card-width: clamp(16rem, 30vw, 24rem);
   position: relative;
   display: flex;
   gap: 0;
   block-size: clamp(20rem, 26vw, 26rem);
-  padding-inline: max(0px, calc((100% - var(--era-card-width)) / 2));
+  padding-inline: .5rem;
   overflow-x: auto;
   overflow-y: hidden;
-  scroll-padding-inline: max(0px, calc((100% - var(--era-card-width)) / 2));
+  scroll-padding-inline: .5rem;
   scroll-snap-type: x proximity;
   overscroll-behavior-inline: contain;
   scrollbar-width: auto;
@@ -320,7 +320,7 @@
   text-decoration: none;
   cursor: grab;
   scroll-snap-align: center;
-  margin-inline-end: -1rem;
+  margin-inline-end: -2rem;
   transform:
     translateX(var(--era-shift, 0rem))
     rotateY(var(--era-rotate, 0deg))
@@ -880,7 +880,7 @@ button.start-era-choice .start-era-choice__marker {
   }
 
   .start-era-grid {
-    --era-card-width: min(62vw, 23rem);
+    --era-card-width: min(68vw, 24rem);
     block-size: 22rem;
     perspective: 52rem;
   }
@@ -935,7 +935,7 @@ button.start-era-choice .start-era-choice__marker {
   }
 
   .start-era-grid {
-    --era-card-width: min(70vw, 21rem);
+    --era-card-width: min(74vw, 22rem);
     block-size: 20rem;
   }
   .start-era-choice__copy strong { font-size: clamp(1.8rem, 9vw, 2.65rem); }

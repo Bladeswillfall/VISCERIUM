@@ -147,6 +147,21 @@ test('era carousel supports direct manipulation and era deselection', async ({ p
     return cardBox.x - carouselBox.x;
   }).toBeLessThan(40);
 
+  const endVisibility = await carousel.evaluate((element) => {
+    element.scrollLeft = element.scrollWidth - element.clientWidth;
+    const stage = element.getBoundingClientRect();
+    const first = element.querySelector('[data-era-choice="citadel"]').getBoundingClientRect();
+    const last = element.querySelector('[data-era-choice="entropy"]').getBoundingClientRect();
+    const visibleWidth = (rect) => Math.max(0, Math.min(rect.right, stage.right) - Math.max(rect.left, stage.left));
+    return {
+      citadelVisible: visibleWidth(first),
+      entropyVisible: visibleWidth(last),
+    };
+  });
+  expect(endVisibility.citadelVisible).toBeGreaterThan(48);
+  expect(endVisibility.entropyVisible).toBeGreaterThan(120);
+  await carousel.evaluate((element) => { element.scrollLeft = 0; });
+
   const before = await carousel.evaluate((element) => element.scrollLeft);
   const cardBox = await citadel.boundingBox();
   expect(cardBox).not.toBeNull();
