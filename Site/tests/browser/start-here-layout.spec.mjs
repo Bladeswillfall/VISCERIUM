@@ -105,6 +105,24 @@ test('CITADEL faction artwork stays editorial-sized on wide screens', async ({ p
   expect(width).toBeLessThanOrEqual(740);
 });
 
+test('Start Here keeps its editorial heading hierarchy inside the Markdown shell', async ({ page }) => {
+  await page.goto(`${startHereUrl}?era=citadel`, { waitUntil: 'domcontentloaded' });
+
+  const sizes = await page.evaluate(() => ({
+    intro: Number.parseFloat(getComputedStyle(document.querySelector('.start-intro h2')).fontSize),
+    chapter: Number.parseFloat(getComputedStyle(document.querySelector('[data-era-panel="citadel"] .start-focus h2')).fontSize),
+    showcase: Number.parseFloat(getComputedStyle(document.querySelector('[data-era-panel="citadel"] .start-showcase .start-section-head h2')).fontSize),
+    faction: Number.parseFloat(getComputedStyle(document.querySelector('[data-era-panel="citadel"] .start-power h3')).fontSize),
+    route: Number.parseFloat(getComputedStyle(document.querySelector('[data-era-panel="citadel"] .start-reading__head h2')).fontSize),
+  }));
+
+  expect(sizes.intro).toBeGreaterThan(40);
+  expect(sizes.chapter).toBeGreaterThan(64);
+  expect(sizes.showcase).toBeGreaterThan(48);
+  expect(sizes.faction).toBeGreaterThan(20);
+  expect(sizes.route).toBeGreaterThan(48);
+});
+
 test('hero uses the existing VISCERIUM banner as the page signature', async ({ page }) => {
   await page.goto(startHereUrl, { waitUntil: 'domcontentloaded' });
 
