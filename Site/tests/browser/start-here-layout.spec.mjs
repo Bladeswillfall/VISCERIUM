@@ -120,9 +120,14 @@ test('era cards expose a choice before hover and show the active era', async ({ 
   await citadel.click();
   await expect(citadel.locator('.start-era-choice__selected')).toBeVisible();
   await smog.click();
-  await expect(smog.locator('.start-era-choice__selected')).toBeVisible();
+  await expect(smog.locator('.start-era-choice__selected')).toHaveText('Deselect');
   await expect(citadel.locator('.start-era-choice__choose')).toBeVisible();
   await expect(page.locator('[data-era-panel="smog"]')).toBeVisible();
+
+  await smog.click();
+  await expect(page.locator('[data-era-choice][aria-pressed="true"]')).toHaveCount(0);
+  await expect(page.locator('[data-era-panel]:visible')).toHaveCount(0);
+  await expect(page).not.toHaveURL(/[?&]era=/);
 });
 
 test('each era has its own atlas treatment and a chapter image', async ({ page }) => {
@@ -234,6 +239,9 @@ test('narrow layout remains image-led without horizontal overflow', async ({ pag
       heroHeight: document.querySelector('.start-hero').getBoundingClientRect().height,
       eraDisplay: getComputedStyle(eraStrip).display,
       eraScrollable: eraStrip.scrollWidth > eraStrip.clientWidth,
+      eraScrollbar: getComputedStyle(eraStrip).scrollbarWidth,
+      nextEraVisible: document.querySelector('[data-era-choice="smog"]').getBoundingClientRect().left < eraStrip.getBoundingClientRect().right,
+      nextEraTransform: getComputedStyle(document.querySelector('[data-era-choice="smog"]')).transform,
       powerColumns: getComputedStyle(document.querySelector('[data-era-panel="citadel"] .start-power-list')).gridTemplateColumns.split(' ').length,
     };
   });
@@ -242,6 +250,9 @@ test('narrow layout remains image-led without horizontal overflow', async ({ pag
   expect(state.heroHeight).toBeLessThan(520);
   expect(state.eraDisplay).toBe('flex');
   expect(state.eraScrollable).toBe(true);
+  expect(state.eraScrollbar).toBe('none');
+  expect(state.nextEraVisible).toBe(true);
+  expect(state.nextEraTransform).not.toBe('none');
   expect(state.powerColumns).toBe(1);
 });
 
@@ -293,6 +304,9 @@ test('all four eras work from the keyboard and respect reduced motion', async ({
   }
   await page.locator('[data-era-panel="entropy"]').getByRole('link', { name: 'Change era' }).click();
   await expect(page.getByRole('region', { name: 'Choose an era' })).toBeFocused();
+  await expect(page.locator('[data-era-choice][aria-pressed="true"]')).toHaveCount(0);
+  await expect(page.locator('[data-era-panel]:visible')).toHaveCount(0);
+  await expect(page).not.toHaveURL(/[?&]era=/);
 });
 
 test('era links still navigate to primers without JavaScript', async ({ browser }) => {

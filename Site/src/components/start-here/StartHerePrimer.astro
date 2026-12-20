@@ -324,7 +324,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
                 <span class="start-era-choice__marker"></span>
                 <span class="start-era-choice__open">Open primer</span>
                 <span class="start-era-choice__choose">Choose</span>
-                <span class="start-era-choice__selected">Selected</span>
+                <span class="start-era-choice__selected">Deselect</span>
               </span>
             </span>
           </a>
@@ -549,7 +549,12 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
       button.setAttribute('aria-pressed', 'false');
       button.append(...link.childNodes);
       button.addEventListener('click', () => {
-        if (eraId) selectEra(eraId);
+        if (!eraId) return;
+        if (primer.dataset.activeEra === eraId) {
+          clearEra();
+          return;
+        }
+        selectEra(eraId);
       });
       const focused = document.activeElement === link;
       link.replaceWith(button);
@@ -572,6 +577,21 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
       topics.forEach((topic) => {
         topic.hidden = topic.dataset.topicPanel !== topicId;
       });
+    }
+
+    function clearEra() {
+      delete primer.dataset.activeEra;
+
+      eraChoices.forEach((choice) => {
+        choice.setAttribute('aria-pressed', 'false');
+      });
+      eraPanels.forEach((panel) => {
+        panel.hidden = true;
+      });
+
+      const url = new URL(window.location.href);
+      url.searchParams.delete('era');
+      window.history.replaceState(null, '', url);
     }
 
     function selectEra(eraId: string, shouldScroll = true) {
@@ -605,6 +625,11 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
     primer.addEventListener('click', (event) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
+
+      if (target.closest('.start-change-era')) {
+        clearEra();
+        return;
+      }
 
       const button = target.closest<HTMLButtonElement>('[data-topic-button]');
       const panel = button?.closest<HTMLElement>('[data-era-panel]');
