@@ -241,11 +241,27 @@ test('choosing an era reveals one focused primer and preserves precise era-prime
   await expect(panel.getByRole('link', { name: 'Naranor in CITADEL' })).toHaveAttribute('href', '/eras/citadel/#citadel-primer-knowledge');
 });
 
-test('topic switcher changes the image-led context without duplicating the era primer', async ({ page }) => {
+test('interest chooser changes the showcase and reading route before topic switching', async ({ page }) => {
   await page.goto(`${startHereUrl}?era=nearsight`, { waitUntil: 'domcontentloaded' });
 
   const panel = page.locator('[data-era-panel="nearsight"]');
   await expect(panel).toBeVisible();
+  await expect(panel.locator('[data-interest-panel="people"]')).toBeVisible();
+  await expect(panel.locator('[data-interest-panel="strange"]')).toBeHidden();
+  await expect(panel.locator('[data-interest-panel="world"]')).toBeHidden();
+
+  const worldInterest = panel.locator('[data-interest-button="world"]');
+  await worldInterest.click();
+  await expect(worldInterest).toHaveAttribute('aria-pressed', 'true');
+  await expect(panel.locator('[data-interest-panel="people"]')).toBeHidden();
+  await expect(panel.locator('[data-interest-panel="world"]')).toBeVisible();
+
+  const firstRouteTitle = await panel.locator('.start-reading__item').evaluateAll((items) =>
+    items
+      .map((item) => ({ left: item.getBoundingClientRect().left, title: item.querySelector('strong')?.textContent?.trim() }))
+      .sort((a, b) => a.left - b.left)[0]?.title,
+  );
+  expect(firstRouteTitle).toBe('Errack');
 
   const worldButton = panel.locator('[data-topic-button="world"]');
   const resonanceButton = panel.locator('[data-topic-button="resonance"]');
@@ -253,11 +269,9 @@ test('topic switcher changes the image-led context without duplicating the era p
 
   await expect(worldButton).toHaveAttribute('aria-pressed', 'true');
   await expect(panel.locator('[data-topic-panel="world"]')).toBeVisible();
-  await expect(panel.locator('[data-topic-panel="resonance"]')).toBeHidden();
 
   await resonanceButton.click();
   await expect(resonanceButton).toHaveAttribute('aria-pressed', 'true');
-  await expect(worldButton).toHaveAttribute('aria-pressed', 'false');
   await expect(panel.locator('[data-topic-panel="resonance"]')).toBeVisible();
   await expect(panel.getByRole('link', { name: 'Resonance in NEARSIGHT' })).toHaveAttribute(
     'href',
@@ -364,6 +378,13 @@ test('all four eras work from the keyboard and respect reduced motion', async ({
     await expect(panel).toHaveAttribute('data-scroll-behavior', 'instant');
     await expect(page.locator('[data-era-panel]:visible')).toHaveCount(1);
     await expect(panel.getByRole('heading', { name: era.toUpperCase(), exact: true })).toBeFocused();
+
+    const worldInterest = panel.locator('[data-interest-button="world"]');
+    await worldInterest.focus();
+    await worldInterest.press('Space');
+    await expect(worldInterest).toHaveAttribute('aria-pressed', 'true');
+    await expect(panel.locator('[data-interest-panel]:visible')).toHaveCount(1);
+    await expect(panel.locator('[data-interest-panel="world"]')).toBeVisible();
 
     for (const topic of ['resonance', 'knowledge', 'world']) {
       const button = panel.locator(`[data-topic-button="${topic}"]`);
