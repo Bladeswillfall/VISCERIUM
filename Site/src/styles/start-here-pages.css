@@ -1079,6 +1079,46 @@ button.start-era-choice .start-era-choice__marker {
   .start-reading__item:focus-visible { translate: none; }
 }
 
+/* Start Here is an editorial landing page inside the Markdown shell.
+   Outrank article heading rules without changing ordinary article pages. */
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-here-primer :is(h1, h2, h3) {
+  font-family: var(--vc-font-display);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-here-primer h2 {
+  font-size: clamp(2rem, 1.5rem + 2.1vw, 3.6rem);
+}
+
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-here-primer h3 {
+  font-size: clamp(1.35rem, 1.15rem + .75vw, 2rem);
+}
+
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-focus h2 {
+  font-size: clamp(3.4rem, 1.9rem + 6vw, 7.5rem);
+}
+
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-interest__prompt h2 {
+  font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.7rem);
+}
+
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-showcase .start-section-head h2 {
+  font-size: clamp(2.8rem, 2rem + 3vw, 5.25rem);
+}
+
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-power h3 {
+  font-size: clamp(1.55rem, 1.2rem + 1.1vw, 2.45rem);
+}
+
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-force__copy h3 {
+  font-size: clamp(2.3rem, 1.5rem + 3vw, 4.6rem);
+}
+
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-reading__head h2 {
+  font-size: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
 /* Starlight/editorial integration ---------------------------------------- */
 
 .main-frame:has(.start-here-primer) main > .content-panel,
