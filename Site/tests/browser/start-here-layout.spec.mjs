@@ -95,6 +95,16 @@ test('Errack artwork breaks out of its grid column without creating page overflo
   expect(geometry.figureBottom).toBeGreaterThan(geometry.introBottom);
 });
 
+test('CITADEL faction artwork stays editorial-sized on wide screens', async ({ page }) => {
+  await page.goto(`${startHereUrl}?era=citadel`, { waitUntil: 'domcontentloaded' });
+
+  const figure = page.locator('[data-era-panel="citadel"] .start-powers__visual');
+  await expect(figure).toBeVisible();
+
+  const width = await figure.evaluate((element) => element.getBoundingClientRect().width);
+  expect(width).toBeLessThanOrEqual(740);
+});
+
 test('hero uses the existing VISCERIUM banner as the page signature', async ({ page }) => {
   await page.goto(startHereUrl, { waitUntil: 'domcontentloaded' });
 
