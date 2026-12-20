@@ -834,6 +834,251 @@ button.start-era-choice .start-era-choice__marker {
 .start-reading__item:hover strong { text-decoration-thickness: .14em; }
 .start-noscript { padding-block: var(--start-gap); }
 
+
+/* The selected era becomes a short guided journey rather than a stack of article sections. */
+.start-interest {
+  --start-title: var(--home-text-fixed);
+  --start-body: var(--home-text-soft-fixed);
+  --start-muted: color-mix(in oklch, var(--home-text-soft-fixed) 72%, transparent);
+  position: relative;
+  overflow: hidden;
+  border-block: 1px solid color-mix(in oklch, var(--start-era) 28%, var(--home-line-fixed));
+  background:
+    radial-gradient(circle at 18% 40%, color-mix(in oklch, var(--start-era) 26%, transparent), transparent 34rem),
+    linear-gradient(110deg, color-mix(in oklch, var(--start-era) 14%, var(--home-void)), var(--home-void) 64%);
+  color: var(--home-text-soft-fixed);
+}
+
+.start-interest__inner {
+  display: grid;
+  grid-template-columns: minmax(15rem, .42fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+}
+
+.start-interest__prompt {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.start-interest__prompt > span {
+  color: color-mix(in oklch, var(--start-era) 64%, var(--home-text-fixed));
+  font: 700 clamp(2.6rem, 5vw, 5rem)/.8 var(--vc-font-display);
+}
+
+.start-interest__prompt p,
+.start-reading__eyebrow {
+  margin-block-end: .35rem;
+  color: color-mix(in oklch, var(--start-era) 58%, var(--home-text-fixed));
+  font: 700 .72rem/1.2 var(--vc-font-ui);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.start-interest__prompt h2 {
+  max-inline-size: 19ch;
+  color: var(--home-text-fixed);
+  font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.7rem);
+}
+
+.start-interest__choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+}
+
+.start-interest__choice {
+  min-block-size: 7.5rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid color-mix(in oklch, var(--home-text-fixed) 20%, transparent);
+  border-radius: var(--codex-radius-control);
+  background: rgb(0 0 0 / 18%);
+  color: var(--home-text-soft-fixed);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: translate 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.start-interest__choice strong {
+  display: block;
+  margin-block-end: .35rem;
+  color: var(--home-text-fixed);
+  font: 700 1rem/1.2 var(--vc-font-ui);
+}
+
+.start-interest__choice span {
+  display: block;
+  color: var(--home-text-soft-fixed);
+  font-size: .82rem;
+  line-height: 1.4;
+}
+
+.start-interest__choice:hover,
+.start-interest__choice:focus-visible {
+  translate: 0 -.16rem;
+  border-color: color-mix(in oklch, var(--start-era) 62%, var(--home-text-fixed));
+}
+
+.start-interest__choice[aria-pressed='true'] {
+  border-color: color-mix(in oklch, var(--start-era) 72%, var(--home-text-fixed));
+  background: color-mix(in oklch, var(--start-era) 18%, var(--home-void));
+}
+
+.start-showcase {
+  min-block-size: clamp(34rem, 48vw, 48rem);
+}
+
+.start-showcase [data-interest-panel]:not([hidden]) {
+  animation: start-showcase-in 260ms ease both;
+}
+
+.start-showcase .start-section-head h2 {
+  font-size: clamp(2.8rem, 2rem + 3vw, 5.25rem);
+  line-height: .94;
+}
+
+.start-powers {
+  background:
+    radial-gradient(circle at 82% 20%, color-mix(in oklch, var(--start-era) 13%, transparent), transparent 32rem),
+    var(--start-bg);
+}
+
+.start-powers__body {
+  position: relative;
+}
+
+.start-forces {
+  background:
+    radial-gradient(circle at 50% 10%, color-mix(in oklch, var(--start-era) 14%, transparent), transparent 34rem),
+    var(--home-void);
+}
+
+.start-context {
+  background:
+    linear-gradient(180deg, color-mix(in oklch, var(--start-era) 5%, var(--start-bg)), var(--start-bg) 24rem);
+}
+
+.start-topic-tabs {
+  padding: .4rem;
+  border: 1px solid var(--start-line);
+  background: var(--start-surface);
+}
+
+.start-topic-tab {
+  flex: 1 1 12rem;
+}
+
+.start-reading {
+  --start-title: var(--start-body);
+  position: relative;
+  overflow: hidden;
+  border-block-start: 0;
+  background:
+    radial-gradient(circle at 8% 18%, color-mix(in oklch, var(--start-era) 13%, transparent), transparent 30rem),
+    color-mix(in oklch, var(--start-surface) 48%, var(--start-bg));
+}
+
+.start-reading__head {
+  max-inline-size: 68rem;
+  margin-block-end: clamp(2rem, 4vw, 3.5rem);
+}
+
+.start-reading__head h2 {
+  font-size: clamp(3rem, 2rem + 4vw, 6rem);
+  line-height: .9;
+}
+
+.start-reading__intro {
+  max-inline-size: 56ch;
+  margin-block-start: .9rem;
+  color: var(--start-muted);
+  font-size: clamp(1rem, .95rem + .25vw, 1.18rem);
+}
+
+.start-reading__list {
+  gap: .65rem;
+  align-items: stretch;
+}
+
+.start-reading__item {
+  grid-template-rows: none;
+  grid-row: auto;
+  align-content: start;
+  min-block-size: 18rem;
+  padding: 1.35rem;
+  border: 1px solid var(--start-line);
+  background: color-mix(in oklch, var(--start-surface) 86%, transparent);
+  transition: border-color 160ms ease, translate 160ms ease, background-color 160ms ease;
+}
+
+.start-reading__item:hover,
+.start-reading__item:focus-visible {
+  translate: 0 -.18rem;
+  border-color: color-mix(in oklch, var(--start-era) 52%, var(--start-link));
+  background: var(--start-surface);
+}
+
+.start-reading__step {
+  color: color-mix(in oklch, var(--start-era) 62%, var(--start-link)) !important;
+  font: 700 clamp(2.4rem, 4vw, 4.4rem)/.8 var(--vc-font-display) !important;
+}
+
+.start-reading__label {
+  margin-block-start: 1.35rem;
+  color: var(--start-muted) !important;
+  font: 700 .68rem/1.2 var(--vc-font-ui) !important;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.start-reading__item strong {
+  margin-block-start: .25rem;
+  font-size: clamp(1.45rem, 1.15rem + 1vw, 2.2rem);
+  text-decoration: none;
+}
+
+.start-reading__item p {
+  margin-block: .65rem 1rem;
+  color: var(--start-muted);
+}
+
+.start-reading__item em {
+  margin-block-start: auto;
+  align-self: end;
+  color: var(--start-link);
+  font: 700 .76rem/1.2 var(--vc-font-ui);
+  font-style: normal;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+@keyframes start-showcase-in {
+  from { opacity: 0; translate: 0 .55rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (max-width: 72rem) {
+  .start-interest__inner { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+
+@media (max-width: 52rem) {
+  .start-interest__choices { grid-template-columns: 1fr; }
+  .start-interest__choice { min-block-size: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-showcase [data-interest-panel]:not([hidden]) { animation: none; }
+  .start-interest__choice,
+  .start-reading__item { transition: none; }
+  .start-interest__choice:hover,
+  .start-interest__choice:focus-visible,
+  .start-reading__item:hover,
+  .start-reading__item:focus-visible { translate: none; }
+}
+
 /* Starlight/editorial integration ---------------------------------------- */
 
 .main-frame:has(.start-here-primer) main > .content-panel,
