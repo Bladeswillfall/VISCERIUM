@@ -109,7 +109,13 @@ test('era cards expose a choice before hover and show the active era', async ({ 
   await expect(visual).toHaveCSS('opacity', '0.82');
   await citadel.hover();
   await expect(visual).toHaveCSS('opacity', '1');
-  await expect(citadel).toHaveCSS('transform', 'none');
+  await expect.poll(async () => {
+    const [activeWidth, siblingWidth] = await Promise.all([
+      citadel.evaluate((element) => element.getBoundingClientRect().width),
+      smog.evaluate((element) => element.getBoundingClientRect().width),
+    ]);
+    return activeWidth / siblingWidth;
+  }).toBeGreaterThan(1.4);
 
   await citadel.click();
   await expect(citadel.locator('.start-era-choice__selected')).toBeVisible();
@@ -221,23 +227,30 @@ test('narrow layout remains image-led without horizontal overflow', async ({ pag
   await expect(page.locator('mobile-starlight-toc')).toBeHidden();
   await expect(page.locator('[data-era-panel="citadel"]')).toBeVisible();
 
-  const state = await page.evaluate(() => ({
-    overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
-    heroHeight: document.querySelector('.start-hero').getBoundingClientRect().height,
-    eraColumns: getComputedStyle(document.querySelector('.start-era-grid')).gridTemplateColumns.split(' ').length,
-    powerColumns: getComputedStyle(document.querySelector('[data-era-panel="citadel"] .start-power-list')).gridTemplateColumns.split(' ').length,
-  }));
+  const state = await page.evaluate(() => {
+    const eraStrip = document.querySelector('.start-era-grid');
+    return {
+      overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+      heroHeight: document.querySelector('.start-hero').getBoundingClientRect().height,
+      eraDisplay: getComputedStyle(eraStrip).display,
+      eraScrollable: eraStrip.scrollWidth > eraStrip.clientWidth,
+      powerColumns: getComputedStyle(document.querySelector('[data-era-panel="citadel"] .start-power-list')).gridTemplateColumns.split(' ').length,
+    };
+  });
 
   expect(state.overflow).toBe(false);
   expect(state.heroHeight).toBeLessThan(520);
-  expect(state.eraColumns).toBe(1);
+  expect(state.eraDisplay).toBe('flex');
+  expect(state.eraScrollable).toBe(true);
   expect(state.powerColumns).toBe(1);
 });
 
-test('Start Here suppresses article social and discussion modules', async ({ page }) => {
+test('Start Here suppresses article-only footer metadata and discussion modules', async ({ page }) => {
   await page.goto(startHereUrl, { waitUntil: 'domcontentloaded' });
 
   await expect(page.locator('.start-here-primer')).toBeVisible();
+  await expect(page.locator('.codex-page-deck')).toBeHidden();
+  await expect(page.locator('.codex-edit-link')).toBeHidden();
   await expect(page.locator('.codex-contributors')).toBeHidden();
   await expect(page.locator('.codex-webmentions')).toBeHidden();
   await expect(page.locator('giscus-comments')).toBeHidden();

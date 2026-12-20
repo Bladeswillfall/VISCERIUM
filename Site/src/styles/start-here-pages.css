@@ -218,9 +218,9 @@
 }
 
 .start-era-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: .4rem;
+  display: flex;
+  gap: .45rem;
+  block-size: clamp(20rem, 26vw, 26rem);
   margin-block-start: 2rem;
 }
 
@@ -229,8 +229,10 @@
   --era-card-face: color-mix(in srgb, var(--start-era) 11%, var(--home-void));
   position: relative;
   display: block;
+  flex: 1 1 0;
   min-inline-size: 0;
-  min-block-size: clamp(28rem, 43vw, 39rem);
+  block-size: 100%;
+  min-block-size: 0;
   padding: 0;
   overflow: hidden;
   border: 0;
@@ -241,6 +243,7 @@
   text-align: start;
   text-decoration: none;
   cursor: pointer;
+  transition: flex-grow 360ms cubic-bezier(.2, .8, .2, 1), opacity 180ms ease, background-color 180ms ease;
 }
 
 .start-era-choice::after {
@@ -267,7 +270,30 @@
   outline-offset: -.25rem;
 }
 
-@media (hover: hover) {
+@media (min-width: 72.01rem) {
+  .start-era-grid:has(.start-era-choice:is(:focus-visible, [aria-pressed='true'])) .start-era-choice {
+    flex-grow: .72;
+    opacity: .72;
+  }
+
+  .start-era-grid:has(.start-era-choice:is(:focus-visible, [aria-pressed='true']))
+    .start-era-choice:is(:focus-visible, [aria-pressed='true']) {
+    flex-grow: 1.9;
+    opacity: 1;
+  }
+}
+
+@media (min-width: 72.01rem) and (hover: hover) and (pointer: fine) {
+  .start-era-grid:has(.start-era-choice:hover) .start-era-choice {
+    flex-grow: .72;
+    opacity: .72;
+  }
+
+  .start-era-grid:has(.start-era-choice:hover) .start-era-choice:hover {
+    flex-grow: 1.9;
+    opacity: 1;
+  }
+
   .start-era-choice:hover .start-era-choice__visual > :is(img, svg) {
     opacity: 1;
     scale: 1;
@@ -287,7 +313,7 @@
 
 .start-era-choice__visual {
   position: absolute;
-  inset: 0;
+  inset: 0 0 7.5rem;
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -310,6 +336,7 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 .start-era-choice__visual .start-map-mark {
@@ -768,6 +795,7 @@ button.start-era-choice .start-era-choice__marker {
   }
 }
 
+.main-frame:has(.start-here-primer) .codex-page-deck,
 .main-frame:has(.start-here-primer) .codex-contributors,
 .main-frame:has(.start-here-primer) .codex-webmentions,
 .main-frame:has(.start-here-primer) giscus-comments {
@@ -775,8 +803,18 @@ button.start-era-choice .start-era-choice__marker {
 }
 
 @media (max-width: 72rem) {
-  .start-era-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .start-era-choice { min-block-size: 26rem; }
+  .start-era-grid {
+    block-size: 22rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+
+  .start-era-choice {
+    flex: 0 0 min(72vw, 28rem);
+    scroll-snap-align: center;
+  }
 }
 
 @media (max-width: 44rem) {
@@ -797,13 +835,13 @@ button.start-era-choice .start-era-choice__marker {
   .start-hero__credit { inset: auto 1rem 1rem auto; }
 
   .start-intro__grid,
-  .start-era-grid,
   .start-power-list,
   .start-force-grid,
   .start-topic,
   .start-reading__list { grid-template-columns: minmax(0, 1fr); }
 
-  .start-era-choice { min-block-size: 17rem; }
+  .start-era-grid { block-size: 20rem; }
+  .start-era-choice { flex-basis: 82vw; }
   .start-era-choice__copy strong { font-size: clamp(1.8rem, 9vw, 2.65rem); }
 
   .start-focus__layout { min-block-size: 38rem; }
