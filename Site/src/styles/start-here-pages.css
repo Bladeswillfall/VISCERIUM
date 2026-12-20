@@ -335,7 +335,7 @@
 .start-era-choice__visual img {
   inline-size: 100%;
   block-size: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
 }
 
