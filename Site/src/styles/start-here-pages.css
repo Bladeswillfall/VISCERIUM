@@ -166,11 +166,17 @@
 .start-context,
 .start-reading { padding-block: var(--start-section-gap); }
 
+.start-intro {
+  position: relative;
+  overflow-x: clip;
+}
+
 .start-intro__grid {
   display: grid;
   grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
   align-items: center;
   gap: clamp(2rem, 6vw, 6rem);
+  min-block-size: clamp(30rem, 44vw, 40rem);
 }
 
 .start-intro__grid p {
@@ -184,8 +190,13 @@
 }
 
 .start-intro__image {
-  inline-size: min(100%, 38rem);
-  justify-self: center;
+  position: relative;
+  z-index: 1;
+  inline-size: min(54vw, 52rem);
+  max-inline-size: none;
+  justify-self: end;
+  transform: translate(7%, 5%) scale(1.08);
+  transform-origin: center;
 }
 
 .start-intro__image img {
@@ -812,6 +823,11 @@ button.start-era-choice .start-era-choice__marker {
 }
 
 @media (max-width: 72rem) {
+  .start-intro__image {
+    inline-size: min(60vw, 44rem);
+    transform: translate(5%, 3%) scale(1.04);
+  }
+
   .start-era-grid {
     --era-card-width: min(72vw, 28rem);
     block-size: 22rem;
@@ -841,6 +857,15 @@ button.start-era-choice .start-era-choice__marker {
   .start-force-grid,
   .start-topic,
   .start-reading__list { grid-template-columns: minmax(0, 1fr); }
+
+  .start-intro__grid { min-block-size: 0; }
+
+  .start-intro__image {
+    inline-size: min(100%, 38rem);
+    max-inline-size: 100%;
+    justify-self: center;
+    transform: none;
+  }
 
   .start-era-grid {
     --era-card-width: min(78vw, 26rem);

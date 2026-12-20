@@ -61,6 +61,34 @@ test('Start Here owns the full editorial canvas without the ordinary article mas
   expect(geometry.gridTemplateColumns.split(' ').length).toBe(1);
 });
 
+test('Errack artwork breaks out of its grid column without creating page overflow', async ({ page }) => {
+  await page.goto(startHereUrl, { waitUntil: 'domcontentloaded' });
+
+  const geometry = await page.evaluate(() => {
+    const intro = document.querySelector('.start-intro');
+    const figure = document.querySelector('.start-intro__image');
+    const image = figure?.querySelector('img');
+    if (!(intro instanceof HTMLElement) || !(figure instanceof HTMLElement) || !(image instanceof HTMLImageElement)) return null;
+
+    const figureRect = figure.getBoundingClientRect();
+    const imageRect = image.getBoundingClientRect();
+
+    return {
+      pageOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+      introWidth: intro.getBoundingClientRect().width,
+      figureWidth: figureRect.width,
+      imageWidth: imageRect.width,
+      figureRight: figureRect.right,
+      imageRight: imageRect.right,
+    };
+  });
+
+  expect(geometry).not.toBeNull();
+  expect(geometry.pageOverflow).toBe(false);
+  expect(geometry.imageWidth).toBeGreaterThan(geometry.figureWidth);
+  expect(geometry.imageRight).toBeGreaterThan(geometry.figureRight);
+});
+
 test('hero uses the existing VISCERIUM banner as the page signature', async ({ page }) => {
   await page.goto(startHereUrl, { waitUntil: 'domcontentloaded' });
 
