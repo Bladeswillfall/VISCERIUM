@@ -66,27 +66,26 @@ test('Errack artwork breaks out of its grid column without creating page overflo
 
   const geometry = await page.evaluate(() => {
     const intro = document.querySelector('.start-intro');
+    const grid = document.querySelector('.start-intro__grid');
     const figure = document.querySelector('.start-intro__image');
-    const image = figure?.querySelector('img');
-    if (!(intro instanceof HTMLElement) || !(figure instanceof HTMLElement) || !(image instanceof HTMLImageElement)) return null;
+    if (!(intro instanceof HTMLElement) || !(grid instanceof HTMLElement) || !(figure instanceof HTMLElement)) return null;
 
+    const gridRect = grid.getBoundingClientRect();
     const figureRect = figure.getBoundingClientRect();
-    const imageRect = image.getBoundingClientRect();
 
     return {
       pageOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
-      introWidth: intro.getBoundingClientRect().width,
+      gridWidth: gridRect.width,
       figureWidth: figureRect.width,
-      imageWidth: imageRect.width,
+      gridRight: gridRect.right,
       figureRight: figureRect.right,
-      imageRight: imageRect.right,
     };
   });
 
   expect(geometry).not.toBeNull();
   expect(geometry.pageOverflow).toBe(false);
-  expect(geometry.imageWidth).toBeGreaterThan(geometry.figureWidth);
-  expect(geometry.imageRight).toBeGreaterThan(geometry.figureRight);
+  expect(geometry.figureWidth).toBeGreaterThan(geometry.gridWidth * .45);
+  expect(geometry.figureRight).toBeGreaterThan(geometry.gridRight);
 });
 
 test('hero uses the existing VISCERIUM banner as the page signature', async ({ page }) => {
