@@ -223,11 +223,13 @@ test('narrow layout remains image-led without horizontal overflow', async ({ pag
 
   const state = await page.evaluate(() => ({
     overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+    heroHeight: document.querySelector('.start-hero').getBoundingClientRect().height,
     eraColumns: getComputedStyle(document.querySelector('.start-era-grid')).gridTemplateColumns.split(' ').length,
     powerColumns: getComputedStyle(document.querySelector('[data-era-panel="citadel"] .start-power-list')).gridTemplateColumns.split(' ').length,
   }));
 
   expect(state.overflow).toBe(false);
+  expect(state.heroHeight).toBeLessThan(520);
   expect(state.eraColumns).toBe(1);
   expect(state.powerColumns).toBe(1);
 });

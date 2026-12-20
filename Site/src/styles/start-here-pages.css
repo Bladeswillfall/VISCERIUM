@@ -65,7 +65,7 @@
   isolation: isolate;
   display: grid;
   align-items: end;
-  min-block-size: calc(100svh - var(--sl-nav-height));
+  min-block-size: clamp(28rem, 52svh, 40rem);
   overflow: hidden;
   background: var(--home-void);
   color: var(--home-text-fixed);
@@ -780,8 +780,17 @@ button.start-era-choice .start-era-choice__marker {
 }
 
 @media (max-width: 44rem) {
+  .start-hero {
+    min-block-size: 30rem;
+  }
+
+  .start-hero::before {
+    background-size: auto 72%;
+    background-position: center 38%;
+  }
+
   .start-hero__copy {
-    padding-block: clamp(8rem, 20vh, 12rem) 4.75rem;
+    padding-block: 9rem 4.75rem;
   }
 
   .start-hero h1 { font-size: clamp(3.6rem, 17vw, 6.4rem); }
