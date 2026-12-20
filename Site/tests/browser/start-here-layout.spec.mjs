@@ -70,7 +70,7 @@ test('hero uses the existing VISCERIUM banner as the page signature', async ({ p
   const backgroundImage = await hero.evaluate((element) => getComputedStyle(element, '::before').backgroundImage);
   expect(backgroundImage).toContain('/assets/images/viscerium-banner.webp');
 
-  const credit = hero.getByRole('link', { name: 'Artwork credit' });
+  const credit = hero.getByRole('link', { name: 'Banner artwork credit' });
   await expect(credit).toHaveAttribute('href', '/attribution/images/viscerium-banner-webp/');
   await credit.click({ trial: true });
 });
@@ -203,11 +203,11 @@ test('individual powers link to articles without repeating the overview link', a
     '/eras/entropy/#entropy-primer-powers',
   );
   await expect(panel.locator('.start-power-list').getByRole('link', { name: 'Powers of ENTROPY' })).toHaveCount(0);
-  await expect(panel.getByRole('link', { name: 'Read Juggernaut Compact' })).toHaveAttribute(
+  await expect(panel.getByRole('link', { name: 'Event: The Juggernaut Compact' })).toHaveAttribute(
     'href',
     '/eras/entropy/events/the-juggernaut-compact/',
   );
-  await expect(panel.getByRole('link', { name: 'Read Pathfinder fleets' })).toHaveAttribute(
+  await expect(panel.getByRole('link', { name: 'Event: The Pathfinder Exodus' })).toHaveAttribute(
     'href',
     '/eras/entropy/events/the-pathfinder-exodus/',
   );

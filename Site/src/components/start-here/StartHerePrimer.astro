@@ -149,9 +149,9 @@ const eraData = [
     },
     powersIntro: 'Multinational blocs and specialist forces compete over territory, logistics and the information surrounding a war.',
     powers: [
-      { label: 'Faction', title: 'Allied Special Tactics Union', copy: 'A fast multinational specialist force built around advanced equipment and rapid intervention.', href: '/eras/nearsight/events/formation-of-astu/' },
-      { label: 'Bloc', title: 'Trans-Continental Socialist Confederation', copy: 'A continental power whose supporting armoured formations are designed to become mobile walls.', href: '/eras/nearsight/events/tcsc-bastion-doctrine-adopted/' },
-      { label: 'Coalition', title: 'Jade Current Compact', copy: 'An expeditionary coalition pairing modular military systems with strong civil and logistical compatibility.', href: '/eras/nearsight/events/first-jade-current-compact-deployment/' },
+      { label: 'Faction', title: 'Allied Special Tactics Union', copy: 'A fast multinational specialist force built around advanced equipment and rapid intervention.', href: '/eras/nearsight/events/formation-of-astu/', linkLabel: 'Event: Formation of ASTU' },
+      { label: 'Bloc', title: 'Trans-Continental Socialist Confederation', copy: 'A continental power whose supporting armoured formations are designed to become mobile walls.', href: '/eras/nearsight/events/tcsc-bastion-doctrine-adopted/', linkLabel: 'Event: TCSC Bastion Doctrine Adopted' },
+      { label: 'Coalition', title: 'Jade Current Compact', copy: 'An expeditionary coalition pairing modular military systems with strong civil and logistical compatibility.', href: '/eras/nearsight/events/first-jade-current-compact-deployment/', linkLabel: 'Event: First Jade Current Compact Deployment' },
       { label: 'Alliance', title: 'Aquillan Seas Trade Union', copy: 'A maritime and economic alliance built on trade, intelligence sharing and partner states.', href: null },
     ],
     myrkild: {
@@ -206,9 +206,9 @@ const eraData = [
     powersIntro: 'Territory matters less than who can preserve life, move through the void and survive the loss of a world.',
     powers: [
       { label: 'Coalition', title: 'Imperium Coalition', copy: 'Former rivals combining military reach, industry and surviving orbital infrastructure.', href: null },
-      { label: 'Fleet power', title: 'Juggernaut Compact', copy: 'Independent fortress-fleets bound by mutual rescue, shared standards and contact protocols.', href: '/eras/entropy/events/the-juggernaut-compact/' },
-      { label: 'Migration', title: 'Pathfinder fleets', copy: 'Civilian-led exodus formations building redundant settlements beyond mapped war corridors.', href: '/eras/entropy/events/the-pathfinder-exodus/' },
-      { label: 'Nonhuman power', title: 'Naranor', copy: 'Bio-mechanical collectives whose relays and vessels operate beyond the scale human strategy expected.', href: '/eras/entropy/events/the-first-confirmed-naranor-relay/' },
+      { label: 'Fleet power', title: 'Juggernaut Compact', copy: 'Independent fortress-fleets bound by mutual rescue, shared standards and contact protocols.', href: '/eras/entropy/events/the-juggernaut-compact/', linkLabel: 'Event: The Juggernaut Compact' },
+      { label: 'Migration', title: 'Pathfinder fleets', copy: 'Civilian-led exodus formations building redundant settlements beyond mapped war corridors.', href: '/eras/entropy/events/the-pathfinder-exodus/', linkLabel: 'Event: The Pathfinder Exodus' },
+      { label: 'Nonhuman power', title: 'Naranor', copy: 'Bio-mechanical collectives whose relays and vessels operate beyond the scale human strategy expected.', href: '/eras/entropy/events/the-first-confirmed-naranor-relay/', linkLabel: 'Event: The First Confirmed Naranor Relay' },
     ],
     myrkild: {
       title: 'The old enemy is no longer one thing.',
@@ -264,7 +264,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
       <h1 id="start-hero-title">Start Here</h1>
       <p class="start-hero__lead">VISCERIUM follows Errack from steel and superstition to orbital war.</p>
       <a class="start-button" href="#start-eras">Choose an era <span aria-hidden="true">↓</span></a>
-      <a class="start-hero__credit" href={attributionRouteForAsset('/assets/images/viscerium-banner.webp')}>Artwork credit</a>
+      <a class="start-hero__credit" href={attributionRouteForAsset('/assets/images/viscerium-banner.webp')}>Banner artwork credit</a>
     </div>
   </section>
 
@@ -279,12 +279,12 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
           Farmers, soldiers, workers, families and crews live beneath forces they rarely understand in full.
           Each era inherits the victories, mistakes and half-truths of the one before it.
         </p>
-        <a class="start-inline-link" href="/degel-system/errack/">Explore Errack <span aria-hidden="true">↗</span></a>
+        <a class="start-inline-link" href="/degel-system/errack/">Explore Errack <span aria-hidden="true">→</span></a>
       </div>
       <figure class="start-intro__image">
         <img src="/assets/images/errack.webp" alt="Errack, the inhabited world at the centre of VISCERIUM" loading="lazy" />
         <figcaption>
-          <a href={attributionRouteForAsset('/assets/images/errack.webp')}>Artwork credit</a>
+          <a href={attributionRouteForAsset('/assets/images/errack.webp')}>Errack artwork credit</a>
         </figcaption>
       </figure>
     </div>
@@ -342,7 +342,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
               <p class="start-era-choice__number">{era.number}</p>
               <h2 id={`start-focus-${era.id}`} tabindex="-1">{era.title}</h2>
               <p class="start-focus__deck">{era.deck}</p>
-              <a class="start-section-link" href={eraRoutes[era.id]}>Read the {era.title} primer <span aria-hidden="true">↗</span></a>
+              <a class="start-section-link" href={eraRoutes[era.id]}>Read the {era.title} primer <span aria-hidden="true">→</span></a>
               <a class="start-inline-link start-change-era" href="#start-eras">Change era <span aria-hidden="true">↑</span></a>
             </div>
             <div class="start-focus__art" aria-hidden="true">
@@ -370,7 +370,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
                 <p>{era.powersIntro}</p>
               </div>
               <a class="start-section-link" href={primerSection(era.id, 'powers')}>
-                Powers of {era.title} <span aria-hidden="true">↗</span>
+                Powers of {era.title} <span aria-hidden="true">→</span>
               </a>
             </header>
 
@@ -392,7 +392,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
                     {era.id !== 'citadel' && era.id !== 'smog' && <span>{power.label}</span>}
                     <h3>{power.title}</h3>
                     <p>{power.copy}</p>
-                    {power.href && <a href={power.href}>Read {power.title}</a>}
+                    {power.href && <a href={power.href}>{'linkLabel' in power ? power.linkLabel : `Read ${power.title}`}</a>}
                   </article>
                 ))}
               </div>
@@ -407,7 +407,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
                 <h2 id={`start-forces-${era.id}`}>Myrkild and Naranor</h2>
               </div>
               <a class="start-section-link" href={primerSection(era.id, 'knowledge')}>
-                What {era.title} knows <span aria-hidden="true">↗</span>
+                What {era.title} knows <span aria-hidden="true">→</span>
               </a>
             </header>
 
@@ -422,7 +422,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
                   <p class="start-force__summary">{era.myrkild.title}</p>
                   <p>{era.myrkild.copy}</p>
                   <small>{era.myrkild.aside}</small>
-                  <a href={primerSection(era.id, 'essentials')}>Myrkild in {era.title} <span aria-hidden="true">↗</span></a>
+                  <a href={primerSection(era.id, 'essentials')}>Myrkild in {era.title} <span aria-hidden="true">→</span></a>
                 </div>
               </article>
 
@@ -436,7 +436,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
                   <p class="start-force__summary">{era.naranor.title}</p>
                   <p>{era.naranor.copy}</p>
                   <small>{era.naranor.aside}</small>
-                  <a href={primerSection(era.id, 'knowledge')}>Naranor in {era.title} <span aria-hidden="true">↗</span></a>
+                  <a href={primerSection(era.id, 'knowledge')}>Naranor in {era.title} <span aria-hidden="true">→</span></a>
                 </div>
               </article>
             </div>
@@ -486,7 +486,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
                     <h3>{topic.title}</h3>
                     <p>{topic.copy}</p>
                     <a href={primerSection(era.id, topic.section)}>
-                      {topic.id === 'knowledge' ? `What ${era.title} knows` : `${topic.label} in ${era.title}`} <span aria-hidden="true">↗</span>
+                      {topic.id === 'knowledge' ? `What ${era.title} knows` : `${topic.label} in ${era.title}`} <span aria-hidden="true">→</span>
                     </a>
                     {topic.visual === 'resonance' && (
                       <a class="start-topic__credit" href={attributionRouteForAsset(resonanceTrail)}>Resonance artwork credit</a>
