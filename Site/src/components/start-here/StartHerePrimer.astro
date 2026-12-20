@@ -582,8 +582,8 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
           const offset = Math.max(-1, Math.min(1, (choiceCentre - centre) / range));
           const distance = Math.abs(offset);
 
-          choice.style.setProperty('--era-shift', `${offset * -2.8}rem`);
-          choice.style.setProperty('--era-rotate', `${offset * -46}deg`);
+          choice.style.setProperty('--era-shift', `${offset * -1.15}rem`);
+          choice.style.setProperty('--era-rotate', `${offset * 46}deg`);
           choice.style.setProperty('--era-depth', `${distance * -3.25}rem`);
           choice.style.setProperty('--era-scale', String(1 - distance * .06));
           choice.style.setProperty('--era-opacity', String(1 - distance * .18));
@@ -745,6 +745,13 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
     });
 
     const initialEra = new URL(window.location.href).searchParams.get('era');
-    if (initialEra) selectEra(initialEra, false);
+    if (initialEra) {
+      selectEra(initialEra, false);
+    } else if (eraGrid && eraChoices[0]) {
+      requestAnimationFrame(() => {
+        eraGrid.scrollLeft = Math.max(0, eraChoices[0].offsetLeft - 16);
+        queueCarouselUpdate();
+      });
+    }
   }
 </script>

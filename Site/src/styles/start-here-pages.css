@@ -200,7 +200,7 @@
 .start-intro__image {
   position: absolute;
   z-index: 2;
-  inset-block-start: clamp(-9rem, -8vw, -5.5rem);
+  inset-block-start: clamp(-15rem, -14vw, -10rem);
   inset-inline-end: clamp(-7rem, -6vw, -3rem);
   inline-size: min(66vw, 58rem);
   max-inline-size: none;
@@ -273,13 +273,13 @@
   --era-card-width: clamp(15.5rem, 24vw, 22rem);
   position: relative;
   display: flex;
-  gap: .15rem;
+  gap: 0;
   block-size: clamp(20rem, 26vw, 26rem);
   padding-inline: max(0px, calc((100% - var(--era-card-width)) / 2));
   overflow-x: auto;
   overflow-y: hidden;
   scroll-padding-inline: max(0px, calc((100% - var(--era-card-width)) / 2));
-  scroll-snap-type: x mandatory;
+  scroll-snap-type: x proximity;
   overscroll-behavior-inline: contain;
   scrollbar-width: auto;
   scrollbar-color: color-mix(in oklch, var(--home-text-soft-fixed) 58%, transparent) rgb(255 255 255 / 8%);
@@ -320,6 +320,7 @@
   text-decoration: none;
   cursor: grab;
   scroll-snap-align: center;
+  margin-inline-end: -1rem;
   transform:
     translateX(var(--era-shift, 0rem))
     rotateY(var(--era-rotate, 0deg))
@@ -873,7 +874,7 @@ button.start-era-choice .start-era-choice__marker {
   .start-intro__grid { min-block-size: clamp(25rem, 44vw, 31rem); }
 
   .start-intro__image {
-    inset-block-start: -4rem;
+    inset-block-start: -8rem;
     inset-inline-end: -7%;
     inline-size: min(68vw, 48rem);
   }

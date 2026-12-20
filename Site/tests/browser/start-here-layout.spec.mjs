@@ -91,7 +91,7 @@ test('Errack artwork breaks out of its grid column without creating page overflo
   expect(geometry.pageOverflow).toBe(false);
   expect(geometry.figureWidth).toBeGreaterThan(geometry.gridWidth * .55);
   expect(geometry.figureRight).toBeGreaterThan(geometry.gridRight);
-  expect(geometry.figureTop).toBeLessThan(geometry.introTop);
+  expect(geometry.figureTop).toBeLessThan(geometry.introTop - 80);
   expect(geometry.figureBottom).toBeGreaterThan(geometry.introBottom);
 });
 
@@ -140,6 +140,12 @@ test('era carousel supports direct manipulation and era deselection', async ({ p
 
   await expect(citadel.locator('.start-era-choice__choose')).toBeVisible();
   await expect(citadel).toHaveAttribute('aria-controls', 'start-era-panel-citadel');
+
+  await expect.poll(async () => {
+    const [carouselBox, cardBox] = await Promise.all([carousel.boundingBox(), citadel.boundingBox()]);
+    if (!carouselBox || !cardBox) return Infinity;
+    return cardBox.x - carouselBox.x;
+  }).toBeLessThan(40);
 
   const before = await carousel.evaluate((element) => element.scrollLeft);
   const cardBox = await citadel.boundingBox();
