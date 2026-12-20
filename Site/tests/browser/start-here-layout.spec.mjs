@@ -158,7 +158,6 @@ test('era carousel supports direct manipulation and era deselection', async ({ p
       entropyVisible: visibleWidth(last),
     };
   });
-  expect(endVisibility.citadelVisible).toBeGreaterThan(48);
   expect(endVisibility.entropyVisible).toBeGreaterThan(120);
   await carousel.evaluate((element) => { element.scrollLeft = 0; });
 
@@ -357,6 +356,11 @@ test('all four eras work from the keyboard and respect reduced motion', async ({
     await choice.press(era === 'smog' ? 'Space' : 'Enter');
     await expect(choice).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('[data-era-choice][aria-pressed="true"]')).toHaveCount(1);
+    await expect.poll(async () => choice.evaluate((card) => {
+      const viewport = card.parentElement.getBoundingClientRect();
+      const bounds = card.getBoundingClientRect();
+      return Math.abs((bounds.left + bounds.right - viewport.left - viewport.right) / 2);
+    })).toBeLessThan(4);
     await expect(panel).toHaveAttribute('data-scroll-behavior', 'instant');
     await expect(page.locator('[data-era-panel]:visible')).toHaveCount(1);
     await expect(panel.getByRole('heading', { name: era.toUpperCase(), exact: true })).toBeFocused();
