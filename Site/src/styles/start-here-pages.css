@@ -255,9 +255,13 @@
   position: absolute;
   z-index: 30;
   inset-block: 0 1rem;
-  inline-size: clamp(2.5rem, 8vw, 8rem);
+  inline-size: clamp(1rem, 3vw, 2.5rem);
+  opacity: 0;
   pointer-events: none;
 }
+
+.start-era-stage.can-scroll-left::before,
+.start-era-stage.can-scroll-right::after { opacity: 1; }
 
 .start-era-stage::before {
   inset-inline-start: 0;
@@ -270,16 +274,14 @@
 }
 
 .start-era-grid {
-  --era-card-width: clamp(16rem, 30vw, 24rem);
+  --era-card-width: max(28%, 17rem);
   position: relative;
   display: flex;
-  gap: 0;
+  gap: .5rem;
   block-size: clamp(20rem, 26vw, 26rem);
   padding-inline: .5rem;
   overflow-x: auto;
   overflow-y: hidden;
-  scroll-padding-inline: .5rem;
-  scroll-snap-type: x proximity;
   overscroll-behavior-inline: contain;
   scrollbar-width: auto;
   scrollbar-color: color-mix(in oklch, var(--home-text-soft-fixed) 58%, transparent) rgb(255 255 255 / 8%);
@@ -293,7 +295,6 @@
 .start-era-grid::-webkit-scrollbar-thumb { background: color-mix(in oklch, var(--home-text-soft-fixed) 58%, transparent); }
 
 .start-era-grid.is-dragging {
-  scroll-snap-type: none;
   user-select: none;
 }
 
@@ -319,20 +320,13 @@
   text-align: start;
   text-decoration: none;
   cursor: grab;
-  scroll-snap-align: center;
-  margin-inline-end: -2rem;
   transform:
-    translateX(var(--era-shift, 0rem))
-    rotateY(var(--era-rotate, 0deg))
     translateZ(var(--era-depth, 0rem))
-    scale(var(--era-scale, 1));
+    rotateY(var(--era-rotate, 0deg));
   transform-style: preserve-3d;
   backface-visibility: hidden;
-  opacity: var(--era-opacity, 1);
   transition:
-    opacity 160ms ease,
-    background-color 180ms ease,
-    transform 220ms cubic-bezier(.2, .8, .2, 1);
+    background-color 180ms ease;
   will-change: transform;
 }
 
@@ -481,6 +475,7 @@ button.start-era-choice .start-era-choice__marker {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .start-era-choice { transform: none; }
   .start-era-choice,
   .start-era-choice__visual > :is(img, svg) { transition: none; }
 }
@@ -880,7 +875,7 @@ button.start-era-choice .start-era-choice__marker {
   }
 
   .start-era-grid {
-    --era-card-width: min(68vw, 24rem);
+    --era-card-width: max(38%, 17rem);
     block-size: 22rem;
     perspective: 52rem;
   }
