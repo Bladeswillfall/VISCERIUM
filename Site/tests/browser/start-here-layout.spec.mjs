@@ -189,6 +189,8 @@ test('era carousel supports direct manipulation and era deselection', async ({ p
   expect(endVisibility.entropyVisible).toBeGreaterThan(120);
   await carousel.evaluate((element) => { element.scrollLeft = 0; });
 
+  await carousel.scrollIntoViewIfNeeded();
+
   const before = await carousel.evaluate((element) => element.scrollLeft);
   const cardBox = await citadel.boundingBox();
   expect(cardBox).not.toBeNull();
@@ -228,7 +230,7 @@ test('era carousel supports direct manipulation and era deselection', async ({ p
 });
 
 test('each era has its own atlas treatment and a chapter image', async ({ page }) => {
-  await page.goto(`${startHereUrl}?era=citadel`);
+  await page.goto(startHereUrl);
   const cards = page.locator('button[data-era-choice]');
   await expect(cards).toHaveCount(4);
   const colours = await cards.evaluateAll((items) => items.map((card) => getComputedStyle(card).backgroundColor));
@@ -264,6 +266,8 @@ test('choosing an era reveals one focused primer and preserves precise era-prime
   const panel = page.locator('[data-era-panel="citadel"]');
   await expect(panel.getByRole('link', { name: 'Read the CITADEL primer' })).toHaveAttribute('href', '/eras/citadel/');
   await expect(panel.getByRole('link', { name: 'Powers of CITADEL' })).toHaveAttribute('href', '/eras/citadel/#citadel-primer-powers');
+
+  await panel.locator('[data-interest-button="strange"]').click();
   await expect(panel.getByRole('link', { name: 'What CITADEL knows' })).toHaveAttribute('href', '/eras/citadel/#citadel-primer-knowledge');
   await expect(panel.getByRole('link', { name: 'Myrkild in CITADEL' })).toHaveAttribute('href', '/eras/citadel/#citadel-primer-essentials');
   await expect(panel.getByRole('link', { name: 'Naranor in CITADEL' })).toHaveAttribute('href', '/eras/citadel/#citadel-primer-knowledge');
@@ -399,9 +403,9 @@ test('all four eras work from the keyboard and respect reduced motion', async ({
     await expect(choice).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('[data-era-choice][aria-pressed="true"]')).toHaveCount(1);
     await expect.poll(async () => choice.evaluate((card) => {
-      const viewport = card.parentElement.getBoundingClientRect();
-      const bounds = card.getBoundingClientRect();
-      return Math.abs((bounds.left + bounds.right - viewport.left - viewport.right) / 2);
+      const viewport = card.parentElement;
+      const cardCentre = card.offsetLeft - viewport.scrollLeft + card.offsetWidth / 2;
+      return Math.abs(cardCentre - viewport.clientWidth / 2);
     })).toBeLessThan(4);
     await expect(panel).toHaveAttribute('data-scroll-behavior', 'instant');
     await expect(page.locator('[data-era-panel]:visible')).toHaveCount(1);
@@ -449,6 +453,15 @@ test('credits are reachable on the artwork and on the Resonance panel', async ({
   for (const credit of [
     panel.getByRole('link', { name: 'Okse flag credit' }),
     panel.getByRole('link', { name: 'Krass flag credit' }),
+  ]) {
+    await expect(credit).toHaveAttribute('href', /^\/attribution\//);
+    await credit.click({ trial: true });
+    await credit.focus();
+    await expect(credit).toBeFocused();
+  }
+
+  await panel.locator('[data-interest-button="strange"]').click();
+  for (const credit of [
     panel.getByRole('link', { name: 'Nadir mark credit' }),
     panel.getByRole('link', { name: 'Zenith mark credit' }),
   ]) {
@@ -457,6 +470,8 @@ test('credits are reachable on the artwork and on the Resonance panel', async ({
     await credit.focus();
     await expect(credit).toBeFocused();
   }
+
+  await panel.locator('[data-interest-button="world"]').click();
   await panel.getByRole('button', { name: 'Resonance' }).click();
   const resonanceCredit = panel.getByRole('link', { name: 'Resonance artwork credit' });
   await expect(resonanceCredit).toHaveAttribute('href', /^\/attribution\//);
