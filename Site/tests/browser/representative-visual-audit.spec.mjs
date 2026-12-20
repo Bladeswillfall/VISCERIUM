@@ -44,6 +44,7 @@ for (const { theme, name, width, height } of [
     await page.locator('[data-era-choice="citadel"]').click();
     const citadelPanel = page.locator('[data-era-panel="citadel"]');
     await expect(citadelPanel).toBeVisible();
+    await citadelPanel.locator('[data-interest-button="world"]').click();
     await citadelPanel.locator('[data-topic-button="resonance"]').click();
     await expect(citadelPanel.locator('[data-topic-panel="resonance"]')).toBeVisible();
     await expect(citadelPanel.locator('.start-reading__item')).toHaveCount(3);
