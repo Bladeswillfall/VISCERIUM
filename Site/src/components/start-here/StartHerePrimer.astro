@@ -364,7 +364,34 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
           </div>
         </section>
 
-        <section class="start-powers" aria-labelledby={`start-powers-${era.id}`}>
+        <section class="start-interest" aria-labelledby={`start-interest-${era.id}`}>
+          <div class="start-shell start-interest__inner">
+            <div class="start-interest__prompt">
+              <span>02</span>
+              <div>
+                <p>Choose your way in</p>
+                <h2 id={`start-interest-${era.id}`}>What interests you in {era.title}?</h2>
+              </div>
+            </div>
+            <div class="start-interest__choices" role="group" aria-labelledby={`start-interest-${era.id}`}>
+              <button type="button" class="start-interest__choice" data-interest-button="people" aria-pressed="true">
+                <strong>People and powers</strong>
+                <span>States, factions and the people shaping the age.</span>
+              </button>
+              <button type="button" class="start-interest__choice" data-interest-button="strange" aria-pressed="false">
+                <strong>The strange and dangerous</strong>
+                <span>Myrkild, Naranor and what the era cannot explain cleanly.</span>
+              </button>
+              <button type="button" class="start-interest__choice" data-interest-button="world" aria-pressed="false">
+                <strong>World and history</strong>
+                <span>Errack, Resonance and what people think they know.</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="start-showcase" data-interest-stage>
+        <section class="start-powers" data-interest-panel="people" aria-labelledby={`start-powers-${era.id}`}>
           <div class="start-shell">
             <header class="start-section-head">
               <div>
@@ -402,7 +429,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
           </div>
         </section>
 
-        <section class="start-forces" aria-labelledby={`start-forces-${era.id}`}>
+        <section class="start-forces" data-interest-panel="strange" aria-labelledby={`start-forces-${era.id}`} hidden>
           <div class="start-shell">
             <header class="start-section-head">
               <div>
@@ -445,7 +472,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
           </div>
         </section>
 
-        <section class="start-context" aria-labelledby={`start-context-${era.id}`}>
+        <section class="start-context" data-interest-panel="world" aria-labelledby={`start-context-${era.id}`} hidden>
           <div class="start-shell">
             <header class="start-section-head">
               <div>
@@ -499,21 +526,26 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
             </div>
           </div>
         </section>
+        </div>
 
-        <section class="start-reading" aria-labelledby={`start-reading-${era.id}`}>
+        <section class="start-reading" aria-labelledby={`start-reading-${era.id}`} aria-live="polite">
           <div class="start-shell">
-            <header class="start-section-head">
+            <header class="start-section-head start-reading__head">
               <div>
-                <h2 id={`start-reading-${era.id}`}>Keep reading</h2>
+                <p class="start-reading__eyebrow">Your route</p>
+                <h2 id={`start-reading-${era.id}`}>Your route into {era.title}</h2>
+                <p class="start-reading__intro" data-route-copy>Start with the powers shaping the era, then move outward into its stories and wider world.</p>
               </div>
             </header>
 
-            <div class="start-reading__list">
-              {era.reading.map((item) => (
-                <a class="start-reading__item" href={item.href}>
-                  <span>{item.label}</span>
+            <div class="start-reading__list" data-route-list>
+              {era.reading.map((item, index) => (
+                <a class="start-reading__item" data-route-item={index} href={item.href}>
+                  <span class="start-reading__step" data-route-step>{String(index + 1).padStart(2, '0')}</span>
+                  <span class="start-reading__label">{item.label}</span>
                   <strong>{item.title}</strong>
                   <p>{item.copy}</p>
+                  <em>Continue →</em>
                 </a>
               ))}
             </div>
@@ -671,6 +703,45 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
       queueCarouselUpdate();
     }
 
+    const routeOrders: Record<string, number[]> = {
+      people: [1, 0, 2],
+      strange: [0, 1, 2],
+      world: [2, 1, 0],
+    };
+
+    const routeCopy: Record<string, string> = {
+      people: 'Start with the powers shaping the era, then follow them into its defining stories and wider world.',
+      strange: 'Start with the danger at the edge of understanding, then trace how the era responds to it.',
+      world: 'Start with place and context, then move inward to the era and the events that define it.',
+    };
+
+    function setInterest(panel: HTMLElement, interestId: string | null) {
+      if (!interestId) return;
+
+      const buttons = [...panel.querySelectorAll<HTMLButtonElement>('[data-interest-button]')];
+      const sections = [...panel.querySelectorAll<HTMLElement>('[data-interest-panel]')];
+      buttons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.interestButton === interestId));
+      });
+      sections.forEach((section) => {
+        section.hidden = section.dataset.interestPanel !== interestId;
+      });
+
+      const reading = panel.querySelector<HTMLElement>('.start-reading');
+      const copy = reading?.querySelector<HTMLElement>('[data-route-copy]');
+      if (copy) copy.textContent = routeCopy[interestId] ?? routeCopy.people;
+
+      const order = routeOrders[interestId] ?? routeOrders.people;
+      const items = [...(reading?.querySelectorAll<HTMLElement>('[data-route-item]') ?? [])];
+      order.forEach((sourceIndex, visualIndex) => {
+        const item = items.find((candidate) => Number(candidate.dataset.routeItem) === sourceIndex);
+        if (!item) return;
+        item.style.order = String(visualIndex);
+        const step = item.querySelector<HTMLElement>('[data-route-step]');
+        if (step) step.textContent = String(visualIndex + 1).padStart(2, '0');
+      });
+    }
+
     function setTopic(panel: HTMLElement, topicId: string | null) {
       if (!topicId) return;
 
@@ -717,6 +788,9 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
         panel.hidden = panel.dataset.eraPanel !== eraId;
       });
 
+      const firstInterest = activePanel.querySelector<HTMLButtonElement>('[data-interest-button]');
+      setInterest(activePanel, firstInterest?.dataset.interestButton ?? null);
+
       const firstTopic = activePanel.querySelector<HTMLButtonElement>('[data-topic-button]');
       setTopic(activePanel, firstTopic?.dataset.topicButton ?? null);
 
@@ -736,6 +810,17 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
 
       if (target.closest('.start-change-era')) {
         clearEra();
+        return;
+      }
+
+      const interestButton = target.closest<HTMLButtonElement>('[data-interest-button]');
+      const interestPanel = interestButton?.closest<HTMLElement>('[data-era-panel]');
+      if (interestButton && interestPanel) {
+        setInterest(interestPanel, interestButton.dataset.interestButton ?? null);
+        interestPanel.querySelector<HTMLElement>('[data-interest-stage]')?.scrollIntoView({
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+          block: 'start',
+        });
         return;
       }
 
