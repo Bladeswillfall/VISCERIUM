@@ -218,20 +218,37 @@
 }
 
 .start-era-grid {
+  --era-card-width: clamp(19rem, 38vw, 32rem);
+  position: relative;
   display: flex;
-  gap: .45rem;
+  gap: clamp(.6rem, 1.4vw, 1.15rem);
   block-size: clamp(20rem, 26vw, 26rem);
   margin-block-start: 2rem;
-  perspective: 72rem;
+  padding-inline: max(0px, calc((100% - var(--era-card-width)) / 2));
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-padding-inline: max(0px, calc((100% - var(--era-card-width)) / 2));
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  perspective: 68rem;
   perspective-origin: center;
+  cursor: grab;
+}
+
+.start-era-grid.is-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
 }
 
 .start-era-choice {
   --era-card-ink: color-mix(in srgb, var(--start-era) 42%, var(--home-text-fixed));
   --era-card-face: color-mix(in srgb, var(--start-era) 11%, var(--home-void));
   position: relative;
+  z-index: var(--era-layer, 1);
   display: block;
-  flex: 1 1 0;
+  flex: 0 0 var(--era-card-width);
   min-inline-size: 0;
   block-size: 100%;
   min-block-size: 0;
@@ -244,22 +261,21 @@
   font: inherit;
   text-align: start;
   text-decoration: none;
-  cursor: pointer;
-  transform: rotateY(var(--era-tilt, 0deg)) translateZ(-.35rem);
+  cursor: inherit;
+  scroll-snap-align: center;
+  transform:
+    rotateY(var(--era-rotate, 0deg))
+    translateZ(var(--era-depth, 0rem))
+    scale(var(--era-scale, 1));
   transform-style: preserve-3d;
   backface-visibility: hidden;
+  opacity: var(--era-opacity, 1);
   transition:
-    flex-grow 360ms cubic-bezier(.2, .8, .2, 1),
-    opacity 180ms ease,
+    opacity 160ms ease,
     background-color 180ms ease,
-    transform 360ms cubic-bezier(.2, .8, .2, 1);
+    transform 220ms cubic-bezier(.2, .8, .2, 1);
+  will-change: transform;
 }
-
-.start-era-choice:nth-child(1) { --era-tilt: 4deg; }
-.start-era-choice:nth-child(2) { --era-tilt: 2deg; }
-.start-era-choice:nth-child(3) { --era-tilt: -2deg; }
-.start-era-choice:nth-child(4) { --era-tilt: -4deg; }
-
 
 .start-era-choice::after {
   content: '';
@@ -285,34 +301,7 @@
   outline-offset: -.25rem;
 }
 
-@media (min-width: 72.01rem) {
-  .start-era-grid:has(.start-era-choice:is(:focus-visible, [aria-pressed='true'])) .start-era-choice {
-    flex-grow: .72;
-    opacity: .72;
-    transform: rotateY(var(--era-tilt, 0deg)) translateZ(-1rem) scale(.98);
-  }
-
-  .start-era-grid:has(.start-era-choice:is(:focus-visible, [aria-pressed='true']))
-    .start-era-choice:is(:focus-visible, [aria-pressed='true']) {
-    flex-grow: 1.9;
-    opacity: 1;
-    transform: rotateY(0deg) translateZ(1rem) scale(1.01);
-  }
-}
-
-@media (min-width: 72.01rem) and (hover: hover) and (pointer: fine) {
-  .start-era-grid:has(.start-era-choice:hover) .start-era-choice {
-    flex-grow: .72;
-    opacity: .72;
-    transform: rotateY(var(--era-tilt, 0deg)) translateZ(-1rem) scale(.98);
-  }
-
-  .start-era-grid:has(.start-era-choice:hover) .start-era-choice:hover {
-    flex-grow: 1.9;
-    opacity: 1;
-    transform: rotateY(0deg) translateZ(1rem) scale(1.01);
-  }
-
+@media (hover: hover) and (pointer: fine) {
   .start-era-choice:hover .start-era-choice__visual > :is(img, svg) {
     opacity: 1;
     scale: 1;
@@ -824,25 +813,9 @@ button.start-era-choice .start-era-choice__marker {
 
 @media (max-width: 72rem) {
   .start-era-grid {
+    --era-card-width: min(72vw, 28rem);
     block-size: 22rem;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    overscroll-behavior-inline: contain;
-    scrollbar-width: none;
-    perspective: 48rem;
-  }
-
-  .start-era-grid::-webkit-scrollbar { display: none; }
-
-  .start-era-choice {
-    flex: 0 0 min(72vw, 28rem);
-    scroll-snap-align: center;
-    transform: rotateY(-5deg) scale(.965);
-    transform-origin: center left;
-  }
-
-  .start-era-choice:is(:focus-visible, [aria-pressed='true']) {
-    transform: rotateY(0deg) scale(1);
+    perspective: 52rem;
   }
 }
 
@@ -869,8 +842,10 @@ button.start-era-choice .start-era-choice__marker {
   .start-topic,
   .start-reading__list { grid-template-columns: minmax(0, 1fr); }
 
-  .start-era-grid { block-size: 20rem; }
-  .start-era-choice { flex-basis: min(78vw, 26rem); }
+  .start-era-grid {
+    --era-card-width: min(78vw, 26rem);
+    block-size: 20rem;
+  }
   .start-era-choice__copy strong { font-size: clamp(1.8rem, 9vw, 2.65rem); }
 
   .start-focus__layout { min-block-size: 38rem; }

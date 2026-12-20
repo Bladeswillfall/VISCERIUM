@@ -565,6 +565,104 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
     const eraHint = primer.querySelector<HTMLElement>('.start-eras__hint');
     if (eraHint) eraHint.hidden = false;
 
+    const eraGrid = primer.querySelector<HTMLElement>('.start-era-grid');
+    let carouselFrame = 0;
+
+    const queueCarouselUpdate = () => {
+      if (!eraGrid || carouselFrame) return;
+      carouselFrame = requestAnimationFrame(() => {
+        carouselFrame = 0;
+        const centre = eraGrid.scrollLeft + eraGrid.clientWidth / 2;
+        const range = Math.max(eraGrid.clientWidth * .52, 1);
+
+        eraChoices.forEach((choice) => {
+          const choiceCentre = choice.offsetLeft + choice.offsetWidth / 2;
+          const offset = Math.max(-1, Math.min(1, (choiceCentre - centre) / range));
+          const distance = Math.abs(offset);
+
+          choice.style.setProperty('--era-rotate', `${offset * -42}deg`);
+          choice.style.setProperty('--era-depth', `${distance * -5.5}rem`);
+          choice.style.setProperty('--era-scale', String(1 - distance * .14));
+          choice.style.setProperty('--era-opacity', String(1 - distance * .28));
+          choice.style.setProperty('--era-layer', String(100 - Math.round(distance * 50)));
+        });
+      });
+    };
+
+    const centreEraChoice = (choice: HTMLElement, behavior: ScrollBehavior = 'smooth') => {
+      if (!eraGrid) return;
+      eraGrid.scrollTo({
+        left: choice.offsetLeft - (eraGrid.clientWidth - choice.offsetWidth) / 2,
+        behavior,
+      });
+    };
+
+    if (eraGrid) {
+      let dragPointer: number | null = null;
+      let dragStartX = 0;
+      let dragStartScroll = 0;
+      let dragged = false;
+      let suppressClick = false;
+
+      eraGrid.addEventListener('scroll', queueCarouselUpdate, { passive: true });
+
+      eraGrid.addEventListener('wheel', (event) => {
+        if (Math.abs(event.deltaX) >= Math.abs(event.deltaY) || event.deltaY === 0) return;
+
+        const maxScroll = eraGrid.scrollWidth - eraGrid.clientWidth;
+        const canMove = event.deltaY < 0 ? eraGrid.scrollLeft > 0 : eraGrid.scrollLeft < maxScroll - 1;
+        if (!canMove) return;
+
+        event.preventDefault();
+        eraGrid.scrollLeft += event.deltaY;
+      }, { passive: false });
+
+      eraGrid.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'mouse' || event.button !== 0) return;
+        dragPointer = event.pointerId;
+        dragStartX = event.clientX;
+        dragStartScroll = eraGrid.scrollLeft;
+        dragged = false;
+        eraGrid.setPointerCapture(event.pointerId);
+        eraGrid.classList.add('is-dragging');
+      });
+
+      eraGrid.addEventListener('pointermove', (event) => {
+        if (event.pointerId !== dragPointer) return;
+        const delta = event.clientX - dragStartX;
+        if (Math.abs(delta) > 4) dragged = true;
+        if (!dragged) return;
+
+        event.preventDefault();
+        eraGrid.scrollLeft = dragStartScroll - delta;
+      });
+
+      const finishDrag = (event: PointerEvent) => {
+        if (event.pointerId !== dragPointer) return;
+        suppressClick = dragged;
+        dragPointer = null;
+        eraGrid.classList.remove('is-dragging');
+      };
+
+      eraGrid.addEventListener('pointerup', finishDrag);
+      eraGrid.addEventListener('pointercancel', finishDrag);
+      eraGrid.addEventListener('click', (event) => {
+        if (!suppressClick) return;
+        suppressClick = false;
+        event.preventDefault();
+        event.stopPropagation();
+      }, true);
+
+      eraChoices.forEach((choice) => {
+        choice.addEventListener('focus', () => {
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          centreEraChoice(choice, reduceMotion ? 'auto' : 'smooth');
+        });
+      });
+
+      queueCarouselUpdate();
+    }
+
     function setTopic(panel: HTMLElement, topicId: string | null) {
       if (!topicId) return;
 
@@ -596,9 +694,12 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
 
     function selectEra(eraId: string, shouldScroll = true) {
       const activePanel = eraPanels.find((panel) => panel.dataset.eraPanel === eraId);
-      if (!activePanel) return;
+      const activeChoice = eraChoices.find((choice) => choice.dataset.eraChoice === eraId);
+      if (!activePanel || !activeChoice) return;
 
       primer.dataset.activeEra = eraId;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      centreEraChoice(activeChoice, reduceMotion ? 'auto' : 'smooth');
 
       eraChoices.forEach((choice) => {
         choice.setAttribute('aria-pressed', String(choice.dataset.eraChoice === eraId));
@@ -616,7 +717,6 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
       window.history.replaceState(null, '', url);
 
       if (shouldScroll) {
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         activePanel.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
         activePanel.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
       }

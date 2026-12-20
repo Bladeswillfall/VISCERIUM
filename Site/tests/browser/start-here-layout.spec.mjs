@@ -98,30 +98,37 @@ test('era chooser reuses the published Start Here map assets', async ({ page }) 
   await expect(page.locator('[data-era-choice="entropy"] .start-map-mark')).toHaveCount(1);
 });
 
-test('era cards expose a choice before hover and show the active era', async ({ page }) => {
+test('era carousel supports direct manipulation and era deselection', async ({ page }) => {
   await page.goto(startHereUrl);
+  const carousel = page.locator('.start-era-grid');
   const citadel = page.getByRole('button', { name: /CITADEL/ });
   const smog = page.getByRole('button', { name: /SMOG/ });
-  const visual = citadel.locator('img');
 
   await expect(citadel.locator('.start-era-choice__choose')).toBeVisible();
   await expect(citadel).toHaveAttribute('aria-controls', 'start-era-panel-citadel');
-  await expect(visual).toHaveCSS('opacity', '0.82');
-  await citadel.hover();
-  await expect(visual).toHaveCSS('opacity', '1');
-  await expect.poll(async () => {
-    const [activeWidth, siblingWidth] = await Promise.all([
-      citadel.evaluate((element) => element.getBoundingClientRect().width),
-      smog.evaluate((element) => element.getBoundingClientRect().width),
-    ]);
-    return activeWidth / siblingWidth;
-  }).toBeGreaterThan(1.4);
 
-  await citadel.click();
-  await expect(citadel.locator('.start-era-choice__selected')).toBeVisible();
+  const before = await carousel.evaluate((element) => element.scrollLeft);
+  const box = await carousel.boundingBox();
+  expect(box).not.toBeNull();
+  await page.mouse.move(box.x + box.width * .72, box.y + box.height * .5);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * .38, box.y + box.height * .5, { steps: 8 });
+  await page.mouse.up();
+
+  await expect.poll(() => carousel.evaluate((element) => element.scrollLeft)).toBeGreaterThan(before + 60);
+
+  const afterDrag = await carousel.evaluate((element) => element.scrollLeft);
+  await page.mouse.move(box.x + box.width * .5, box.y + box.height * .5);
+  await page.mouse.wheel(0, 180);
+  await expect.poll(() => carousel.evaluate((element) => element.scrollLeft)).toBeGreaterThan(afterDrag);
+
+  const transforms = await page.locator('[data-era-choice]').evaluateAll((items) =>
+    items.map((item) => getComputedStyle(item).transform),
+  );
+  expect(new Set(transforms).size).toBeGreaterThan(1);
+
   await smog.click();
   await expect(smog.locator('.start-era-choice__selected')).toHaveText('Deselect');
-  await expect(citadel.locator('.start-era-choice__choose')).toBeVisible();
   await expect(page.locator('[data-era-panel="smog"]')).toBeVisible();
 
   await smog.click();
@@ -239,9 +246,8 @@ test('narrow layout remains image-led without horizontal overflow', async ({ pag
       heroHeight: document.querySelector('.start-hero').getBoundingClientRect().height,
       eraDisplay: getComputedStyle(eraStrip).display,
       eraScrollable: eraStrip.scrollWidth > eraStrip.clientWidth,
-      eraScrollbar: getComputedStyle(eraStrip).scrollbarWidth,
       nextEraVisible: document.querySelector('[data-era-choice="smog"]').getBoundingClientRect().left < eraStrip.getBoundingClientRect().right,
-      nextEraTransform: getComputedStyle(document.querySelector('[data-era-choice="smog"]')).transform,
+      transforms: [...document.querySelectorAll('[data-era-choice]')].map((item) => getComputedStyle(item).transform),
       powerColumns: getComputedStyle(document.querySelector('[data-era-panel="citadel"] .start-power-list')).gridTemplateColumns.split(' ').length,
     };
   });
@@ -250,9 +256,8 @@ test('narrow layout remains image-led without horizontal overflow', async ({ pag
   expect(state.heroHeight).toBeLessThan(520);
   expect(state.eraDisplay).toBe('flex');
   expect(state.eraScrollable).toBe(true);
-  expect(state.eraScrollbar).toBe('none');
   expect(state.nextEraVisible).toBe(true);
-  expect(state.nextEraTransform).not.toBe('none');
+  expect(new Set(state.transforms).size).toBeGreaterThan(1);
   expect(state.powerColumns).toBe(1);
 });
 
