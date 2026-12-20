@@ -597,11 +597,11 @@ button.start-era-choice .start-era-choice__marker {
 .start-section-head p { max-inline-size: 62ch; margin-block: .55rem; }
 .start-section-head > a { display: inline-block; margin-block-start: .5rem; }
 
-.start-powers__visual {
+.start-here-primer figure.start-powers__visual {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .5rem var(--start-gap);
-  max-inline-size: 46rem;
+  max-inline-size: min(100%, 46rem);
   margin-block: .5rem clamp(1.5rem, 4vw, 3rem);
 }
 
