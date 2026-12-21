@@ -325,7 +325,7 @@ test('selected dark showcase panels keep readable text in light mode', async ({ 
   expect(await contrast('.start-topic__copy > a', '.start-here-primer')).toBeGreaterThan(4.5);
 });
 
-test('SMOG dossiers use centred badges and paper-backed sections in light mode', async ({ page }) => {
+test('SMOG dossiers react to pointers and use theme-aware Life sections', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('starlight-theme', 'light'));
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${startHereUrl}?era=smog`, { waitUntil: 'domcontentloaded' });
@@ -359,12 +359,34 @@ test('SMOG dossiers use centred badges and paper-backed sections in light mode',
   await expect(panel.getByRole('link', { name: 'Nadir mark credit' })).toBeVisible();
   await expect(panel.getByRole('link', { name: 'Zenith mark credit' })).toBeVisible();
 
+  const myrkild = panel.locator('.start-force--myrkild');
+  await myrkild.scrollIntoViewIfNeeded();
+  const cardBox = await myrkild.boundingBox();
+  expect(cardBox).not.toBeNull();
+  await page.mouse.move(cardBox.x + cardBox.width * .25, cardBox.y + cardBox.height * .5);
+  await expect.poll(() => myrkild.evaluate((card) => card.style.getPropertyValue('--card-glint-x'))).not.toBe('');
+  const leftGlint = await myrkild.evaluate((card) => card.style.getPropertyValue('--card-glint-x'));
+  await page.mouse.move(cardBox.x + cardBox.width * .75, cardBox.y + cardBox.height * .5);
+  await expect.poll(() => myrkild.evaluate((card) => card.style.getPropertyValue('--card-glint-x'))).not.toBe(leftGlint);
+  await expect(myrkild).not.toHaveCSS('transform', 'none');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(myrkild).toHaveCSS('transform', 'none');
+  await page.mouse.move(0, 0);
+  await expect.poll(() => myrkild.evaluate((card) => card.style.getPropertyValue('--card-glint-x'))).toBe('');
+
   await panel.locator('[data-interest-button="world"]').click();
-  await expect(panel.locator('.start-topic-stage')).toHaveCSS(
-    'background-color',
-    await page.locator('.start-here-primer').evaluate((root) => getComputedStyle(root).backgroundColor),
-  );
-  await expect(panel.locator('[data-topic-panel="world"] .start-topic__copy h3')).toBeVisible();
+  for (const theme of ['light', 'dark']) {
+    await page.evaluate((selected) => {
+      document.documentElement.dataset.theme = selected;
+    }, theme);
+    await expect(panel.locator('.start-topic-stage')).toHaveCSS(
+      'background-color',
+      await page.locator('.start-here-primer').evaluate((root) => getComputedStyle(root).backgroundColor),
+    );
+    await expect(panel.locator('.start-topic__visual').first()).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(panel.locator('[data-topic-panel="world"] .start-topic__copy h3')).toBeVisible();
+  }
 });
 
 test('interest chooser changes the showcase and reading route before topic switching', async ({ page }) => {
