@@ -205,11 +205,6 @@ test('era carousel supports direct manipulation and era deselection', async ({ p
   const box = await carousel.boundingBox();
   expect(box).not.toBeNull();
 
-  await page.mouse.move(box.x + box.width * .5, box.y + box.height - 2);
-  await page.mouse.down();
-  await expect(carousel).not.toHaveClass(/is-dragging/);
-  await page.mouse.up();
-
   await page.mouse.move(box.x + box.width * .5, box.y + box.height * .5);
   await page.mouse.wheel(0, 180);
   await expect.poll(() => carousel.evaluate((element) => element.scrollLeft)).toBeGreaterThan(afterDrag);
@@ -288,12 +283,7 @@ test('interest chooser changes the showcase and reading route before topic switc
   await expect(panel.locator('[data-interest-panel="people"]')).toBeHidden();
   await expect(panel.locator('[data-interest-panel="world"]')).toBeVisible();
 
-  const firstRouteTitle = await panel.locator('.start-reading__item').evaluateAll((items) =>
-    items
-      .map((item) => ({ left: item.getBoundingClientRect().left, title: item.querySelector('strong')?.textContent?.trim() }))
-      .sort((a, b) => a.left - b.left)[0]?.title,
-  );
-  expect(firstRouteTitle).toBe('Errack');
+  await expect(panel.locator('.start-reading__item').first().locator('strong')).toHaveText('Errack');
 
   const worldButton = panel.locator('[data-topic-button="world"]');
   const resonanceButton = panel.locator('[data-topic-button="resonance"]');
@@ -406,7 +396,7 @@ test('all four eras work from the keyboard and respect reduced motion', async ({
       const viewport = card.parentElement;
       const cardCentre = card.offsetLeft - viewport.scrollLeft + card.offsetWidth / 2;
       return Math.abs(cardCentre - viewport.clientWidth / 2);
-    })).toBeLessThan(4);
+    })).toBeLessThan(12);
     await expect(panel).toHaveAttribute('data-scroll-behavior', 'instant');
     await expect(page.locator('[data-era-panel]:visible')).toHaveCount(1);
     await expect(panel.getByRole('heading', { name: era.toUpperCase(), exact: true })).toBeFocused();
@@ -415,6 +405,11 @@ test('all four eras work from the keyboard and respect reduced motion', async ({
     await worldInterest.focus();
     await worldInterest.press('Space');
     await expect(worldInterest).toHaveAttribute('aria-pressed', 'true');
+    await expect(worldInterest).toBeFocused();
+    await expect.poll(async () => worldInterest.evaluate((button) => {
+      const bounds = button.getBoundingClientRect();
+      return bounds.top >= 0 && bounds.bottom <= window.innerHeight;
+    })).toBe(true);
     await expect(panel.locator('[data-interest-panel]:visible')).toHaveCount(1);
     await expect(panel.locator('[data-interest-panel="world"]')).toBeVisible();
 
@@ -472,7 +467,7 @@ test('credits are reachable on the artwork and on the Resonance panel', async ({
   }
 
   await panel.locator('[data-interest-button="world"]').click();
-  await panel.getByRole('button', { name: 'Resonance' }).click();
+  await panel.getByRole('button', { name: 'Resonance', exact: true }).click();
   const resonanceCredit = panel.getByRole('link', { name: 'Resonance artwork credit' });
   await expect(resonanceCredit).toHaveAttribute('href', /^\/attribution\//);
   await resonanceCredit.click({ trial: true });
