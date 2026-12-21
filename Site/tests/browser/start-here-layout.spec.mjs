@@ -185,7 +185,9 @@ test('era carousel supports direct manipulation and era deselection', async ({ p
       citadelVisible: visibleWidth(first),
       entropyVisible: visibleWidth(last),
       entropyCentreOffset: Math.abs(
-        last.offsetLeft + last.offsetWidth / 2 - element.scrollLeft - element.clientWidth / 2
+        element.querySelector('[data-era-choice="entropy"]').offsetLeft
+        + element.querySelector('[data-era-choice="entropy"]').offsetWidth / 2
+        - element.scrollLeft - element.clientWidth / 2
       ),
     };
   });
