@@ -556,6 +556,20 @@ button.start-era-choice .start-era-choice__marker {
   text-shadow: none;
 }
 
+.start-focus .start-focus__primary {
+  padding: .8rem 1.15rem;
+  border: 1px solid color-mix(in srgb, var(--start-link) 70%, transparent);
+  border-radius: var(--codex-radius-control);
+  background: color-mix(in srgb, var(--start-era) 28%, var(--home-void));
+  color: var(--home-text-fixed);
+  text-decoration: none;
+}
+
+.start-focus .start-focus__primary:is(:hover, :focus-visible) {
+  border-color: var(--home-text-fixed);
+  background: color-mix(in srgb, var(--start-era) 42%, var(--home-void));
+}
+
 .start-focus__art {
   position: absolute;
   inset: 0;
@@ -1030,6 +1044,11 @@ button.start-era-choice .start-era-choice__marker {
   background: var(--start-surface);
 }
 
+.start-reading__item:first-child {
+  border-inline-start: .24rem solid var(--start-link);
+  background: color-mix(in oklch, var(--start-era) 7%, var(--start-surface));
+}
+
 .start-reading__step {
   color: var(--start-link) !important;
   font: 700 clamp(2.4rem, 4vw, 4.4rem)/.8 var(--vc-font-display) !important;
@@ -1064,6 +1083,34 @@ button.start-era-choice .start-era-choice__marker {
   text-transform: uppercase;
 }
 
+/* Primary navigation cues run at most twice per element on entry, never on a loop. */
+.start-cta-cue {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.start-cta-cue::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -65%;
+  inline-size: 65%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, currentColor 24%, transparent), transparent);
+}
+
+.start-cta-cue.is-cueing::after {
+  animation: start-cta-shine 900ms ease-out 1;
+}
+
+@keyframes start-cta-shine {
+  0% { opacity: 0; transform: translateX(0); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(380%); }
+}
+
 @keyframes start-showcase-in {
   from { opacity: 0; translate: 0 .55rem; }
   to { opacity: 1; translate: 0 0; }
@@ -1074,8 +1121,11 @@ button.start-era-choice .start-era-choice__marker {
 }
 
 @media (max-width: 52rem) {
-  .start-interest__choices { grid-template-columns: 1fr; }
-  .start-interest__choice { min-block-size: 0; }
+  .start-interest__inner { gap: .85rem; padding-block: 1.25rem; }
+  .start-interest__choices { grid-template-columns: 1fr; gap: .4rem; }
+  .start-interest__choice { min-block-size: 0; padding: .65rem .85rem; }
+  .start-interest__choice strong { margin-block-end: .15rem; }
+  .start-interest__choice span { font-size: .78rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1086,6 +1136,7 @@ button.start-era-choice .start-era-choice__marker {
   .start-interest__choice:focus-visible,
   .start-reading__item:hover,
   .start-reading__item:focus-visible { translate: none; }
+  .start-cta-cue.is-cueing::after { animation: none; }
 }
 
 /* Start Here is an editorial landing page inside the Markdown shell.
@@ -1301,8 +1352,9 @@ button.start-era-choice .start-era-choice__marker {
   }
   .start-era-choice__copy strong { font-size: clamp(1.8rem, 9vw, 2.65rem); }
 
-  .start-focus__layout { min-block-size: 38rem; }
-  .start-focus__copy { padding-block: 10rem 3rem; }
+  .start-focus__layout { min-block-size: 30rem; }
+  .start-focus__copy { padding-block: 6.5rem 2.25rem; }
+  .start-focus__copy > a { margin-block-end: .6rem; }
 
   .start-focus::after {
     background: linear-gradient(
@@ -1320,12 +1372,17 @@ button.start-era-choice .start-era-choice__marker {
 
   .start-powers__visual { max-inline-size: none; }
   .start-power { grid-template-rows: auto; }
+  .start-power-list { gap: 1.2rem; }
 
-  .start-force { min-block-size: 29rem; }
+  .start-force { min-block-size: clamp(20rem, 75vw, 25rem); }
   .start-force + .start-force { margin-block-start: .25rem; }
 
   .start-topic { min-block-size: 0; }
-  .start-topic__visual { min-block-size: 17rem; }
+  .start-topic__visual { min-block-size: 0; }
+  .start-topic__visual--map img { block-size: auto; }
+  .start-topic__visual--resonance { min-block-size: clamp(6rem, 25vw, 10rem); }
+  .start-topic__visual--marks { min-block-size: clamp(14rem, 60vw, 19rem); }
+  .start-topic__visual--world { min-block-size: 14rem; }
   .main-frame:has(.start-here-primer) .sl-markdown-content .start-topic-stage {
     --start-title: var(--sl-color-white);
     --start-body: var(--sl-color-text);
@@ -1346,7 +1403,30 @@ button.start-era-choice .start-era-choice__marker {
   }
 
   .start-topic-tab { flex: 0 0 auto; }
-  .start-reading__item { grid-template-rows: auto; grid-row: auto; }
+
+  .start-reading { padding-block: 2.8rem; }
+  .start-reading__head { margin-block-end: 1.2rem; }
+  .main-frame:has(.start-here-primer) .sl-markdown-content .start-reading__head h2 {
+    font-size: clamp(2.4rem, 11vw, 3.2rem);
+    line-height: .96;
+  }
+  .start-reading__list { gap: .5rem; }
+  .start-reading__item {
+    grid-template-columns: 2.8rem minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: .22rem .75rem;
+    min-block-size: 0;
+    padding: .85rem 1rem;
+  }
+  .start-reading__step { grid-column: 1; grid-row: 1 / span 4; font-size: 2rem !important; }
+  .start-reading__label,
+  .start-reading__item strong,
+  .start-reading__item p,
+  .start-reading__item em { grid-column: 2; }
+  .start-reading__label { margin-block-start: 0; }
+  .start-reading__item strong { font-size: clamp(1.2rem, 5.8vw, 1.55rem); }
+  .start-reading__item p { margin-block: .25rem; }
+  .start-reading__item em { margin-block-start: .3rem; }
 }
 
 @media (forced-colors: active) {
