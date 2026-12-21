@@ -184,9 +184,13 @@ test('era carousel supports direct manipulation and era deselection', async ({ p
     return {
       citadelVisible: visibleWidth(first),
       entropyVisible: visibleWidth(last),
+      entropyCentreOffset: Math.abs(
+        last.offsetLeft + last.offsetWidth / 2 - element.scrollLeft - element.clientWidth / 2
+      ),
     };
   });
   expect(endVisibility.entropyVisible).toBeGreaterThan(120);
+  expect(endVisibility.entropyCentreOffset).toBeLessThan(24);
   await carousel.evaluate((element) => { element.scrollLeft = 0; });
 
   await carousel.scrollIntoViewIfNeeded();
