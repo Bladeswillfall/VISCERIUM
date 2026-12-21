@@ -176,7 +176,7 @@ test('top ribbon owns flat, centred Telescope search and reader settings', async
 test('mobile On this page control only appears below the desktop breakpoint', async ({ page }) => {
   const mobileToc = page.locator('#starlight__on-this-page--mobile');
 
-  await page.goto('http://127.0.0.1:4321/start-here/', { waitUntil: 'networkidle' });
+  await page.goto('http://127.0.0.1:4321/degel-system/errack/', { waitUntil: 'networkidle' });
   const navigation = mobileToc.locator('xpath=ancestor::nav[1]');
   await expect(navigation).toBeHidden();
 
