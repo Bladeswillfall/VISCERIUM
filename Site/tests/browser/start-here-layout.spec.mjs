@@ -269,7 +269,7 @@ test('choosing an era reveals one focused primer and preserves precise era-prime
 
   await panel.locator('[data-interest-button="strange"]').click();
   await expect(panel.locator('.start-forces .start-section-link')).toHaveAttribute('href', '/eras/citadel/#citadel-primer-knowledge');
-  await expect(panel.locator('.start-force--myrkild .start-force__copy > a')).toHaveAttribute('href', '/eras/citadel/#citadel-primer-essentials');
+  await expect(panel.locator('.start-force--myrkild .start-force__action')).toHaveAttribute('href', '/eras/citadel/#citadel-primer-essentials');
   await expect(panel.getByRole('link', { name: 'Naranor in CITADEL' })).toHaveAttribute('href', '/eras/citadel/#citadel-primer-knowledge');
 });
 
@@ -312,7 +312,7 @@ test('selected dark showcase panels keep readable text in light mode', async ({ 
   await panel.locator('[data-interest-button="strange"]').click();
   expect(await contrast('.start-force__copy p:not(.start-force__summary)', '.start-force')).toBeGreaterThan(4.5);
   expect(await contrast('.start-force__copy h3', '.start-force')).toBeGreaterThan(3);
-  expect(await contrast('.start-force__copy > a', '.start-force')).toBeGreaterThan(4.5);
+  expect(await contrast('.start-force__action', '.start-force')).toBeGreaterThan(4.5);
 
   await panel.locator('[data-interest-button="world"]').click();
   expect(await contrast('.start-topic__copy p', '.start-topic-stage')).toBeGreaterThan(4.5);
@@ -323,6 +323,48 @@ test('selected dark showcase panels keep readable text in light mode', async ({ 
   expect(await contrast('.start-topic__copy p', '.start-here-primer')).toBeGreaterThan(4.5);
   expect(await contrast('.start-topic__copy h3', '.start-here-primer')).toBeGreaterThan(3);
   expect(await contrast('.start-topic__copy > a', '.start-here-primer')).toBeGreaterThan(4.5);
+});
+
+test('SMOG dossiers use centred badges and paper-backed sections in light mode', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('starlight-theme', 'light'));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${startHereUrl}?era=smog`, { waitUntil: 'domcontentloaded' });
+
+  const panel = page.locator('[data-era-panel="smog"]');
+  await panel.locator('[data-interest-button="strange"]').click();
+
+  const geometry = await panel.locator('.start-force-grid').evaluate((grid) => {
+    const section = grid.closest('.start-forces');
+    const pageRoot = document.querySelector('.start-here-primer');
+    return {
+      sectionBackground: getComputedStyle(section).backgroundColor,
+      pageBackground: getComputedStyle(pageRoot).backgroundColor,
+      cards: [...grid.querySelectorAll('.start-force')].map((card) => {
+        const plate = card.querySelector('.start-force__plate').getBoundingClientRect();
+        const badge = card.querySelector('.start-force__mark').getBoundingClientRect();
+        return {
+          centred: Math.abs((badge.left + badge.right) / 2 - (plate.left + plate.right) / 2),
+          overlapsPlateBottom: badge.top < plate.bottom && badge.bottom > plate.bottom,
+        };
+      }),
+    };
+  });
+
+  expect(geometry.sectionBackground).toBe(geometry.pageBackground);
+  expect(geometry.cards).toHaveLength(2);
+  for (const card of geometry.cards) {
+    expect(card.centred).toBeLessThan(4);
+    expect(card.overlapsPlateBottom).toBe(true);
+  }
+  await expect(panel.getByRole('link', { name: 'Nadir mark credit' })).toBeVisible();
+  await expect(panel.getByRole('link', { name: 'Zenith mark credit' })).toBeVisible();
+
+  await panel.locator('[data-interest-button="world"]').click();
+  await expect(panel.locator('.start-topic-stage')).toHaveCSS(
+    'background-color',
+    await page.locator('.start-here-primer').evaluate((root) => getComputedStyle(root).backgroundColor),
+  );
+  await expect(panel.locator('[data-topic-panel="world"] .start-topic__copy h3')).toBeVisible();
 });
 
 test('interest chooser changes the showcase and reading route before topic switching', async ({ page }) => {
