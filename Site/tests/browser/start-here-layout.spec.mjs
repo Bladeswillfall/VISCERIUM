@@ -273,6 +273,53 @@ test('choosing an era reveals one focused primer and preserves precise era-prime
   await expect(panel.getByRole('link', { name: 'Naranor in CITADEL' })).toHaveAttribute('href', '/eras/citadel/#citadel-primer-knowledge');
 });
 
+test('selected dark showcase panels keep readable text in light mode', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('starlight-theme', 'light'));
+  await page.goto(`${startHereUrl}?era=citadel`, { waitUntil: 'domcontentloaded' });
+
+  const panel = page.locator('[data-era-panel="citadel"]');
+
+  const contrast = async (textSelector, backgroundSelector) => panel.evaluate(
+    (root, { textSelector, backgroundSelector }) => {
+      const text = root.querySelector(textSelector);
+      const background = root.querySelector(backgroundSelector);
+      if (!(text instanceof HTMLElement) || !(background instanceof HTMLElement)) return 0;
+
+      const toRgb = (value) => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1;
+        canvas.height = 1;
+        const context = canvas.getContext('2d');
+        context.fillStyle = value;
+        context.fillRect(0, 0, 1, 1);
+        return context.getImageData(0, 0, 1, 1).data;
+      };
+      const luminance = ([r, g, b]) => {
+        const channel = (value) => {
+          const srgb = value / 255;
+          return srgb <= .04045 ? srgb / 12.92 : ((srgb + .055) / 1.055) ** 2.4;
+        };
+        return .2126 * channel(r) + .7152 * channel(g) + .0722 * channel(b);
+      };
+
+      const foreground = luminance(toRgb(getComputedStyle(text).color));
+      const backdrop = luminance(toRgb(getComputedStyle(background).backgroundColor));
+      return (Math.max(foreground, backdrop) + .05) / (Math.min(foreground, backdrop) + .05);
+    },
+    { textSelector, backgroundSelector },
+  );
+
+  await panel.locator('[data-interest-button="strange"]').click();
+  expect(await contrast('.start-force__copy p:not(.start-force__summary)', '.start-force')).toBeGreaterThan(4.5);
+  expect(await contrast('.start-force__copy h3', '.start-force')).toBeGreaterThan(3);
+  expect(await contrast('.start-force__copy > a', '.start-force')).toBeGreaterThan(4.5);
+
+  await panel.locator('[data-interest-button="world"]').click();
+  expect(await contrast('.start-topic__copy p', '.start-topic-stage')).toBeGreaterThan(4.5);
+  expect(await contrast('.start-topic__copy h3', '.start-topic-stage')).toBeGreaterThan(3);
+  expect(await contrast('.start-topic__copy > a', '.start-topic-stage')).toBeGreaterThan(4.5);
+});
+
 test('interest chooser changes the showcase and reading route before topic switching', async ({ page }) => {
   await page.goto(`${startHereUrl}?era=nearsight`, { waitUntil: 'domcontentloaded' });
 
