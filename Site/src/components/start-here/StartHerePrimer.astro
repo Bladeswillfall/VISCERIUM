@@ -255,6 +255,24 @@ const eraData = [
 ] as const;
 
 const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as keyof typeof eraRoutes]}#${eraId}-primer-${section}`;
+
+const readingByInterest = (era: (typeof eraData)[number]) => ({
+  people: [
+    { label: 'Era primer', title: `Powers of ${era.title}`, copy: 'Meet the states, factions and institutions shaping this age.', href: primerSection(era.id, 'powers') },
+    era.reading[1],
+    era.reading[0],
+  ],
+  strange: [
+    { label: 'Era primer', title: `Myrkild in ${era.title}`, copy: 'Begin with the danger people face and the explanation available to them.', href: primerSection(era.id, 'essentials') },
+    { label: 'Era primer', title: `What ${era.title} knows`, copy: 'Learn which warnings, discoveries and blind spots define this period.', href: primerSection(era.id, 'knowledge') },
+    era.id === 'smog' ? era.reading[1] : era.reading[0],
+  ],
+  world: [
+    { label: 'World', title: 'Errack', copy: 'Explore the geography and daily realities of this era.', href: primerSection(era.id, 'world') },
+    era.reading[2],
+    era.reading[1],
+  ],
+});
 ---
 
 <div class="start-here-primer editorial-page not-content" data-start-here-primer>
@@ -263,7 +281,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
       <div class="start-hero__emblem" aria-hidden="true"></div>
       <h1 id="start-hero-title">Start Here</h1>
       <p class="start-hero__lead">VISCERIUM follows Errack from steel and superstition to orbital war.</p>
-      <a class="start-button" href="#start-eras">Choose an era <span aria-hidden="true">↓</span></a>
+      <a class="start-button start-cta-cue" href="#start-eras">Choose an era <span aria-hidden="true">↓</span></a>
       <a class="start-hero__credit" href={attributionRouteForAsset('/assets/images/viscerium-banner.webp')}>Banner artwork credit</a>
     </div>
   </section>
@@ -344,7 +362,7 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
               <p class="start-era-choice__number">{era.number}</p>
               <h2 id={`start-focus-${era.id}`} tabindex="-1">{era.title}</h2>
               <p class="start-focus__deck">{era.deck}</p>
-              <a class="start-section-link" href={eraRoutes[era.id]}>Read the {era.title} primer <span aria-hidden="true">→</span></a>
+              <a class="start-section-link start-focus__primary start-cta-cue" href={eraRoutes[era.id]}>Read the {era.title} primer <span aria-hidden="true">→</span></a>
               <a class="start-inline-link start-change-era" href="#start-eras">Change era <span aria-hidden="true">↑</span></a>
             </div>
             <div class="start-focus__art" aria-hidden="true">
@@ -538,17 +556,19 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
               </div>
             </header>
 
-            <div class="start-reading__list" data-route-list>
-              {era.reading.map((item, index) => (
-                <a class="start-reading__item" data-route-item={index} href={item.href}>
-                  <span class="start-reading__step" data-route-step>{String(index + 1).padStart(2, '0')}</span>
-                  <span class="start-reading__label">{item.label}</span>
-                  <strong>{item.title}</strong>
-                  <p>{item.copy}</p>
-                  <em>Continue →</em>
-                </a>
-              ))}
-            </div>
+            {(['people', 'strange', 'world'] as const).map((interest) => (
+              <div class="start-reading__list" data-route-interest={interest} hidden={interest !== 'people'}>
+                {readingByInterest(era)[interest].map((item, index) => (
+                  <a class="start-reading__item" href={item.href}>
+                    <span class="start-reading__step">{String(index + 1).padStart(2, '0')}</span>
+                    <span class="start-reading__label">{item.label}</span>
+                    <strong>{item.title}</strong>
+                    <p>{item.copy}</p>
+                    <em>Continue →</em>
+                  </a>
+                ))}
+              </div>
+            ))}
           </div>
         </section>
       </section>
@@ -703,12 +723,6 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
       queueCarouselUpdate();
     }
 
-    const routeOrders: Record<string, number[]> = {
-      people: [1, 0, 2],
-      strange: [0, 1, 2],
-      world: [2, 1, 0],
-    };
-
     const routeCopy: Record<string, string> = {
       people: 'Start with the powers shaping the era, then follow them into its defining stories and wider world.',
       strange: 'Start with the danger at the edge of understanding, then trace how the era responds to it.',
@@ -731,15 +745,8 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
       const copy = reading?.querySelector<HTMLElement>('[data-route-copy]');
       if (copy) copy.textContent = routeCopy[interestId] ?? routeCopy.people;
 
-      const order = routeOrders[interestId] ?? routeOrders.people;
-      const list = reading?.querySelector<HTMLElement>('[data-route-list]');
-      const items = [...(reading?.querySelectorAll<HTMLElement>('[data-route-item]') ?? [])];
-      order.forEach((sourceIndex, visualIndex) => {
-        const item = items.find((candidate) => Number(candidate.dataset.routeItem) === sourceIndex);
-        if (!item) return;
-        list?.append(item);
-        const step = item.querySelector<HTMLElement>('[data-route-step]');
-        if (step) step.textContent = String(visualIndex + 1).padStart(2, '0');
+      reading?.querySelectorAll<HTMLElement>('[data-route-interest]').forEach((route) => {
+        route.hidden = route.dataset.routeInterest !== interestId;
       });
     }
 
@@ -827,6 +834,24 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
 
       setTopic(panel, button.dataset.topicButton ?? null);
     });
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const plays = new WeakMap<HTMLElement, number>();
+      const cues = [...primer.querySelectorAll<HTMLElement>('.start-cta-cue')];
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const cue = entry.target as HTMLElement;
+          if (!entry.isIntersecting || cue.classList.contains('is-cueing')) return;
+          const count = plays.get(cue) ?? 0;
+          if (count >= 2) return;
+          plays.set(cue, count + 1);
+          cue.classList.add('is-cueing');
+          cue.addEventListener('animationend', () => cue.classList.remove('is-cueing'), { once: true });
+          if (count + 1 === 2) observer.unobserve(cue);
+        });
+      }, { threshold: .7 });
+      cues.forEach((cue) => observer.observe(cue));
+    }
 
     const initialEra = new URL(window.location.href).searchParams.get('era');
     if (initialEra) selectEra(initialEra, false);
