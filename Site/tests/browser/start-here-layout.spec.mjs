@@ -184,15 +184,15 @@ test('era carousel supports direct manipulation and era deselection', async ({ p
     return {
       citadelVisible: visibleWidth(first),
       entropyVisible: visibleWidth(last),
-      entropyCentreOffset: Math.abs(
+      entropyCentreOffset:
         element.querySelector('[data-era-choice="entropy"]').offsetLeft
         + element.querySelector('[data-era-choice="entropy"]').offsetWidth / 2
-        - element.scrollLeft - element.clientWidth / 2
-      ),
+        - element.scrollLeft - element.clientWidth / 2,
     };
   });
   expect(endVisibility.entropyVisible).toBeGreaterThan(120);
-  expect(endVisibility.entropyCentreOffset).toBeLessThan(24);
+  expect(endVisibility.entropyCentreOffset).toBeLessThanOrEqual(0);
+  expect(endVisibility.entropyCentreOffset).toBeGreaterThan(-40);
   await carousel.evaluate((element) => { element.scrollLeft = 0; });
 
   await carousel.scrollIntoViewIfNeeded();
