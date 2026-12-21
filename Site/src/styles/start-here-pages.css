@@ -1128,6 +1128,70 @@ button.start-era-choice .start-era-choice__marker {
   font-size: clamp(3rem, 2rem + 4vw, 6rem);
 }
 
+/* Fixed-dark Start Here panels must not inherit light-theme article text colours. */
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-forces {
+  --start-title: var(--home-text-fixed);
+  --start-body: var(--home-text-soft-fixed);
+  --start-muted: color-mix(in oklch, var(--home-text-soft-fixed) 72%, var(--home-void));
+  --start-link: color-mix(in srgb, var(--start-era) 34%, var(--home-text-fixed));
+  color: var(--start-body);
+}
+
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-forces :is(
+  .start-section-head h2,
+  .start-force__copy h3,
+  .start-force__summary
+) {
+  color: var(--start-title);
+}
+
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-forces :is(
+  .start-section-head p,
+  .start-force__copy p
+) {
+  color: var(--start-body);
+}
+
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-forces .start-force__copy small {
+  color: var(--start-muted);
+}
+
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-forces :is(
+  .start-section-link,
+  .start-force__copy > a
+) {
+  color: var(--start-link);
+}
+
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-forces .start-force__mark figcaption,
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-forces .start-force__mark figcaption a {
+  color: color-mix(in oklch, var(--home-text-soft-fixed) 66%, transparent);
+}
+
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-topic-stage {
+  --start-title: var(--home-text-fixed);
+  --start-body: var(--home-text-soft-fixed);
+  --start-muted: color-mix(in oklch, var(--home-text-soft-fixed) 72%, transparent);
+  --start-link: color-mix(in srgb, var(--start-era) 34%, var(--home-text-fixed));
+  color: var(--start-body);
+}
+
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-topic-stage .start-topic__copy h3 {
+  color: var(--start-title);
+}
+
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-topic-stage .start-topic__copy p {
+  color: var(--start-body);
+}
+
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-topic-stage .start-topic__copy > a {
+  color: var(--start-link);
+}
+
+.main-frame:has(.start-here-primer) .sl-markdown-content .start-topic-stage .start-topic__credit {
+  color: var(--start-muted);
+}
+
 /* Starlight/editorial integration ---------------------------------------- */
 
 .main-frame:has(.start-here-primer) main > .content-panel,
