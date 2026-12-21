@@ -282,7 +282,7 @@ test('selected dark showcase panels keep readable text in light mode', async ({ 
   const contrast = async (textSelector, backgroundSelector) => panel.evaluate(
     (root, { textSelector, backgroundSelector }) => {
       const text = root.querySelector(textSelector);
-      const background = root.querySelector(backgroundSelector);
+      const background = root.querySelector(backgroundSelector) ?? document.querySelector(backgroundSelector);
       if (!(text instanceof HTMLElement) || !(background instanceof HTMLElement)) return 0;
 
       const toRgb = (value) => {
@@ -334,13 +334,33 @@ test('interest chooser changes the showcase and reading route before topic switc
   await expect(panel.locator('[data-interest-panel="strange"]')).toBeHidden();
   await expect(panel.locator('[data-interest-panel="world"]')).toBeHidden();
 
+  const peopleRoute = panel.locator('[data-route-interest="people"]');
+  await expect(peopleRoute.locator('.start-reading__item').first()).toHaveAttribute(
+    'href', '/eras/nearsight/#nearsight-primer-powers',
+  );
+
+  const strangeInterest = panel.locator('[data-interest-button="strange"]');
+  await strangeInterest.click();
+  const strangeRoute = panel.locator('[data-route-interest="strange"]');
+  await expect(strangeRoute).toBeVisible();
+  await expect(peopleRoute).toBeHidden();
+  await expect(strangeRoute.locator('.start-reading__item').first()).toHaveAttribute(
+    'href', '/eras/nearsight/#nearsight-primer-essentials',
+  );
+
   const worldInterest = panel.locator('[data-interest-button="world"]');
   await worldInterest.click();
   await expect(worldInterest).toHaveAttribute('aria-pressed', 'true');
   await expect(panel.locator('[data-interest-panel="people"]')).toBeHidden();
   await expect(panel.locator('[data-interest-panel="world"]')).toBeVisible();
 
-  await expect(panel.locator('.start-reading__item').first().locator('strong')).toHaveText('Errack');
+  const worldRoute = panel.locator('[data-route-interest="world"]');
+  await expect(worldRoute).toBeVisible();
+  await expect(strangeRoute).toBeHidden();
+  await expect(worldRoute.locator('.start-reading__item').first()).toHaveAttribute(
+    'href', '/eras/nearsight/#nearsight-primer-world',
+  );
+  await expect(worldRoute.locator('.start-reading__item').first().locator('strong')).toHaveText('Errack');
 
   const worldButton = panel.locator('[data-topic-button="world"]');
   const resonanceButton = panel.locator('[data-topic-button="resonance"]');
@@ -414,6 +434,25 @@ test('narrow layout remains image-led without horizontal overflow', async ({ pag
   expect(state.nextEraVisible).toBe(true);
   expect(new Set(state.transforms).size).toBeGreaterThan(1);
   expect(state.powerColumns).toBe(1);
+
+  const panel = page.locator('[data-era-panel="citadel"]');
+  await panel.locator('[data-interest-button="world"]').click();
+  const visual = panel.locator('[data-topic-panel="world"] .start-topic__visual');
+  const map = visual.locator('img');
+  const mapSize = await visual.evaluate((element) => ({
+    frame: element.getBoundingClientRect().height,
+    image: element.querySelector('img').getBoundingClientRect().height,
+  }));
+  expect(mapSize.frame - mapSize.image).toBeLessThan(12);
+
+  await panel.locator('[data-topic-button="resonance"]').click();
+  const resonanceHeight = await panel.locator('[data-topic-panel="resonance"] .start-topic__visual')
+    .evaluate((element) => element.getBoundingClientRect().height);
+  expect(resonanceHeight).toBeLessThan(190);
+
+  const routeHeight = await panel.locator('[data-route-interest="world"] .start-reading__item').first()
+    .evaluate((element) => element.getBoundingClientRect().height);
+  expect(routeHeight).toBeLessThan(300);
 });
 
 test('Start Here suppresses article-only footer metadata and discussion modules', async ({ page }) => {
