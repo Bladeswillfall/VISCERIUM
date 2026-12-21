@@ -205,8 +205,13 @@ test('era carousel supports direct manipulation and era deselection', async ({ p
   const box = await carousel.boundingBox();
   expect(box).not.toBeNull();
 
-  await page.mouse.move(box.x + box.width * .5, box.y + box.height * .5);
-  await page.mouse.wheel(0, 180);
+  await carousel.evaluate((element) => {
+    element.dispatchEvent(new WheelEvent('wheel', {
+      bubbles: true,
+      cancelable: true,
+      deltaY: 180,
+    }));
+  });
   await expect.poll(() => carousel.evaluate((element) => element.scrollLeft)).toBeGreaterThan(afterDrag);
 
   const transforms = await page.locator('[data-era-choice]').evaluateAll((items) =>
