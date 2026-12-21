@@ -1326,9 +1326,16 @@ button.start-era-choice .start-era-choice__marker {
 
   .start-topic { min-block-size: 0; }
   .start-topic__visual { min-block-size: 17rem; }
+  .main-frame:has(.start-here-primer) .sl-markdown-content .start-topic-stage {
+    --start-title: var(--sl-color-white);
+    --start-body: var(--sl-color-text);
+    --start-muted: var(--codex-text-minor);
+    --start-link: var(--sl-color-accent-high);
+    background: transparent;
+  }
+
   .start-topic__copy { padding: 1.4rem 0 0; color: var(--start-body); }
   .start-topic__copy h3 { color: var(--start-title); }
-  .start-topic-stage { background: transparent; }
 
   .start-topic-tabs {
     margin-inline: calc(var(--codex-editorial-gutter) * -1);
