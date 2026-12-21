@@ -235,6 +235,26 @@ test('era carousel supports direct manipulation and era deselection', async ({ p
   await expect(page).not.toHaveURL(/[?&]era=/);
 });
 
+test('ENTROPY can reach the carousel centre with CITADEL preselected', async ({ page }) => {
+  await page.setViewportSize({ width: 1800, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${startHereUrl}?era=citadel`, { waitUntil: 'domcontentloaded' });
+
+  const carousel = page.locator('.start-era-grid');
+  await expect(page.locator('[data-era-choice="citadel"]')).toHaveAttribute('aria-pressed', 'true');
+  await carousel.scrollIntoViewIfNeeded();
+  await carousel.evaluate((element) => {
+    element.scrollLeft = element.scrollWidth;
+  });
+
+  await expect.poll(() => carousel.evaluate((element) => {
+    const entropy = element.querySelector('[data-era-choice="entropy"]');
+    const viewport = element.getBoundingClientRect();
+    const card = entropy.getBoundingClientRect();
+    return Math.abs((card.left + card.right - viewport.left - viewport.right) / 2);
+  })).toBeLessThan(16);
+});
+
 test('each era has its own atlas treatment and a chapter image', async ({ page }) => {
   await page.goto(startHereUrl);
   const cards = page.locator('button[data-era-choice]');
