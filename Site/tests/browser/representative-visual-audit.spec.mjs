@@ -47,7 +47,8 @@ for (const { theme, name, width, height } of [
     await citadelPanel.locator('[data-interest-button="world"]').click();
     await citadelPanel.locator('[data-topic-button="resonance"]').click();
     await expect(citadelPanel.locator('[data-topic-panel="resonance"]')).toBeVisible();
-    await expect(citadelPanel.locator('.start-reading__item')).toHaveCount(3);
+    await expect(citadelPanel.locator('[data-route-interest="world"] .start-reading__item')).toHaveCount(3);
+    await expect(citadelPanel.locator('[data-route-interest="people"]')).toBeHidden();
     expect(await page.evaluate(() => (
       document.documentElement.scrollWidth > document.documentElement.clientWidth + 1
     ))).toBe(false);
