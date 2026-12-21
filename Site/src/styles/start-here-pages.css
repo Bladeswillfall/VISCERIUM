@@ -800,6 +800,7 @@ button.start-era-choice .start-era-choice__marker {
 
 .start-topic__visual {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   min-inline-size: 0;
   min-block-size: 100%;
