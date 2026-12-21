@@ -296,7 +296,7 @@
   margin-inline-start: calc((100% - var(--era-card-width)) / 2 + 1rem);
 }
 
-.start-era-grid.has-centred-choice > .start-era-choice:last-child {
+.start-era-grid > .start-era-choice:last-child {
   margin-inline-end: calc((100% - var(--era-card-width)) / 2 + 1rem);
 }
 
