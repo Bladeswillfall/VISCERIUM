@@ -621,6 +621,24 @@ const readingByInterest = (era: (typeof eraData)[number]) => ({
 
     const eraPanels = [...primer.querySelectorAll<HTMLElement>('[data-era-panel]')];
 
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      primer.querySelectorAll<HTMLElement>('.start-force').forEach((card) => {
+        card.addEventListener('pointermove', (event) => {
+          const rect = card.getBoundingClientRect();
+          const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+          const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+          card.style.setProperty('--card-tilt-x', `${((.5 - y) * 4).toFixed(2)}deg`);
+          card.style.setProperty('--card-tilt-y', `${((x - .5) * 4).toFixed(2)}deg`);
+          card.style.setProperty('--card-glint-x', `${(x * 100).toFixed(1)}%`);
+          card.style.setProperty('--card-glint-y', `${(y * 100).toFixed(1)}%`);
+        });
+        card.addEventListener('pointerleave', () => {
+          ['--card-tilt-x', '--card-tilt-y', '--card-glint-x', '--card-glint-y']
+            .forEach((property) => card.style.removeProperty(property));
+        });
+      });
+    }
+
     // Keep working primer links in the HTML; only turn them into buttons once selection is available.
     const eraChoices = [...primer.querySelectorAll<HTMLAnchorElement>('a[data-era-choice]')].map((link) => {
       const eraId = link.dataset.eraChoice;
