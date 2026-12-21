@@ -528,13 +528,13 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
         </section>
         </div>
 
-        <section class="start-reading" aria-labelledby={`start-reading-${era.id}`} aria-live="polite">
+        <section class="start-reading" aria-labelledby={`start-reading-${era.id}`}>
           <div class="start-shell">
             <header class="start-section-head start-reading__head">
               <div>
                 <p class="start-reading__eyebrow">Your route</p>
                 <h2 id={`start-reading-${era.id}`}>Your route into {era.title}</h2>
-                <p class="start-reading__intro" data-route-copy>Start with the powers shaping the era, then move outward into its stories and wider world.</p>
+                <p class="start-reading__intro" data-route-copy aria-live="polite">Start with the powers shaping the era, then move outward into its stories and wider world.</p>
               </div>
             </header>
 
@@ -732,11 +732,12 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
       if (copy) copy.textContent = routeCopy[interestId] ?? routeCopy.people;
 
       const order = routeOrders[interestId] ?? routeOrders.people;
+      const list = reading?.querySelector<HTMLElement>('[data-route-list]');
       const items = [...(reading?.querySelectorAll<HTMLElement>('[data-route-item]') ?? [])];
       order.forEach((sourceIndex, visualIndex) => {
         const item = items.find((candidate) => Number(candidate.dataset.routeItem) === sourceIndex);
         if (!item) return;
-        item.style.order = String(visualIndex);
+        list?.append(item);
         const step = item.querySelector<HTMLElement>('[data-route-step]');
         if (step) step.textContent = String(visualIndex + 1).padStart(2, '0');
       });
@@ -817,10 +818,6 @@ const primerSection = (eraId: string, section: string) => `${eraRoutes[eraId as 
       const interestPanel = interestButton?.closest<HTMLElement>('[data-era-panel]');
       if (interestButton && interestPanel) {
         setInterest(interestPanel, interestButton.dataset.interestButton ?? null);
-        interestPanel.querySelector<HTMLElement>('[data-interest-stage]')?.scrollIntoView({
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-          block: 'start',
-        });
         return;
       }
 
