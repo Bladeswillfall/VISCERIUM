@@ -460,34 +460,63 @@ const readingByInterest = (era: (typeof eraData)[number]) => ({
 
             <div class="start-force-grid">
               <article class="start-force start-force--myrkild">
-                <figure class="start-force__mark">
-                  <img src={nadirMark} alt="Nadir mark" loading="lazy" referrerpolicy="no-referrer" />
-                  <figcaption><a href={attributionRouteForAsset(nadirMark)}>Nadir mark credit</a></figcaption>
-                </figure>
-                <div class="start-force__copy">
-                  <h3>Myrkild</h3>
-                  <p class="start-force__summary">{era.myrkild.title}</p>
-                  <p>{era.myrkild.copy}</p>
-                  <small>{era.myrkild.aside}</small>
-                  <a href={primerSection(era.id, 'essentials')}>Myrkild in {era.title} <span aria-hidden="true">→</span></a>
+                <div class="start-force__inner">
+                  <div class="start-force__top">
+                    <span>Record 01 / Nadir</span>
+                    <strong>Threat register</strong>
+                  </div>
+                  <div class="start-force__plate">
+                    <div class="start-force__artwork start-force__artwork--myrkild" aria-hidden="true">
+                      <span class="start-force__art-shape"></span>
+                    </div>
+                    <span class="start-force__plate-label" aria-hidden="true">Errack / {era.title}</span>
+                    <figure class="start-force__mark">
+                      <img src={nadirMark} alt="Nadir mark" loading="lazy" referrerpolicy="no-referrer" />
+                    </figure>
+                    <a class="start-force__credit" href={attributionRouteForAsset(nadirMark)}>Nadir mark credit</a>
+                  </div>
+                  <div class="start-force__copy">
+                    <p class="start-force__classification">Recorded incursion</p>
+                    <h3>Myrkild</h3>
+                    <p class="start-force__summary">{era.myrkild.title}</p>
+                    <p>{era.myrkild.copy}</p>
+                    <small>{era.myrkild.aside}</small>
+                  </div>
+                  <a class="start-force__action" href={primerSection(era.id, 'essentials')}>
+                    Read Myrkild in {era.title} <span aria-hidden="true">↗</span>
+                  </a>
                 </div>
               </article>
 
               <article class="start-force start-force--naranor">
-                <figure class="start-force__mark">
-                  <img src={zenithMark} alt="Zenith mark" loading="lazy" referrerpolicy="no-referrer" />
-                  <figcaption><a href={attributionRouteForAsset(zenithMark)}>Zenith mark credit</a></figcaption>
-                </figure>
-                <div class="start-force__copy">
-                  <h3>Naranor</h3>
-                  <p class="start-force__summary">{era.naranor.title}</p>
-                  <p>{era.naranor.copy}</p>
-                  <small>{era.naranor.aside}</small>
-                  <a href={primerSection(era.id, 'knowledge')}>Naranor in {era.title} <span aria-hidden="true">→</span></a>
+                <div class="start-force__inner">
+                  <div class="start-force__top">
+                    <span>Record 02 / Zenith</span>
+                    <strong>Unconfirmed</strong>
+                  </div>
+                  <div class="start-force__plate">
+                    <div class="start-force__artwork start-force__artwork--naranor" aria-hidden="true">
+                      <span class="start-force__art-shape"></span>
+                    </div>
+                    <span class="start-force__plate-label" aria-hidden="true">Errack / {era.title}</span>
+                    <figure class="start-force__mark">
+                      <img src={zenithMark} alt="Zenith mark" loading="lazy" referrerpolicy="no-referrer" />
+                    </figure>
+                    <a class="start-force__credit" href={attributionRouteForAsset(zenithMark)}>Zenith mark credit</a>
+                  </div>
+                  <div class="start-force__copy">
+                    <p class="start-force__classification">Unidentified presence</p>
+                    <h3>Naranor</h3>
+                    <p class="start-force__summary">{era.naranor.title}</p>
+                    <p>{era.naranor.copy}</p>
+                    <small>{era.naranor.aside}</small>
+                  </div>
+                  <a class="start-force__action" href={primerSection(era.id, 'knowledge')}>
+                    Read Naranor in {era.title} <span aria-hidden="true">↗</span>
+                  </a>
                 </div>
               </article>
             </div>
-          </div>
         </section>
 
         <section class="start-context" data-interest-panel="world" aria-labelledby={`start-context-${era.id}`} hidden>
