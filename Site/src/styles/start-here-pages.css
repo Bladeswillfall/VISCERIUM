@@ -296,8 +296,10 @@
   margin-inline-start: calc((100% - var(--era-card-width)) / 2 + 1rem);
 }
 
-.start-era-grid > .start-era-choice:last-child {
-  margin-inline-end: calc((100% - var(--era-card-width)) / 2 + 1rem);
+.start-era-grid::after {
+  content: '';
+  flex: 0 0 calc((100% - var(--era-card-width)) / 2 + .5rem);
+  pointer-events: none;
 }
 
 .start-era-grid::-webkit-scrollbar { height: .7rem; }
