@@ -265,11 +265,11 @@ test('choosing an era reveals one focused primer and preserves precise era-prime
 
   const panel = page.locator('[data-era-panel="citadel"]');
   await expect(panel.getByRole('link', { name: 'Read the CITADEL primer' })).toHaveAttribute('href', '/eras/citadel/');
-  await expect(panel.getByRole('link', { name: 'Powers of CITADEL' })).toHaveAttribute('href', '/eras/citadel/#citadel-primer-powers');
+  await expect(panel.locator('.start-powers .start-section-link')).toHaveAttribute('href', '/eras/citadel/#citadel-primer-powers');
 
   await panel.locator('[data-interest-button="strange"]').click();
-  await expect(panel.getByRole('link', { name: 'What CITADEL knows' })).toHaveAttribute('href', '/eras/citadel/#citadel-primer-knowledge');
-  await expect(panel.getByRole('link', { name: 'Myrkild in CITADEL' })).toHaveAttribute('href', '/eras/citadel/#citadel-primer-essentials');
+  await expect(panel.locator('.start-forces .start-section-link')).toHaveAttribute('href', '/eras/citadel/#citadel-primer-knowledge');
+  await expect(panel.locator('.start-force--myrkild .start-force__copy > a')).toHaveAttribute('href', '/eras/citadel/#citadel-primer-essentials');
   await expect(panel.getByRole('link', { name: 'Naranor in CITADEL' })).toHaveAttribute('href', '/eras/citadel/#citadel-primer-knowledge');
 });
 
