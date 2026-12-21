@@ -286,7 +286,7 @@
   overflow-y: hidden;
   overscroll-behavior-inline: contain;
   scrollbar-width: auto;
-  scrollbar-color: color-mix(in oklch, var(--home-text-soft-fixed) 58%, transparent) rgb(255 255 255 / 8%);
+  scrollbar-color: color-mix(in oklch, var(--home-text-soft-fixed) 65%, transparent) rgb(255 255 255 / 8%);
   scrollbar-gutter: stable;
   perspective: 68rem;
   perspective-origin: center;
@@ -302,7 +302,7 @@
 
 .start-era-grid::-webkit-scrollbar { height: .7rem; }
 .start-era-grid::-webkit-scrollbar-track { background: rgb(255 255 255 / 8%); }
-.start-era-grid::-webkit-scrollbar-thumb { background: color-mix(in oklch, var(--home-text-soft-fixed) 58%, transparent); }
+.start-era-grid::-webkit-scrollbar-thumb { background: color-mix(in oklch, var(--home-text-soft-fixed) 65%, transparent); }
 
 .start-era-grid.is-dragging {
   user-select: none;
@@ -879,6 +879,8 @@ button.start-era-choice .start-era-choice__marker {
   text-transform: uppercase;
 }
 
+.start-reading__eyebrow { color: var(--start-muted); }
+
 .start-interest__prompt h2 {
   max-inline-size: 19ch;
   color: var(--home-text-fixed);
@@ -926,7 +928,12 @@ button.start-era-choice .start-era-choice__marker {
 
 .start-interest__choice[aria-pressed='true'] {
   border-color: color-mix(in oklch, var(--start-era) 72%, var(--home-text-fixed));
+  border-inline-start-width: .3rem;
   background: color-mix(in oklch, var(--start-era) 18%, var(--home-void));
+}
+
+.start-interest__choice:focus-visible {
+  outline-color: var(--home-text-fixed);
 }
 
 .start-showcase {
@@ -1024,7 +1031,7 @@ button.start-era-choice .start-era-choice__marker {
 }
 
 .start-reading__step {
-  color: color-mix(in oklch, var(--start-era) 62%, var(--start-link)) !important;
+  color: var(--start-link) !important;
   font: 700 clamp(2.4rem, 4vw, 4.4rem)/.8 var(--vc-font-display) !important;
 }
 
