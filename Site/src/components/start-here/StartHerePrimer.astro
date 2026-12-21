@@ -564,7 +564,7 @@ const readingByInterest = (era: (typeof eraData)[number]) => ({
                     <span class="start-reading__label">{item.label}</span>
                     <strong>{item.title}</strong>
                     <p>{item.copy}</p>
-                    <em>Continue →</em>
+                    <em>{index === 0 ? 'Start reading →' : 'Continue →'}</em>
                   </a>
                 ))}
               </div>
