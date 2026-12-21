@@ -697,6 +697,44 @@ button.start-era-choice .start-era-choice__marker {
 
 .start-force--naranor { --card-accent: #b9a270; }
 
+/* Physical-card response only for precise hover pointers. Links remain the click targets. */
+@media (hover: hover) and (pointer: fine) {
+  .start-force {
+    position: relative;
+    transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+  }
+
+  .start-force::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at var(--card-glint-x, 50%) var(--card-glint-y, 50%),
+      color-mix(in srgb, var(--card-accent) 23%, transparent), transparent 43%);
+    transition: opacity 180ms ease-out;
+  }
+
+  .start-force:is(:hover, :focus-within) {
+    z-index: 2;
+    border-color: #b5a17b;
+    box-shadow: 0 0 0 3px #080906, 0 1.1rem 2.5rem rgb(0 0 0 / 36%);
+  }
+
+  .start-force:hover {
+    transform: perspective(70rem) rotateX(var(--card-tilt-x, 0deg)) rotateY(var(--card-tilt-y, 0deg)) translateY(-.35rem);
+  }
+
+  .start-force:is(:hover, :focus-within)::before { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-force { transition: none; }
+  .start-force:hover { transform: none; }
+  .start-force::before { transition: none; }
+}
+
+
 .start-force__inner {
   min-inline-size: 0;
   display: flex;
@@ -904,7 +942,7 @@ button.start-era-choice .start-era-choice__marker {
 
 .start-topic-stage {
   overflow: hidden;
-  background: var(--home-void);
+  background: var(--start-bg);
 }
 
 .start-topic {
@@ -920,7 +958,7 @@ button.start-era-choice .start-era-choice__marker {
   place-items: center;
   min-inline-size: 0;
   min-block-size: 100%;
-  background: var(--home-void);
+  background: transparent;
 }
 
 .start-topic__visual img { inline-size: 100%; block-size: 100%; object-fit: contain; }
@@ -928,9 +966,9 @@ button.start-era-choice .start-era-choice__marker {
 .start-topic__copy {
   align-self: center;
   padding: clamp(1.5rem, 4vw, 3.5rem);
-  color: var(--home-text-soft-fixed);
+  color: var(--start-body);
 }
-.start-topic__copy h3 { color: var(--home-text-fixed); }
+.start-topic__copy h3 { color: var(--start-title); }
 .start-topic__copy p { margin-block: .7rem; }
 .start-topic__copy > a { display: table; margin-block: .5rem; }
 .start-topic__copy .start-topic__credit { color: var(--start-muted); font-size: .78rem; font-weight: 500; }
@@ -1340,10 +1378,10 @@ button.start-era-choice .start-era-choice__marker {
 }
 
 .main-frame:has(.start-here-primer) .sl-markdown-content .start-topic-stage {
-  --start-title: var(--home-text-fixed);
-  --start-body: var(--home-text-soft-fixed);
-  --start-muted: color-mix(in oklch, var(--home-text-soft-fixed) 72%, transparent);
-  --start-link: color-mix(in srgb, var(--start-era) 34%, var(--home-text-fixed));
+  --start-title: var(--sl-color-white);
+  --start-body: var(--sl-color-text);
+  --start-muted: var(--codex-text-minor);
+  --start-link: var(--sl-color-accent-high);
   color: var(--start-body);
 }
 
@@ -1361,18 +1399,6 @@ button.start-era-choice .start-era-choice__marker {
 
 .main-frame:has(.start-here-primer) .sl-markdown-content .start-topic-stage .start-topic__credit {
   color: var(--start-muted);
-}
-
-:root[data-theme='light'] .main-frame:has(.start-here-primer) .sl-markdown-content .start-topic-stage {
-  --start-title: var(--sl-color-white);
-  --start-body: var(--sl-color-text);
-  --start-muted: var(--codex-text-minor);
-  --start-link: var(--sl-color-accent-high);
-  background: var(--start-bg);
-}
-
-:root[data-theme='light'] .main-frame:has(.start-here-primer) .sl-markdown-content .start-topic__visual {
-  background: transparent;
 }
 
 /* Starlight/editorial integration ---------------------------------------- */
@@ -1516,14 +1542,6 @@ button.start-era-choice .start-era-choice__marker {
   .start-topic__visual--resonance { min-block-size: clamp(6rem, 25vw, 10rem); }
   .start-topic__visual--marks { min-block-size: clamp(14rem, 60vw, 19rem); }
   .start-topic__visual--world { min-block-size: 14rem; }
-  .main-frame:has(.start-here-primer) .sl-markdown-content .start-topic-stage {
-    --start-title: var(--sl-color-white);
-    --start-body: var(--sl-color-text);
-    --start-muted: var(--codex-text-minor);
-    --start-link: var(--sl-color-accent-high);
-    background: transparent;
-  }
-
   .start-topic__copy { padding: 1.4rem 0 0; color: var(--start-body); }
   .start-topic__copy h3 { color: var(--start-title); }
 
