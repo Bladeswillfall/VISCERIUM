@@ -22,6 +22,8 @@ Do not turn worldbuilding into a completion exercise.
 
 > **Core rule:** Record useful connections. Do not model the world only to make it complete.
 
+Use [[017 - Lore Curation and Implied Depth SOP]] for public article depth. A product-scoped gap is not automatically a public article deficiency.
+
 ## Before you start
 
 1. Define the subject or product scope.
