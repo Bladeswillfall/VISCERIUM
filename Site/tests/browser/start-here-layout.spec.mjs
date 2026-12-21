@@ -318,6 +318,11 @@ test('selected dark showcase panels keep readable text in light mode', async ({ 
   expect(await contrast('.start-topic__copy p', '.start-topic-stage')).toBeGreaterThan(4.5);
   expect(await contrast('.start-topic__copy h3', '.start-topic-stage')).toBeGreaterThan(3);
   expect(await contrast('.start-topic__copy > a', '.start-topic-stage')).toBeGreaterThan(4.5);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await contrast('.start-topic__copy p', '.start-here-primer')).toBeGreaterThan(4.5);
+  expect(await contrast('.start-topic__copy h3', '.start-here-primer')).toBeGreaterThan(3);
+  expect(await contrast('.start-topic__copy > a', '.start-here-primer')).toBeGreaterThan(4.5);
 });
 
 test('interest chooser changes the showcase and reading route before topic switching', async ({ page }) => {
