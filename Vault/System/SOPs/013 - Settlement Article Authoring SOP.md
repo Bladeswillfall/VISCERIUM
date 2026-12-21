@@ -146,3 +146,7 @@ Run `cd Site && npm run doctor:vault` after structural changes.
 ## Stop condition
 
 Stop when a creator can place, describe, enter, use, and pressure the settlement without inventing its defining systems.
+
+## Lore curation
+
+Apply [[017 - Lore Curation and Implied Depth SOP]] when selecting public detail. Do not create supporting articles solely to complete a settlement inventory.
