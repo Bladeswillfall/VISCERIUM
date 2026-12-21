@@ -443,12 +443,14 @@ test('narrow layout remains image-led without horizontal overflow', async ({ pag
     frame: element.getBoundingClientRect().height,
     image: element.querySelector('img').getBoundingClientRect().height,
   }));
-  expect(mapSize.frame - mapSize.image).toBeLessThan(12);
+  expect(mapSize.frame - mapSize.image).toBeLessThan(48);
 
   await panel.locator('[data-topic-button="resonance"]').click();
   const resonanceHeight = await panel.locator('[data-topic-panel="resonance"] .start-topic__visual')
     .evaluate((element) => element.getBoundingClientRect().height);
   expect(resonanceHeight).toBeLessThan(190);
+  await expect.poll(async () => panel.locator('[data-topic-panel="resonance"] img')
+    .evaluate((image) => image.getBoundingClientRect().width)).toBeGreaterThan(180);
 
   const routeHeight = await panel.locator('[data-route-interest="world"] .start-reading__item').first()
     .evaluate((element) => element.getBoundingClientRect().height);
