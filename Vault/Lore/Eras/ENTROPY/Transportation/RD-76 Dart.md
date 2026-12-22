@@ -1,5 +1,11 @@
 ---
 title: "RD-76 Dart"
+image: "rd-76-dart-concept-front.webp"
+imageTitle: "RD-76 Dart — front concept view"
+artist: "PeterPrime"
+credit: "PeterPrime · © Jake Saunders (Elias Vail)"
+sourceUrl: "https://www.deviantart.com/peterprime/art/RD-76-Dart-926977318"
+alt: "Front three-quarter view of the RD-76 Dart, showing its cockpit, wings and landing gear."
 description: "Medium multi-role transatmospheric dropship of the Imperium Coalition."
 status: published
 type: article
@@ -138,6 +144,8 @@ With the doors shut, the hold smells of sweat and the warm, stale air that comes
 
 ### Propulsion
 
+![[rd-76-dart-concept-rear.webp|right|380|shape|gap=18|alt=Rear three-quarter view of the RD-76 Dart, showing its twin engine housings, tail and wings]]
+
 Two TA-42 _NovaStorm_ engines account for much of the Dart's distinctive roar. A further pair of VK-10 thrusters sit beneath the nose. At the rear of each NovaStorm is a broad, flattened exhaust nozzle, its articulated surfaces directing the thrust. The inner faces of an old nozzle bear a dull, mottled discolouration from the heat; the outer edges catch the light quite sharply.
 
 At idle there is a deep thrum through the airframe. Under load a higher whine rises within the engines, all but swallowed by the roar of the exhaust. The engine note changes as the NovaStorms transition between atmospheric and rocket operation; in vacuum, their vibration can still be felt through the aircraft.
@@ -205,4 +213,4 @@ The _Viper_ has had several pilots, not all of whom came home. Almost all of her
 Like a scarred and thoroughly disgruntled old veteran, she returns to the air again and again. Back in the hangar there is a little space that is hers, and members of the ICAV and ICDF have been known to decorate it as a mark of respect.
 
 
-Artwork: PeterPrime · © Jake Saunders (Elias Vail) · [Original artwork](https://www.deviantart.com/peterprime/art/RD-76-Dart-926977318). Watermarked review images are retained in the supplied Revision 12 HTML; final WebP assets are pending.
+Artwork: PeterPrime · © Jake Saunders (Elias Vail) · [Original artwork](https://www.deviantart.com/peterprime/art/RD-76-Dart-926977318). Front and rear concept views supplied for review; see image attribution records for provenance.
