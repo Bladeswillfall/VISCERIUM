@@ -11,7 +11,7 @@ const routes = [
   ['calendar', '/calendar/'],
   ['world graph', '/index/'],
   ['relationships', '/relationships/'],
-  ['atlas', '/maps/errack-citadel/'],
+  ['atlas', '/maps/harth-citadel/'],
   ['Askalia', '/eras/citadel/nations/republic-of-askalia/'],
   ['Satol', '/eras/citadel/nations/kingdom-of-satol/'],
   ['Okse', '/eras/citadel/nations/okse-dominion/'],
@@ -22,7 +22,7 @@ const routes = [
 const skipTargetRoutes = [
   '/relationships/',
   '/index/',
-  '/maps/errack-citadel/',
+  '/maps/harth-citadel/',
   '/eras/citadel/relationships/',
   '/eras/smog/relationships/',
   '/eras/nearsight/relationships/',
@@ -35,7 +35,7 @@ const boundaryRoutes = [
     '.relationship-control select',
     '.relationship-explorer__reset',
   ]],
-  ['atlas', '/maps/errack-citadel/', [
+  ['atlas', '/maps/harth-citadel/', [
     '.atlas-search input',
     '.atlas__reset',
   ]],
@@ -168,7 +168,7 @@ test('audited legacy articles expose semantic headings and no dead image wrapper
 });
 
 test('audited image alternatives do not expose filenames', async ({ page }) => {
-  await page.goto(`${baseUrl}/degel-system/errack/`, { waitUntil: 'networkidle' });
+  await page.goto(`${baseUrl}/degel-system/harth/`, { waitUntil: 'networkidle' });
   const filenameAlts = await page.locator('main img[alt]').evaluateAll((images) => images
     .map((image) => image.getAttribute('alt') ?? '')
     .filter((alt) => /\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(alt.trim())));

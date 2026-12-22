@@ -6,7 +6,7 @@ for (const theme of ['light', 'dark']) {
   test(`reading preset persists and reverses in ${theme} mode`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.addInitScript((value) => localStorage.setItem('starlight-theme', value), theme);
-    await page.goto(base + '/degel-system/errack/');
+    await page.goto(base + '/degel-system/harth/');
     const root = page.locator('html');
     const paragraph = page.locator('.codex-editorial-article p').first();
     await expect(paragraph).toBeVisible();

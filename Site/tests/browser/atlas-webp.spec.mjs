@@ -3,14 +3,14 @@ import { test, expect } from '@playwright/test';
 test('canonical Atlas streams WebP LOD tiles without downloading the full map raster', async ({ page }) => {
   const fullMapRequests = [];
   page.on('request', (request) => {
-    if (request.url().endsWith('/assets/maps/Errack-CITADEL.webp')) fullMapRequests.push(request.url());
+    if (request.url().endsWith('/assets/maps/Harth-CITADEL.webp')) fullMapRequests.push(request.url());
   });
 
   const tileResponsePromise = page.waitForResponse((response) => (
-    /\/assets\/map-tiles\/errack-citadel\/\d+\/\d+\/\d+\.webp$/.test(response.url())
+    /\/assets\/map-tiles\/harth-citadel\/\d+\/\d+\/\d+\.webp$/.test(response.url())
   ));
 
-  await page.goto('http://127.0.0.1:4321/maps/errack-citadel/', { waitUntil: 'domcontentloaded' });
+  await page.goto('http://127.0.0.1:4321/maps/harth-citadel/', { waitUntil: 'domcontentloaded' });
 
   const tileResponse = await tileResponsePromise;
   expect(tileResponse.ok()).toBe(true);
@@ -22,7 +22,7 @@ test('canonical Atlas streams WebP LOD tiles without downloading the full map ra
 
   const tile = atlas.locator('.atlas-map-tile img.leaflet-tile').first();
   await expect(tile).toBeVisible();
-  await expect(tile).toHaveAttribute('src', /\/assets\/map-tiles\/errack-citadel\/\d+\/\d+\/\d+\.webp$/);
+  await expect(tile).toHaveAttribute('src', /\/assets\/map-tiles\/harth-citadel\/\d+\/\d+\/\d+\.webp$/);
 
   const image = await tile.evaluate((element) => ({
     complete: element.complete,
@@ -41,7 +41,7 @@ test('canonical Atlas streams WebP LOD tiles without downloading the full map ra
 test('Atlas pins and polygon bounds stay registered with raster tiles across LOD changes', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('http://127.0.0.1:4321/maps/errack-citadel/');
+  await page.goto('http://127.0.0.1:4321/maps/harth-citadel/');
   const atlas = page.locator('[data-atlas]');
   await expect(atlas).toHaveAttribute('data-atlas-ready', 'true');
   await expect(atlas.locator('[data-atlas-canvas]')).toHaveClass(/not-content/);

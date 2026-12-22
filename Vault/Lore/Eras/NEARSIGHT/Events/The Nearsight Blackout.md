@@ -34,7 +34,7 @@ timeline:
   era: auto
   order: 10
 location:
-  - "Errack"
+  - "Harth"
 faction:
   - "Global Infrastructure Authorities"
 participants:

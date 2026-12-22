@@ -7,7 +7,7 @@ export const worldAnvilArchives = {
       {
         author: 'Dr Emily Vair-Turnbull',
         date: '2025-05-19',
-        summary: 'Appreciated the unusual abundance and scarcity of chemical elements on Errack, the effects on its cultures and technology, and the use of bismuth for radiation shielding.',
+        summary: 'Appreciated the unusual abundance and scarcity of chemical elements on Harth, the effects on its cultures and technology, and the use of bismuth for radiation shielding.',
       },
       {
         author: 'Fall',

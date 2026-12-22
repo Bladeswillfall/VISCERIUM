@@ -27,7 +27,7 @@ timeline:
   era: auto
   order: 1
 location:
-  - "Outer Errack Relay Arc"
+  - "Outer Harth Relay Arc"
 faction:
   - "Deep Range Survey"
 participants:

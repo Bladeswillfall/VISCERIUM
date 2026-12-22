@@ -23,17 +23,17 @@ test('reader-facing artwork links to attribution records', async ({ page }) => {
     '/attribution/images/bailey-pittman-prosthetics-webp/',
   );
 
-  await page.goto(`${baseUrl}/degel-system/errack/`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${baseUrl}/degel-system/harth/`, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.codex-header-image-link')).toHaveAttribute(
     'href',
-    '/attribution/images/errack-header-webp/',
+    '/attribution/images/harth-header-webp/',
   );
   await expect(page.locator('.codex-sidebar-image-link')).toHaveAttribute(
     'href',
-    '/attribution/images/errack-webp/',
+    '/attribution/images/harth-webp/',
   );
-  await expect(page.locator('a[href="/attribution/images/errack-rings-webp/"] > img')).toHaveCount(1);
-  await expect(page.locator('main')).not.toContainText('](/attribution/images/errack-rings-webp/)');
+  await expect(page.locator('a[href="/attribution/images/harth-rings-webp/"] > img')).toHaveCount(1);
+  await expect(page.locator('main')).not.toContainText('](/attribution/images/harth-rings-webp/)');
 });
 
 test('header and sidebar artwork are visually centered inside their links', async ({ page }) => {
@@ -115,11 +115,11 @@ test('external attribution records display their artwork', async ({ page }) => {
   }
 });
 
-test('Start Here Errack attribution is keyboard reachable and clickable', async ({ page }) => {
+test('Start Here Harth attribution is keyboard reachable and clickable', async ({ page }) => {
   await page.goto(`${baseUrl}/start-here/`, { waitUntil: 'domcontentloaded' });
-  const artworkLink = page.getByRole('link', { name: 'Errack artwork attribution', exact: true });
-  await expect(artworkLink).toHaveAttribute('href', '/attribution/images/errack-webp/');
+  const artworkLink = page.getByRole('link', { name: 'Harth artwork attribution', exact: true });
+  await expect(artworkLink).toHaveAttribute('href', '/attribution/images/harth-webp/');
   await expect(artworkLink).toHaveJSProperty('tabIndex', 0);
   await artworkLink.click();
-  await expect(page).toHaveURL(`${baseUrl}/attribution/images/errack-webp/`);
+  await expect(page).toHaveURL(`${baseUrl}/attribution/images/harth-webp/`);
 });

@@ -30,6 +30,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Changed
 
+- Renamed the planet Errack to Harth and the continent Zanbara to Zambora. Added glossary entries for the world and its continents, including phonetic pronunciations ([#362](https://github.com/Bladeswillfall/VISCERIUM/pull/362)).
+
 - Standardised ordinary Codex and timeline action buttons at a half-rem corner radius while retaining square fields and intentional pills. Consolidated shared stylesheet values.
 
 - Reorganised the Codex sidebar with Start Here at the top, Interyears under Eras, cultural calendars under Calendar, and site information separated from lore navigation.

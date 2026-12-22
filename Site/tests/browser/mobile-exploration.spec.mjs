@@ -13,7 +13,7 @@ async function openMobile(page, path) {
 }
 
 test('mobile Atlas prioritises the map and uses native exploration controls', async ({ page }) => {
-  await openMobile(page, '/maps/errack-citadel/');
+  await openMobile(page, '/maps/harth-citadel/');
 
   const atlas = page.locator('[data-atlas]');
   const canvas = atlas.locator('[data-atlas-canvas]');
@@ -29,7 +29,7 @@ test('mobile Atlas prioritises the map and uses native exploration controls', as
   await expect(atlas.getByRole('button', { name: 'Okse Dominion', exact: true })).toHaveCount(1);
 
   await atlas.getByRole('button', { name: 'Search map' }).click();
-  const mobileSearch = page.locator('#atlas-errack-citadel-mobile-search');
+  const mobileSearch = page.locator('#atlas-harth-citadel-mobile-search');
   await expect(mobileSearch).toBeVisible();
   await mobileSearch.getByRole('searchbox', { name: 'Search map' }).fill('unpublished place');
   await expect(mobileSearch.locator('.atlas-search__empty')).toHaveText('No matching markers.');
@@ -44,7 +44,7 @@ test('mobile Atlas prioritises the map and uses native exploration controls', as
 });
 
 test('landscape phone keeps Atlas inspection compact while preserving the map workspace', async ({ page }) => {
-  await openAtSize(page, '/maps/errack-citadel/', phoneLandscape);
+  await openAtSize(page, '/maps/harth-citadel/', phoneLandscape);
 
   const atlas = page.locator('[data-atlas]');
   await expect(atlas).toHaveAttribute('data-atlas-ready', 'true');

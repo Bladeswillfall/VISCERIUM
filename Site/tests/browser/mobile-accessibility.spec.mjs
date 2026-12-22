@@ -67,7 +67,7 @@ test('footer secondary copy remains readable at narrow viewport widths', async (
 });
 
 test('article H2 has one Codex rule without a decorative notch', async ({ page }) => {
-  await page.goto('http://127.0.0.1:4321/degel-system/errack/', { waitUntil: 'networkidle' });
+  await page.goto('http://127.0.0.1:4321/degel-system/harth/', { waitUntil: 'networkidle' });
   const heading = page.locator('.sl-markdown-content h2').first();
   await expect(heading).toBeVisible();
   const styles = await heading.evaluate((node) => ({
@@ -93,7 +93,7 @@ test('footer hides empty metadata but preserves article edit links', async ({ pa
       await expect(footerMeta).toBeHidden();
     }
 
-    await page.goto('http://127.0.0.1:4321/degel-system/errack/', { waitUntil: 'domcontentloaded' });
+    await page.goto('http://127.0.0.1:4321/degel-system/harth/', { waitUntil: 'domcontentloaded' });
     await expect(footerMeta).toBeVisible();
     await expect(footerMeta.locator('a.codex-edit-link')).toBeVisible();
   }

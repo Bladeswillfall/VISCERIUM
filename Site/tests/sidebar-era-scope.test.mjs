@@ -12,7 +12,7 @@ function sampleSidebar() {
     {
       type: 'group',
       label: '[Icon:local spark] Degel System',
-      entries: [{ type: 'link', label: 'Errack', href: '/degel-system/errack/' }],
+      entries: [{ type: 'link', label: 'Harth', href: '/degel-system/harth/' }],
     },
     {
       type: 'group',

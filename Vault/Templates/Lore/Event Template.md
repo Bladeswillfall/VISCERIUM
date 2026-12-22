@@ -63,7 +63,7 @@ related: []
 > **VISCERIUM lenses**
 > - Let events leave material scars: ruined routes, reused forts, altered borders, memorials, contaminated land, new rituals, changed names, laws, grudges, technologies, or demographics.
 > - Track inheritance across eras: a CITADEL event can survive into SMOG or NEARSIGHT as infrastructure, doctrine, myth, prejudice, disputed evidence, or a problem nobody remembers creating.
-> - History should not become omniscient merely because the Codex records it; distinguish established canon from what people inside Errack know.
+> - History should not become omniscient merely because the Codex records it; distinguish established canon from what people inside Harth know.
 >
 > **Compose the article**
 > - Do not answer these prompts one-by-one.

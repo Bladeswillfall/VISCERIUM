@@ -580,6 +580,12 @@ table td,
   margin-block-start: .35rem;
 }
 
+.glossary-lexical .glossary-phonetic {
+  flex: 0 0 100%;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
 .glossary-definition {
   font-family: var(--vc-font-ui);
   font-size: 1rem;

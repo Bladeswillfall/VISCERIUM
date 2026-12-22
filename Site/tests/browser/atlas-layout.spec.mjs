@@ -4,11 +4,11 @@ test.use({ viewport: { width: 1280, height: 900 } });
 
 for (const era of ['smog', 'nearsight']) {
   test(`${era.toUpperCase()} Atlas reports its real empty marker state`, async ({ page }) => {
-    await page.goto(`http://127.0.0.1:4321/maps/errack-${era}/`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`http://127.0.0.1:4321/maps/harth-${era}/`, { waitUntil: 'domcontentloaded' });
 
     const atlas = page.locator('[data-atlas]');
     await expect(atlas).toHaveAttribute('data-atlas-ready', 'true', { timeout: 10_000 });
-    const title = era === 'citadel' ? 'Errack — CITADEL' : `Errack: ${era.toUpperCase()}`;
+    const title = era === 'citadel' ? 'Harth — CITADEL' : `Harth: ${era.toUpperCase()}`;
     await expect(atlas.getByRole('heading', { level: 1, name: title })).toBeVisible();
     await expect(atlas.locator('.atlas__empty-note')).toContainText('no positioned markers have been published yet');
     await expect(atlas.locator('.atlas__marker-index')).toContainText('No markers have been placed on this map yet.');
@@ -20,7 +20,7 @@ for (const era of ['smog', 'nearsight']) {
 }
 
 test('map routes remove the empty Starlight masthead wrapper', async ({ page }) => {
-  await page.goto('http://127.0.0.1:4321/maps/errack-citadel/', { waitUntil: 'domcontentloaded' });
+  await page.goto('http://127.0.0.1:4321/maps/harth-citadel/', { waitUntil: 'domcontentloaded' });
 
   const panels = page.locator('.codex-exploration-page main > .content-panel');
   expect(await panels.count()).toBeGreaterThan(1);
@@ -91,7 +91,7 @@ test('Atlas cards use a flush, readable and consistently aligned composition', a
 
 test('CITADEL Atlas publishes the Valenheim pin and interactive Okse Dominion region', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('http://127.0.0.1:4321/maps/errack-citadel/', { waitUntil: 'domcontentloaded' });
+  await page.goto('http://127.0.0.1:4321/maps/harth-citadel/', { waitUntil: 'domcontentloaded' });
   const atlas = page.locator('[data-atlas]');
   await expect(atlas).toHaveAttribute('data-atlas-ready', 'true');
   await expect(atlas.locator('.atlas__empty-note')).toHaveCount(0);
@@ -157,7 +157,7 @@ test('CITADEL Atlas publishes the Valenheim pin and interactive Okse Dominion re
 
 test('cartographic overlay is opt-in, persists, and respects the Borders layer', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('http://127.0.0.1:4321/maps/errack-citadel/');
+  await page.goto('http://127.0.0.1:4321/maps/harth-citadel/');
   const atlas = page.locator('[data-atlas]');
   await expect(atlas).toHaveAttribute('data-atlas-ready', 'true');
   await expect(atlas).toHaveAttribute('data-atlas-era', 'citadel');

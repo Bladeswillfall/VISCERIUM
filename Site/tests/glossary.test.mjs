@@ -10,9 +10,9 @@ test('rejects duplicate IDs, unsafe destinations and incomplete definitions', ()
   assert.equal(validateGlossary([entry]).get('example').definition, 'A definition.');
 });
 test('accepts optional dictionary fields and rejects empty or non-string values', () => {
-  const lexical = { ...entry, syllabification: 'ex·am·ple', pronunciation: '/ɪɡˈzɑːmpəl/', partOfSpeech: 'noun' };
+  const lexical = { ...entry, syllabification: 'ex·am·ple', pronunciation: '/ɪɡˈzɑːmpəl/', phoneticPronunciation: 'ig-ZAHM-pul', partOfSpeech: 'noun' };
   assert.deepEqual(validateGlossary([lexical]).get('example'), lexical);
-  for (const field of ['syllabification', 'pronunciation', 'partOfSpeech']) {
+  for (const field of ['syllabification', 'pronunciation', 'phoneticPronunciation', 'partOfSpeech']) {
     assert.throws(() => validateGlossary([{ ...entry, [field]: ' ' }]), /Invalid/);
     assert.throws(() => validateGlossary([{ ...entry, [field]: 123 }]), /Invalid/);
   }
@@ -40,5 +40,14 @@ test('article-backed glossary definitions follow published frontmatter', () => {
     id: 'muld', type: 'definition', category: 'Resonance', term: 'Muld',
     definition: 'Updated definition.', era: 'Universal', pronunciation: '/muld/', href: '/the-wyrd/muld/',
   }]);
+  assert.equal(resolveGlossaryArticles(entries, () => ({ ...data, phoneticPronunciation: 'muld' }))[0].phoneticPronunciation, 'muld');
   assert.deepEqual(resolveGlossaryArticles(entries, () => ({ ...data, status: 'draft' })), []);
+});
+
+test('phonetic pronunciation is separate from the definition and optional', async () => {
+  const { html } = await markdownToHtml('[](var:seravax) [](var:zambora) [](var:nareth)', { mdastPlugins: [glossaryVariablesPlugin()] });
+  assert.match(html, /data-glossary-phonetic-pronunciation="seh-RAH-vash"/);
+  assert.match(html, /data-glossary-phonetic-pronunciation="zam-BOH-rah"/);
+  assert.doesNotMatch(html, /data-smart-tooltip="[^"]*Pronounced/);
+  assert.equal((html.match(/data-glossary-phonetic-pronunciation=/g) ?? []).length, 2);
 });

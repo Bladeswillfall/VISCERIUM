@@ -64,3 +64,44 @@ test('published Resonance article distinguishes article links and dictionary ter
   await expect(page).toHaveURL(/\/glossary\/#resonant$/);
   await expect(page.locator('[data-glossary-entry]').filter({ has: page.locator('#resonant') })).toContainText('altering physical matter');
 });
+
+test('Harth continent labels expose glossary definitions and pronunciation on hover and focus', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4321/degel-system/harth/');
+  const article = page.locator('.sl-markdown-content');
+  for (const [name, id] of [['Nareth', 'nareth'], ['Voldrith', 'voldrith'], ['Zambora', 'zambora'], ['Ossara', 'ossara'], ['Seravax', 'seravax']]) {
+    const trigger = article.getByRole('link', { name, exact: true });
+    await expect(trigger).toHaveAttribute('href', '/glossary/#' + id);
+    await expect(article.getByRole('heading', { name, exact: true })).toHaveCount(0);
+    await trigger.hover();
+    const tooltip = page.getByRole('tooltip', { includeHidden: true }).filter({ hasText: name });
+    await expect(tooltip).toBeVisible();
+    await page.keyboard.press('Escape');
+    await trigger.focus();
+    await expect(tooltip).toBeVisible();
+    await page.keyboard.press('Escape');
+  }
+});
+
+test('phonetic pronunciation appears on its own metadata line in tooltips and the glossary', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4321/degel-system/harth/');
+  const article = page.locator('.sl-markdown-content');
+  const trigger = article.getByRole('link', { name: 'Seravax', exact: true });
+  await trigger.hover();
+  const tooltip = page.getByRole('tooltip', { includeHidden: true }).filter({ hasText: 'Seravax' });
+  const guide = tooltip.locator('.glossary-phonetic');
+  await expect(guide).toHaveText('Pronounced: seh-RAH-vash');
+  await expect(guide).toHaveCSS('flex-basis', '100%');
+  await expect(tooltip.locator('.glossary-definition')).not.toContainText('Pronounced');
+  const ipa = tooltip.locator('.glossary-lexical span').filter({ hasText: '/sɛˈrɑː.væʃ/' });
+  expect((await guide.boundingBox()).y).toBeGreaterThan((await ipa.boundingBox()).y);
+  await page.keyboard.press('Escape');
+  await trigger.focus();
+  await expect(guide).toBeVisible();
+  await expect(trigger).toHaveAccessibleDescription(/Pronounced: seh-RAH-vash/);
+  await page.keyboard.press('Escape');
+  await article.getByRole('link', { name: 'Nareth', exact: true }).hover();
+  await expect(page.getByRole('tooltip', { includeHidden: true }).locator('.glossary-phonetic')).toHaveCount(0);
+  await page.goto(url + '#seravax');
+  await expect(page.locator('#seravax .glossary-phonetic')).toHaveText('Pronounced: seh-RAH-vash');
+  await expect(page.locator('#zambora .glossary-phonetic')).toHaveText('Pronounced: zam-BOH-rah');
+});

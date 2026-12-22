@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 const preview = 'http://127.0.0.1:4321';
 
 test('published canon articles expose IndieWeb microformats', async ({ page }) => {
-  await page.goto(`${preview}/degel-system/errack/`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${preview}/degel-system/harth/`, { waitUntil: 'domcontentloaded' });
 
   const entry = page.locator('.codex-two-column-content.h-entry');
   await expect(entry).toHaveCount(1);
@@ -11,10 +11,10 @@ test('published canon articles expose IndieWeb microformats', async ({ page }) =
   const content = entry.locator('.sl-markdown-content.e-content');
   await expect(content).toHaveCount(1);
   await expect(content.locator('.right-sidebar-container')).toHaveCount(0);
-  await expect(entry.locator('.p-name')).toHaveText('Errack');
+  await expect(entry.locator('.p-name')).toHaveText('Harth');
   await expect(entry.locator('.u-url')).toHaveAttribute(
     'href',
-    'https://www.viscerium.co.uk/degel-system/errack/',
+    'https://www.viscerium.co.uk/degel-system/harth/',
   );
 
   const card = page.locator('.codex-header .h-card');

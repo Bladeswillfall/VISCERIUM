@@ -90,13 +90,13 @@ community_id: 2dd5253c-480c-40e2-92a9-e09c74482de7
 This article discusses slavery, human trafficking, political assassination and economic exploitation.
 :::
 
-*The golden nation of Errack, where anything can be bought for the right price.*
+*The golden nation of Harth, where anything can be bought for the right price.*
 
-The **Republic of Askalia** is among the wealthiest trading nations in Errack. Its merchants deal in goods from across the continent, its guilds control much of the country's industry, and fortunes change hands in quantities that would seem absurd to the common folk of less prosperous nations.
+The **Republic of Askalia** is among the wealthiest trading nations in Harth. Its merchants deal in goods from across the continent, its guilds control much of the country's industry, and fortunes change hands in quantities that would seem absurd to the common folk of less prosperous nations.
 
 Money moves quickly here. Whether it stays in one's possession is another matter.
 
-Askalia is a predominantly temperate country, with broad grasslands, rolling hills and scattered woodland. Much of the land is relatively flat, allowing roads and settlements to extend across great distances without the natural obstacles found elsewhere in Errack. The soil varies in quality, though the warmer regions support vineyards, fruit orchards and other valuable crops.
+Askalia is a predominantly temperate country, with broad grasslands, rolling hills and scattered woodland. Much of the land is relatively flat, allowing roads and settlements to extend across great distances without the natural obstacles found elsewhere in Harth. The soil varies in quality, though the warmer regions support vineyards, fruit orchards and other valuable crops.
 
 The republic has earned its reputation for enterprise. Skilled tradespeople can build successful businesses, merchants have access to extensive markets, and the guilds offer opportunities for training and employment.
 
@@ -200,7 +200,7 @@ Despite their different origins, each guild has an interest in protecting its me
 
 ## [Icon:character] People and society
 
-Askalians are often regarded as enterprising, ambitious people. Commerce is part of everyday life, and the republic has produced some of the wealthiest individuals in Errack.
+Askalians are often regarded as enterprising, ambitious people. Commerce is part of everyday life, and the republic has produced some of the wealthiest individuals in Harth.
 
 Its poorest inhabitants live in circumstances scarcely comparable to those of its wealthiest citizens.
 
@@ -246,7 +246,7 @@ Askalia's economy is built around commerce, agriculture and specialised industry
 
 Bankers safeguard deposits and maintain accounts. Craftspeople produce goods for local use and export. Shipwrights construct vessels for wealthy customers, and the Porters Guild provides labour essential to moving cargo.
 
-The arrangement has allowed Askalia to become a major centre of trade within Errack.
+The arrangement has allowed Askalia to become a major centre of trade within Harth.
 
 ### Wine
 

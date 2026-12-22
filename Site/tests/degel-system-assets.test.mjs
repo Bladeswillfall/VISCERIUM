@@ -13,25 +13,25 @@ test('Degel map objects use lightweight WebP placeholder paths', () => {
   }
 });
 
-test('The Shards are Errack ring fortresses rather than an asteroid belt', () => {
-  const errack = degelSystemMap.objects.find(({ slug }) => slug === 'degel-system/errack');
+test('The Shards are Harth ring fortresses rather than an asteroid belt', () => {
+  const harth = degelSystemMap.objects.find(({ slug }) => slug === 'degel-system/harth');
   const shards = degelSystemMap.objects.find(({ slug }) => slug === 'degel-system/the-shards');
 
-  assert.ok(errack);
+  assert.ok(harth);
   assert.ok(shards);
   assert.equal(shards.kind, 'Planetary ring fortresses');
   assert.equal(shards.visual, 'ring');
-  assert.equal(shards.x, errack.x);
-  assert.equal(shards.y, errack.y);
-  assert.equal(shards.mobileX, errack.mobileX);
-  assert.equal(shards.mobileY, errack.mobileY);
+  assert.equal(shards.x, harth.x);
+  assert.equal(shards.y, harth.y);
+  assert.equal(shards.mobileX, harth.mobileX);
+  assert.equal(shards.mobileY, harth.mobileY);
 });
 
 test('Degel placeholder artwork is committed as valid WebP assets', async () => {
   for (const filename of [
     'degel.webp',
     'crucibus.webp',
-    'errack.webp',
+    'harth.webp',
     'eye-of-vordr.webp',
     'eye-of-visi.webp',
     'the-shards.webp',

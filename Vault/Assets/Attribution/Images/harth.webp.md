@@ -1,11 +1,11 @@
 ---
-title: "Errack"
-description: "Attribution and provenance record for Errack."
+title: "Harth"
+description: "Attribution and provenance record for Harth."
 status: published
 type: image
 humanMade: true
-asset: "/assets/images/errack.webp"
-image: "/assets/images/errack.webp"
+asset: "/assets/images/harth.webp"
+image: "/assets/images/harth.webp"
 alt:
 artist: "shinyman"
 editor:
@@ -14,7 +14,7 @@ sourceUrl:
 credit:
 license:
 rights: "Copyright"
-usage: "Planet artwork used for Errack and several era/navigation surfaces. Artist name is inherited from the current Errack article metadata and should be verified against the source artwork."
+usage: "Planet artwork used for Harth and several era/navigation surfaces. Artist name is inherited from the current Harth article metadata and should be verified against the source artwork."
 sensitiveMedia: false
 contentWarnings: []
 tags: [attribution]
@@ -30,7 +30,7 @@ This attribution record is intentionally editable. Add or correct the creator, s
 
 ## Usage notes
 
-Planet artwork used for Errack and several era/navigation surfaces. Artist name is inherited from the current Errack article metadata and should be verified against the source artwork.
+Planet artwork used for Harth and several era/navigation surfaces. Artist name is inherited from the current Harth article metadata and should be verified against the source artwork.
 
 ## Related
 

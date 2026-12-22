@@ -50,11 +50,12 @@ const letterId = (letter: string) => 'glossary-letter-' + (letter === '#' ? 'Oth
             <div class="glossary-entry" data-glossary-entry data-category={entry.category} data-era={entry.era}>
               <dt id={entry.id}>
                 <span class="glossary-headword">{entry.term}</span>
-                {(entry.syllabification || entry.pronunciation || entry.partOfSpeech) && (
+                {(entry.syllabification || entry.pronunciation || entry.partOfSpeech || entry.phoneticPronunciation) && (
                   <span class="glossary-lexical">
                     {entry.syllabification && <span>{entry.syllabification}</span>}
                     {entry.pronunciation && <span>{entry.pronunciation}</span>}
                     {entry.partOfSpeech && <em>{entry.partOfSpeech}</em>}
+                    {entry.phoneticPronunciation && <span class="glossary-phonetic">Pronounced: {entry.phoneticPronunciation}</span>}
                   </span>
                 )}
               </dt>

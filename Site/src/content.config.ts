@@ -228,6 +228,7 @@ export const collections = {
         sourceRepoPath: optionalString,
         type: optionalString,
         pronunciation: optionalString,
+        phoneticPronunciation: optionalString,
         icon: optionalString,
         sidebarIcon: optionalString,
         titleIcon: optionalString,

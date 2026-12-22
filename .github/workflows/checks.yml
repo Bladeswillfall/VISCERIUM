@@ -402,7 +402,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/lighthouse"
           # Install only in the npm exec cache, not in the site dependency tree.
           npm exec --yes --ignore-scripts --package=lighthouse@13.8.0 -- bash -e -c '
-            for route in / /the-wyrd/muld/ /index/ /relationships/ /maps/errack-citadel/ /timelines/super/; do
+            for route in / /the-wyrd/muld/ /index/ /relationships/ /maps/harth-citadel/ /timelines/super/; do
               name=$(printf "%s" "$route" | tr "/" "-" | sed "s/^-//;s/-$//")
               name=${name:-home}
               lighthouse "http://127.0.0.1:4321$route" \

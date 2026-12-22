@@ -72,17 +72,17 @@ sidebar:
 >
 > _Mark._
 >
-> And with one word the lead Dart nosed down, the others following one by one, their NovaStorm engines thundering through the clouds and setting them aglow with the colours of plasma. They burst forth beneath the clouds trailing long ribbons of vapour and the lead craft fell silent. For those aboard the Darts behind her came a chest-thumping boom, then another, and another, until those aboard the last in the kettle might well have thought the lord of thunder himself had descended upon Errack to exact vengeance.
+> And with one word the lead Dart nosed down, the others following one by one, their NovaStorm engines thundering through the clouds and setting them aglow with the colours of plasma. They burst forth beneath the clouds trailing long ribbons of vapour and the lead craft fell silent. For those aboard the Darts behind her came a chest-thumping boom, then another, and another, until those aboard the last in the kettle might well have thought the lord of thunder himself had descended upon Harth to exact vengeance.
 
 The **RD-76 Dart** owes much of its reputation to the soldiers who have had cause to look up and listen for it. There are few sounds more welcome to a stranded Coalition fireteam than the throaty roar of a pair of NovaStorm engines drawing nearer. They might bring fresh ammunition, a handful of reinforcements or a means of getting the hell out of wherever the fireteam has found itself.
 
-Manufactured by Sigd Aerospace, the Dart is a medium multi-role transatmospheric aircraft in service with all three branches of the Imperium Coalition: the Astral Vanguard (ICAV), Defence Force (ICDF) and Strategic Command (ICSC). The Coalition's standard dropship is built light and fast enough to manoeuvre amongst the remnants of [[Errack]]'s cities, at the expense of armour, armament and carrying capacity.
+Manufactured by Sigd Aerospace, the Dart is a medium multi-role transatmospheric aircraft in service with all three branches of the Imperium Coalition: the Astral Vanguard (ICAV), Defence Force (ICDF) and Strategic Command (ICSC). The Coalition's standard dropship is built light and fast enough to manoeuvre amongst the remnants of [[Harth|Harth]]'s cities, at the expense of armour, armament and carrying capacity.
 
 Rapid Deployment, model 76. Nose her into a dive and it takes but a few seconds to break the sound barrier. From the cold heights at which returning Darts refuel, the ground is a mere few minutes away. Quite how long those minutes feel depends upon where one happens to be sitting.
 
 ## Development and service history
 
-During its early development, the Dart was advertised as “the fastest and most reliable rapid ground-force deployment vehicle Errack has ever seen”. At [[The RD-76 Dart Plunge Trial]], a test aircraft was sent nose-first through the sound barrier, shedding heat through its sacrificial surfaces as it fell. It was the sight of the aircraft recovering into atmospheric flight under its own power that gave substance to those promises.
+During its early development, the Dart was advertised as “the fastest and most reliable rapid ground-force deployment vehicle Harth has ever seen”. At [[The RD-76 Dart Plunge Trial]], a test aircraft was sent nose-first through the sound barrier, shedding heat through its sacrificial surfaces as it fell. It was the sight of the aircraft recovering into atmospheric flight under its own power that gave substance to those promises.
 
 What was once considered too hazardous for combat has since become part of the Dart's service: the arrest of a rapid descent at low altitude. _Hoverslamming_ is the rather benign term for the manoeuvre; _suicide-burning_, as it is also known, better conveys the experience of those strapped into the hold. The TA-42s allow the pilots to spend considerably less time in an exposed descent than those flying the transports of old.
 
@@ -92,7 +92,7 @@ What was once considered too hazardous for combat has since become part of the D
 
 The pilots sit one behind the other, each nestled within the sweeping curves of their own console. Instruments lie flush with the surrounding surfaces, with the grips and switches raised where a gloved hand might readily find them. On older Darts the finish on these controls may have worn away beneath the fingers of successive pilots. The electrochromic metal enclosing the cockpit looks opaque from outside the powered aircraft; within, the pilots can regulate the light admitted through it. The metal also protects them against small-arms fire.
 
-Fine lines of light form a three-dimensional skeleton of the Dart above the consoles. Alongside it, the projected terrain map and AI-assisted navigator help pilots find their way amongst Errack's buildings. Pilots with compatible neural interfaces can connect to the aircraft through their flight equipment.
+Fine lines of light form a three-dimensional skeleton of the Dart above the consoles. Alongside it, the projected terrain map and AI-assisted navigator help pilots find their way amongst Harth's buildings. Pilots with compatible neural interfaces can connect to the aircraft through their flight equipment.
 
 > The connector clicked into place. A prickling sensation spread up the back of her neck and her stomach went as though the seat had dropped beneath her. She could feel the NovaStorms idling, a faint pulsation somewhere well beyond the ends of her own limbs.
 >
@@ -114,7 +114,7 @@ The seats fold away or can be removed entirely. Four reinforced AESIR seats face
 
 At the rear sit the two door gunners. Their seats follow curved rails, allowing them to face outwards at lower speeds or turn forwards when the doors are closed for faster flight.
 
-With the doors shut, the hold smells of sweat and the warm, stale air that comes back through the vents. The occupants may see precious little of Errack until the doors open.
+With the doors shut, the hold smells of sweat and the warm, stale air that comes back through the vents. The occupants may see precious little of Harth until the doors open.
 
 > For a brief while the straps lay loose against his breastplate and the little pouch upon his thigh lifted clear of his leg.
 >
@@ -128,9 +128,9 @@ Two TA-42 _NovaStorm_ engines account for much of the Dart's distinctive roar. A
 
 Under load, a higher whine rises within the engines, all but swallowed by the exhaust. The note changes as the NovaStorms transition between atmospheric and rocket operation; in vacuum, their vibration can still be felt through the aircraft.
 
-The NovaStorms work both in atmosphere and in vacuum, allowing the Dart to pass between the vessels above Errack and the land below. She can descend from orbit but carries insufficient fuel to return unaided. Returning aircraft must refuel some fifty kilometres above the surface, near the upper reaches of the stratosphere. Independent journeys between worlds are beyond the Dart's intended role.
+The NovaStorms work both in atmosphere and in vacuum, allowing the Dart to pass between the vessels above Harth and the land below. She can descend from orbit but carries insufficient fuel to return unaided. Returning aircraft must refuel some fifty kilometres above the surface, near the upper reaches of the stratosphere. Independent journeys between worlds are beyond the Dart's intended role.
 
-Her articulated wings and vectored thrust allow for stable vertical take-off and landing (VTOL). A landing strip is a luxury on Errack, where many of the places from which people need retrieving bear little resemblance to what they once were.
+Her articulated wings and vectored thrust allow for stable vertical take-off and landing (VTOL). A landing strip is a luxury on Harth, where many of the places from which people need retrieving bear little resemblance to what they once were.
 
 ### Armament
 

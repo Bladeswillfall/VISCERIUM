@@ -94,8 +94,8 @@ test('era bands load responsive maps from the published assets', async ({ page }
 
   for (const [index, era] of expected.entries()) {
     const image = images.nth(index);
-    await expect(image).toHaveAttribute('src', `/assets/maps/variants/Errack-${era}-960.webp`);
-    await expect(image).toHaveAttribute('srcset', new RegExp(`Errack-${era}-480\\.webp 480w.*Errack-${era}-1600\\.webp 1600w`));
+    await expect(image).toHaveAttribute('src', `/assets/maps/variants/Harth-${era}-960.webp`);
+    await expect(image).toHaveAttribute('srcset', new RegExp(`Harth-${era}-480\\.webp 480w.*Harth-${era}-1600\\.webp 1600w`));
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((element) => element.complete && element.naturalWidth > 0)).toBe(true);
   }

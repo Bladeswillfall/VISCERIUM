@@ -33,7 +33,7 @@ eraPrimer:
   number: Era IV
   title: ENTROPY
   tagline: Humanity reaches the stars and finds the siege already waiting.
-  lead: This is the twilight of mankind. As Errack burns, the remnants of civilisation endure as rare and fragile relics amid ashen wastelands, fortress-cities and abandoned infrastructure. Humanity has cast its gaze skyward in search of refuge and resources, only to meet the Naranor face-to-face across the cold expanse of the Degel System. The old struggle has escaped the planet; survival is now measured in habitats, fleets and light-minutes.
+  lead: This is the twilight of mankind. As Harth burns, the remnants of civilisation endure as rare and fragile relics amid ashen wastelands, fortress-cities and abandoned infrastructure. Humanity has cast its gaze skyward in search of refuge and resources, only to meet the Naranor face-to-face across the cold expanse of the Degel System. The old struggle has escaped the planet; survival is now measured in habitats, fleets and light-minutes.
   traits:
     - label: Fortress megacities
       tip: The largest surviving populations live inside layered defensive cities where atmosphere, power and structural integrity are matters of military security.
@@ -44,17 +44,17 @@ eraPrimer:
     - label: Exodus fleets
       tip: Civilian pathfinders establish redundant settlements beyond mapped war corridors so humanity cannot be extinguished in one campaign.
   map:
-    src: /assets/images/errack.webp
-    alt: Errack shown from orbit as the scarred homeworld at the centre of the ENTROPY era's wider Degel theatre.
+    src: /assets/images/harth.webp
+    alt: Harth shown from orbit as the scarred homeworld at the centre of the ENTROPY era's wider Degel theatre.
     href: /maps/
     eyebrow: 'ENTROPY: Degel theatre'
-    label: Errack and the inner war
+    label: Harth and the inner war
     action: Explore maps
   worldNow:
     eyebrow: The world right now
     title: The old dominion is ash. Survival has become a multi-world campaign.
     body:
-      - Across scorched Errack, Myrkild prowl through the ruins of humanity's former dominion while the surviving population huddles behind colossal walls. Cities such as Kisara remain grim fortifications that defy both time and fate, but every bastion is dependent on ageing shields, rationed atmosphere and supply routes that can be severed from orbit.
+      - Across scorched Harth, Myrkild prowl through the ruins of humanity's former dominion while the surviving population huddles behind colossal walls. Cities such as Kisara remain grim fortifications that defy both time and fate, but every bastion is dependent on ageing shields, rationed atmosphere and supply routes that can be severed from orbit.
       - Humanity seeks refuge among stations, moons and distant settlements. The Imperium Coalition is an uneasy union forged in crisis, while independent fortress-fleets and civilian pathfinders create their own redundancies. Beyond them, the Naranor no longer exist as a rumour hidden behind malformed evidence. Their relays, vessels and impossible geometries make the scale of the surrounding threat impossible to ignore.
   essentials:
     - eyebrow: People & power
@@ -69,7 +69,7 @@ eraPrimer:
       link:
         label: Witness GARMIR gate ignition
         href: /eras/entropy/events/garmir-gate-ignition/
-    - eyebrow: Beyond Errack
+    - eyebrow: Beyond Harth
       title: The enemy now occupies the same sky.
       body: Naranor relays and vessels confirm an organised nonhuman presence operating beyond human scale. Vacuum sieges, signal echoes and contested memories force commanders to treat distance, information and identity as active terrain rather than passive conditions.
       link:
@@ -77,7 +77,7 @@ eraPrimer:
         href: /eras/entropy/events/the-first-confirmed-naranor-relay/
   terms:
     - label: Naranor
-      tip: 'ENTROPY understanding: confirmed nonhuman bio-mechanical collectives whose relays, vessels and Nareel assemblages reveal an organised threat extending far beyond Errack.'
+      tip: 'ENTROPY understanding: confirmed nonhuman bio-mechanical collectives whose relays, vessels and Nareel assemblages reveal an organised threat extending far beyond Harth.'
     - label: Myrkild
       tip: 'ENTROPY understanding: diverse incursion intelligences with histories entangled with humanity. Some remain existential threats; others force legal and moral arguments that earlier eras could not imagine.'
       href: /eras/entropy/events/the-myrkild-amnesty-schism/

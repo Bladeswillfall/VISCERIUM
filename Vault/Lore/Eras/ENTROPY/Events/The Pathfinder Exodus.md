@@ -1,6 +1,6 @@
 ---
 title: "The Pathfinder Exodus"
-description: "Civilian pathfinder fleets departed Errack in staggered waves to establish redundant human settlements beyond mapped war corridors."
+description: "Civilian pathfinder fleets departed Harth in staggered waves to establish redundant human settlements beyond mapped war corridors."
 status: published
 type: event
 titleIcon: event
@@ -34,7 +34,7 @@ timeline:
   era: auto
   order: 3
 location:
-  - "Errack Orbital Ring"
+  - "Harth Orbital Ring"
   - "Outer Colonisation Routes"
 faction:
   - "Pathfinder Fleets"
@@ -51,7 +51,7 @@ community_id: 3371c744-49e6-444e-9ebf-02c268486af9
 
 # The Pathfinder Exodus
 
-Civilian pathfinder fleets departed Errack in staggered waves to establish redundant human settlements beyond mapped war corridors.
+Civilian pathfinder fleets departed Harth in staggered waves to establish redundant human settlements beyond mapped war corridors.
 
 ## [Icon:transportation] What happened
 

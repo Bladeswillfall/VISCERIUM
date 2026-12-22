@@ -96,7 +96,7 @@ It is not quite an act. Bailey genuinely enjoys being loud, reckless and difficu
 > When training teaches you to get on with it or die, getting on with it can look remarkably similar to healing from a distance.
 >
 > ### Protective instinct
-> Bailey's morality is immediate. She has little interest in why the Myrkild and their Nadirs are on Errack, or why there are only eight stars in the sky. Those questions can belong to somebody with the time and patience for them. Bailey cares about the person standing beside her, the person unable to defend themselves, and the person responsible when either is hurt.
+> Bailey's morality is immediate. She has little interest in why the Myrkild and their Nadirs are on Harth, or why there are only eight stars in the sky. Those questions can belong to somebody with the time and patience for them. Bailey cares about the person standing beside her, the person unable to defend themselves, and the person responsible when either is hurt.
 >
 > She is intensely loyal to her peers and quick to divide a crisis into ours and theirs. Once Bailey decides somebody knowingly harmed another person, sympathy for their reasoning tends to disappear. That makes her dependable when seconds matter and dangerously heavy-handed when her first judgement is wrong.
 >

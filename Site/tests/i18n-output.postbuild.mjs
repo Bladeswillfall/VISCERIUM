@@ -28,7 +28,7 @@ test('built client islands receive locale and translated message payloads', asyn
   assert.equal(options.messages.searchEvents, 'Search events');
   assert.equal(options.messages['records.other'], '{count} records');
 
-  const map = await fs.readFile(new URL('maps/errack-citadel/index.html', dist), 'utf8');
+  const map = await fs.readFile(new URL('maps/harth-citadel/index.html', dist), 'utf8');
   assert.match(map, /"_locale":"en-GB"/);
   assert.match(map, /"noMatches":"No matching markers\."/);
 });

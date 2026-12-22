@@ -86,8 +86,8 @@ The generated public note strips the `zoommap` code block. Readers see the Codex
 The Atlas route is derived from the map note's `mapId`:
 
 ```text
-mapId: errack-citadel
-→ /maps/errack-citadel/
+mapId: harth-citadel
+→ /maps/harth-citadel/
 ```
 
 To set or replace the map linked from an era homepage:
@@ -102,9 +102,9 @@ eraPrimer:
   map:
     src: /assets/images/citadel-era-map.webp
     alt: Reader-safe thumbnail description.
-    href: /maps/errack-citadel/
-    eyebrow: 'CITADEL: Errack'
-    label: Errack in the CITADEL age
+    href: /maps/harth-citadel/
+    eyebrow: 'CITADEL: Harth'
+    label: Harth in the CITADEL age
     action: Open in Atlas
 ```
 
@@ -124,7 +124,7 @@ Keep a `map:` block on the linked note for semantic public behaviour:
 
 ```yaml
 map:
-  id: errack-citadel
+  id: harth-citadel
   marker: city
   layer:
     - civilisation/settlements

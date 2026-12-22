@@ -1,7 +1,7 @@
 ---
 import '../../styles/editorial-shell.css';
 import '../../styles/start-here-pages.css';
-import ErrackMapMark from './ErrackMapMark.astro';
+import HarthMapMark from './HarthMapMark.astro';
 import { attributionRouteForAsset } from '../../lib/image-attribution.ts';
 
 const eraRoutes = {
@@ -48,8 +48,8 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
     <div class="start-era-sequence" aria-label="The four eras of VISCERIUM">
       <a class="start-era-band start-era-band--citadel" href={eraRoutes.citadel}>
         <div class="start-era-band__map" aria-hidden="true">
-          <img class="start-era-band__image" src="/assets/maps/variants/Errack-CITADEL-960.webp"
-            srcset="/assets/maps/variants/Errack-CITADEL-480.webp 480w, /assets/maps/variants/Errack-CITADEL-960.webp 960w, /assets/maps/variants/Errack-CITADEL-1600.webp 1600w"
+          <img class="start-era-band__image" src="/assets/maps/variants/Harth-CITADEL-960.webp"
+            srcset="/assets/maps/variants/Harth-CITADEL-480.webp 480w, /assets/maps/variants/Harth-CITADEL-960.webp 960w, /assets/maps/variants/Harth-CITADEL-1600.webp 1600w"
             sizes="(max-width: 62rem) 100vw, 65vw" width="960" height="480"
             alt="" loading="lazy" decoding="async" />
         </div>
@@ -63,8 +63,8 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
 
       <a class="start-era-band start-era-band--smog" href={eraRoutes.smog}>
         <div class="start-era-band__map" aria-hidden="true">
-          <img class="start-era-band__image" src="/assets/maps/variants/Errack-SMOG-960.webp"
-            srcset="/assets/maps/variants/Errack-SMOG-480.webp 480w, /assets/maps/variants/Errack-SMOG-960.webp 960w, /assets/maps/variants/Errack-SMOG-1600.webp 1600w"
+          <img class="start-era-band__image" src="/assets/maps/variants/Harth-SMOG-960.webp"
+            srcset="/assets/maps/variants/Harth-SMOG-480.webp 480w, /assets/maps/variants/Harth-SMOG-960.webp 960w, /assets/maps/variants/Harth-SMOG-1600.webp 1600w"
             sizes="(max-width: 62rem) 100vw, 65vw" width="960" height="480"
             alt="" loading="lazy" decoding="async" />
         </div>
@@ -78,8 +78,8 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
 
       <a class="start-era-band start-era-band--nearsight" href={eraRoutes.nearsight}>
         <div class="start-era-band__map" aria-hidden="true">
-          <img class="start-era-band__image" src="/assets/maps/variants/Errack-NEARSIGHT-960.webp"
-            srcset="/assets/maps/variants/Errack-NEARSIGHT-480.webp 480w, /assets/maps/variants/Errack-NEARSIGHT-960.webp 960w, /assets/maps/variants/Errack-NEARSIGHT-1600.webp 1600w"
+          <img class="start-era-band__image" src="/assets/maps/variants/Harth-NEARSIGHT-960.webp"
+            srcset="/assets/maps/variants/Harth-NEARSIGHT-480.webp 480w, /assets/maps/variants/Harth-NEARSIGHT-960.webp 960w, /assets/maps/variants/Harth-NEARSIGHT-1600.webp 1600w"
             sizes="(max-width: 62rem) 100vw, 65vw" width="960" height="480"
             alt="" loading="lazy" decoding="async" />
         </div>
@@ -92,11 +92,11 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
       </a>
 
       <a class="start-era-band start-era-band--entropy" href={eraRoutes.entropy}>
-        <div class="start-era-band__map" aria-hidden="true"><ErrackMapMark /></div>
+        <div class="start-era-band__map" aria-hidden="true"><HarthMapMark /></div>
         <div class="start-era-band__copy">
           <span class="start-era-band__number">Era IV</span>
           <strong>ENTROPY</strong>
-          <p>Vacuum warfare, altered flesh and deep-space reach. The old struggle escapes Errack, and the scale of what has always surrounded the Degel System becomes impossible to ignore.</p>
+          <p>Vacuum warfare, altered flesh and deep-space reach. The old struggle escapes Harth, and the scale of what has always surrounded the Degel System becomes impossible to ignore.</p>
           <span class="start-era-band__action">Enter ENTROPY →</span>
         </div>
       </a>
@@ -120,13 +120,13 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
 
   <section class="start-section start-place" id="start-world" aria-labelledby="start-place-title">
     <div class="start-place__image" aria-hidden="true">
-      <img src="/assets/images/errack.webp" alt="" loading="lazy" />
+      <img src="/assets/images/harth.webp" alt="" loading="lazy" />
     </div>
     <div class="start-shell start-place__copy">
 
-      <h2 id="start-place-title">Errack</h2>
+      <h2 id="start-place-title">Harth</h2>
       <p class="start-lead">
-        Errack is the heart of VISCERIUM: a life-sustaining world of savage beauty, ecological extremes and enduring human civilisation.
+        Harth is the heart of VISCERIUM: a life-sustaining world of savage beauty, ecological extremes and enduring human civilisation.
       </p>
       <p>
         Jungles, highlands, deserts, archipelagos and storm-lashed cities stretch beneath twin moons and faint planetary rings. People farm, trade, pray, swear, fall in love, wage stupid wars and teach children warnings whose original reasons have been forgotten.
@@ -134,9 +134,9 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
       <p>
         VISCERIUM is dark, but darkness only matters because there is something to lose. Wonder, culture, humour, ordinary work and stubborn hope are not relief from the setting; they are what gives its violence weight.
       </p>
-      <a class="start-inline-link" href="/degel-system/errack/">Explore Errack <span aria-hidden="true">→</span></a>
+      <a class="start-inline-link" href="/degel-system/harth/">Explore Harth <span aria-hidden="true">→</span></a>
       <p>
-        <a class="start-inline-link" href={attributionRouteForAsset('/assets/images/errack.webp')}>Errack artwork attribution <span aria-hidden="true">→</span></a>
+        <a class="start-inline-link" href={attributionRouteForAsset('/assets/images/harth.webp')}>Harth artwork attribution <span aria-hidden="true">→</span></a>
       </p>
     </div>
   </section>
@@ -177,7 +177,7 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
   <section class="start-section start-threat" id="start-threat" aria-labelledby="start-threat-title">
     <div class="start-shell start-section__intro start-threat__intro">
 
-      <h2 id="start-threat-title">Threats to Errack</h2>
+      <h2 id="start-threat-title">Threats to Harth</h2>
       <p class="start-lead">
         Across history, humanity repeatedly meets things it cannot explain cleanly. The safest place to begin is with what people inside each era can witness, survive and misunderstand.
       </p>
@@ -260,7 +260,7 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
       <div class="start-choice-row start-choice-row--four" data-breadcrumb-group="thread">
         <button class="start-choice" type="button" data-value="resonance" aria-pressed="false"><strong>Resonance</strong><span>Power, ritual & cost</span></button>
         <button class="start-choice" type="button" data-value="incursion" aria-pressed="false"><strong>The incursions</strong><span>Myrkild & anomalies</span></button>
-        <button class="start-choice" type="button" data-value="world" aria-pressed="false"><strong>Errack</strong><span>Places, nations & life</span></button>
+        <button class="start-choice" type="button" data-value="world" aria-pressed="false"><strong>Harth</strong><span>Places, nations & life</span></button>
         <button class="start-choice" type="button" data-value="history" aria-pressed="false"><strong>The timeline</strong><span>Causes & consequences</span></button>
       </div>
     </div>
@@ -275,7 +275,7 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
     </div>
     <nav class="start-route__fallback" aria-label="Fixed routes into the Codex">
       <span>Or explore directly:</span>
-      <a href="/degel-system/errack/">Errack</a>
+      <a href="/degel-system/harth/">Harth</a>
       <a href="/timelines/super/">Complete timeline</a>
       <a href="/eras/citadel/events/the-breaking-of-lorndale/">The Breaking of Lorndale</a>
     </nav>
@@ -300,14 +300,14 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
         entropy: { title: 'ENTROPY', href: '/eras/entropy/', copy: 'Begin after the struggle reaches orbit and old mysteries become problems of survival at system scale.' },
       },
       world: {
-        culture: { title: 'Errack', href: '/degel-system/errack/', copy: 'Ground the horror in the planet, places and people that give it something meaningful to threaten.' },
+        culture: { title: 'Harth', href: '/degel-system/harth/', copy: 'Ground the horror in the planet, places and people that give it something meaningful to threaten.' },
         danger: { title: 'The Kraal Nine Signal Return', href: '/eras/nearsight/events/the-kraal-nine-signal-return/', copy: 'Start with contested evidence: a small incident that refuses to fit the explanation available to the people recording it.' },
         inheritance: { title: 'The complete timeline', href: '/timelines/super/', copy: 'Trace the causal spine and watch warnings, discoveries and mistakes change form across the ages.' },
       },
       thread: {
         resonance: { title: 'The Breaking of Lorndale', href: '/eras/citadel/events/the-breaking-of-lorndale/', copy: 'Meet Resonance as lived catastrophe before moving into later attempts to classify and standardise it.' },
         incursion: { title: 'The Kraal Nine Signal Return', href: '/eras/nearsight/events/the-kraal-nine-signal-return/', copy: 'Follow an incident where Resonance, Myrkild and scientific evidence collide without producing an easy answer.' },
-        world: { title: 'Errack', href: '/degel-system/errack/', copy: 'Move outward into geography, nations and ordinary lives that make the setting more than its threats.' },
+        world: { title: 'Harth', href: '/degel-system/harth/', copy: 'Move outward into geography, nations and ordinary lives that make the setting more than its threats.' },
         history: { title: 'The complete timeline', href: '/timelines/super/', copy: 'Follow what each age inherits from the one before it, including the things it misunderstands.' },
       },
     };

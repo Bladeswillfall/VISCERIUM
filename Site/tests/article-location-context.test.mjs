@@ -48,22 +48,22 @@ class FakeElement {
 
 test('Location context opens the linked Atlas note in Reading view', async () => {
   const location = { path: 'Lore/Eras/CITADEL/Locations/Test Location.md', basename: 'Test Location' };
-  const mapNote = { path: 'Lore/Eras/CITADEL/Errack CITADEL Map.md', basename: 'Errack CITADEL Map' };
-  const image = { path: 'Assets/Maps/Errack-CITADEL.webp', extension: 'webp' };
+  const mapNote = { path: 'Lore/Eras/CITADEL/Harth CITADEL Map.md', basename: 'Harth CITADEL Map' };
+  const image = { path: 'Assets/Maps/Harth-CITADEL.webp', extension: 'webp' };
   const frontmatter = new Map([
     [location, {
       title: 'Test Location',
       type: 'location',
       era: 'CITADEL',
       location_kind: 'settlement',
-      map: { id: 'errack-citadel' },
+      map: { id: 'harth-citadel' },
     }],
     [mapNote, {
-      title: 'Errack CITADEL',
+      title: 'Harth CITADEL',
       type: 'map',
       era: 'CITADEL',
-      mapId: 'errack-citadel',
-      image: '/assets/maps/Errack-CITADEL.webp',
+      mapId: 'harth-citadel',
+      image: '/assets/maps/Harth-CITADEL.webp',
       width: 7680,
       height: 3840,
     }],

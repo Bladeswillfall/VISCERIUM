@@ -19,8 +19,8 @@ Browse **#CITADEL** within CITADEL. Universal material is included because it is
 <p class="codex-alpha-index__description">A time of steel, bone and thrones: VISCERIUM&#39;s medieval age of walled realms, early gunpowder and open occult practice.</p>
 </li>
 <li class="codex-alpha-index__item">
-<div class="codex-alpha-index__line"><a class="codex-alpha-index__link" href="/eras/citadel/errack-citadel-map/">Errack — CITADEL</a><span class="codex-alpha-index__meta">map</span></div>
-<p class="codex-alpha-index__description">The canonical Atlas map of Errack during the CITADEL era, presented without the non-canon markers used by the exploration demo.</p>
+<div class="codex-alpha-index__line"><a class="codex-alpha-index__link" href="/eras/citadel/harth-citadel-map/">Harth — CITADEL</a><span class="codex-alpha-index__meta">map</span></div>
+<p class="codex-alpha-index__description">The canonical Atlas map of Harth during the CITADEL era, presented without the non-canon markers used by the exploration demo.</p>
 </li>
 <li class="codex-alpha-index__item">
 <div class="codex-alpha-index__line"><a class="codex-alpha-index__link" href="/eras/citadel/nations/okse-dominion/">Okse Dominion</a><span class="codex-alpha-index__meta">faction</span></div>

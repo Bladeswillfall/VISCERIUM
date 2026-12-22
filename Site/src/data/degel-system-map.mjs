@@ -36,10 +36,10 @@ export const degelSystemMap = Object.freeze({
       labelSide: 'right',
     },
     {
-      slug: 'degel-system/errack',
+      slug: 'degel-system/harth',
       kind: 'Planet',
       visual: 'terrestrial',
-      image: '/assets/images/degel-system/errack.webp',
+      image: '/assets/images/degel-system/harth.webp',
       x: 61,
       y: 45,
       size: 20,

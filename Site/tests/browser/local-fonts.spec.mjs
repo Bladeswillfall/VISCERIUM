@@ -24,7 +24,7 @@ test('Codex and CITADEL use same-origin fonts and ordinary pages do not load art
   expect(fontRequests.some(url => url.pathname.includes('/fonts/versioned/cinzel/'))).toBe(true);
   await expect(page.locator('link[href="/fonts/artifact.css"]')).toHaveCount(0);
 
-  await page.goto(`${base}/degel-system/errack/`);
+  await page.goto(`${base}/degel-system/harth/`);
   await page.evaluate(() => document.fonts.ready);
   expect(fontRequests.some(url => url.pathname.includes('/fonts/versioned/sourceserif4/'))).toBe(true);
   expect(fontRequests.some(url => url.pathname.includes('/fonts/versioned/atkinson-hyperlegible-next/'))).toBe(true);

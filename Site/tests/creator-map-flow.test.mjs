@@ -97,7 +97,7 @@ test('guided Map creation suggests a unique mapId', () => {
 
 test('CITADEL authoring map opens in an interactive working view', async () => {
   const source = await fs.readFile(
-    path.join(vaultRoot, 'Lore/Eras/CITADEL/Errack CITADEL Map.md'),
+    path.join(vaultRoot, 'Lore/Eras/CITADEL/Harth CITADEL Map.md'),
     'utf8',
   );
 
@@ -126,7 +126,7 @@ test('checked-in Atlas sidecars retain a non-empty active base', async () => {
 });
 
 test('NEARSIGHT and SMOG maps keep canonical sources without legacy raster copies', async () => {
-  for (const name of ['Errack-NEARSIGHT.webp', 'Errack-SMOG.webp']) {
+  for (const name of ['Harth-NEARSIGHT.webp', 'Harth-SMOG.webp']) {
     await fs.access(path.join(vaultRoot, 'Assets', 'Maps', name));
     await assert.rejects(fs.access(path.join(vaultRoot, 'maps', name)), { code: 'ENOENT' });
   }

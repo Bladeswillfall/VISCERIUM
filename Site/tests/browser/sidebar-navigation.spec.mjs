@@ -188,7 +188,7 @@ test('mobile On this page control only appears below the desktop breakpoint', as
 
 test('article TOC stays available between the sidebar and reference-rail breakpoints', async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 900 });
-  await page.goto('http://127.0.0.1:4321/degel-system/errack/', { waitUntil: 'networkidle' });
+  await page.goto('http://127.0.0.1:4321/degel-system/harth/', { waitUntil: 'networkidle' });
   await expect(page.locator('#starlight__on-this-page--mobile')).toBeVisible();
 
   await page.setViewportSize({ width: 1152, height: 900 });
@@ -202,7 +202,7 @@ test('desktop HTML sidebar remains usable without JavaScript', async ({ browser 
   });
   try {
     const page = await context.newPage();
-    await page.goto('http://127.0.0.1:4321/degel-system/errack/', { waitUntil: 'domcontentloaded' });
+    await page.goto('http://127.0.0.1:4321/degel-system/harth/', { waitUntil: 'domcontentloaded' });
     const sidebar = page.locator('#starlight__sidebar');
     await expect(sidebar).toBeVisible();
     // The first DOM link is the hidden "Exit · All eras" action. Open
@@ -242,7 +242,7 @@ test('the mobile table of contents respects the breakpoint without JavaScript', 
   });
   try {
     const page = await context.newPage();
-    await page.goto('http://127.0.0.1:4321/degel-system/errack/');
+    await page.goto('http://127.0.0.1:4321/degel-system/harth/');
     const toc = page.locator('#starlight__on-this-page--mobile');
     await expect(toc.locator('xpath=ancestor::nav[1]')).toBeHidden();
     await page.setViewportSize({ width: 390, height: 844 });
@@ -302,4 +302,17 @@ test('Interyears remains available in an active era and retains a mobile touch t
   await events.focus();
   await page.keyboard.press('Enter');
   await expect(sidebar.getByRole('link', { name: 'The Glass Doctrine', exact: true })).toBeVisible();
+});
+
+test('Degel System sidebar uses astronomical icons', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4321/degel-system/harth/');
+  await page.getByRole('button', { name: 'Show sidebar' }).click();
+  const sidebar = page.locator('#starlight__sidebar');
+  const group = sidebar.locator('li[data-sidebar-row="Degel System"] > details');
+  if (!(await group.evaluate((details) => details.open))) await group.locator(':scope > summary').click();
+  for (const [slug, icon] of [["degel","star"],["crucibus","globe"],["harth","planet"],["eye-of-visi","moon"],["eye-of-vordr","moon"],["the-shards","orbit"]]) {
+    const link = group.locator(`a[href="/degel-system/${slug}/"]`);
+    await expect(link).toBeVisible();
+    await expect(link.locator('.codex-local-icon')).toHaveAttribute('style', new RegExp('/icons/' + icon + '\\.svg'));
+  }
 });

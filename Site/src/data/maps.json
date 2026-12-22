@@ -1,14 +1,14 @@
 {
-  "errack-citadel": {
-    "id": "errack-citadel",
-    "title": "Errack — CITADEL",
-    "description": "The canonical Atlas map of Errack during the CITADEL era, presented without the non-canon markers used by the exploration demo.",
-    "image": "/assets/maps/Errack-CITADEL.webp",
+  "harth-citadel": {
+    "id": "harth-citadel",
+    "title": "Harth — CITADEL",
+    "description": "The canonical Atlas map of Harth during the CITADEL era, presented without the non-canon markers used by the exploration demo.",
+    "image": "/assets/maps/Harth-CITADEL.webp",
     "width": 7680,
     "height": 3840,
     "minZoom": -6,
     "maxZoom": 3,
-    "page": "/eras/citadel/errack-citadel-map/",
+    "page": "/eras/citadel/harth-citadel-map/",
     "markers": []
   }
 }

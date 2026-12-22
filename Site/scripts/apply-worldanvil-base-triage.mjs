@@ -15,7 +15,7 @@ const TIER_1_TITLES = [
   'NEARSIGHT',
   'ENTROPY',
   'Degel',
-  'Errack',
+  'Harth',
   'Resonance',
   'Myrkild',
   'Naranor',

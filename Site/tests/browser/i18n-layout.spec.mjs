@@ -123,7 +123,7 @@ test('RTL tab arrows follow visual direction', async ({ page }) => {
 
 test('long mobile Atlas labels stay inside the RTL map surface', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('http://127.0.0.1:4321/maps/errack-citadel/', { waitUntil: 'networkidle' });
+  await page.goto('http://127.0.0.1:4321/maps/harth-citadel/', { waitUntil: 'networkidle' });
   const atlas = page.locator('[data-atlas]');
   await expect(atlas).toHaveAttribute('data-atlas-ready', 'true');
 

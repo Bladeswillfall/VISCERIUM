@@ -11,7 +11,7 @@ test('article webmentions explain the feature after comments', async ({ page }) 
     });
   });
 
-  await page.goto(`${preview}/degel-system/errack/`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${preview}/degel-system/harth/`, { waitUntil: 'domcontentloaded' });
 
   const comments = page.locator('viscerium-comments');
   const webmentions = page.locator('.codex-webmentions');

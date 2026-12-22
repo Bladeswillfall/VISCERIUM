@@ -82,12 +82,12 @@ const graphEntry = await findAsset('Interactive graph ready.', 'js');
 const graphJavascript = await javascriptClosure([graphEntry]);
 const graphRoute = await routeFiles('/index/');
 graphRoute.add(path.join(distRoot, 'sitegraph', 'sitemap.json'));
-const articleRoute = await routeFiles('/degel-system/errack/');
+const articleRoute = await routeFiles('/degel-system/harth/');
 const articleAssets = new Set([...articleRoute].filter((file) => !file.endsWith('.html')));
 const globalCss = (await Array.fromAsync(fs.glob('middleware.*.css', { cwd: assetRoot })))
   .map((asset) => path.join(assetRoot, asset));
 const homepageHtml = await fs.readFile(path.join(distRoot, 'index.html'), 'utf8');
-const articleHtml = await fs.readFile(path.join(distRoot, 'degel-system', 'errack', 'index.html'), 'utf8');
+const articleHtml = await fs.readFile(path.join(distRoot, 'degel-system', 'harth', 'index.html'), 'utf8');
 const categoryHtml = await fs.readFile(path.join(distRoot, 'eras', 'index.html'), 'utf8');
 const homepageBlockingStylesheets = [...homepageHtml.matchAll(/<link\b[^>]*>/g)]
   .map(([tag]) => tag)
