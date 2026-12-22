@@ -1,6 +1,6 @@
 ---
-title: Errack — CITADEL
-description: A map of Errack during the CITADEL era.
+title: Harth — CITADEL
+description: A map of Harth during the CITADEL era.
 status: published
 type: map
 titleIcon: map
@@ -19,7 +19,7 @@ tags:
 community_id: e77074e2-e5d9-42f6-bf3e-7a0bef726bc3
 ---
 
-Explore Errack as it is understood during **CITADEL**. Use the Atlas to pan and zoom across the map.
+Explore Harth as it is understood during **CITADEL**. Use the Atlas to pan and zoom across the map.
 
 <!-- obsidian-only:start -->
 ## Authoring map
