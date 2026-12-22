@@ -68,10 +68,6 @@ sidebar:
           value: Expendable and electronic
 ---
 
-:::caution[Work in progress — author review]
-AI-assisted Revision 12 review copy. Not approved canon or final human-authored text. Do not merge without human revision and approval.
-:::
-
 > Like a kettle of raptors, the Darts circled above the dark clouds, the silver light of the moon catching the edges of their wings as they awaited the signal to dive.
 >
 > _Mark._

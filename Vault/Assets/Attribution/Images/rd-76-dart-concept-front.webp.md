@@ -14,6 +14,7 @@ sourceUrl: "https://www.deviantart.com/peterprime/art/RD-76-Dart-926977318"
 credit: "PeterPrime · © Jake Saunders (Elias Vail)"
 license:
 rights: "Copyright"
+humanMade: true
 usage: "RD-76 Dart front concept illustration."
 sensitiveMedia: false
 contentWarnings: []
