@@ -33,7 +33,7 @@ test('Harth Planetary Rings demonstrates the responsive text-and-image authoring
   assert.match(section, /\[cols:7-3 gap=lg align=start\]/);
   assert.equal((section.match(/\[col(?:\]|:|\s)/g) ?? []).length, 2);
   assert.equal((section.match(/\[\/col\]/g) ?? []).length, 2);
-  assert.match(section, /In addition to its twin moons, Harth boasts a wide but faint ring system/);
+  assert.match(section, /A wide, faint ring system encircles Harth's equator/);
   assert.match(section, /!\[\[harth-rings\.webp\]\]/);
   assert.match(section, /artwork by Elias Vail/);
   assert.match(section, /\[\/cols\]/);

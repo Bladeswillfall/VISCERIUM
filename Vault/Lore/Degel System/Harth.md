@@ -45,12 +45,12 @@ updated: 2026-08-16
 word_count: 2377
 community_id: d833d093-b73c-4bf0-859e-4fbf31dda9fd
 ---
-Nestled in the [[Degel System/Degel|Degel system]], Harth presents a paradox: a life-sustaining planet teeming with rich plant life and biodiversity, yet a world of savage beauty and unforgiving extremes. Towering mountains pierce skies above expansive jungles teeming with both vibrant life and lurking horrors, while arid deserts push the limits of ecological adaptation. Every corner of Harth showcases nature's ingenuity and ferocity, demanding respect and resilience from all who dare to inhabit it.
+Harth lies within the [[Degel System/Degel|Degel system]]. It sustains an abundance of plant and animal life, from the forests beneath its highest mountains to the creatures that endure its arid deserts. Much of this world is beautiful, though its wilderness is unforgiving to those who venture into it unprepared.
 
-Harth is the common name for the world, though it is not the only one. Among its older names are [Harðr](var:hardr), [Hart](var:hart) and [Heorþ](var:heorth).
+Harth is the name most widely used for the world. Other cultures know it as [Harðr](var:hardr), [Hart](var:hart) or [Heorþ](var:heorth), among older names.
 
 ## [Icon:event] Orbital period
-Most societies on Harth subscribe to a common calendar built around the planet's orbital period:
+Most societies on Harth use a common calendar based on the planet's orbital period:
 - **Year:** 364 standard days.
 - **Months:** 13 months of 28 days.
 - **Weeks:** four 7-day weeks per month.
@@ -61,7 +61,7 @@ Most societies on Harth subscribe to a common calendar built around the planet's
 > <span class="vc-layout-indent-marker" aria-hidden="true" hidden></span>
 >
 > ### Seasons
-> Each of Harth's four seasons lasts approximately 3.25 months. In the old tongue they are known as:
+> Each of the four seasons lasts roughly 3.25 months. Their names in the old tongue are:
 >
 > - **Vetrnaetr** — "Winter nights"; winter.
 > - **Blómvakning** — "Bloom Awakening"; spring.
@@ -72,99 +72,99 @@ Most societies on Harth subscribe to a common calendar built around the planet's
 > > <span class="vc-layout-indent-marker" aria-hidden="true" hidden></span>
 > >
 > > #### Vetrnaetr
-> > The season of withering. When the twin moons hang low and pale in the sky, the world succumbs to Vetrnaetr. Frost creeps from the shadowed hollows, gnawing at the edges of forest and fen. Rivers slow beneath glassy sheaths of ice, and the wind carries the howls of beasts and the groan of ancient trees. Fires burn low, and the living huddle close, telling tales of the old gods and the long night. It is a season of endurance, when the weak are culled and only the cunning or the strong persist. Yet in the silence, seeds of hope sleep beneath the snow, awaiting the touch of returning light.
+> > During Vetrnaetr, the twin moons hang low and pale over the frozen land. Frost settles in the hollows of forests and fens, and the rivers slow beneath sheets of ice. The sounds of beasts and creaking trees carry on the wind. Folk gather around dwindling fires to tell stories of the old gods and the long night. Many creatures perish in the cold, though beneath the snow lies the seed of the coming spring.
 > >
 > > #### Blómvakning
-> > The season of fertility. As the grip of winter loosens, Blómvakning unfurls across Harth like a great, verdant tide. The land stirs—roots crack the thawing earth, and pale shoots reach hungrily for the sun. Jungles riot with colour, rivers swell with meltwater, and the air is thick with the scent of new growth and the calls of returning beasts. This is a season of courtship and birth, of ancient rites and wild revels beneath blossoming boughs. Life surges in reckless abundance, and every creature, from the smallest beetle to the mightiest titan, seems driven by the fever of renewal.
+> > With Blómvakning comes the thaw. Roots break through softening ground, rivers swell with meltwater and the jungles burst into flower. The calls of returning beasts fill the woods. From beetles to titans, the creatures of Harth enter a season of courtship and birth, marked among its peoples by old rites and revelry beneath the blossom.
 > >
 > > #### Sumar
-> > The season of fire. Under the unblinking gaze of Harth's sun—[[Degel System/Degel|Degel]]—Sumar ignites the world. Days stretch long and searing; the jungles steam, the highlands shimmer, and even the rivers run low and sluggish. Lightning storms prowl the horizon, setting the dry grasslands ablaze, while predators grow bold and hungry in the heat. Tribes and clans gather for contests of strength and daring, forging alliances and settling old scores. Sumar is the season of passion, conflict and creation, when the world is at its most alive and its most dangerous.
+> > The long days of Sumar bring the full heat of [[Degel System/Degel|Degel]] upon Harth. Jungles steam, the highlands shimmer and rivers recede. Lightning ignites the dry grasslands; hungry predators grow bolder. For many tribes and clans this is a season of contests, new alliances and the settling of old scores.
 > >
 > > #### Haust
-> > The season of reaping. As the sun dips and shadows lengthen, Harth enters Haust. Leaves bleed gold and crimson, and the air grows sharp with the promise of frost. It is a time of harvest and reckoning, when the bounty of the land is gathered and the debts of the year are paid. Hunters and gatherers roam far, and the people give thanks—and offerings—to the old spirits for another year survived. Yet beneath the celebration lies a note of dread, for all know the long night is coming and the world must be readied for its return.
+> > The first chill of Haust comes with longer shadows and leaves turning gold and crimson. The harvest is gathered and the year's debts are paid. Hunters and gatherers venture further afield, and offerings are made to the old spirits in thanks for another year survived. There is still much to do before the long night returns.
 
 ## [Icon:location] Planetary composition
-Harth's geological makeup presents a fascinating anomaly among terrestrial planets, its resource-rich environment offering both opportunities and challenges for its inhabitants and potential colonisers.
+The distribution of minerals within Harth's crust and mantle is unusual among terrestrial planets. Some materials are plentiful, others so scarce that the civilisations of Harth have had to develop substitutes. These deposits are of particular interest to those seeking to settle the planet.
 
 > [!vc-indent]
 > <span class="vc-layout-indent-marker" aria-hidden="true" hidden></span>
 >
 > ### Geography
-> Across vast swathes of Harth's surface, **Tideglass** scars the landscape. These formations follow the Wyrdweave's webs and are often hotspots for Resonants due to the Wyrdweave's Resonance-amplifying powers.
+> **Tideglass** formations scar much of Harth's surface. They trace the webs of the Wyrdweave, where Resonance is amplified, and consequently draw Resonants to these places.
 >
 > > [!vc-indent]
 > > <span class="vc-layout-indent-marker" aria-hidden="true" hidden></span>
 > >
 > > **[Nareth](var:nareth)**
 > >
-> > The bones of Nareth rise in jagged ridges and endless forests, a land where stone and root entwine in an ancient pact. Here, the wind howls across glacier-fed rivers and through canyons carved by forgotten ice. Tideglass scars split the earth like veins of frozen lightning, humming with the restless power of the Wyrdweave. In the shadow of towering pines, life endures: vast herds roam the tundra, and the deep woods shelter both predator and prey. To walk Nareth is to feel the pulse of the world's endurance, to breathe the cold breath of its primal heart.
+> > Jagged ridges rise above the dense forests of Nareth. Glacial rivers wind through canyons carved by older ice, and formations of Tideglass cut across the stone. The Wyrdweave hums within them. Vast herds roam the tundra; beneath the pines, predator and prey find shelter from the cold.
 > >
 > > **[Voldrith](var:voldrith)**
 > >
-> > Voldrith sprawls from the frostbitten north to the sun-baked steppes, a continent of contrasts and convergences. Empires have risen and fallen upon its plains, their ruins now claimed by wild grass and the slow encroachment of forest. Here, the Wyrdweave's webs knot and tangle, creating places of uncanny resonance—cities built atop these nexuses thrum with strange energies, and old wounds in the land still bleed Tideglass. Mountains split the horizon, ancient rifts marking the scars of cataclysm and the boundaries of forgotten realms. Voldrith is the world's memory, a place where unity and division are written in stone and story alike.
+> > Voldrith stretches from the frostbitten north to the dry steppes. Wild grass and encroaching woodland now cover the ruins of empires once built upon its plains. Many cities stand where the webs of the Wyrdweave converge, and the power of Resonance is keenly felt there. Tideglass gathers in old fractures in the land. Mountain ranges and ancient rifts divide territories, some of them marking the boundaries of long-forgotten realms.
 > >
 > > **[Zambora](var:zambora)**
 > >
-> > Under a relentless sun, Zambora stretches from golden savannah to brooding jungle, from salt-choked desert to the green embrace of ancient river valleys. Life here is a contest of endurance and adaptation, every root, and claw honed by the struggle for survival. Tideglass monoliths rise from the plains, casting long shadows that mark the passage of seasons and the migrations of beasts. The Wyrdweave's resonance is fierce, often manifesting in sudden storms or uncanny blooms after the rains. Zambora is the world's crucible, a place of beginnings and endings, where every day is a test and every night a triumph.
+> > Zambora encompasses dry savannahs, salt deserts and jungles, as well as fertile river valleys. Its plants and animals are well adapted to the heat and the demands of survival. Monoliths of Tideglass cast long shadows over the plains, marking the changing seasons and the passage of migrating herds. The influence of the Wyrdweave is particularly strong here, evident in sudden storms and unusual blooms after the rains.
 > >
 > > **[Ossara](var:ossara)**
 > >
-> > Ossara is a continent of water and wind, its islands scattered like jewels across the endless sea. Volcanic peaks rise from turquoise lagoons, their flanks cloaked in mist and ancient forest. The ocean is both highway and barrier, shaping the lives of those who dwell here into rhythms as fluid as the tides. Tideglass reefs shimmer beneath the waves, and storms born in the open sea sweep across archipelago and atoll, leaving behind new land and legend. The Wyrdweave's influence is subtle but ever-present, guiding navigators and dreamers alike. Ossara is a realm of horizons, where every journey is a leap into the unknown.
+> > The islands of Ossara are scattered across a great expanse of ocean. Volcanic peaks rise from turquoise lagoons, their slopes obscured by mist and dense, old woodland. Life among the islands is governed by the sea, which connects some communities and isolates others. Reefs of Tideglass lie beneath the waves. Storms cross the archipelagos and atolls, reshaping the coast and leaving behind stories of their passing. The Wyrdweave has a subtler presence here, felt by navigators and dreamers alike.
 > >
 > > **[Seravax](var:seravax)**
 > >
-> > Seravax coils in lush, fevered abundance: jungles steaming under a heavy sky, rivers twisting like serpents through tangled green. The land is alive with secrets—ruined temples swallowed by vines, creatures both wondrous and lethal lurking in the undergrowth. Volcanic highlands brood over the lowlands, their slopes veined with Tideglass that glows at dusk. Here, the Wyrdweave's resonance is wild and unpredictable, shaping both beast and blossom into forms found nowhere else. To journey through Seravax is to brave beauty sharpened by danger, to follow the river's song into the heart of the unknown.
+> > Dense jungle covers much of Seravax, fed by rivers winding down from its volcanic highlands. In the lowlands, vines have reclaimed the ruins of temples and the undergrowth harbours creatures both striking and dangerous. Tideglass runs through the slopes of the highlands, visible by its glow at dusk. The Wyrdweave is unpredictable in Seravax; plants and animals affected by its influence take forms found nowhere else.
 >
 > ### Radioactive elements
-> Beneath Harth's savage beauty thrums a thorium-powered pulse. Vast "energy reefs" of radioactive thorium lace continental shelves like subterranean lightning, their faint blue glow visible in deep crevasses. The planet's crust and mantle harbour an unusually abundant supply of thorium, a radioactive element crucial for advanced energy production. This abundance stands in stark contrast to the scarcity of uranium and plutonium, typically more common in planetary bodies. This unique distribution of radioactive materials has profound implications for Harth's energy landscape and technological development.
-> - **Thorium:** abundant throughout the planet's crust, often found in concentrated deposits within igneous and metamorphic rocks. Its presence has shaped Harth's geothermal activity and offers vast potential for nuclear energy production.
-> - **Uranium and plutonium:** remarkably scarce, existing only in trace amounts. Their rarity has steered Harth's civilisations away from traditional nuclear-fission technologies.
+> The crust and mantle of Harth contain unusually large quantities of thorium. Along the continental shelves, vast deposits known as "energy reefs" glow faintly blue in deep fissures. Thorium is an important source of energy for the planet's civilisations, particularly given their limited access to uranium and plutonium.
+> - **Thorium:** abundant in the crust, particularly in deposits within igneous and metamorphic rock. It influences geothermal activity and can support nuclear energy production.
+> - **Uranium and plutonium:** found only in trace quantities. Their scarcity has led civilisations away from conventional nuclear fission technologies.
 >
 > ### Rare earth elements
-> Harth boasts a rich composition of rare earth elements, with concentrations surpassing those typically found on Earth-like planets. These elements play crucial roles in advanced technologies and have become cornerstones of Harth's industrial and technological sectors.
+> Rare earth elements occur in unusually high concentrations on Harth compared with other Earth-like planets. They have become important materials in its industrial and technological development.
 >
 > > [!vc-indent]
 > > <span class="vc-layout-indent-marker" aria-hidden="true" hidden></span>
 > >
 > > #### Notable scarcities and alternatives
-> > - **Lead:** exceptionally rare on Harth, comprising only about a millionth of one percent of the planet's crust (0.005 ppm). Its scarcity makes it a highly prized resource and has necessitated alternative approaches to radiation shielding and other applications where lead would otherwise be common.
-> > - **Bismuth:** a widely adopted alternative whose lead-like properties make it valuable across several applications:
-> >   - **Ammunition:** bismuth is commonly used in projectiles, often cased in copper, iron, or steel to maintain material stability for penetration.
-> >   - **Radiation shielding:** its high density makes it an effective substitute for lead in radiation-protection equipment.
-> >   - **Industrial uses:** bismuth alloys appear in low-melting-point applications, soldering, plumbing, and electronics, though alloying is often necessary to compensate for its brittleness.
-> >   - **Sunset bronze:** bismuth-bronze alloys have historically been used to create shimmering statues of notable figures and events.
+> > - **Lead:** exceptionally rare on Harth, comprising only about a millionth of one percent of the planet's crust (0.005 ppm). Lead is highly prized, and its scarcity has driven the use of other materials in radiation shielding and other applications.
+> > - **Bismuth:** widely used as an alternative to lead:
+> >   - **Ammunition:** used in projectiles, often cased in copper, iron or steel to maintain material stability during penetration.
+> >   - **Radiation shielding:** its density makes it useful as a substitute for lead in shielding equipment.
+> >   - **Industrial uses:** bismuth alloys are used in low-melting-point applications, soldering, plumbing and electronics. Alloying helps compensate for the metal's brittleness.
+> >   - **Sunset bronze:** bismuth-bronze alloys have long been used to cast shimmering statues commemorating notable people and events.
 
 ## [Icon:codex] Flora and fauna
-The species across Harth are vast and varied, for Harth's living world is as savage as it is spectacular. Below is a selection of plants and creatures that are well known world-over and have persisted throughout the ages. More localised flora and fauna belong to their relevant era and region.
+The plants and animals described below are known across Harth and have persisted throughout its recorded ages. Species restricted to particular regions or periods are documented separately.
 > [!vc-indent]
 > <span class="vc-layout-indent-marker" aria-hidden="true" hidden></span>
 >
 >
 > ### Flora
-> - **Emberbloom:** a fire-adapted flower with petals that range from deep orange to iridescent gold. Its seeds require intense heat to crack open, and the plant often blooms en masse after wildfires, painting the landscape in fiery hues. The blooms are prized for their resilience and are woven into victory garlands.
-> - **Ironspine thistle:** a squat, sprawling bush with metallic, razor-edged leaves and deep purple flowers. Its roots break up hard, mineral-rich soils, making it a pioneer species after landslides or eruptions. The thistle's barbs are used as natural needles.
-> - **Veilwort:** a delicate, silver-leaved creeper found in the misty undercanopies of Harth's jungles. It produces small, bell-shaped flowers that drip with a sweet, narcotic nectar, attracting both pollinators and foragers. Veilwort is often used in ceremonial teas and as a peace offering between rival clans.
-> - **Sable heather:** a low, dense shrub with blackish-purple blooms and silvery stems, thriving in rocky, windswept highlands. Sable heather is a symbol of endurance and is used to flavour spirits and teas. Its roots stabilise cliffs and prevent landslides.
+> - **Emberbloom:** a fire-adapted flower with deep orange to iridescent gold petals. Its seeds require intense heat to open, and blooms often cover the ground in the wake of wildfires. Prized for their resilience, the flowers are woven into victory garlands.
+> - **Ironspine thistle:** a squat, spreading bush with metallic, razor-edged leaves and deep purple flowers. Its roots break through hard, mineral-rich soil, making it one of the first plants to colonise land after eruptions or landslides. The barbs are used as needles.
+> - **Veilwort:** a delicate, silver-leaved creeper found beneath the misty canopy of Harth's jungles. Its small, bell-shaped flowers drip a sweet, narcotic nectar that attracts pollinators and foragers. Veilwort is used in ceremonial teas and offered in peace between rival clans.
+> - **Sable heather:** a low, dense shrub with blackish-purple flowers and silvery stems. It grows in rocky, windswept highlands, where its roots help stabilise cliffs and prevent landslides. A symbol of endurance, it is also used to flavour spirits and teas.
 >
 > ### Fauna
-> - **Bismuth beetles:** iridescent, armoured insects that feed on mineral deposits. Their shells are collected for jewellery and ceremonial armour.
-> - **Ash serpents:** venomous snakes that thrive in volcanic regions, their scales patterned like molten rock.
+> - **Bismuth beetles:** armoured, iridescent insects that feed on mineral deposits. Their shells are collected for jewellery and ceremonial armour.
+> - **Ash serpents:** venomous snakes native to volcanic regions, with scales patterned like molten rock.
 >
 > ### Ecological note
-> - **Octannual tsunami season:** every eight years, due to Harth's twin moons, the great tides reshape coastlines, trigger mass spawnings and bring rare deep-sea flora to the surface.
+> - **Octannual tsunami season:** every eight years, the great tides caused by Harth's twin moons reshape coastlines, trigger mass spawning events and carry rare deep-sea flora to the surface.
 
 ## [Icon:spark] Twin moons
-Harth is orbited by two moons, **[[Degel System/Eye of Vordr|the Eye of Vordr]]** and **[[Degel System/Eye of Visi|the Eye of Visi]]**. One of these sibling moons is typically around 50 km closer to Harth and therefore orbits slightly faster than the other. Every four years, the moons orbit close enough to each other that they switch places: the more distant moon becomes the closer moon, and vice versa.
+Two moons orbit Harth, **[[Degel System/Eye of Vordr|the Eye of Vordr]]** and **[[Degel System/Eye of Visi|the Eye of Visi]]**. One is typically about 50 km closer to the planet and travels around it slightly faster. Every four years, the moons pass close enough to exchange orbits, the outer moon becoming the inner one.
 
 > [!vc-indent]
 > <span class="vc-layout-indent-marker" aria-hidden="true" hidden></span>
 >
 > ### Tides
-> Every eight years, the slightly larger of the twin moons causes an increase in tidal waves, producing an octannual tsunami season. Some cultures celebrate this by hosting surfing competitions. The increased water level also enables easier fishing of Titans, as they can come closer to the coastline and surface. Titans have also been observed following the Eye of Vordr around Harth, apparently exploiting the greater vertical hunting space created by the higher waters.
+> Every eight years, the influence of the larger moon produces a season of exceptionally large tidal waves. Some cultures hold surfing competitions to mark it. The higher waters also bring Titans within easier reach of coastal fishers. Titans have been observed following the Eye of Vordr around Harth, apparently taking advantage of the deeper waters in which to hunt.
 
 ## [Icon:spark] Planetary rings
 [cols:7-3 gap=lg align=start]
-[col]In addition to its twin moons, Harth boasts a wide but faint ring system around its equator. These planetary rings are unfortunately the cause of many asteroids and comets becoming meteors. Whilst the resulting meteor showers are usually enjoyed for their stunning displays, some have also caused substantial destruction on rare occasions.[/col]
+[col]A wide, faint ring system encircles Harth's equator. Passing asteroids and comets encountering the rings frequently become meteors. The resulting showers are often spectacular, though on rare occasions they have caused considerable destruction.[/col]
 [col]![[harth-rings.webp]]
 *Rings of Harth — artwork by Elias Vail.*[/col][/cols]
 > [!vc-indent]
@@ -172,11 +172,11 @@ Harth is orbited by two moons, **[[Degel System/Eye of Vordr|the Eye of Vordr]]*
 >
 >
 > ### Creation myth
-> It is said that there was once a being on Harth so strong that they were able to pierce the clouds with their javelin. One day they threw the spear so violently and swiftly that it flew amongst the stars and split the skull of a god in two. Now all that remains of the old god are fragments of their skull and teeth orbiting Harth's waist, and the god's two eyes: Vordr and Visi.
+> In one old tale, a being of such strength once dwelt on Harth that they could pierce the clouds with a javelin. One day they cast their spear so far that it flew among the stars and split the skull of a god. Fragments of bone and teeth are said to remain in the rings around Harth's waist, with the god's eyes, Vordr and Visi, still circling the world.
 
 ## [Icon:location] The Shards
-Overhead, a ghostly asteroid belt shimmers faintly, while two ominous moons cast an eerie glow upon the landscape, their celestial dance influencing the planet's volatile tides and magnetic fields. This asteroid belt is accentuated by large, sharp, crystalline rocks that make up the visage of a thorned crown around Harth's waist. The **[[Degel System/The Shards|Shards]]** are orbital fortresses tethered to Harth: stations carved into, and reaching outwards along, one side of large asteroids fetched from the far reaches of the Degel system and now bound to Harth by space elevator.
+From the surface, the faint belt of asteroids resembles a crown of thorns, its outline broken by great crystalline rocks. The twin moons shine beyond it, their orbits influencing Harth's tides and magnetic fields. The **[[Degel System/The Shards|Shards]]** are fortresses carved into the sides of large asteroids brought from the outer reaches of the Degel system. They extend outward from the rock and are tethered to Harth by space elevators.
 
-The use of such large, dense asteroids serves a dual purpose:
-- **Protection:** the asteroid acts as a shield for the station-fortress and its tether, protecting both from debris moving through Harth's ring system.
-- **Development:** the captured body provides a vast foundation upon which habitation, industry, defence, and other infrastructure can be built.
+The captured asteroids have two principal uses:
+- **Protection:** the rock shields the fortress and its tether from debris within Harth's rings.
+- **Development:** the asteroid provides a foundation for habitation, industry, defence and other infrastructure.
