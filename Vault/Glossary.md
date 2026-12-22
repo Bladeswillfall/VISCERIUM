@@ -145,9 +145,10 @@ entries:
     term: "Zambora"
     type: "definition"
     pronunciation: "/zæmˈbəʊ.rɑː/"
+    phoneticPronunciation: "zam-BOH-rah"
     syllabification: "Zam·bo·ra"
     partOfSpeech: "proper noun"
-    definition: "A continent of savannahs, deserts, jungles and river valleys. Pronounced zam-BOH-rah."
+    definition: "A continent of savannahs, deserts, jungles and river valleys."
     category: "Geography"
     era: "Universal"
   - id: "ossara"
@@ -163,13 +164,14 @@ entries:
     term: "Seravax"
     type: "definition"
     pronunciation: "/sɛˈrɑː.væʃ/"
+    phoneticPronunciation: "seh-RAH-vash"
     syllabification: "Se·ra·vax"
     partOfSpeech: "proper noun"
-    definition: "A continent of dense jungles, rivers and volcanic highlands. Pronounced seh-RAH-vash."
+    definition: "A continent of dense jungles, rivers and volcanic highlands."
     category: "Geography"
     era: "Universal"
 ---
 
 # Glossary
 
-Edit the entries above. Entries with a `source` inherit the published article's title, description, era and pronunciation. Other entries have their own authored definitions.
+Edit the entries above. Entries with a `source` inherit the published article's title, description, era and pronunciation metadata. Other entries have their own authored definitions.
