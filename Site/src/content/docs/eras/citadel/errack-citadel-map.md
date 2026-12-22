@@ -1,7 +1,7 @@
 ---
-title: Errack — CITADEL
+title: Harth — CITADEL
 description: >-
-  The canonical Atlas map of Errack during the CITADEL era, presented without
+  The canonical Atlas map of Harth during the CITADEL era, presented without
   the non-canon markers used by the exploration demo.
 status: published
 type: map
@@ -23,7 +23,7 @@ sourcePath: Eras/CITADEL/Errack CITADEL Map.md
 giscus: true
 ---
 
-This map presents Errack as it is understood during **CITADEL**. Use the Atlas view to pan and zoom across the full-resolution artwork. Canonical locations can be added over time without exposing the non-canon test markers used by the separate exploration demonstration.
+This map presents Harth as it is understood during **CITADEL**. Use the Atlas view to pan and zoom across the full-resolution artwork. Canonical locations can be added over time without exposing the non-canon test markers used by the separate exploration demonstration.
 
 ## Map scope
 
