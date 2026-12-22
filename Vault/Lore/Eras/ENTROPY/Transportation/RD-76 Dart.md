@@ -82,9 +82,9 @@ Rapid Deployment, model 76. Nose her into a dive and it takes but a few seconds 
 
 ## Development and service history
 
-During NEARSIGHT, the Dart was advertised as “the fastest and most reliable rapid ground-force deployment vehicle Errack has ever seen”. At [[The RD-76 Dart Plunge Trial]], a test aircraft was sent nose-first through the sound barrier, shedding heat through its sacrificial surfaces as it fell. It was the sight of the aircraft recovering into atmospheric flight under its own power that gave substance to those promises.
+During its early development, the Dart was advertised as “the fastest and most reliable rapid ground-force deployment vehicle Errack has ever seen”. At [[The RD-76 Dart Plunge Trial]], a test aircraft was sent nose-first through the sound barrier, shedding heat through its sacrificial surfaces as it fell. It was the sight of the aircraft recovering into atmospheric flight under its own power that gave substance to those promises.
 
-By ENTROPY, the low-altitude arrest of a rapid descent had become part of the Dart's service. _Hoverslamming_ is the rather benign term for the manoeuvre; _suicide-burning_, as it is also known, better conveys the experience of those strapped into the hold. The TA-42s allow the pilots to spend considerably less time in an exposed descent than those flying the transports of old.
+What was once considered too hazardous for combat has since become part of the Dart's service: the arrest of a rapid descent at low altitude. _Hoverslamming_ is the rather benign term for the manoeuvre; _suicide-burning_, as it is also known, better conveys the experience of those strapped into the hold. The TA-42s allow the pilots to spend considerably less time in an exposed descent than those flying the transports of old.
 
 ## Design
 
