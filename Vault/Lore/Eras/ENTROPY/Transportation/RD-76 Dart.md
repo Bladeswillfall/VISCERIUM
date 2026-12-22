@@ -82,13 +82,7 @@ Rapid Deployment, model 76. Nose her into a dive and it takes but a few seconds 
 
 ## Development and service history
 
-Much of what a Dart does today was the subject of rather grand promises during NEARSIGHT. During [[The RD-76 Dart Plunge Trial]], a test aircraft was sent nose-first through the sound barrier, shedding heat through its sacrificial surfaces as it fell. It was the sight of the aircraft recovering into atmospheric flight under its own power that gave substance to those promises.
-
-> “The RD-76 Dart is the fastest and most reliable rapid ground-force deployment vehicle Errack has ever seen!”
->
-> One of the soldiers waiting beside the demonstration aircraft thumbed through the accompanying brochure, past the illustration of the new cannon and a great deal of writing about the flight navigator.
->
-> He remembered sitting in the back of an older transport, watching the same stretch of street through its little window for what had felt like an age as the pilots negotiated the buildings. How quickly, he wondered, would this one get him onto the ground?
+During NEARSIGHT, the Dart was advertised as “the fastest and most reliable rapid ground-force deployment vehicle Errack has ever seen”. At [[The RD-76 Dart Plunge Trial]], a test aircraft was sent nose-first through the sound barrier, shedding heat through its sacrificial surfaces as it fell. It was the sight of the aircraft recovering into atmospheric flight under its own power that gave substance to those promises.
 
 By ENTROPY, the low-altitude arrest of a rapid descent had become part of the Dart's service. _Hoverslamming_ is the rather benign term for the manoeuvre; _suicide-burning_, as it is also known, better conveys the experience of those strapped into the hold. The TA-42s allow the pilots to spend considerably less time in an exposed descent than those flying the transports of old.
 
@@ -100,13 +94,7 @@ The pilots sit one behind the other, each nestled within the sweeping curves of 
 
 Fine lines of light form a three-dimensional skeleton of the Dart above the consoles. Alongside it, the projected terrain map and AI-assisted navigator help pilots find their way amongst Errack's buildings. Pilots with compatible neural interfaces can connect to the aircraft through their flight equipment.
 
-> She had buckled herself in and was feeling for the connection at the back of her helmet when her co-pilot spoke from the seat behind her.
->
-> “You in?”
->
-> “Give me a second.”
->
-> The connector clicked into place. A prickling sensation spread up the back of her neck and her stomach went as though the seat had dropped beneath her. She could feel the NovaStorms idling, a faint pulsation somewhere well beyond the ends of her own limbs. She pressed her boots firmly against the floor.
+> The connector clicked into place. A prickling sensation spread up the back of her neck and her stomach went as though the seat had dropped beneath her. She could feel the NovaStorms idling, a faint pulsation somewhere well beyond the ends of her own limbs.
 >
 > Looking down, she could see the hangar floor on either side of her boots. One of the ground crew straightened and knocked his knuckles against the underside of the cockpit. The little vibration through the pedals felt reassuringly familiar.
 
@@ -128,7 +116,7 @@ At the rear sit the two door gunners. Their seats follow curved rails, allowing 
 
 With the doors shut, the hold smells of sweat and the warm, stale air that comes back through the vents. The occupants may see precious little of Errack until the doors open.
 
-> For a brief while the straps lay loose against his breastplate and the little pouch upon his thigh lifted clear of his leg. Across the aisle a man was trying to coax a twisted buckle flat with his thumb. A high whine rose through the bass of the engines; the man abandoned the buckle and got both hands onto his restraints.
+> For a brief while the straps lay loose against his breastplate and the little pouch upon his thigh lifted clear of his leg.
 >
 > Then the NovaStorms roared and everything grew terribly heavy. The webbing drew tight across his chest, the rifle secured against his body seemed to weigh as much as the rest of him and, try as he might, he couldn't take a full breath. Somewhere behind him a gunner swore. When the weight relented he drew in a great mouthful of air, barely in time to hear the doors begin to open.
 
@@ -136,7 +124,7 @@ With the doors shut, the hold smells of sweat and the warm, stale air that comes
 
 ![[rd-76-dart-concept-rear.webp|right|380|shape|gap=18|alt=Rear three-quarter view of the RD-76 Dart, showing its twin engine housings, tail and wings]]
 
-Two TA-42 _NovaStorm_ engines account for much of the Dart's distinctive roar. A further pair of VK-10 thrusters sit beneath the nose. At the rear of each NovaStorm is a broad, flattened exhaust nozzle, its articulated surfaces directing the thrust. The inner faces of an old nozzle bear a dull, mottled discolouration from the heat; the outer edges catch the light quite sharply.
+Two TA-42 _NovaStorm_ engines account for much of the Dart's distinctive roar. A further pair of VK-10 thrusters sit beneath the nose. At the rear of each NovaStorm is a broad, flattened exhaust nozzle, its articulated surfaces directing the thrust. The inner faces of an old nozzle bear a dull, mottled discolouration from the heat; the outer edges catch the light quite sharply. According to one engineer, the NovaStorms owe their name to the resemblance of their exhaust to the relativistic jets of black holes.
 
 Under load, a higher whine rises within the engines, all but swallowed by the exhaust. The note changes as the NovaStorms transition between atmospheric and rocket operation; in vacuum, their vibration can still be felt through the aircraft.
 
@@ -158,9 +146,9 @@ Beside a Broadhead, a Dart looks rather diminutive. The great transatmospheric h
 
 For the ICAV, the Dart ferries people between the Coalition's vessels and the surface, often escorting Broadheads. On the ground, ICDF Darts carry fresh troops and supplies one way, wounded men and women the other. The ICSC makes use of her speed to move specialists and command personnel on sensitive assignments. She may remain in support of troops she has delivered, though a dedicated gunship is better suited to prolonged engagements. Smaller utility aircraft serve reconnaissance and liaison duties.
 
-> Through a gap in the roofs a Coalition soldier caught sight of the Dart, a little black shape falling out of the overcast sky with two pale trails behind it. The street had been remarkably quiet for a moment. Then a boom sent a flock of birds up from the eaves and another report came back off the buildings. The roar of the engines followed.
+> Through a gap in the roofs a Coalition soldier caught sight of the Dart, a little black shape falling out of the overcast sky with two pale trails behind it.
 >
-> Water shivered in the gutters and a loose shutter began beating against its frame. As the Dart arrested her fall, dust rose in a great rolling mass from the street beneath her. The soldier ducked his head and screwed his eyes shut against the grit, feeling the hot air through the fabric at his neck. Above the roar of the exhaust came the hard, uneven hammering of the guns. By the time he could see again the aircraft was settling onto her landing gear, her dark sides streaked with dust.
+> As the Dart arrested her fall, dust rose in a great rolling mass from the street beneath her. The soldier ducked his head and screwed his eyes shut against the grit, feeling the hot air through the fabric at his neck. By the time he could see again the aircraft was settling onto her landing gear, her dark sides streaked with dust.
 
 The seats and anchorages in a Dart's hold allow service crews to exchange passenger accommodation for stretchers, supplies, recovery equipment or alternative armament. More substantial alterations to the airframe and integrated systems require Sigd Aerospace or an authorised engineering facility. Adapted Darts also furnished Sigd with a starting point for a dedicated gunship.
 
@@ -175,12 +163,6 @@ The Dart also carries an ablative laser point defence system intended to damage 
 ### Maintenance and service culture
 
 The articulated wings, independently pressurised compartments and engines capable of operating in vacuum all require their share of attention. After a flight, the nozzle surfaces can still be heard ticking as they cool.
-
-> The engineer rapped the edge of a nozzle with the back of his knuckle, then bent to peer into the dark recess behind it. The metal was still warm from the last flight.
->
-> “You see those two TA-42s there? You know why they call 'em NovaStorm, right? It's because they burn like those _relativistic jets_ you see coming out of black holes.”
->
-> His apprentice had been standing beside the Dart when it landed. With the noise still ringing in his ears, he was quite prepared to take the engineer's word for it.
 
 Amongst the branch insignia and squadron markings on older Darts are grinning maws, painted beasts and symbols of older beliefs. Tally marks commemorate engagements and recoveries; names survive successive crews and callsigns, some in memoriam. Inside the cockpit, a charm or keepsake might be amongst the few things left of a former crew. Maintenance personnel can be particular about which markings get painted over.
 
