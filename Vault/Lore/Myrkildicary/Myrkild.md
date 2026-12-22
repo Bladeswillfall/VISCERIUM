@@ -77,7 +77,7 @@ Once the Myrkild's shadow has cast itself upon a host, an eerie equilibrium may 
 > > 
 > > #### A hidden rot
 > >
-> > Deep under the surface, the endless networks of Myrkild tunnels smother Errack. Centred on the north-pole and deeper still, warped cancerous roots stitch themselves into Errack's crust. Like bone marrow, these roots produce vast quantities of Uravand cells. Within the deepest Myrkild tunnels, tumours from the roots below burst forth into the cavernous chambers. These tumours form _blighted wellsprings_, pools of primordial soup. Uravand cells inject into and swirl amongst Myrkild infested fluid, mutating the Uravand cells into new Myrkild.
+> > Deep under the surface, the endless networks of Myrkild tunnels smother Harth. Centred on the north-pole and deeper still, warped cancerous roots stitch themselves into Harth's crust. Like bone marrow, these roots produce vast quantities of Uravand cells. Within the deepest Myrkild tunnels, tumours from the roots below burst forth into the cavernous chambers. These tumours form _blighted wellsprings_, pools of primordial soup. Uravand cells inject into and swirl amongst Myrkild infested fluid, mutating the Uravand cells into new Myrkild.
 > > 
 
 > [!vc-indent]
@@ -201,7 +201,7 @@ The methods of infection all providing unique ways for each strain to start thei
 
 ## [Icon:relationships] A deal between kingdoms
 
-The Horndbond, a sinister rite practised in the darkest corners of [[Lore/Degel System/Errack]], introduces a terrifying transformation of the flesh. A new organ, the Kildhornd - a small Myrkild construct, is inserted into the human body, just below and to the side of the heart, beneath the lower ribs.
+The Horndbond, a sinister rite practised in the darkest corners of [[Lore/Degel System/Errack|Harth]], introduces a terrifying transformation of the flesh. A new organ, the Kildhornd - a small Myrkild construct, is inserted into the human body, just below and to the side of the heart, beneath the lower ribs.
 
 Over a short period of time, it grows to integrate itself within the host, drawing in blood from a network of small tendril-like siphons latched onto the aorta, siphoning off vital sustenance to feed its work.
 
