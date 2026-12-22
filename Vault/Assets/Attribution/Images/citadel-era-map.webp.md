@@ -3,6 +3,7 @@ title: "CITADEL era map thumbnail"
 description: "Attribution and provenance record for CITADEL era map thumbnail."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/citadel-era-map.webp"
 image: "/assets/images/citadel-era-map.webp"
 alt:

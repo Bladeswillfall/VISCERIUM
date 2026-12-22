@@ -3,6 +3,7 @@ title: "Errack system-chart placeholder"
 description: "Attribution and provenance record for Errack system-chart placeholder."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/degel-system/errack.webp"
 image: "/assets/images/degel-system/errack.webp"
 alt:

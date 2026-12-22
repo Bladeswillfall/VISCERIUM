@@ -3,6 +3,7 @@ title: "Errack — CITADEL map"
 description: "Attribution and provenance record for Errack — CITADEL map."
 status: published
 type: image
+humanMade: true
 asset: "/assets/maps/Errack-CITADEL.webp"
 image: "/assets/maps/Errack-CITADEL.webp"
 alt:

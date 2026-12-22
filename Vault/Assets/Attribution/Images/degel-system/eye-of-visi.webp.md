@@ -3,6 +3,7 @@ title: "Eye of Visi placeholder artwork"
 description: "Attribution and provenance record for Eye of Visi placeholder artwork."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/degel-system/eye-of-visi.webp"
 image: "/assets/images/degel-system/eye-of-visi.webp"
 alt:

@@ -3,6 +3,7 @@ title: "Crucibus placeholder artwork"
 description: "Attribution and provenance record for Crucibus placeholder artwork."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/degel-system/crucibus.webp"
 image: "/assets/images/degel-system/crucibus.webp"
 alt:

@@ -3,6 +3,7 @@ title: "ASTU flag"
 description: "Attribution and provenance record for ASTU flag."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/ASTU-flag.webp"
 image: "/assets/images/ASTU-flag.webp"
 alt:

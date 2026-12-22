@@ -3,6 +3,7 @@ title: "Errack"
 description: "Attribution and provenance record for Errack."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/errack.webp"
 image: "/assets/images/errack.webp"
 alt:

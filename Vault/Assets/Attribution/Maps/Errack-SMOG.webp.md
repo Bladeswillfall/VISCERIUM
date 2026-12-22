@@ -3,6 +3,7 @@ title: "Errack SMOG map"
 description: "Attribution and provenance record for Errack SMOG map."
 status: published
 type: image
+humanMade: true
 asset: "/assets/maps/Errack-SMOG.webp"
 image: "/assets/maps/Errack-SMOG.webp"
 alt:
