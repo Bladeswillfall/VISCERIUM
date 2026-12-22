@@ -46,10 +46,10 @@ eraPrimer:
       tip: Travel beyond guarded routes is dangerous enough that valuable caravans can resemble moving fortresses.
   map:
     src: /assets/images/citadel-era-map.webp
-    alt: A parchment map of Errack during the CITADEL era, marked with dark coastlines and red stains across the south-west and central seas.
+    alt: A parchment map of Harth during the CITADEL era, marked with dark coastlines and red stains across the south-west and central seas.
     href: /maps/errack-citadel/
-    eyebrow: "CITADEL: Errack"
-    label: Errack in the CITADEL age
+    eyebrow: "CITADEL: Harth"
+    label: Harth in the CITADEL age
     action: Open in Atlas
   worldNow:
     eyebrow: The world right now
@@ -75,10 +75,10 @@ eraPrimer:
       tip: "CITADEL understanding: a strange power that can make matter yield through voice, vibration and force; culture decides whether it is called sorcery, gift, curse or something sacred."
     - label: Myrkild
       tip: "CITADEL understanding: a broad name for unnatural creatures, blights and incursions. Their true origin is not known in this era."
-    - label: Errack
+    - label: Harth
       tip: The inhabited world at the heart of VISCERIUM. In CITADEL, distance is measured as much by danger as by miles.
       href: /degel-system/errack/
-  powersIntro: Across Errack, powers large and small fight for survival above the earth and deep below it. Their cultures are shaped as much by adversity as by inheritance.
+  powersIntro: Across Harth, powers large and small fight for survival above the earth and deep below it. Their cultures are shaped as much by adversity as by inheritance.
   powers:
     - title: Okse Dominion
       summary: A mountain bulwark built around endurance, fortification and the legacy of the Vetruxi Kingdom.
