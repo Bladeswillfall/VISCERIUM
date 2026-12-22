@@ -3,6 +3,7 @@ title: "Errack NEARSIGHT map"
 description: "Attribution and provenance record for Errack NEARSIGHT map."
 status: published
 type: image
+humanMade: true
 asset: "/assets/maps/Errack-NEARSIGHT.webp"
 image: "/assets/maps/Errack-NEARSIGHT.webp"
 alt:

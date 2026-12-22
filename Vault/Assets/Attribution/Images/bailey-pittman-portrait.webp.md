@@ -3,6 +3,7 @@ title: "Bailey Pittman — portrait"
 description: "Attribution and provenance record for Bailey Pittman — portrait."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/bailey-pittman-portrait.webp"
 image: "/assets/images/bailey-pittman-portrait.webp"
 alt:

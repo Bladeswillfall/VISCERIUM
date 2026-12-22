@@ -3,6 +3,7 @@ title: "Eye of Vordr placeholder artwork"
 description: "Attribution and provenance record for Eye of Vordr placeholder artwork."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/degel-system/eye-of-vordr.webp"
 image: "/assets/images/degel-system/eye-of-vordr.webp"
 alt:

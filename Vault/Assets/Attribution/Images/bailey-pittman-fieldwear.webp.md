@@ -3,6 +3,7 @@ title: "Bailey Pittman — fieldwear"
 description: "Attribution and provenance record for Bailey Pittman — fieldwear."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/bailey-pittman-fieldwear.webp"
 image: "/assets/images/bailey-pittman-fieldwear.webp"
 alt: "Bailey Pittman wearing Delta Two fieldwear and biomechanical prosthetics."

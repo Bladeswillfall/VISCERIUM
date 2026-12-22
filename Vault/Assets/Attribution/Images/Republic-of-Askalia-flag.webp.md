@@ -3,6 +3,7 @@ title: "Republic of Askalia flag"
 description: "Attribution and provenance record for the Republic of Askalia national flag."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/Republic-of-Askalia-flag.webp"
 image: "/assets/images/Republic-of-Askalia-flag.webp"
 alt: "Flag of The Republic of Askalia. Features a wine-red field with a trio of sword-bearing armored arms rotating about the center."

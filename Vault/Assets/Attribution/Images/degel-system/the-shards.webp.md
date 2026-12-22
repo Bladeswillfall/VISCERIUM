@@ -3,6 +3,7 @@ title: "The Shards placeholder artwork"
 description: "Attribution and provenance record for The Shards placeholder artwork."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/degel-system/the-shards.webp"
 image: "/assets/images/degel-system/the-shards.webp"
 alt:

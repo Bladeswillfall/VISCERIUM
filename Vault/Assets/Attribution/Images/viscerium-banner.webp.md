@@ -3,6 +3,7 @@ title: "VISCERIUM banner"
 description: "Attribution and provenance record for VISCERIUM banner."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/viscerium-banner.webp"
 image: "/assets/images/viscerium-banner.webp"
 alt:

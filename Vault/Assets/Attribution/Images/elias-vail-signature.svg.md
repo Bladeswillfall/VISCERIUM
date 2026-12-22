@@ -3,6 +3,7 @@ title: "Elias Vail signature"
 description: "Attribution and provenance record for Elias Vail signature."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/elias-vail-signature.svg"
 image: "/assets/images/elias-vail-signature.svg"
 alt:

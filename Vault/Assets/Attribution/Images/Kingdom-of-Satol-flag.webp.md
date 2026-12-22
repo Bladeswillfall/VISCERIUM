@@ -3,6 +3,7 @@ title: "Kingdom of Satol flag"
 description: "Attribution and provenance record for the Kingdom of Satol national flag."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/Kingdom-of-Satol-flag.webp"
 image: "/assets/images/Kingdom-of-Satol-flag.webp"
 alt: "Flag of the Kingdom of Satol, a golden yellow field with a dark brown stylised ear of wheat in the upper-left corner."

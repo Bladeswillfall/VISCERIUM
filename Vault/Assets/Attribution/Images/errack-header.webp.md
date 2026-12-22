@@ -3,6 +3,7 @@ title: "Errack header artwork"
 description: "Attribution and provenance record for Errack header artwork."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/errack-header.webp"
 image: "/assets/images/errack-header.webp"
 alt:

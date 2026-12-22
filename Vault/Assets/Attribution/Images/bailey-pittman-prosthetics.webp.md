@@ -3,6 +3,7 @@ title: "Bailey Pittman — prosthetics"
 description: "Attribution and provenance record for Bailey Pittman — prosthetics."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/bailey-pittman-prosthetics.webp"
 image: "/assets/images/bailey-pittman-prosthetics.webp"
 alt:

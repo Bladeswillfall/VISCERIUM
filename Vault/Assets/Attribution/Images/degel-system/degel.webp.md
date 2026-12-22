@@ -3,6 +3,7 @@ title: "Degel placeholder artwork"
 description: "Attribution and provenance record for Degel placeholder artwork."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/degel-system/degel.webp"
 image: "/assets/images/degel-system/degel.webp"
 alt:

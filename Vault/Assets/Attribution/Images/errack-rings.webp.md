@@ -3,6 +3,7 @@ title: "Rings of Errack"
 description: "Attribution and provenance record for Rings of Errack."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/errack-rings.webp"
 image: "/assets/images/errack-rings.webp"
 alt:

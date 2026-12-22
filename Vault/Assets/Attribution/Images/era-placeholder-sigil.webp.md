@@ -3,6 +3,7 @@ title: "Era placeholder sigil"
 description: "Attribution and provenance record for Era placeholder sigil."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/era-placeholder-sigil.webp"
 image: "/assets/images/era-placeholder-sigil.webp"
 alt:

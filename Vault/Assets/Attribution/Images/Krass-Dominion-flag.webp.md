@@ -3,6 +3,7 @@ title: "Krass Dominion flag"
 description: "Attribution and provenance record for Krass Dominion flag."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/Krass-Dominion-flag.webp"
 image: "/assets/images/Krass-Dominion-flag.webp"
 alt:

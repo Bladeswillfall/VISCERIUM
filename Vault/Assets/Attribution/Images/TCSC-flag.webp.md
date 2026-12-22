@@ -3,6 +3,7 @@ title: "TCSC flag"
 description: "Attribution and provenance record for TCSC flag."
 status: published
 type: image
+humanMade: true
 asset: "/assets/images/TCSC-flag.webp"
 image: "/assets/images/TCSC-flag.webp"
 alt:
