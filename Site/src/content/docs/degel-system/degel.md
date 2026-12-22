@@ -5,6 +5,7 @@ description: >-
   warmth to Harth and the rest of the Degel System.
 status: published
 type: article
+sidebarIcon: star
 slug: degel-system/degel
 sourcePath: Degel System/Degel.md
 giscus: true

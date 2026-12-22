@@ -15,7 +15,7 @@ test('Harth demonstrates rich Codex authoring without legacy World Anvil links',
   assert.match(harth, /^image: harth\.webp$/m);
   assert.match(harth, /^imageTitle: Harth$/m);
   assert.match(harth, /^artist: shinyman$/m);
-  assert.doesNotMatch(harth, /^sidebarIcon:\s+/m);
+  assert.match(harth, /^sidebarIcon: planet$/m);
   assert.doesNotMatch(harth, /^icon:\s+/m);
   assert.match(harth, /^  replaceMeta: true$/m);
   assert.doesNotMatch(harth, /!\[\[harth\.webp\]\]/);

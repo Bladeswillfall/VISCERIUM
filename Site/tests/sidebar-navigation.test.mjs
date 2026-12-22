@@ -41,8 +41,11 @@ test('sidebar follows the canonical global and era hierarchy', async () => {
   const degel = groups.find((entry) => labelOf(entry) === 'Degel System');
   assert.ok(degel);
   assert.equal(degel.items.some((entry) => labelOf(entry) === 'Atlas' && entry.link === '/maps/'), true);
-  const crucibus = degel.items.find((entry) => labelOf(entry) === 'Crucibus');
-  assert.equal(crucibus?.attrs?.['data-sidebar-icon'], 'article');
+  for (const [label, icon] of [["Atlas","map"],["Degel","star"],["Crucibus","globe"],["Harth","planet"],["Eye of Visi","moon"],["Eye of Vordr","moon"],["The Shards","orbit"]]) {
+    const entry = degel.items.find((item) => labelOf(item) === label);
+    assert.equal(entry?.attrs?.['data-sidebar-icon'], icon, label);
+    assert.ok(existsSync(new URL(`../public/icons/${icon}.svg`, import.meta.url)), icon);
+  }
 
   const eras = groups.find((entry) => labelOf(entry) === 'Eras');
   assert.ok(eras);

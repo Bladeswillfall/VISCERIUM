@@ -303,3 +303,16 @@ test('Interyears remains available in an active era and retains a mobile touch t
   await page.keyboard.press('Enter');
   await expect(sidebar.getByRole('link', { name: 'The Glass Doctrine', exact: true })).toBeVisible();
 });
+
+test('Degel System sidebar uses astronomical icons', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4321/degel-system/harth/');
+  await page.getByRole('button', { name: 'Show sidebar' }).click();
+  const sidebar = page.locator('#starlight__sidebar');
+  const group = sidebar.locator('li[data-sidebar-row="Degel System"] > details');
+  if (!(await group.evaluate((details) => details.open))) await group.locator(':scope > summary').click();
+  for (const [slug, icon] of [["degel","star"],["crucibus","globe"],["harth","planet"],["eye-of-visi","moon"],["eye-of-vordr","moon"],["the-shards","orbit"]]) {
+    const link = group.locator(`a[href="/degel-system/${slug}/"]`);
+    await expect(link).toBeVisible();
+    await expect(link.locator('.codex-local-icon')).toHaveAttribute('style', new RegExp('/icons/' + icon + '\\.svg'));
+  }
+});

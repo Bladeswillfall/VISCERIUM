@@ -4,6 +4,7 @@ pronunciation: /hɑːθ/
 description: "The core planet of VISCERIUM's tales: a life-sustaining world of savage beauty, ecological extremes and enduring human civilisation."
 status: published
 type: location
+sidebarIcon: planet
 development_level: stub
 titleIcon: location
 headerImage: harth-header.webp

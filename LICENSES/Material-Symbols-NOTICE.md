@@ -11,3 +11,5 @@ VISCERIUM redistributes selected Material Symbols Sharp and Material Symbols Rou
 VISCERIUM renames selected upstream glyph files to match its existing semantic icon names. Brand and project logo assets are not Material Symbols.
 
 The locally drawn `radiation.svg` trefoil is also not an upstream Material Symbols glyph.
+
+Astronomical sidebar glyphs are unmodified Sharp, filled, 24px SVGs from the same upstream library, renamed locally as follows: `sunny` → `star.svg`, `public` → `globe.svg`, `planet` → `planet.svg`, `nightlight` → `moon.svg`, and `orbit` → `orbit.svg`.
