@@ -124,7 +124,7 @@ Run a hand along the flank of a cold Dart and the broad faces of her plating giv
 
 ### Transport compartment
 
-The hold is a less glamorous place. Seats, restraints and two great sliding doors occupy much of the space. The doors settle almost flush with the fuselage when shut, the door guns having been drawn inwards to make room for them. Both the hold and cockpit can be sealed independently, allowing the former to be opened to the vacuum of space whilst the pilots remain in a pressurised environment.
+The hold is a less glamorous place. Seats, restraints and two great sliding doors occupy much of the space. The doors settle almost flush with the fuselage when shut, the door guns having been drawn inwards to make room for them. Both the hold and cockpit can be sealed independently, allowing the former to be opened to the vacuum of space whilst the pilots remain in a pressurised environment. Unlike the Broadhead, the Dart has no rear loading ramp; anything carried in her hold must fit through one of the side doors.
 
 The seats fold away or can be removed entirely. Four reinforced AESIR seats face the doors; GARMIR require more room still, with accommodation for one per side. Reinforced anchorages allow mixed fireteams to travel together. Watch a GARMIR climb out of a Dart: unable to stand to their full height within the hold, they must lean out beneath the doorframe before straightening themselves outside.
 
@@ -164,7 +164,7 @@ A Dart passing through hostile territory is often accompanied by a pair of armed
 
 ## Operational employment
 
-Beside a Broadhead, a Dart looks rather diminutive. The great transatmospheric heavy-lift cargo vessels carry matériel and formations of enhanced infantry that would never fit through a Dart's doors. Their sustained, low rumble is familiar to Dart crews assigned to escort them, sometimes with autonomous wingmen in attendance.
+Beside a Broadhead, a Dart looks rather diminutive. The great transatmospheric transports are readily distinguished by their forward-swept wings and carry far more matériel and personnel than a Dart. Where the streets are too narrow for a Broadhead to set down, a Dart may still find room. The sustained, low rumble of the larger aircraft is familiar to Dart crews assigned to escort them, sometimes with autonomous wingmen in attendance.
 
 For the ICAV, the Dart ferries people between the Coalition's vessels and the surface. On the ground, ICDF Darts carry fresh troops and supplies one way, wounded men and women the other. The ICSC makes use of her speed to move specialists and command personnel on sensitive assignments. She may remain in support of troops she has delivered, though a dedicated gunship is better suited to prolonged engagements. Smaller utility aircraft serve reconnaissance and liaison duties.
 
