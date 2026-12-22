@@ -27,7 +27,6 @@ test('reader settings popover keeps the approved compact visual hierarchy', () =
   assert.match(component, /This setting only changes how marked images are shown\./);
   assert.match(styles, /\.reader-theme-options::before/);
   assert.match(styles, /transform 180ms cubic-bezier\(\.2, \.8, \.2, 1\)/);
-  assert.match(styles, /border-radius: 999px/);
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
 });
 

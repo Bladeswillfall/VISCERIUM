@@ -25,7 +25,6 @@
   --vc-timeline-ink: var(--sl-color-white);
   --vc-timeline-muted: var(--sl-color-gray-3);
   --vc-timeline-accent: var(--sl-color-accent-high);
-  --vc-timeline-button-radius: .55rem;
   position: relative;
   min-width: 0;
 }
@@ -88,13 +87,13 @@
 .vc-timeline-app button {
   min-height: 2.6rem;
   border: 1px solid var(--vc-timeline-border-strong);
-  border-radius: 0;
   color: var(--vc-timeline-ink);
   background: var(--vc-timeline-surface-deep);
   font: 700 .82rem/1.2 var(--vc-font-ui, ui-sans-serif, system-ui);
 }
 
 .vc-timeline-field :is(input, select) {
+  border-radius: 0;
   width: 100%;
   padding: .55rem .65rem;
 }
@@ -105,6 +104,7 @@
 }
 
 .vc-timeline-app button {
+  border-radius: var(--codex-radius-control, .5rem);
   padding: .55rem .7rem;
   cursor: pointer;
 }

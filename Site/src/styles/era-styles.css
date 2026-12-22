@@ -27,9 +27,13 @@
   :where(html[data-theme='dark']) {
     /* Vivid identity anchors used by homepage, timeline, graph, and derived UI. */
     --era-e1-base: #dc143c;
+    --era-e1-marker: var(--era-e1-base);
     --era-e2-base: #a5b516;
+    --era-e2-marker: var(--era-e2-base);
     --era-e3-base: #bd0b5f;
+    --era-e3-marker: var(--era-e3-base);
     --era-e4-base: #00ccbc;
+    --era-e4-marker: var(--era-e4-base);
     --era-quote-warm-base: #8c7853;
 
     /* Dark-theme text accents: ~4.7:1 normal, with a contrast bump on interaction. */
@@ -65,6 +69,12 @@
   }
 
   :where(html[data-theme='light']) {
+    /* Index markers use darker colours for contrast on light surfaces. */
+    --era-e1-marker: #a42a3f;
+    --era-e2-marker: #606200;
+    --era-e3-marker: #943368;
+    --era-e4-marker: #005e56;
+
     /*
       Keep the same era hue identities vivid against the warm #b9b4a9 page.
       Darker mid-tones clear AA without collapsing the accents toward black.
@@ -320,10 +330,15 @@
 
   .codex-era-context-current,
   .codex-era-context-exit,
+  .codex-continuity-chip {
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: var(--codex-radius-pill);
+  }
+
+  .codex-era-context-current,
+  .codex-era-context-exit,
   .codex-continuity-chip,
   .codex-universal-badge {
-    border: 1px solid var(--sl-color-hairline-light);
-    border-radius: 999px;
     padding: .22rem .58rem;
     text-decoration: none;
   }

@@ -136,3 +136,12 @@ console.log(`Global CSS gzip: ${(await sizeFiles(globalCss, 'gzip') / 1000).toFi
 check('Representative article linked resources gzip', await sizeFiles(articleAssets, 'gzip'), 65_000);
 console.log(`Homepage render-blocking stylesheets: ${homepageBlockingStylesheets.length} / 1`);
 console.log('Telescope, smart tooltip, article, and category CSS are absent from the homepage first-load stylesheet');
+
+const webfonts = (await Array.fromAsync(fs.glob('fonts/**/*.woff2', { cwd: distRoot })))
+  .map(file => path.join(distRoot, file));
+const legacyFonts = await Array.fromAsync(fs.glob('fonts/**/*.{ttf,otf,woff}', { cwd: distRoot }));
+if (legacyFonts.length) throw new Error(`Non-WOFF2 font assets: ${legacyFonts.join(', ')}`);
+if (!webfonts.length) throw new Error('No webfonts in the production build');
+check('All deployed webfonts raw', await sizeFiles(webfonts), 1_500_000);
+const fontSizes = await Promise.all(webfonts.map(async file => (await fs.stat(file)).size));
+check('Largest deployed webfont raw', Math.max(...fontSizes), 150_000);

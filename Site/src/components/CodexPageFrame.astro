@@ -113,12 +113,11 @@ const pageKind = classifyCodexPage(entry, starlightRoute.entry.id);
       style.textContent = css;
       document.head.append(style);
     }
-    if (document.querySelector('.cx-artifact[data-preset="citadel-note"]')
-      && !document.getElementById(ARTIFACT_FONT_ID)) {
+    if (!document.getElementById(ARTIFACT_FONT_ID)) {
       const link = document.createElement('link');
       link.id = ARTIFACT_FONT_ID;
       link.rel = 'stylesheet';
-      link.href = 'https://fonts.googleapis.com/css2?family=Eagle+Lake&family=Fondamento:ital@0;1&family=IM+Fell+English:ital@0;1&family=Jim+Nightshade&display=swap';
+      link.href = '/fonts/artifact.css';
       document.head.append(link);
     }
     artifactWindow.__visceriumArtifactsCleanup = installArtifactDocuments(document);
