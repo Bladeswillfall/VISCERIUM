@@ -24,7 +24,7 @@ const mockRemark42 = `
 
 test('comments and webmentions sit below the complete article frame', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`${preview}/degel-system/errack/`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${preview}/degel-system/harth/`, { waitUntil: 'domcontentloaded' });
 
   const discussions = page.locator('.codex-discussions');
   const pageFrame = page.locator('.page');
@@ -126,7 +126,7 @@ test('comments load near the viewport and clean up when their page is replaced',
     await route.fulfill({ status: 200, contentType: 'text/javascript', body: mockRemark42 });
   });
 
-  await page.goto(`${preview}/degel-system/errack/`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${preview}/degel-system/harth/`, { waitUntil: 'domcontentloaded' });
   const comments = page.locator('viscerium-comments');
   await expect(comments.locator('[data-remark42-root]')).toHaveText('Comments loading…');
   await page.waitForTimeout(250);
@@ -157,7 +157,7 @@ test('comments load immediately when IntersectionObserver is unavailable', async
     await route.fulfill({ status: 200, contentType: 'text/javascript', body: mockRemark42 });
   });
 
-  await page.goto(`${preview}/degel-system/errack/`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${preview}/degel-system/harth/`, { waitUntil: 'domcontentloaded' });
   await expect.poll(() => requests).toBe(1);
   await expect(page.locator('[data-remark42-root]')).toHaveText('Mock comments ready');
   await expect.poll(() => page.evaluate(() => window.__remarkNodeMatches)).toBe(true);
@@ -174,7 +174,7 @@ test('a failed comments load reports the problem and a later page can retry', as
     await route.fulfill({ status: 200, contentType: 'text/javascript', body: mockRemark42 });
   });
 
-  await page.goto(`${preview}/degel-system/errack/`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${preview}/degel-system/harth/`, { waitUntil: 'domcontentloaded' });
   const comments = page.locator('viscerium-comments');
   await comments.scrollIntoViewIfNeeded();
   await expect(comments.locator('[data-remark42-root]')).toHaveText('Comments are temporarily unavailable.');
@@ -256,13 +256,13 @@ test('Okse Dominion shows its attributed World Anvil archive without changing ot
   }));
   expect(archiveSize.scrollWidth).toBeLessThanOrEqual(archiveSize.width + 1);
 
-  await page.goto(`${preview}/degel-system/errack/`, { waitUntil: 'domcontentloaded' });
-  const errackArchive = page.locator('.codex-archive');
-  await expect(errackArchive).toBeVisible();
-  await expect(errackArchive.locator('li')).toHaveCount(2);
-  await expect(errackArchive.locator('li').nth(1)).toContainText('In reply to Dr Emily Vair-Turnbull');
-  await expect(errackArchive.getByRole('link', { name: /Original Errack article/ }))
-    .toHaveAttribute('href', 'https://www.worldanvil.com/w/viscerium/a/errack-location');
+  await page.goto(`${preview}/degel-system/harth/`, { waitUntil: 'domcontentloaded' });
+  const harthArchive = page.locator('.codex-archive');
+  await expect(harthArchive).toBeVisible();
+  await expect(harthArchive.locator('li')).toHaveCount(2);
+  await expect(harthArchive.locator('li').nth(1)).toContainText('In reply to Dr Emily Vair-Turnbull');
+  await expect(harthArchive.getByRole('link', { name: /Original Harth article/ }))
+    .toHaveAttribute('href', 'https://www.worldanvil.com/w/viscerium/a/harth-location');
 
   await page.goto(`${preview}/myrkildicary/myrkild/`, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.codex-archive')).toHaveCount(0);

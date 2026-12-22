@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const articleUrl = 'http://127.0.0.1:4321/degel-system/errack/';
+const articleUrl = 'http://127.0.0.1:4321/degel-system/harth/';
 const categoryUrl = 'http://127.0.0.1:4321/eras/citadel/tags/factions/';
 
 test.use({ viewport: { width: 1280, height: 900 } });

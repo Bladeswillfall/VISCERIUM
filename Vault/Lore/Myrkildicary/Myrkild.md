@@ -201,7 +201,7 @@ The methods of infection all providing unique ways for each strain to start thei
 
 ## [Icon:relationships] A deal between kingdoms
 
-The Horndbond, a sinister rite practised in the darkest corners of [[Lore/Degel System/Errack|Harth]], introduces a terrifying transformation of the flesh. A new organ, the Kildhornd - a small Myrkild construct, is inserted into the human body, just below and to the side of the heart, beneath the lower ribs.
+The Horndbond, a sinister rite practised in the darkest corners of [[Lore/Degel System/Harth|Harth]], introduces a terrifying transformation of the flesh. A new organ, the Kildhornd - a small Myrkild construct, is inserted into the human body, just below and to the side of the heart, beneath the lower ribs.
 
 Over a short period of time, it grows to integrate itself within the host, drawing in blood from a network of small tendril-like siphons latched onto the aorta, siphoning off vital sustenance to feed its work.
 

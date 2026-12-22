@@ -1,20 +1,20 @@
 ---
-title: "Errack header artwork"
-description: "Attribution and provenance record for Errack header artwork."
+title: "Rings of Harth"
+description: "Attribution and provenance record for Rings of Harth."
 status: published
 type: image
 humanMade: true
-asset: "/assets/images/errack-header.webp"
-image: "/assets/images/errack-header.webp"
+asset: "/assets/images/harth-rings.webp"
+image: "/assets/images/harth-rings.webp"
 alt:
-artist: 
+artist: "Elias Vail"
 editor:
 source:
 sourceUrl: 
 credit:
 license:
 rights: "Copyright"
-usage: "Header artwork used by the Errack article and related presentation."
+usage: "Artwork depicting Harth's ring system."
 sensitiveMedia: false
 contentWarnings: []
 tags: [attribution]
@@ -30,7 +30,7 @@ This attribution record is intentionally editable. Add or correct the creator, s
 
 ## Usage notes
 
-Header artwork used by the Errack article and related presentation.
+Artwork depicting Harth's ring system.
 
 ## Related
 

@@ -40,20 +40,20 @@ test('CITADEL homepage links to its canonical Atlas map rather than the WorldAnv
     'utf8',
   ));
   const mapSource = matter(readFileSync(
-    new URL('../../Vault/Lore/Eras/CITADEL/Errack CITADEL Map.md', import.meta.url),
+    new URL('../../Vault/Lore/Eras/CITADEL/Harth CITADEL Map.md', import.meta.url),
     'utf8',
   ));
   const markerSource = JSON.parse(readFileSync(
-    new URL('../../Vault/Assets/Maps/Errack-CITADEL.canonical.markers.json', import.meta.url),
+    new URL('../../Vault/Assets/Maps/Harth-CITADEL.canonical.markers.json', import.meta.url),
     'utf8',
   ));
 
   assert.equal(mapSource.data.status, 'published');
   assert.equal(mapSource.data.type, 'map');
   assert.equal(mapSource.data.era, 'CITADEL');
-  assert.equal(mapSource.data.mapId, 'errack-citadel');
-  assert.equal(mapSource.data.image, '/assets/maps/Errack-CITADEL.webp');
-  assert.equal(mapSource.data.mapMarkers, 'Assets/Maps/Errack-CITADEL.canonical.markers.json');
+  assert.equal(mapSource.data.mapId, 'harth-citadel');
+  assert.equal(mapSource.data.image, '/assets/maps/Harth-CITADEL.webp');
+  assert.equal(mapSource.data.mapMarkers, 'Assets/Maps/Harth-CITADEL.canonical.markers.json');
   assert.equal(eraSource.data.eraPrimer.map.href, `/maps/${mapSource.data.mapId}/`);
   assert.ok(Array.isArray(markerSource.markers));
   const valenheim = markerSource.markers.find((marker) => marker.link?.endsWith('/Valenheim'));
@@ -76,30 +76,30 @@ for (const [era, id] of [['SMOG', 'smog'], ['NEARSIGHT', 'nearsight']]) {
       new URL(`../../Vault/Lore/Eras/${era}.md`, import.meta.url), 'utf8',
     ));
     const mapSource = matter(readFileSync(
-      new URL(`../../Vault/Lore/Eras/${era}/Errack ${era} Map.md`, import.meta.url), 'utf8',
+      new URL(`../../Vault/Lore/Eras/${era}/Harth ${era} Map.md`, import.meta.url), 'utf8',
     ));
     const markerSource = JSON.parse(readFileSync(
-      new URL(`../../Vault/Assets/Maps/Errack-${era}.canonical.markers.json`, import.meta.url), 'utf8',
+      new URL(`../../Vault/Assets/Maps/Harth-${era}.canonical.markers.json`, import.meta.url), 'utf8',
     ));
 
     assert.equal(mapSource.data.status, 'published');
-    assert.equal(mapSource.data.title, `Errack: ${era}`);
+    assert.equal(mapSource.data.title, `Harth: ${era}`);
     assert.match(mapSource.data.community_id, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
     assert.equal(mapSource.data.type, 'map');
     assert.equal(mapSource.data.era, era);
-    assert.equal(mapSource.data.mapId, `errack-${id}`);
-    assert.equal(mapSource.data.image, `/assets/maps/Errack-${era}.webp`);
-    assert.equal(mapSource.data.mapMarkers, `Assets/Maps/Errack-${era}.canonical.markers.json`);
+    assert.equal(mapSource.data.mapId, `harth-${id}`);
+    assert.equal(mapSource.data.image, `/assets/maps/Harth-${era}.webp`);
+    assert.equal(mapSource.data.mapMarkers, `Assets/Maps/Harth-${era}.canonical.markers.json`);
     assert.equal(mapSource.data.width, 7680);
     assert.equal(mapSource.data.height, 3840);
     assert.deepEqual(markerSource.size, { w: 7680, h: 3840 });
     assert.equal(eraSource.data.eraPrimer.map.href, `/maps/${mapSource.data.mapId}/`);
-    assert.equal(eraSource.data.eraPrimer.map.src, `/assets/maps/variants/Errack-${era}-960.webp`);
+    assert.equal(eraSource.data.eraPrimer.map.src, `/assets/maps/variants/Harth-${era}-960.webp`);
     assert.deepEqual(markerSource.markers, []);
-    assert.equal(markerSource.activeBase, `Assets/Maps/Errack-${era}.webp`);
+    assert.equal(markerSource.activeBase, `Assets/Maps/Harth-${era}.webp`);
     assert.ok(markerSource.bases.includes(markerSource.activeBase));
     const sharp = (await import('sharp')).default;
-    const raster = await sharp(fileURLToPath(new URL(`../../Vault/Assets/Maps/Errack-${era}.webp`, import.meta.url))).metadata();
+    const raster = await sharp(fileURLToPath(new URL(`../../Vault/Assets/Maps/Harth-${era}.webp`, import.meta.url))).metadata();
     assert.equal(raster.width, mapSource.data.width);
     assert.equal(raster.height, mapSource.data.height);
   });

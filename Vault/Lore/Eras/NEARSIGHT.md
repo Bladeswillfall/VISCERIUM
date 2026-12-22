@@ -45,9 +45,9 @@ eraPrimer:
     - label: Managed truth
       tip: States, corporations and military blocs compete not only over territory but over which footage, casualty count and explanation becomes public reality.
   map:
-    src: /assets/maps/variants/Errack-NEARSIGHT-960.webp
+    src: /assets/maps/variants/Harth-NEARSIGHT-960.webp
     alt: The map of Harth during the NEARSIGHT era.
-    href: /maps/errack-nearsight/
+    href: /maps/harth-nearsight/
     eyebrow: 'NEARSIGHT: Harth'
     label: Harth beneath the sensor net
     action: Open in Atlas

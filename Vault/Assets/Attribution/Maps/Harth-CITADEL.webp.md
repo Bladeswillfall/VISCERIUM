@@ -1,11 +1,11 @@
 ---
-title: "Errack — CITADEL map"
-description: "Attribution and provenance record for Errack — CITADEL map."
+title: "Harth — CITADEL map"
+description: "Attribution and provenance record for Harth — CITADEL map."
 status: published
 type: image
 humanMade: true
-asset: "/assets/maps/Errack-CITADEL.webp"
-image: "/assets/maps/Errack-CITADEL.webp"
+asset: "/assets/maps/Harth-CITADEL.webp"
+image: "/assets/maps/Harth-CITADEL.webp"
 alt:
 artist: 
 editor:
@@ -14,7 +14,7 @@ sourceUrl:
 credit:
 license:
 rights: "Copyright"
-usage: "Canonical Atlas raster for Errack during the CITADEL era."
+usage: "Canonical Atlas raster for Harth during the CITADEL era."
 sensitiveMedia: false
 contentWarnings: []
 tags: [attribution]
@@ -30,7 +30,7 @@ This attribution record is intentionally editable. Add or correct the creator, s
 
 ## Usage notes
 
-Canonical Atlas raster for Errack during the CITADEL era.
+Canonical Atlas raster for Harth during the CITADEL era.
 
 ## Related
 

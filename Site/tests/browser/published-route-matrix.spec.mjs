@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const routes = [
-  ['/degel-system/errack/', '.codex-page-title'],
+  ['/degel-system/harth/', '.codex-page-title'],
   ['/maps/', '.atlas-index'],
   ['/relationships/', '.relationship-page'],
   ['/index/', '.world-graph'],

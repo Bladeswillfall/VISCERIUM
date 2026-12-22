@@ -1,11 +1,11 @@
 ---
-title: "Errack system-chart placeholder"
-description: "Attribution and provenance record for Errack system-chart placeholder."
+title: "Harth system-chart placeholder"
+description: "Attribution and provenance record for Harth system-chart placeholder."
 status: published
 type: image
 humanMade: true
-asset: "/assets/images/degel-system/errack.webp"
-image: "/assets/images/degel-system/errack.webp"
+asset: "/assets/images/degel-system/harth.webp"
+image: "/assets/images/degel-system/harth.webp"
 alt:
 artist: 
 editor:
@@ -14,7 +14,7 @@ sourceUrl:
 credit:
 license:
 rights: "Copyright"
-usage: "Provisional placeholder artwork for Errack in the interactive system chart."
+usage: "Provisional placeholder artwork for Harth in the interactive system chart."
 sensitiveMedia: false
 contentWarnings: []
 tags: [attribution]
@@ -30,7 +30,7 @@ This attribution record is intentionally editable. Add or correct the creator, s
 
 ## Usage notes
 
-Provisional placeholder artwork for Errack in the interactive system chart.
+Provisional placeholder artwork for Harth in the interactive system chart.
 
 ## Related
 

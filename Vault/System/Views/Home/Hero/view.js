@@ -2,7 +2,7 @@ const sourcePath = dv.currentFilePath || "Home.md";
 const homeFile = app.vault.getFileByPath?.(sourcePath) ?? app.vault.getAbstractFileByPath(sourcePath);
 const frontmatter = homeFile ? (app.metadataCache.getFileCache(homeFile)?.frontmatter ?? {}) : {};
 const page = {
-  headerImage: frontmatter.headerImage ?? "Assets/Images/errack-header.webp",
+  headerImage: frontmatter.headerImage ?? "Assets/Images/harth-header.webp",
   homeImagePosition: frontmatter.homeImagePosition ?? "50% 46%",
   homeCreativeLine: frontmatter.homeCreativeLine ?? "Make something worth returning to.",
   focusTitle: frontmatter.focusTitle ?? "World Anvil Migration",
@@ -50,7 +50,7 @@ if (heroCallout && heroSource) {
 }
 if (heroCallout) heroCallout.style.setProperty("--vc-home-hero-position", String(page.homeImagePosition));
 
-root.createDiv({ text: "CREATOR VAULT · ERRACK", cls: "vc-home-eyebrow" });
+root.createDiv({ text: "CREATOR VAULT · HARTH", cls: "vc-home-eyebrow" });
 root.createEl("h1", { text: "VISCERIUM" });
 root.createDiv({ text: String(page.homeCreativeLine), cls: "vc-home-creative-line" });
 

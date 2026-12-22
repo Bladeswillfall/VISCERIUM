@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
 
-const errackUrl = 'http://127.0.0.1:4321/degel-system/errack/';
+const harthUrl = 'http://127.0.0.1:4321/degel-system/harth/';
 
 test.use({ viewport: { width: 1280, height: 900 } });
 
-test('Errack renders the approved article hierarchy and detail polish', async ({ page }) => {
-  await page.goto(errackUrl, { waitUntil: 'networkidle' });
+test('Harth renders the approved article hierarchy and detail polish', async ({ page }) => {
+  await page.goto(harthUrl, { waitUntil: 'networkidle' });
   await expect(page.locator('.codex-page-classifier--article')).toHaveCount(1);
   await expect(page.locator('.codex-page-classifier--structural')).toHaveCount(0);
 
@@ -162,7 +162,7 @@ test('manual Valenheim indents remain single-depth rather than doubling', async 
 });
 
 test('section icons hang in the desktop gutter and stay inline on mobile', async ({ page }) => {
-  await page.goto(errackUrl, { waitUntil: 'networkidle' });
+  await page.goto(harthUrl, { waitUntil: 'networkidle' });
   const heading = page.locator('.sl-markdown-content > .sl-heading-wrapper > h2:has(> .codex-heading-icon)').first();
   await expect(heading).toBeVisible();
 

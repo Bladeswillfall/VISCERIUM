@@ -37,7 +37,7 @@ test('Atlas tile pyramid reaches one 512px overview tile without inventing highe
 
 test('CITADEL map descriptor maps Leaflet zoom zero to full source detail', () => {
   assert.deepEqual(mapTileDescriptor({
-    mapId: 'errack-citadel',
+    mapId: 'harth-citadel',
     width: 7680,
     height: 3840,
     tileCount: 163,
@@ -50,7 +50,7 @@ test('CITADEL map descriptor maps Leaflet zoom zero to full source detail', () =
     minNativeZoom: -4,
     maxNativeZoom: 0,
     zoomOffset: 4,
-    urlTemplate: '/assets/map-tiles/errack-citadel/{z}/{y}/{x}.webp',
+    urlTemplate: '/assets/map-tiles/harth-citadel/{z}/{y}/{x}.webp',
     tileCount: 163,
   });
 });
@@ -155,8 +155,8 @@ test('Atlas renderer prefers generated tiles and retains the original image over
 
 test('Atlas cache key ignores map copy and marker edits but tracks map sources', () => {
   const original = [
-    { relativePath: 'Lore/Eras/SMOG/Errack SMOG Map.md', data: {
-      type: 'map', mapId: 'errack-smog', image: '/assets/maps/Errack-SMOG.webp',
+    { relativePath: 'Lore/Eras/SMOG/Harth SMOG Map.md', data: {
+      type: 'map', mapId: 'harth-smog', image: '/assets/maps/Harth-SMOG.webp',
       description: 'Old description', mapMarkers: 'Assets/Maps/old.json',
     }, raw: 'Original note body' },
   ];
@@ -168,7 +168,7 @@ test('Atlas cache key ignores map copy and marker edits but tracks map sources',
     ...record, data: { ...record.data, image: '/assets/maps/replaced.webp' },
   }));
   const changedId = original.map((record) => ({
-    ...record, data: { ...record.data, mapId: 'errack-smog-new' },
+    ...record, data: { ...record.data, mapId: 'harth-smog-new' },
   }));
   assert.equal(mapDefinitionFingerprint(original), mapDefinitionFingerprint(sameSource));
   assert.notEqual(mapDefinitionFingerprint(original), mapDefinitionFingerprint(changedImage));

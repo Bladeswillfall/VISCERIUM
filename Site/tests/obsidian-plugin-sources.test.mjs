@@ -93,13 +93,13 @@ test('image-tools sidecars default to Copyright without overwriting unsupported 
   assert.match(context.attributionSidecarMarkdown(image), /rights: "Copyright"/);
 
   const map = context.attributionSidecarSpec({
-    path: 'Assets/Maps/Errack.svg',
+    path: 'Assets/Maps/Harth.svg',
     extension: 'svg',
-    basename: 'Errack',
-    name: 'Errack.svg',
+    basename: 'Harth',
+    name: 'Harth.svg',
   });
-  assert.equal(map.sidecarPath, 'Assets/Attribution/Maps/Errack.svg.md');
-  assert.equal(map.asset, '/assets/maps/Errack.svg');
+  assert.equal(map.sidecarPath, 'Assets/Attribution/Maps/Harth.svg.md');
+  assert.equal(map.asset, '/assets/maps/Harth.svg');
 
   assert.equal(context.attributionSidecarSpec({
     path: 'Assets/Images/source.png',

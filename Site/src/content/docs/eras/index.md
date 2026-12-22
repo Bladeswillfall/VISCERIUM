@@ -105,8 +105,8 @@ Browse every public Codex page filed beneath **Eras**.
 <p class="codex-alpha-index__description">The far-future age of dark cybernetics, vacuum warfare and a civilisation confronting the full scale of the Naranor threat.</p>
 </li>
 <li class="codex-alpha-index__item">
-<div class="codex-alpha-index__line"><a class="codex-alpha-index__link" href="/eras/citadel/errack-citadel-map/">Errack — CITADEL</a><span class="codex-alpha-index__meta">map</span></div>
-<p class="codex-alpha-index__description">The canonical Atlas map of Errack during the CITADEL era, presented without the non-canon markers used by the exploration demo.</p>
+<div class="codex-alpha-index__line"><a class="codex-alpha-index__link" href="/eras/citadel/harth-citadel-map/">Harth — CITADEL</a><span class="codex-alpha-index__meta">map</span></div>
+<p class="codex-alpha-index__description">The canonical Atlas map of Harth during the CITADEL era, presented without the non-canon markers used by the exploration demo.</p>
 </li>
 </ul>
 </section>
@@ -260,7 +260,7 @@ Browse every public Codex page filed beneath **Eras**.
 <ul class="codex-alpha-index__items">
 <li class="codex-alpha-index__item">
 <div class="codex-alpha-index__line"><a class="codex-alpha-index__link" href="/eras/entropy/events/the-pathfinder-exodus/">The Pathfinder Exodus</a><span class="codex-alpha-index__meta">event</span></div>
-<p class="codex-alpha-index__description">Civilian pathfinder fleets departed Errack in staggered waves to establish redundant human settlements beyond mapped war corridors.</p>
+<p class="codex-alpha-index__description">Civilian pathfinder fleets departed Harth in staggered waves to establish redundant human settlements beyond mapped war corridors.</p>
 </li>
 </ul>
 </section>

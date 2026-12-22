@@ -251,14 +251,14 @@
   .degel-system-object--rocky .degel-system-object__placeholder {
     background:
       radial-gradient(circle at 72% 30%, color-mix(in oklch, var(--degel-star-core) 22%, transparent) 0 4%, transparent 5%),
-      radial-gradient(circle at 34% 68%, color-mix(in oklch, var(--degel-errack-dark) 34%, transparent) 0 9%, transparent 10%),
+      radial-gradient(circle at 34% 68%, color-mix(in oklch, var(--degel-harth-dark) 34%, transparent) 0 9%, transparent 10%),
       conic-gradient(
         from 20deg,
-        var(--degel-errack-mid),
-        var(--degel-errack-light),
-        var(--degel-errack-dark),
-        var(--degel-errack-warm),
-        var(--degel-errack-mid)
+        var(--degel-harth-mid),
+        var(--degel-harth-light),
+        var(--degel-harth-dark),
+        var(--degel-harth-warm),
+        var(--degel-harth-mid)
       );
   }
 

@@ -27,7 +27,7 @@ related: []
 > Use only the questions that reveal something useful. These are development prompts, not required article headings.
 >
 > **Identity**
-> - What makes this species recognisably Errackian rather than an Earth organism with a new name?
+> - What makes this species recognisably Harthian rather than an Earth organism with a new name?
 > - What is the quickest reliable way an inhabitant could identify it?
 > - Which trait actually matters to ecology, survival, culture, trade, medicine, warfare, or story?
 >

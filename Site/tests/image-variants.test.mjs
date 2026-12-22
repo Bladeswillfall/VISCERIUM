@@ -48,11 +48,11 @@ test('responsive image tiers never upscale small source artwork', () => {
 test('variant names keep WebP preferred and JPEG available as the legacy fallback', () => {
   assert.equal(RESPONSIVE_WEBP_QUALITY, 75);
   assert.equal(RESPONSIVE_JPEG_QUALITY, 82);
-  assert.equal(responsiveVariantFilename('errack.webp', 480, 'webp'), 'errack-480.webp');
-  assert.equal(responsiveVariantFilename('errack.webp', 960, 'jpeg'), 'errack-960.jpg');
+  assert.equal(responsiveVariantFilename('harth.webp', 480, 'webp'), 'harth-480.webp');
+  assert.equal(responsiveVariantFilename('harth.webp', 960, 'jpeg'), 'harth-960.jpg');
   assert.equal(
-    responsiveVariantUrl('images', 'errack.webp', 480, 'webp'),
-    '/assets/images/variants/errack-480.webp',
+    responsiveVariantUrl('images', 'harth.webp', 480, 'webp'),
+    '/assets/images/variants/harth-480.webp',
   );
   assert.equal(
     responsiveVariantUrl('maps', 'world.webp', 1600, 'jpeg'),

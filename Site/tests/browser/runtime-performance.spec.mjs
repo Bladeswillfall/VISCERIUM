@@ -6,7 +6,7 @@ const routes = [
   '/the-wyrd/muld/',
   '/index/',
   '/relationships/',
-  '/maps/errack-citadel/',
+  '/maps/harth-citadel/',
   '/timelines/super/',
 ];
 

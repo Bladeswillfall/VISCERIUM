@@ -1,22 +1,18 @@
 ---
 title: Harth
 pronunciation: /hɑːθ/
-description: >-
-  The core planet of VISCERIUM's tales: a life-sustaining world of savage
-  beauty, ecological extremes and enduring human civilisation.
+description: "The core planet of VISCERIUM's tales: a life-sustaining world of savage beauty, ecological extremes and enduring human civilisation."
 status: published
 type: location
 development_level: stub
 titleIcon: location
-headerImage: /assets/images/errack-header.webp
-image: /assets/images/errack.webp
+headerImage: harth-header.webp
+image: harth.webp
 imageTitle: Harth
 artist: shinyman
-alt: >-
-  Harth shown as a detailed globe and within its broad ring system against a
-  black sky.
+alt: Harth shown as a detailed globe and within its broad ring system against a black sky.
 tags:
-  - errack
+  - harth
   - planet
   - Locations
 era: Universal
@@ -33,49 +29,27 @@ sidebar:
       value: ~11.76 m/s²
     - label: Atmospheric composition
       value:
-        - 'Nitrogen (N₂): 65%'
-        - 'Oxygen (O₂): 28%'
-        - 'Carbon dioxide (CO₂): 4%'
-        - 'Argon (Ar): 2%'
-        - 'Water vapour and other elements: >1%'
+        - "Nitrogen (N₂): 65%"
+        - "Oxygen (O₂): 28%"
+        - "Carbon dioxide (CO₂): 4%"
+        - "Argon (Ar): 2%"
+        - "Water vapour and other elements: >1%"
     - label: Satellites
       value:
         - Eye of Vordr
         - Eye of Visi
     - label: Local star
       value: Degel
-      href: '[[Degel]]'
-updated: 2026-08-16T00:00:00.000Z
+      href: "[[Degel]]"
+updated: 2026-08-16
 word_count: 2377
 community_id: d833d093-b73c-4bf0-859e-4fbf31dda9fd
-slug: degel-system/errack
-sourcePath: Degel System/Errack.md
-giscus: true
-referencedIn:
-  - title: Myrkild
-    href: /myrkildicary/myrkild/
-    type: species
-    era: Universal
-references:
-  - title: Degel
-    href: /degel-system/degel/
-    type: article
-  - title: Eye of Visi
-    href: /degel-system/eye-of-visi/
-    type: article
-  - title: Eye of Vordr
-    href: /degel-system/eye-of-vordr/
-    type: article
-  - title: The Shards
-    href: /degel-system/the-shards/
-    type: article
 ---
-
-Nestled in the [Degel system](/degel-system/degel/), Harth presents a paradox: a life-sustaining planet teeming with rich plant life and biodiversity, yet a world of savage beauty and unforgiving extremes. Towering mountains pierce skies above expansive jungles teeming with both vibrant life and lurking horrors, while arid deserts push the limits of ecological adaptation. Every corner of Harth showcases nature's ingenuity and ferocity, demanding respect and resilience from all who dare to inhabit it.
+Nestled in the [[Degel System/Degel|Degel system]], Harth presents a paradox: a life-sustaining planet teeming with rich plant life and biodiversity, yet a world of savage beauty and unforgiving extremes. Towering mountains pierce skies above expansive jungles teeming with both vibrant life and lurking horrors, while arid deserts push the limits of ecological adaptation. Every corner of Harth showcases nature's ingenuity and ferocity, demanding respect and resilience from all who dare to inhabit it.
 
 Harth is the common name for the world, though it is not the only one. Among its older names are [Harðr](var:hardr), [Hart](var:hart) and [Heorþ](var:heorth).
 
-## <span className="codex-icon codex-heading-icon codex-local-icon" aria-hidden="true" style={"--icon: url('/icons/event.svg')"}></span> Orbital period
+## [Icon:event] Orbital period
 Most societies on Harth subscribe to a common calendar built around the planet's orbital period:
 - **Year:** 364 standard days.
 - **Months:** 13 months of 28 days.
@@ -104,12 +78,12 @@ Most societies on Harth subscribe to a common calendar built around the planet's
 > > The season of fertility. As the grip of winter loosens, Blómvakning unfurls across Harth like a great, verdant tide. The land stirs—roots crack the thawing earth, and pale shoots reach hungrily for the sun. Jungles riot with colour, rivers swell with meltwater, and the air is thick with the scent of new growth and the calls of returning beasts. This is a season of courtship and birth, of ancient rites and wild revels beneath blossoming boughs. Life surges in reckless abundance, and every creature, from the smallest beetle to the mightiest titan, seems driven by the fever of renewal.
 > >
 > > #### Sumar
-> > The season of fire. Under the unblinking gaze of Harth's sun—[Degel](/degel-system/degel/)—Sumar ignites the world. Days stretch long and searing; the jungles steam, the highlands shimmer, and even the rivers run low and sluggish. Lightning storms prowl the horizon, setting the dry grasslands ablaze, while predators grow bold and hungry in the heat. Tribes and clans gather for contests of strength and daring, forging alliances and settling old scores. Sumar is the season of passion, conflict and creation, when the world is at its most alive and its most dangerous.
+> > The season of fire. Under the unblinking gaze of Harth's sun—[[Degel System/Degel|Degel]]—Sumar ignites the world. Days stretch long and searing; the jungles steam, the highlands shimmer, and even the rivers run low and sluggish. Lightning storms prowl the horizon, setting the dry grasslands ablaze, while predators grow bold and hungry in the heat. Tribes and clans gather for contests of strength and daring, forging alliances and settling old scores. Sumar is the season of passion, conflict and creation, when the world is at its most alive and its most dangerous.
 > >
 > > #### Haust
 > > The season of reaping. As the sun dips and shadows lengthen, Harth enters Haust. Leaves bleed gold and crimson, and the air grows sharp with the promise of frost. It is a time of harvest and reckoning, when the bounty of the land is gathered and the debts of the year are paid. Hunters and gatherers roam far, and the people give thanks—and offerings—to the old spirits for another year survived. Yet beneath the celebration lies a note of dread, for all know the long night is coming and the world must be readied for its return.
 
-## <span className="codex-icon codex-heading-icon codex-local-icon" aria-hidden="true" style={"--icon: url('/icons/location.svg')"}></span> Planetary composition
+## [Icon:location] Planetary composition
 Harth's geological makeup presents a fascinating anomaly among terrestrial planets, its resource-rich environment offering both opportunities and challenges for its inhabitants and potential colonisers.
 
 > [!vc-indent]
@@ -160,7 +134,7 @@ Harth's geological makeup presents a fascinating anomaly among terrestrial plane
 > >   - **Industrial uses:** bismuth alloys appear in low-melting-point applications, soldering, plumbing, and electronics, though alloying is often necessary to compensate for its brittleness.
 > >   - **Sunset bronze:** bismuth-bronze alloys have historically been used to create shimmering statues of notable figures and events.
 
-## <span className="codex-icon codex-heading-icon codex-local-icon" aria-hidden="true" style={"--icon: url('/icons/codex.svg')"}></span> Flora and fauna
+## [Icon:codex] Flora and fauna
 The species across Harth are vast and varied, for Harth's living world is as savage as it is spectacular. Below is a selection of plants and creatures that are well known world-over and have persisted throughout the ages. More localised flora and fauna belong to their relevant era and region.
 > [!vc-indent]
 > <span class="vc-layout-indent-marker" aria-hidden="true" hidden></span>
@@ -179,8 +153,8 @@ The species across Harth are vast and varied, for Harth's living world is as sav
 > ### Ecological note
 > - **Octannual tsunami season:** every eight years, due to Harth's twin moons, the great tides reshape coastlines, trigger mass spawnings and bring rare deep-sea flora to the surface.
 
-## <span className="codex-icon codex-heading-icon codex-local-icon" aria-hidden="true" style={"--icon: url('/icons/spark.svg')"}></span> Twin moons
-Harth is orbited by two moons, **[the Eye of Vordr](/degel-system/eye-of-vordr/)** and **[the Eye of Visi](/degel-system/eye-of-visi/)**. One of these sibling moons is typically around 50 km closer to Harth and therefore orbits slightly faster than the other. Every four years, the moons orbit close enough to each other that they switch places: the more distant moon becomes the closer moon, and vice versa.
+## [Icon:spark] Twin moons
+Harth is orbited by two moons, **[[Degel System/Eye of Vordr|the Eye of Vordr]]** and **[[Degel System/Eye of Visi|the Eye of Visi]]**. One of these sibling moons is typically around 50 km closer to Harth and therefore orbits slightly faster than the other. Every four years, the moons orbit close enough to each other that they switch places: the more distant moon becomes the closer moon, and vice versa.
 
 > [!vc-indent]
 > <span class="vc-layout-indent-marker" aria-hidden="true" hidden></span>
@@ -188,22 +162,11 @@ Harth is orbited by two moons, **[the Eye of Vordr](/degel-system/eye-of-vordr/)
 > ### Tides
 > Every eight years, the slightly larger of the twin moons causes an increase in tidal waves, producing an octannual tsunami season. Some cultures celebrate this by hosting surfing competitions. The increased water level also enables easier fishing of Titans, as they can come closer to the coastline and surface. Titans have also been observed following the Eye of Vordr around Harth, apparently exploiting the greater vertical hunting space created by the higher waters.
 
-## <span className="codex-icon codex-heading-icon codex-local-icon" aria-hidden="true" style={"--icon: url('/icons/spark.svg')"}></span> Planetary rings
-<div className="cx-cols cx-align-start" style={{"--cx-gap":"1.5rem","--cx-columns":"7fr 3fr"}}>
-
-<div className="cx-col">
-
-In addition to its twin moons, Harth boasts a wide but faint ring system around its equator. These planetary rings are unfortunately the cause of many asteroids and comets becoming meteors. Whilst the resulting meteor showers are usually enjoyed for their stunning displays, some have also caused substantial destruction on rare occasions.
-
-</div>
-<div className="cx-col">
-
-![errack-rings.webp](/assets/images/errack-rings.webp)
-*Rings of Harth — artwork by Elias Vail.*
-
-</div>
-
-</div>
+## [Icon:spark] Planetary rings
+[cols:7-3 gap=lg align=start]
+[col]In addition to its twin moons, Harth boasts a wide but faint ring system around its equator. These planetary rings are unfortunately the cause of many asteroids and comets becoming meteors. Whilst the resulting meteor showers are usually enjoyed for their stunning displays, some have also caused substantial destruction on rare occasions.[/col]
+[col]![[harth-rings.webp]]
+*Rings of Harth — artwork by Elias Vail.*[/col][/cols]
 > [!vc-indent]
 > <span class="vc-layout-indent-marker" aria-hidden="true" hidden></span>
 >
@@ -211,8 +174,8 @@ In addition to its twin moons, Harth boasts a wide but faint ring system around 
 > ### Creation myth
 > It is said that there was once a being on Harth so strong that they were able to pierce the clouds with their javelin. One day they threw the spear so violently and swiftly that it flew amongst the stars and split the skull of a god in two. Now all that remains of the old god are fragments of their skull and teeth orbiting Harth's waist, and the god's two eyes: Vordr and Visi.
 
-## <span className="codex-icon codex-heading-icon codex-local-icon" aria-hidden="true" style={"--icon: url('/icons/location.svg')"}></span> The Shards
-Overhead, a ghostly asteroid belt shimmers faintly, while two ominous moons cast an eerie glow upon the landscape, their celestial dance influencing the planet's volatile tides and magnetic fields. This asteroid belt is accentuated by large, sharp, crystalline rocks that make up the visage of a thorned crown around Harth's waist. The **[Shards](/degel-system/the-shards/)** are orbital fortresses tethered to Harth: stations carved into, and reaching outwards along, one side of large asteroids fetched from the far reaches of the Degel system and now bound to Harth by space elevator.
+## [Icon:location] The Shards
+Overhead, a ghostly asteroid belt shimmers faintly, while two ominous moons cast an eerie glow upon the landscape, their celestial dance influencing the planet's volatile tides and magnetic fields. This asteroid belt is accentuated by large, sharp, crystalline rocks that make up the visage of a thorned crown around Harth's waist. The **[[Degel System/The Shards|Shards]]** are orbital fortresses tethered to Harth: stations carved into, and reaching outwards along, one side of large asteroids fetched from the far reaches of the Degel system and now bound to Harth by space elevator.
 
 The use of such large, dense asteroids serves a dual purpose:
 - **Protection:** the asteroid acts as a shield for the station-fortress and its tether, protecting both from debris moving through Harth's ring system.

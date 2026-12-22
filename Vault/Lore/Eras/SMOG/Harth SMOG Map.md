@@ -5,16 +5,16 @@ status: published
 type: map
 titleIcon: map
 era: SMOG
-mapId: errack-smog
-image: /assets/maps/Errack-SMOG.webp
-mapMarkers: Assets/Maps/Errack-SMOG.canonical.markers.json
+mapId: harth-smog
+image: /assets/maps/Harth-SMOG.webp
+mapMarkers: Assets/Maps/Harth-SMOG.canonical.markers.json
 width: 7680
 height: 3840
 maxZoom: 3
 community_id: b16f8f72-3b6d-4c07-a382-a718e31ba921
 tags:
   - SMOG
-  - errack
+  - harth
   - atlas
   - Maps
 ---
@@ -24,15 +24,15 @@ This map presents Harth as it is recorded during **SMOG**. Use the Atlas view to
 <!-- obsidian-only:start -->
 ## Authoring map
 
-Use this view in Obsidian to place and move canonical SMOG markers. Every public marker must link to a published lore note whose `map.id` is `errack-smog`.
+Use this view in Obsidian to place and move canonical SMOG markers. Every public marker must link to a published lore note whose `map.id` is `harth-smog`.
 
 > [!authoring]+ Map controls
 > Drag to pan. Use the mouse wheel or **+ / -** to zoom. **Shift-click** to add a marker. **Right-click** for marker, layer, drawing, measurement, and map options.
 
 ```zoommap
-image: Assets/Maps/Errack-SMOG.webp
-markers: Assets/Maps/Errack-SMOG.canonical.markers.json
-id: errack-smog-authoring
+image: Assets/Maps/Harth-SMOG.webp
+markers: Assets/Maps/Harth-SMOG.canonical.markers.json
+id: harth-smog-authoring
 height: 720px
 width: 100%
 minZoom: 0.1

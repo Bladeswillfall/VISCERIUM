@@ -188,7 +188,7 @@ test('mobile On this page control only appears below the desktop breakpoint', as
 
 test('article TOC stays available between the sidebar and reference-rail breakpoints', async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 900 });
-  await page.goto('http://127.0.0.1:4321/degel-system/errack/', { waitUntil: 'networkidle' });
+  await page.goto('http://127.0.0.1:4321/degel-system/harth/', { waitUntil: 'networkidle' });
   await expect(page.locator('#starlight__on-this-page--mobile')).toBeVisible();
 
   await page.setViewportSize({ width: 1152, height: 900 });
@@ -202,7 +202,7 @@ test('desktop HTML sidebar remains usable without JavaScript', async ({ browser 
   });
   try {
     const page = await context.newPage();
-    await page.goto('http://127.0.0.1:4321/degel-system/errack/', { waitUntil: 'domcontentloaded' });
+    await page.goto('http://127.0.0.1:4321/degel-system/harth/', { waitUntil: 'domcontentloaded' });
     const sidebar = page.locator('#starlight__sidebar');
     await expect(sidebar).toBeVisible();
     // The first DOM link is the hidden "Exit · All eras" action. Open
@@ -242,7 +242,7 @@ test('the mobile table of contents respects the breakpoint without JavaScript', 
   });
   try {
     const page = await context.newPage();
-    await page.goto('http://127.0.0.1:4321/degel-system/errack/');
+    await page.goto('http://127.0.0.1:4321/degel-system/harth/');
     const toc = page.locator('#starlight__on-this-page--mobile');
     await expect(toc.locator('xpath=ancestor::nav[1]')).toBeHidden();
     await page.setViewportSize({ width: 390, height: 844 });

@@ -76,7 +76,7 @@ sidebar:
 
 The **RD-76 Dart** owes much of its reputation to the soldiers who have had cause to look up and listen for it. There are few sounds more welcome to a stranded Coalition fireteam than the throaty roar of a pair of NovaStorm engines drawing nearer. They might bring fresh ammunition, a handful of reinforcements or a means of getting the hell out of wherever the fireteam has found itself.
 
-Manufactured by Sigd Aerospace, the Dart is a medium multi-role transatmospheric aircraft in service with all three branches of the Imperium Coalition: the Astral Vanguard (ICAV), Defence Force (ICDF) and Strategic Command (ICSC). The Coalition's standard dropship is built light and fast enough to manoeuvre amongst the remnants of [[Errack|Harth]]'s cities, at the expense of armour, armament and carrying capacity.
+Manufactured by Sigd Aerospace, the Dart is a medium multi-role transatmospheric aircraft in service with all three branches of the Imperium Coalition: the Astral Vanguard (ICAV), Defence Force (ICDF) and Strategic Command (ICSC). The Coalition's standard dropship is built light and fast enough to manoeuvre amongst the remnants of [[Harth|Harth]]'s cities, at the expense of armour, armament and carrying capacity.
 
 Rapid Deployment, model 76. Nose her into a dive and it takes but a few seconds to break the sound barrier. From the cold heights at which returning Darts refuel, the ground is a mere few minutes away. Quite how long those minutes feel depends upon where one happens to be sitting.
 

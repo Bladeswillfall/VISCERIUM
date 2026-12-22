@@ -66,7 +66,7 @@ test('published Resonance article distinguishes article links and dictionary ter
 });
 
 test('Harth continent labels expose glossary definitions and pronunciation on hover and focus', async ({ page }) => {
-  await page.goto('http://127.0.0.1:4321/degel-system/errack/');
+  await page.goto('http://127.0.0.1:4321/degel-system/harth/');
   const article = page.locator('.sl-markdown-content');
   for (const [name, id] of [['Nareth', 'nareth'], ['Voldrith', 'voldrith'], ['Zambora', 'zambora'], ['Ossara', 'ossara'], ['Seravax', 'seravax']]) {
     const trigger = article.getByRole('link', { name, exact: true });
@@ -83,7 +83,7 @@ test('Harth continent labels expose glossary definitions and pronunciation on ho
 });
 
 test('phonetic pronunciation appears on its own metadata line in tooltips and the glossary', async ({ page }) => {
-  await page.goto('http://127.0.0.1:4321/degel-system/errack/');
+  await page.goto('http://127.0.0.1:4321/degel-system/harth/');
   const article = page.locator('.sl-markdown-content');
   const trigger = article.getByRole('link', { name: 'Seravax', exact: true });
   await trigger.hover();

@@ -23,9 +23,9 @@ Paths are relative to Site/ unless otherwise stated. IDs are stable review refer
 | F03 | P1 | /support/: SupportHub.astro:28–74 adds numbered "01 / issue" labels, repeated GitHub issue metadata and two non-actionable monetary cards. Lines 76–113 reserve social account slots. supportLinks.mjs:36–60 has Ko-fi and Patreon without URLs, plus four unlinked social accounts. Smells 1, 2, 3, 5, 6. | Put available issue actions in a compact list with one title and purpose per action. Remove decorative numbers and duplicate issue labels. Present the active Bluesky link. Hide unlaunched channels or use one quiet availability sentence if the owner wants the roadmap public. Do not invent accounts or payment links. |
 | F04 | P1 | /contact/: contact.astro:26–83 repeats public/private explanations three times. Lines 88–92 show "VISCERIUM / contact" and always-normal "Channel available". contact.css:242,324 uses monospace identity and shell labels. Smells 1, 2, 3, 7. | Use "Contact" and two clear paths: report a public issue or send a private message. Keep one public issue action. Show status only when unavailable or when a submission needs feedback. Retain required field labels, limits, privacy warning, honeypot and server-side form behaviour. |
 | F05 | P2 | /: HomeGateway.astro:8–22 stacks an eyebrow, brand, tagline and two buttons. Lines 110–112 and 155–157 repeat a kicker plus a rhetorical heading. homepage.css:158 makes eyebrows uppercase. RecentArticles.astro:74 exposes "Era treatments in the compact article list". Smells 1, 2, 7. | Keep the wordmark and four distinct era gateways as the signature. Use one clear introduction and one primary Start here action. Make the era gateway immediately discoverable. Remove redundant kickers and the styling-oriented recent articles hint. Retain the existing era choice and links, chronological intent and Rybbit events. |
-| F06 | P2 | /start-here/: StartHerePrimer.astro:26–42,126–127,154–155,179–180,221–222,244–245,270–272 repeats eyebrow plus aphorism. Lines 106–116,163–172,254–274 offer three breadcrumb questions and a suggested route. Smells 1, 5, 7. | Keep the guided path, era bands, illustrations and lore tone. Use meaningful section headings ("The four eras", "Errack", "Myrkild", "Resonance") rather than duplicate heading pairs. Retain the questions only if they visibly help readers choose their next article. Use "Your suggested reading" and direct empty-state copy. Verify selection, undo, keyboard and no-JS links. Do not rewrite authored lore into corporate utility copy. |
+| F06 | P2 | /start-here/: StartHerePrimer.astro:26–42,126–127,154–155,179–180,221–222,244–245,270–272 repeats eyebrow plus aphorism. Lines 106–116,163–172,254–274 offer three breadcrumb questions and a suggested route. Smells 1, 5, 7. | Keep the guided path, era bands, illustrations and lore tone. Use meaningful section headings ("The four eras", "Harth", "Myrkild", "Resonance") rather than duplicate heading pairs. Retain the questions only if they visibly help readers choose their next article. Use "Your suggested reading" and direct empty-state copy. Verify selection, undo, keyboard and no-JS links. Do not rewrite authored lore into corporate utility copy. |
 | F07 | P2 | /eras/citadel/, /eras/smog/, /eras/nearsight/, /eras/entropy/: EraPrimer.astro:81–84,118–128,156–168,179–185,211–215,228–232 repeats era, map and section eyebrows. Line 160 says "without front-loading the encyclopaedia". era-primer-pages.css:305–312 overlays a pill with blur. Smells 1, 2, 5, 7. | One shared primer change. Retain era number only when it clarifies chronology. Use one heading per section, concise factual intros, and a single clear map action. Keep banners, era-specific accents, historical knowledge boundaries and links to events. Verify all four editions independently. |
-| F08 | P2 | /maps/: maps/index.astro:24–26 adds "Explore VISCERIUM" before Atlas and describes the tool's mechanics. map card count at line 40 is real. maps.json has one checked-in map with zero markers. /eras/citadel/errack-citadel-map/ description calls out non-canon exploration demo. Smells 1, 2, 5. | Remove the generic eyebrow. Say "Explore maps of VISCERIUM." Keep meaningful marker count if it helps selection, and set accurate expectations for unmarked maps. Remove internal demo wording from the public description at its canonical source. Preserve map art and attribution. |
+| F08 | P2 | /maps/: maps/index.astro:24–26 adds "Explore VISCERIUM" before Atlas and describes the tool's mechanics. map card count at line 40 is real. maps.json has one checked-in map with zero markers. /eras/citadel/harth-citadel-map/ description calls out non-canon exploration demo. Smells 1, 2, 5. | Remove the generic eyebrow. Say "Explore maps of VISCERIUM." Keep meaningful marker count if it helps selection, and set accurate expectations for unmarked maps. Remove internal demo wording from the public description at its canonical source. Preserve map art and attribution. |
 | F09 | P2 | /maps/[id]/: WorldMap.astro:81–88 adds Atlas above a specific map title. Lines 168–169 add a Location inspector label. maps.css:548 animates inspector children for 150ms and line 562 respects reduced motion. Smells 1, 5 and motivation check. | Keep map canvas dominant, label actual controls and avoid duplicate headings when context is already clear. Keep inspector animation only if it helps communicate a selection change and remains visible without animation. Retain search, reset, layers, details, accessible marker list, attribution and true empty states. Test map with zero markers, mobile and keyboard. |
 | F10 | P2 | /relationships/ and era-scoped variants: relationships/index.astro:9–11 says "explicit structured relationships rather than every wikilink"; eras/[era]/relationships/index.astro:35–37 explains participating entities and Universal data. RelationshipGraph.astro:96–97 and 179 use extra eyebrow labels. en-GB.json:302 says "explicit relationship data" and "graph canvas". Smells 1, 2, 5. | Use "Explore relationships between people, nations and organisations." For era scope explain "Showing [era] and all-era relationships." Keep relationship types, filters, scope and list/graph equivalence. Rename Inspector to Details where appropriate. Keep real graph empty/loading states. |
 | F11 | P2 | /timelines/: timelines/index.astro:16–30 adds "Absolute world-time archive", compilation explanation, event-count kicker and duplicate title/Open timeline links. /timelines/[id]/: line 32 says "Generated chronology". Smells 1, 2, 5. | Use one linked title with date range, optional event count and distinct era article link. Explain that calendar changes do not change event order only beside the relevant control. Remove "Generated chronology". Preserve full chronology and embedded timelines. |
@@ -62,7 +62,7 @@ The following custom page templates were inspected for UI markup. Dynamic routes
 | /support/ | F03 |
 | /index/ | F16 |
 | /maps/ | F08 |
-| /maps/errack-citadel/ and any generated map ID | F09 |
+| /maps/harth-citadel/ and any generated map ID | F09 |
 | /relationships/ | F10 |
 | /eras/citadel/relationships/, /eras/smog/relationships/, /eras/nearsight/relationships/, /eras/entropy/relationships/ | F10; confirm generated paths and scope in build |
 | /timelines/ | F11 |
@@ -81,13 +81,13 @@ Each entry is a file-derived route candidate, not proof it is deployed. "Checked
 | /calendar/okse/ | Checked: F02; replace technical route/data copy. |
 | /degel-system/crucibus/ | Inherited: F13; individual content and layout review pending. |
 | /degel-system/degel/ | Inherited: F13; individual content and layout review pending. |
-| /degel-system/errack/ | Frontmatter sampled: F13/F19; preserve domain metadata; body visual review pending. |
+| /degel-system/harth/ | Frontmatter sampled: F13/F19; preserve domain metadata; body visual review pending. |
 | /degel-system/eye-of-visi/ | Inherited: F13; individual content and layout review pending. |
 | /degel-system/eye-of-vordr/ | Inherited: F13; individual content and layout review pending. |
 | /degel-system/ | Checked example: F12/F17; explorer wiring requires build confirmation. |
 | /degel-system/the-shards/ | Inherited: F13; individual content and layout review pending. |
 | /eras/citadel/ | Shared primer inspected: F07; check edition content and appearance. |
-| /eras/citadel/errack-citadel-map/ | F08; description verified in map data; article body review pending. |
+| /eras/citadel/harth-citadel-map/ | F08; description verified in map data; article body review pending. |
 | /eras/citadel/events/ | Checked example: F17; keep alphabetical structure. |
 | /eras/citadel/events/the-ash-winter-pilgrimage/ | Checked: F01; remove Timeline role demonstration prose, retain historical facts. |
 | /eras/citadel/events/the-breaking-of-lorndale/ | Checked: F01; remove Timeline role demonstration prose, retain historical facts. |
@@ -106,7 +106,7 @@ Each entry is a file-derived route candidate, not proof it is deployed. "Checked
 | /eras/citadel/tags/dominion/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/citadel/tags/era/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/citadel/tags/eras/ | Inherited: F17; inspect scoped results and redundant metadata. |
-| /eras/citadel/tags/errack/ | Inherited: F17; inspect scoped results and redundant metadata. |
+| /eras/citadel/tags/harth/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/citadel/tags/events/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/citadel/tags/faction/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/citadel/tags/factions/ | Inherited: F17; inspect scoped results and redundant metadata. |
@@ -145,7 +145,7 @@ Each entry is a file-derived route candidate, not proof it is deployed. "Checked
 | /eras/entropy/tags/entropy/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/entropy/tags/era/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/entropy/tags/eras/ | Inherited: F17; inspect scoped results and redundant metadata. |
-| /eras/entropy/tags/errack/ | Inherited: F17; inspect scoped results and redundant metadata. |
+| /eras/entropy/tags/harth/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/entropy/tags/events/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/entropy/tags/garmir/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/entropy/tags/intercalary/ | Inherited: F17; inspect scoped results and redundant metadata. |
@@ -181,7 +181,7 @@ Each entry is a file-derived route candidate, not proof it is deployed. "Checked
 | /eras/nearsight/tags/cells/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/nearsight/tags/era/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/nearsight/tags/eras/ | Inherited: F17; inspect scoped results and redundant metadata. |
-| /eras/nearsight/tags/errack/ | Inherited: F17; inspect scoped results and redundant metadata. |
+| /eras/nearsight/tags/harth/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/nearsight/tags/events/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/nearsight/tags/garmir/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/nearsight/tags/genetics/ | Inherited: F17; inspect scoped results and redundant metadata. |
@@ -215,7 +215,7 @@ Each entry is a file-derived route candidate, not proof it is deployed. "Checked
 | /eras/smog/tags/cells/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/smog/tags/era/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/smog/tags/eras/ | Inherited: F17; inspect scoped results and redundant metadata. |
-| /eras/smog/tags/errack/ | Inherited: F17; inspect scoped results and redundant metadata. |
+| /eras/smog/tags/harth/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/smog/tags/events/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/smog/tags/industry/ | Inherited: F17; inspect scoped results and redundant metadata. |
 | /eras/smog/tags/intercalary/ | Inherited: F17; inspect scoped results and redundant metadata. |

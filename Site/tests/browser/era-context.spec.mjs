@@ -162,7 +162,7 @@ test.describe('mobile era context', () => {
       await degelGroup.locator(':scope > summary').click();
     }
 
-    await expect(tree.getByRole('link', { name: 'Errack', exact: true })).toHaveAttribute('href', '/degel-system/errack/');
+    await expect(tree.getByRole('link', { name: 'Harth', exact: true })).toHaveAttribute('href', '/degel-system/harth/');
     await expect(page.locator('.codex-sidebar-universal__label')).toHaveCount(0);
 
     await page.locator('[data-era-sidebar-toolbar] [data-era-exit]').click();

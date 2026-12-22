@@ -44,7 +44,7 @@ eraPrimer:
     - label: Exodus fleets
       tip: Civilian pathfinders establish redundant settlements beyond mapped war corridors so humanity cannot be extinguished in one campaign.
   map:
-    src: /assets/images/errack.webp
+    src: /assets/images/harth.webp
     alt: Harth shown from orbit as the scarred homeworld at the centre of the ENTROPY era's wider Degel theatre.
     href: /maps/
     eyebrow: 'ENTROPY: Degel theatre'

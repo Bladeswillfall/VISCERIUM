@@ -6,20 +6,20 @@ description: >-
 status: published
 type: map
 era: CITADEL
-mapId: errack-citadel
-image: /assets/maps/Errack-CITADEL.webp
-mapMarkers: Assets/Maps/Errack-CITADEL.canonical.markers.json
+mapId: harth-citadel
+image: /assets/maps/Harth-CITADEL.webp
+mapMarkers: Assets/Maps/Harth-CITADEL.canonical.markers.json
 width: 7680
 height: 3840
 maxZoom: 3
 tags:
   - CITADEL
-  - errack
+  - harth
   - atlas
   - Maps
-slug: eras/citadel/errack-citadel-map
+slug: eras/citadel/harth-citadel-map
 eraStyle: e1
-sourcePath: Eras/CITADEL/Errack CITADEL Map.md
+sourcePath: Eras/CITADEL/Harth CITADEL Map.md
 giscus: true
 ---
 

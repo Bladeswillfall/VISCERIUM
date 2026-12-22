@@ -5,15 +5,15 @@ status: published
 type: map
 titleIcon: map
 era: CITADEL
-mapId: errack-citadel
-image: /assets/maps/Errack-CITADEL.webp
-mapMarkers: Assets/Maps/Errack-CITADEL.canonical.markers.json
+mapId: harth-citadel
+image: /assets/maps/Harth-CITADEL.webp
+mapMarkers: Assets/Maps/Harth-CITADEL.canonical.markers.json
 width: 7680
 height: 3840
 maxZoom: 3
 tags:
   - CITADEL
-  - errack
+  - harth
   - atlas
   - Maps
 community_id: e77074e2-e5d9-42f6-bf3e-7a0bef726bc3
@@ -24,15 +24,15 @@ Explore Harth as it is understood during **CITADEL**. Use the Atlas to pan and z
 <!-- obsidian-only:start -->
 ## Authoring map
 
-Use this view in Obsidian to place and move canonical CITADEL markers. Every public marker must link to a published lore note whose `map.id` is `errack-citadel`.
+Use this view in Obsidian to place and move canonical CITADEL markers. Every public marker must link to a published lore note whose `map.id` is `harth-citadel`.
 
 > [!authoring]+ Map controls
 > Drag to pan. Use the mouse wheel or **+ / -** to zoom. **Shift-click** to add a marker. **Right-click** for marker, layer, drawing, measurement, and map options.
 
 ```zoommap
-image: Assets/Maps/Errack-CITADEL.webp
-markers: Assets/Maps/Errack-CITADEL.canonical.markers.json
-id: errack-citadel-authoring
+image: Assets/Maps/Harth-CITADEL.webp
+markers: Assets/Maps/Harth-CITADEL.canonical.markers.json
+id: harth-citadel-authoring
 height: 720px
 width: 100%
 minZoom: 0.1

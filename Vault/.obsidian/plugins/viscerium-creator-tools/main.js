@@ -94,7 +94,7 @@ const CREATE_ACTIONS = Object.freeze([
 
 const TIER1_TITLES = new Set([
   'About VISCERIUM', 'Introduction to VISCERIUM', 'ERAS', 'CITADEL', 'SMOG', 'NEARSIGHT', 'ENTROPY',
-  'Degel', 'Errack', 'Resonance', 'Myrkild', 'Naranor',
+  'Degel', 'Harth', 'Resonance', 'Myrkild', 'Naranor',
 ]);
 const TIER2_TITLES = new Set([
   'Okse Dominion', 'Krass Dominion', 'Kingdom of Askalia', 'Republic of Askalia', 'Kingdom of Satol',

@@ -44,9 +44,9 @@ eraPrimer:
     - label: Chemical war
       tip: Smoke, gas, metal dust and occult contamination blur the boundary between weapon, workplace and environmental disaster.
   map:
-    src: /assets/maps/variants/Errack-SMOG-960.webp
+    src: /assets/maps/variants/Harth-SMOG-960.webp
     alt: The map of Harth during the SMOG era.
-    href: /maps/errack-smog/
+    href: /maps/harth-smog/
     eyebrow: "SMOG: Harth"
     label: Harth in the SMOG age
     action: Open in Atlas

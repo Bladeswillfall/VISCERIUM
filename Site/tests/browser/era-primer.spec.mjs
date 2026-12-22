@@ -8,30 +8,30 @@ const eraPages = [
     source: 'CITADEL.md',
     marker: 'Beyond the walls, the lone traveller courts death.',
     map: '/assets/images/citadel-era-map.webp',
-    mapHref: '/maps/errack-citadel/',
+    mapHref: '/maps/harth-citadel/',
   },
   {
     id: 'smog',
     title: 'SMOG',
     source: 'SMOG.md',
     marker: 'Progress has learned to march in formation.',
-    map: '/assets/maps/variants/Errack-SMOG-960.webp',
-    mapHref: '/maps/errack-smog/',
+    map: '/assets/maps/variants/Harth-SMOG-960.webp',
+    mapHref: '/maps/harth-smog/',
   },
   {
     id: 'nearsight',
     title: 'NEARSIGHT',
     source: 'NEARSIGHT.md',
     marker: 'The world can be watched from orbit and still remain unseen.',
-    map: '/assets/maps/variants/Errack-NEARSIGHT-960.webp',
-    mapHref: '/maps/errack-nearsight/',
+    map: '/assets/maps/variants/Harth-NEARSIGHT-960.webp',
+    mapHref: '/maps/harth-nearsight/',
   },
   {
     id: 'entropy',
     title: 'ENTROPY',
     source: 'ENTROPY.md',
     marker: 'The old dominion is ash. Survival has become a multi-world campaign.',
-    map: '/assets/images/errack.webp',
+    map: '/assets/images/harth.webp',
     mapHref: '/maps/',
   },
 ];
@@ -161,8 +161,8 @@ test('CITADEL map opens the canonical Atlas entry', async ({ page }) => {
   await page.goto(eraUrl('citadel'), { waitUntil: 'domcontentloaded' });
   await page.locator('[data-era-primer="citadel"] .era-primer__map-action').click();
 
-  await expect(page).toHaveURL(`${preview}/maps/errack-citadel/`);
-  await expect(page.getByRole('heading', { name: 'Errack — CITADEL', level: 1 })).toBeVisible();
+  await expect(page).toHaveURL(`${preview}/maps/harth-citadel/`);
+  await expect(page.getByRole('heading', { name: 'Harth — CITADEL', level: 1 })).toBeVisible();
   const atlas = page.locator('[data-atlas]');
   await expect(atlas).toBeVisible();
   await expect(atlas).toHaveAttribute('data-atlas-ready', 'true');

@@ -1,7 +1,7 @@
 ---
 import '../../styles/editorial-shell.css';
 import '../../styles/start-here-pages.css';
-import ErrackMapMark from './ErrackMapMark.astro';
+import HarthMapMark from './HarthMapMark.astro';
 import { attributionRouteForAsset } from '../../lib/image-attribution.ts';
 
 const eraRoutes = {
@@ -48,8 +48,8 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
     <div class="start-era-sequence" aria-label="The four eras of VISCERIUM">
       <a class="start-era-band start-era-band--citadel" href={eraRoutes.citadel}>
         <div class="start-era-band__map" aria-hidden="true">
-          <img class="start-era-band__image" src="/assets/maps/variants/Errack-CITADEL-960.webp"
-            srcset="/assets/maps/variants/Errack-CITADEL-480.webp 480w, /assets/maps/variants/Errack-CITADEL-960.webp 960w, /assets/maps/variants/Errack-CITADEL-1600.webp 1600w"
+          <img class="start-era-band__image" src="/assets/maps/variants/Harth-CITADEL-960.webp"
+            srcset="/assets/maps/variants/Harth-CITADEL-480.webp 480w, /assets/maps/variants/Harth-CITADEL-960.webp 960w, /assets/maps/variants/Harth-CITADEL-1600.webp 1600w"
             sizes="(max-width: 62rem) 100vw, 65vw" width="960" height="480"
             alt="" loading="lazy" decoding="async" />
         </div>
@@ -63,8 +63,8 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
 
       <a class="start-era-band start-era-band--smog" href={eraRoutes.smog}>
         <div class="start-era-band__map" aria-hidden="true">
-          <img class="start-era-band__image" src="/assets/maps/variants/Errack-SMOG-960.webp"
-            srcset="/assets/maps/variants/Errack-SMOG-480.webp 480w, /assets/maps/variants/Errack-SMOG-960.webp 960w, /assets/maps/variants/Errack-SMOG-1600.webp 1600w"
+          <img class="start-era-band__image" src="/assets/maps/variants/Harth-SMOG-960.webp"
+            srcset="/assets/maps/variants/Harth-SMOG-480.webp 480w, /assets/maps/variants/Harth-SMOG-960.webp 960w, /assets/maps/variants/Harth-SMOG-1600.webp 1600w"
             sizes="(max-width: 62rem) 100vw, 65vw" width="960" height="480"
             alt="" loading="lazy" decoding="async" />
         </div>
@@ -78,8 +78,8 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
 
       <a class="start-era-band start-era-band--nearsight" href={eraRoutes.nearsight}>
         <div class="start-era-band__map" aria-hidden="true">
-          <img class="start-era-band__image" src="/assets/maps/variants/Errack-NEARSIGHT-960.webp"
-            srcset="/assets/maps/variants/Errack-NEARSIGHT-480.webp 480w, /assets/maps/variants/Errack-NEARSIGHT-960.webp 960w, /assets/maps/variants/Errack-NEARSIGHT-1600.webp 1600w"
+          <img class="start-era-band__image" src="/assets/maps/variants/Harth-NEARSIGHT-960.webp"
+            srcset="/assets/maps/variants/Harth-NEARSIGHT-480.webp 480w, /assets/maps/variants/Harth-NEARSIGHT-960.webp 960w, /assets/maps/variants/Harth-NEARSIGHT-1600.webp 1600w"
             sizes="(max-width: 62rem) 100vw, 65vw" width="960" height="480"
             alt="" loading="lazy" decoding="async" />
         </div>
@@ -92,7 +92,7 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
       </a>
 
       <a class="start-era-band start-era-band--entropy" href={eraRoutes.entropy}>
-        <div class="start-era-band__map" aria-hidden="true"><ErrackMapMark /></div>
+        <div class="start-era-band__map" aria-hidden="true"><HarthMapMark /></div>
         <div class="start-era-band__copy">
           <span class="start-era-band__number">Era IV</span>
           <strong>ENTROPY</strong>
@@ -120,7 +120,7 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
 
   <section class="start-section start-place" id="start-world" aria-labelledby="start-place-title">
     <div class="start-place__image" aria-hidden="true">
-      <img src="/assets/images/errack.webp" alt="" loading="lazy" />
+      <img src="/assets/images/harth.webp" alt="" loading="lazy" />
     </div>
     <div class="start-shell start-place__copy">
 
@@ -134,9 +134,9 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
       <p>
         VISCERIUM is dark, but darkness only matters because there is something to lose. Wonder, culture, humour, ordinary work and stubborn hope are not relief from the setting; they are what gives its violence weight.
       </p>
-      <a class="start-inline-link" href="/degel-system/errack/">Explore Harth <span aria-hidden="true">→</span></a>
+      <a class="start-inline-link" href="/degel-system/harth/">Explore Harth <span aria-hidden="true">→</span></a>
       <p>
-        <a class="start-inline-link" href={attributionRouteForAsset('/assets/images/errack.webp')}>Harth artwork attribution <span aria-hidden="true">→</span></a>
+        <a class="start-inline-link" href={attributionRouteForAsset('/assets/images/harth.webp')}>Harth artwork attribution <span aria-hidden="true">→</span></a>
       </p>
     </div>
   </section>
@@ -275,7 +275,7 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
     </div>
     <nav class="start-route__fallback" aria-label="Fixed routes into the Codex">
       <span>Or explore directly:</span>
-      <a href="/degel-system/errack/">Harth</a>
+      <a href="/degel-system/harth/">Harth</a>
       <a href="/timelines/super/">Complete timeline</a>
       <a href="/eras/citadel/events/the-breaking-of-lorndale/">The Breaking of Lorndale</a>
     </nav>
@@ -300,14 +300,14 @@ const krassFlag = '/assets/images/Krass-Dominion-flag.webp';
         entropy: { title: 'ENTROPY', href: '/eras/entropy/', copy: 'Begin after the struggle reaches orbit and old mysteries become problems of survival at system scale.' },
       },
       world: {
-        culture: { title: 'Harth', href: '/degel-system/errack/', copy: 'Ground the horror in the planet, places and people that give it something meaningful to threaten.' },
+        culture: { title: 'Harth', href: '/degel-system/harth/', copy: 'Ground the horror in the planet, places and people that give it something meaningful to threaten.' },
         danger: { title: 'The Kraal Nine Signal Return', href: '/eras/nearsight/events/the-kraal-nine-signal-return/', copy: 'Start with contested evidence: a small incident that refuses to fit the explanation available to the people recording it.' },
         inheritance: { title: 'The complete timeline', href: '/timelines/super/', copy: 'Trace the causal spine and watch warnings, discoveries and mistakes change form across the ages.' },
       },
       thread: {
         resonance: { title: 'The Breaking of Lorndale', href: '/eras/citadel/events/the-breaking-of-lorndale/', copy: 'Meet Resonance as lived catastrophe before moving into later attempts to classify and standardise it.' },
         incursion: { title: 'The Kraal Nine Signal Return', href: '/eras/nearsight/events/the-kraal-nine-signal-return/', copy: 'Follow an incident where Resonance, Myrkild and scientific evidence collide without producing an easy answer.' },
-        world: { title: 'Harth', href: '/degel-system/errack/', copy: 'Move outward into geography, nations and ordinary lives that make the setting more than its threats.' },
+        world: { title: 'Harth', href: '/degel-system/harth/', copy: 'Move outward into geography, nations and ordinary lives that make the setting more than its threats.' },
         history: { title: 'The complete timeline', href: '/timelines/super/', copy: 'Follow what each age inherits from the one before it, including the things it misunderstands.' },
       },
     };

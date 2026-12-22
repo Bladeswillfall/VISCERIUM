@@ -4,15 +4,15 @@ import test from 'node:test';
 import { attributionRouteForAsset, attributionSlugForAsset } from '../src/lib/image-attribution.ts';
 
 test('image attribution routes are deterministic', () => {
-  assert.equal(attributionSlugForAsset('errack.webp'), 'attribution/images/errack-webp');
-  assert.equal(attributionRouteForAsset('/assets/images/errack.webp'), '/attribution/images/errack-webp/');
+  assert.equal(attributionSlugForAsset('harth.webp'), 'attribution/images/harth-webp');
+  assert.equal(attributionRouteForAsset('/assets/images/harth.webp'), '/attribution/images/harth-webp/');
   assert.equal(
     attributionRouteForAsset('/assets/images/degel-system/degel.webp'),
     '/attribution/images/degel-system/degel-webp/',
   );
   assert.equal(
-    attributionRouteForAsset('/assets/maps/Errack-CITADEL.webp'),
-    '/attribution/maps/errack-citadel-webp/',
+    attributionRouteForAsset('/assets/maps/Harth-CITADEL.webp'),
+    '/attribution/maps/harth-citadel-webp/',
   );
   assert.equal(
     attributionRouteForAsset('https://example.com/art/sigil.png'),

@@ -1,11 +1,11 @@
 ---
-title: "Errack SMOG map"
-description: "Attribution and provenance record for Errack SMOG map."
+title: "Harth NEARSIGHT map"
+description: "Attribution and provenance record for Harth NEARSIGHT map."
 status: published
 type: image
 humanMade: true
-asset: "/assets/maps/Errack-SMOG.webp"
-image: "/assets/maps/Errack-SMOG.webp"
+asset: "/assets/maps/Harth-NEARSIGHT.webp"
+image: "/assets/maps/Harth-NEARSIGHT.webp"
 alt:
 artist:
 artistUrl:
@@ -15,7 +15,7 @@ sourceUrl:
 credit:
 license:
 rights: "Copyright"
-usage: "Map artwork for Errack in the SMOG era."
+usage: "Map artwork for Harth in the NEARSIGHT era."
 sensitiveMedia: false
 contentWarnings: []
 tags: [attribution]
@@ -31,4 +31,4 @@ Record the artist, source, licence, rights and usage details above as provenance
 
 ## Usage notes
 
-Map artwork for Errack in the SMOG era.
+Map artwork for Harth in the NEARSIGHT era.

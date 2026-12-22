@@ -10,7 +10,7 @@ sourcePath: Degel System/Degel.md
 giscus: true
 referencedIn:
   - title: Harth
-    href: /degel-system/errack/
+    href: /degel-system/harth/
     type: location
     era: Universal
 ---

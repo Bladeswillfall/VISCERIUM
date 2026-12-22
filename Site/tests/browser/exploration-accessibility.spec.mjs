@@ -4,7 +4,7 @@ const preview = 'http://127.0.0.1:4321';
 const phone = { width: 390, height: 844 };
 
 async function useAtlasMarkerFixture(page) {
-  await page.route('**/maps/errack-citadel/', async (route) => {
+  await page.route('**/maps/harth-citadel/', async (route) => {
     const response = await route.fetch();
     const html = (await response.text()).replace(
       /(<script[^>]*data-atlas-payload[^>]*>)([\s\S]*?)(<\/script>)/,
@@ -70,7 +70,7 @@ for (const reducedMotion of ['reduce', 'no-preference']) {
     await page.setViewportSize(phone);
     await page.emulateMedia({ reducedMotion });
     await useAtlasMarkerFixture(page);
-    await page.goto(`${preview}/maps/errack-citadel/`);
+    await page.goto(`${preview}/maps/harth-citadel/`);
     const root = page.locator('[data-atlas]');
     await expect(root).toHaveAttribute('data-atlas-ready', 'true');
     await page.evaluate(() => {

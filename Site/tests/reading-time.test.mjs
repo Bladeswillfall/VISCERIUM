@@ -25,7 +25,7 @@ test('reading-time text keeps visible prose while removing non-reading syntax', 
   const markdown = `
 # The Hollowed
 
-A visible paragraph with a [reader-facing link](https://example.com) and [[Lore/Errack|Errack]].
+A visible paragraph with a [reader-facing link](https://example.com) and [[Lore/Harth|Harth]].
 
 ![Decorative image](image.webp)
 
@@ -46,7 +46,7 @@ These storyteller-only words should not affect the default lore estimate.
   const readable = readableMarkdownText(markdown);
   assert.match(readable, /The Hollowed/);
   assert.match(readable, /reader-facing link/);
-  assert.match(readable, /Errack/);
+  assert.match(readable, /Harth/);
   assert.doesNotMatch(readable, /creator-only/);
   assert.doesNotMatch(readable, /inline code/);
   assert.doesNotMatch(readable, /code block/);
