@@ -262,7 +262,7 @@ test('Okse Dominion shows its attributed World Anvil archive without changing ot
   await expect(harthArchive.locator('li')).toHaveCount(2);
   await expect(harthArchive.locator('li').nth(1)).toContainText('In reply to Dr Emily Vair-Turnbull');
   await expect(harthArchive.getByRole('link', { name: /Original Harth article/ }))
-    .toHaveAttribute('href', 'https://www.worldanvil.com/w/viscerium/a/harth-location');
+    .toHaveAttribute('href', 'https://www.worldanvil.com/w/viscerium/a/errack-location');
 
   await page.goto(`${preview}/myrkildicary/myrkild/`, { waitUntil: 'domcontentloaded' });
   await expect(page.locator('.codex-archive')).toHaveCount(0);
