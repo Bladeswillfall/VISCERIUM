@@ -1,6 +1,6 @@
 ---
-title: 'Errack: SMOG'
-description: The canonical Atlas map of Errack during the SMOG era.
+title: 'Harth: SMOG'
+description: The canonical Atlas map of Harth during the SMOG era.
 status: published
 type: map
 titleIcon: map
@@ -19,7 +19,7 @@ tags:
   - Maps
 ---
 
-This map presents Errack as it is recorded during **SMOG**. Use the Atlas view to pan and zoom across the full-resolution artwork. Canonical location markers will be added as their linked lore notes are published.
+This map presents Harth as it is recorded during **SMOG**. Use the Atlas view to pan and zoom across the full-resolution artwork. Canonical location markers will be added as their linked lore notes are published.
 
 <!-- obsidian-only:start -->
 ## Authoring map
