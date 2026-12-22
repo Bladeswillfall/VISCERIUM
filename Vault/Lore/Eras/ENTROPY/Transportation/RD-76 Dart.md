@@ -84,10 +84,6 @@ Manufactured by Sigd Aerospace, the Dart is a medium multi-role transatmospheric
 
 Rapid Deployment, model 76. Nose her into a dive and it takes but a few seconds to break the sound barrier. From the cold heights at which returning Darts refuel, the ground is a mere few minutes away. Quite how long those minutes feel depends upon where one happens to be sitting.
 
-> Through a gap in the roofs a Coalition soldier caught sight of the Dart, a little black shape falling out of the overcast sky with two pale trails behind it. The street had been remarkably quiet for a moment. Then a boom sent a flock of birds up from the eaves and another report came back off the buildings. The roar of the engines followed.
->
-> Water shivered in the gutters and a loose shutter began beating against its frame. As the Dart arrested her fall, dust rose in a great rolling mass from the street beneath her. The soldier ducked his head and screwed his eyes shut against the grit, feeling the hot air through the fabric at his neck. Above the roar of the exhaust came the hard, uneven hammering of the guns. By the time he could see again the aircraft was settling onto her landing gear, her dark sides streaked with dust.
-
 ## Development and service history
 
 Much of what a Dart does today was the subject of rather grand promises during NEARSIGHT. During [[The RD-76 Dart Plunge Trial]], a test aircraft was sent nose-first through the sound barrier, shedding heat through its sacrificial surfaces as it fell. It was the sight of the aircraft recovering into atmospheric flight under its own power that gave substance to those promises.
@@ -98,19 +94,15 @@ Much of what a Dart does today was the subject of rather grand promises during N
 >
 > He remembered sitting in the back of an older transport, watching the same stretch of street through its little window for what had felt like an age as the pilots negotiated the buildings. How quickly, he wondered, would this one get him onto the ground?
 
-The TA-42s allow a Dart to arrest her descent at low altitudes, a manoeuvre once considered too hazardous for combat. _Hoverslamming_ is the rather benign term for it; _suicide-burning_, as it is also known, better conveys the experience of those strapped into the hold. Shortening the descent reduces the time the aircraft spends exposed.
-
-By ENTROPY, the Dart had become a familiar sight in all three branches. Ground forces remember the names of the aircraft that have come back for them, and some, like the _Ebonstorm_ and the _Iron Viper_, have earned reputations of their own.
+By ENTROPY, the low-altitude arrest of a rapid descent had become part of the Dart's service. _Hoverslamming_ is the rather benign term for the manoeuvre; _suicide-burning_, as it is also known, better conveys the experience of those strapped into the hold. The TA-42s allow the pilots to spend considerably less time in an exposed descent than those flying the transports of old.
 
 ## Design
 
 ### Cockpit and flight systems
 
-Climb into the cockpit of a Dart and you'll find the pilots seated one behind the other, each nestled within the sweeping curves of their own console. Instruments lie flush with the surrounding surfaces, with the grips and switches raised where a gloved hand might readily find them. On older Darts the finish on these controls may have worn away beneath the fingers of successive pilots. The electrochromic metal enclosing the cockpit looks opaque from outside the powered aircraft; within, the pilots can regulate the light admitted through it. The metal also protects them against small-arms fire.
+The pilots sit one behind the other, each nestled within the sweeping curves of their own console. Instruments lie flush with the surrounding surfaces, with the grips and switches raised where a gloved hand might readily find them. On older Darts the finish on these controls may have worn away beneath the fingers of successive pilots. The electrochromic metal enclosing the cockpit looks opaque from outside the powered aircraft; within, the pilots can regulate the light admitted through it. The metal also protects them against small-arms fire.
 
-Fine lines of light form a three-dimensional skeleton of the Dart above the consoles. Alongside it, the projected terrain map and AI-assisted navigator help pilots find their way amongst Errack's buildings.
-
-Pilots with compatible neural interfaces can feel the aircraft's movement and the changing state of its systems. Their visors combine external sensor feeds with flight data, rendering even the cockpit floor virtually transparent. Should a sensor be damaged, a portion of the world is lost to the visor. What remains of the picture, the instruments and the view through the canopy must suffice.
+Fine lines of light form a three-dimensional skeleton of the Dart above the consoles. Alongside it, the projected terrain map and AI-assisted navigator help pilots find their way amongst Errack's buildings. Pilots with compatible neural interfaces can connect to the aircraft through their flight equipment.
 
 > She had buckled herself in and was feeling for the connection at the back of her helmet when her co-pilot spoke from the seat behind her.
 >
@@ -122,21 +114,23 @@ Pilots with compatible neural interfaces can feel the aircraft's movement and th
 >
 > Looking down, she could see the hangar floor on either side of her boots. One of the ground crew straightened and knocked his knuckles against the underside of the cockpit. The little vibration through the pedals felt reassuringly familiar.
 
+The image furnished by the visor is a composite drawn from the Dart's external sensors, overlaid with flight data. Should a sensor be damaged, a portion of the world is lost to the visor. What remains of the picture, the instruments and the view through the canopy must suffice.
+
 ### Wings and airframe
 
-There is much of the bird in the silhouette of a Dart, especially when seen in the midst of a turn. Each wing can rotate forty degrees in either direction, working with the propulsion system, whilst blended split winglets reduce wingtip vortices and drag. The aircraft owes much of its agility to its light construction; the armour afforded to the cockpit is not representative of the rest of the airframe.
+There is much of the bird in the silhouette of a Dart, especially when seen in the midst of a turn. Each wing can rotate forty degrees in either direction, working with the propulsion system, whilst blended split winglets reduce wingtip vortices and drag.
 
-Run a hand along the flank of a cold Dart and the broad faces of her plating give way quite abruptly to angular ridges. The finish has a faintly gritty feel where it has weathered. Her form is intended in part to reduce her radar return, though there is little to be done to disguise the sound of a NovaStorm under load.
+The broad faces of her plating give way quite abruptly to angular ridges. Where the finish has weathered, it feels faintly gritty beneath the hand. Her form is intended in part to reduce her radar return; the armour afforded to the cockpit is not representative of the rest of the airframe.
 
 ### Transport compartment
 
 The hold is a less glamorous place. Seats, restraints and two great sliding doors occupy much of the space. The doors settle almost flush with the fuselage when shut, the door guns having been drawn inwards to make room for them. Both the hold and cockpit can be sealed independently, allowing the former to be opened to the vacuum of space whilst the pilots remain in a pressurised environment. Unlike the Broadhead, the Dart has no rear loading ramp; anything carried in her hold must fit through one of the side doors.
 
-The seats fold away or can be removed entirely. Four reinforced AESIR seats face the doors; GARMIR require more room still, with accommodation for one per side. Reinforced anchorages allow mixed fireteams to travel together. Watch a GARMIR climb out of a Dart: unable to stand to their full height within the hold, they must lean out beneath the doorframe before straightening themselves outside.
+The seats fold away or can be removed entirely. Four reinforced AESIR seats face the doors; GARMIR require more room still, with accommodation for one per side. Reinforced anchorages allow mixed fireteams to travel together. Even when the seats have been removed, a GARMIR must stoop beneath the doorframe before straightening to their full height outside.
 
 At the rear sit the two door gunners. Their seats follow curved rails, allowing them to face outwards at lower speeds or turn forwards when the doors are closed for faster flight.
 
-With the doors shut, the hold smells of sweat and the warm, stale air that comes back through the vents. The engines are muffled here, their deeper notes travelling through the deck and into the seats.
+With the doors shut, the hold smells of sweat and the warm, stale air that comes back through the vents. The occupants may see precious little of Errack until the doors open.
 
 > For a brief while the straps lay loose against his breastplate and the little pouch upon his thigh lifted clear of his leg. Across the aisle a man was trying to coax a twisted buckle flat with his thumb. A high whine rose through the bass of the engines; the man abandoned the buckle and got both hands onto his restraints.
 >
@@ -148,7 +142,43 @@ With the doors shut, the hold smells of sweat and the warm, stale air that comes
 
 Two TA-42 _NovaStorm_ engines account for much of the Dart's distinctive roar. A further pair of VK-10 thrusters sit beneath the nose. At the rear of each NovaStorm is a broad, flattened exhaust nozzle, its articulated surfaces directing the thrust. The inner faces of an old nozzle bear a dull, mottled discolouration from the heat; the outer edges catch the light quite sharply.
 
-At idle there is a deep thrum through the airframe. Under load a higher whine rises within the engines, all but swallowed by the roar of the exhaust. The engine note changes as the NovaStorms transition between atmospheric and rocket operation; in vacuum, their vibration can still be felt through the aircraft.
+Under load, a higher whine rises within the engines, all but swallowed by the exhaust. The note changes as the NovaStorms transition between atmospheric and rocket operation; in vacuum, their vibration can still be felt through the aircraft.
+
+The NovaStorms work both in atmosphere and in vacuum, allowing the Dart to pass between the vessels above Errack and the land below. She can descend from orbit but carries insufficient fuel to return unaided. Returning aircraft must refuel some fifty kilometres above the surface, near the upper reaches of the stratosphere. Independent journeys between worlds are beyond the Dart's intended role.
+
+Her articulated wings and vectored thrust allow for stable vertical take-off and landing (VTOL). A landing strip is a luxury on Errack, where many of the places from which people need retrieving bear little resemblance to what they once were.
+
+### Armament
+
+A standard Dart carries a KW-42 beneath its nose and two Mk.82s in the transport hold. With the doors open in atmosphere, the smell of hot propellant from the guns mingles with the air coming in from outside.
+
+The three-barrel, chain-driven KW-42 (_KampfWerkzeug_, or Combat Tool) uses a dual feeder for its 35 × 228 mm ammunition. The smaller Mk.82 was derived from the seven-barrel Mk.66 _Judgement_, whose barrels number one for each Nadir. The Mk.82's three barrels make it better suited to the confines of the hold.
+
+Coalition weapons use cased telescopic ammunition (CTA) or caseless ammunition (CA). The KW-42 uses CTA airburst or high explosive squash head rounds, while the Mk.82 fires caseless UVc rounds which produce intense ultraviolet light and heat upon detonation.
+
+## Operational employment
+
+Beside a Broadhead, a Dart looks rather diminutive. The great transatmospheric heavy-lift cargo vessels are readily distinguished by their forward-swept wings and carry far more matériel and personnel than a Dart. Where the streets are too narrow for a Broadhead to set down, a Dart may still find room.
+
+For the ICAV, the Dart ferries people between the Coalition's vessels and the surface, often escorting Broadheads. On the ground, ICDF Darts carry fresh troops and supplies one way, wounded men and women the other. The ICSC makes use of her speed to move specialists and command personnel on sensitive assignments. She may remain in support of troops she has delivered, though a dedicated gunship is better suited to prolonged engagements. Smaller utility aircraft serve reconnaissance and liaison duties.
+
+> Through a gap in the roofs a Coalition soldier caught sight of the Dart, a little black shape falling out of the overcast sky with two pale trails behind it. The street had been remarkably quiet for a moment. Then a boom sent a flock of birds up from the eaves and another report came back off the buildings. The roar of the engines followed.
+>
+> Water shivered in the gutters and a loose shutter began beating against its frame. As the Dart arrested her fall, dust rose in a great rolling mass from the street beneath her. The soldier ducked his head and screwed his eyes shut against the grit, feeling the hot air through the fabric at his neck. Above the roar of the exhaust came the hard, uneven hammering of the guns. By the time he could see again the aircraft was settling onto her landing gear, her dark sides streaked with dust.
+
+The seats and anchorages in a Dart's hold allow service crews to exchange passenger accommodation for stretchers, supplies, recovery equipment or alternative armament. More substantial alterations to the airframe and integrated systems require Sigd Aerospace or an authorised engineering facility. Adapted Darts also furnished Sigd with a starting point for a dedicated gunship.
+
+A Dart passing through hostile territory is often accompanied by a pair of armed Autonomous Escort Aircraft. The little wingmen need not share her destination; their endurance and the nature of the assignment dictate how far they can accompany her. The crews hope to see all three aircraft return, though the loss of an unmanned escort in defence of those aboard the Dart is an accepted cost should her own defences fail.
+
+## Survival and service
+
+The Dart's light construction leaves much of her protection to active countermeasures. Threat warnings appear before the pilots' eyes, and the aircraft carries flares, decoys and electronic countermeasures.
+
+The Dart also carries an ablative laser point defence system intended to damage incoming missiles before they reach her. It places demands on the aircraft's electrical and thermal resources, and its effectiveness varies with atmospheric conditions and the state of its sensors. A Dart may remain quite capable of flight after damage has deprived her of this protection. Should she be carrying wounded, her pilots must bring them home all the same.
+
+### Maintenance and service culture
+
+The articulated wings, independently pressurised compartments and engines capable of operating in vacuum all require their share of attention. After a flight, the nozzle surfaces can still be heard ticking as they cool.
 
 > The engineer rapped the edge of a nozzle with the back of his knuckle, then bent to peer into the dark recess behind it. The metal was still warm from the last flight.
 >
@@ -156,45 +186,11 @@ At idle there is a deep thrum through the airframe. Under load a higher whine ri
 >
 > His apprentice had been standing beside the Dart when it landed. With the noise still ringing in his ears, he was quite prepared to take the engineer's word for it.
 
-The NovaStorms work both in atmosphere and in vacuum, allowing the Dart to pass between the vessels above Errack and the land below. She can descend from orbit but carries insufficient fuel to return unaided. Returning aircraft must refuel some fifty kilometres above the surface, near the upper reaches of the stratosphere. Independent journeys between worlds are beyond the Dart's intended role.
-
-Her articulated wings and vectored thrust allow for stable vertical take-off and landing (VTOL). A landing strip is a luxury on Errack, where many of the places from which people need retrieving bear little resemblance to what they once were.
-
-### Survivability and countermeasures
-
-The Dart's light construction leaves much of her protection to active countermeasures. Threat warnings appear before the pilots' eyes, and the aircraft carries flares, decoys and electronic countermeasures.
-
-The Dart also carries an ablative laser point defence system intended to damage incoming missiles before they reach her. It places demands on the aircraft's electrical and thermal resources, and its effectiveness varies with atmospheric conditions and the state of its sensors. A Dart may remain quite capable of flight after damage has deprived her of this protection.
-
-#### Autonomous escorts
-
-A Dart passing through hostile territory is often accompanied by a pair of armed Autonomous Escort Aircraft. The little wingmen need not share her destination; their endurance and the nature of the assignment dictate how far they can accompany her. The crews hope to see all three aircraft return, though the loss of an unmanned escort in defence of those aboard the Dart is an accepted cost should her own defences fail.
-
-## Operational employment
-
-Beside a Broadhead, a Dart looks rather diminutive. The great transatmospheric transports are readily distinguished by their forward-swept wings and carry far more matériel and personnel than a Dart. Where the streets are too narrow for a Broadhead to set down, a Dart may still find room. The sustained, low rumble of the larger aircraft is familiar to Dart crews assigned to escort them, sometimes with autonomous wingmen in attendance.
-
-For the ICAV, the Dart ferries people between the Coalition's vessels and the surface. On the ground, ICDF Darts carry fresh troops and supplies one way, wounded men and women the other. The ICSC makes use of her speed to move specialists and command personnel on sensitive assignments. She may remain in support of troops she has delivered, though a dedicated gunship is better suited to prolonged engagements. Smaller utility aircraft serve reconnaissance and liaison duties.
-
-## Armament
-
-A standard Dart carries a KW-42 beneath its nose and two Mk.82s in the transport hold.
-
-Within the hold, the deep reports of the KW-42 can be felt through the deck. The Mk.82s have a much sharper note, their mounts shuddering under fire. With the doors open in atmosphere, the smell of hot propellant mingles with the air coming in from outside.
-
-The three-barrel, chain-driven KW-42 (_KampfWerkzeug_, or Combat Tool) uses a dual feeder for its 35 × 228 mm ammunition. The smaller Mk.82 was derived from the seven-barrel Mk.66 _Judgement_, whose barrels number one for each Nadir. The Mk.82's three barrels make it better suited to the confines of the hold.
-
-Coalition weapons use cased telescopic ammunition (CTA) or caseless ammunition (CA). The KW-42 uses CTA airburst or high explosive squash head rounds, while the Mk.82 fires caseless UVc rounds which produce intense ultraviolet light and heat upon detonation.
-
-## Service and maintenance
-
-The seats and anchorages in a Dart's hold allow service crews to exchange passenger accommodation for stretchers, supplies, recovery equipment or alternative armament. More substantial alterations to the airframe and integrated systems require Sigd Aerospace or an authorised engineering facility. Adapted Darts also furnished Sigd with a starting point for a dedicated gunship.
-
-The articulated wings, independently pressurised compartments and engines capable of operating in vacuum all require their share of attention. After a flight, the nozzle surfaces can still be heard ticking as they cool.
-
 Amongst the branch insignia and squadron markings on older Darts are grinning maws, painted beasts and symbols of older beliefs. Tally marks commemorate engagements and recoveries; names survive successive crews and callsigns, some in memoriam. Inside the cockpit, a charm or keepsake might be amongst the few things left of a former crew. Maintenance personnel can be particular about which markings get painted over.
 
 ## Notable aircraft
+
+Few Darts survive long enough to accumulate much of a history. Many are lost in the very places from which they have been sent to retrieve others. Of those which do make it back, not all will fly again. There are a handful, however, whose names have survived the loss of crews, the replacement of much of their plating and years of service. Ground forces remember those names.
 
 ### Ebonstorm
 
@@ -206,11 +202,10 @@ There are tales of the _Ebonstorm_ which make Etterlen sound rather tame by comp
 
 ### Iron Viper
 
-The _Iron Viper_ is a considerably uglier old bird. Look along her fuselage: weld upon weld, remnants of blast marks and patches of metal that have little hope of matching the finish of their surroundings. Known amongst the ICAV for her kill count, she is said to have taken more hits and survived to fly again than any other Dart in the fleet.
+The _Iron Viper_ is a considerably uglier old bird, her fuselage a mass of welds, remnants of blast marks and patches of metal that have little hope of matching the finish of their surroundings. Known amongst the ICAV for her kill count, she is said to have taken more hits and survived to fly again than any other Dart in the fleet.
 
 The _Viper_ has had several pilots, not all of whom came home. Almost all of her passengers, however, have lived, many escaping with little more than minor injuries.
 
 Like a scarred and thoroughly disgruntled old veteran, she returns to the air again and again. Back in the hangar there is a little space that is hers, and members of the ICAV and ICDF have been known to decorate it as a mark of respect.
-
 
 Artwork: PeterPrime · © Jake Saunders (Elias Vail) · [Original artwork](https://www.deviantart.com/peterprime/art/RD-76-Dart-926977318). Front and rear concept views supplied for review; see image attribution records for provenance.
