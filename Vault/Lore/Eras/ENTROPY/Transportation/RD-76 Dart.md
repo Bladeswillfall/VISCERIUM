@@ -15,7 +15,7 @@ contributors:
 era: ENTROPY
 navigation:
   section: transportation
-updated: 2026-12-15
+updated: 2026-12-22
 tags:
   - Dart
   - Imperium
@@ -102,15 +102,9 @@ By ENTROPY, the Dart had become a familiar sight in all three branches. Ground f
 
 Climb into the cockpit of a Dart and you'll find the pilots seated one behind the other, each nestled within the sweeping curves of their own console. Instruments lie flush with the surrounding surfaces, with the grips and switches raised where a gloved hand might readily find them. On older Darts the finish on these controls may have worn away beneath the fingers of successive pilots. The electrochromic metal enclosing the cockpit looks opaque from outside the powered aircraft; within, the pilots can regulate the light admitted through it. The metal also protects them against small-arms fire.
 
-Fine lines of light form a three-dimensional skeleton of the Dart above the consoles. Nearby, ridges and valleys rise from the contours of a projected map of Errack; navigational information can also be laid over the view through the canopy.
+Fine lines of light form a three-dimensional skeleton of the Dart above the consoles. Alongside it, the projected terrain map and AI-assisted navigator help pilots find their way amongst Errack's buildings.
 
-In the tight confines of Errack's built-up areas, the AI-assisted navigator helps the pilots make sense of the surrounding maze of structures, detect obstacles and find a route through.
-
-Pilots with compatible neural interfaces can plug themselves into the Dart through their flight equipment. Alongside the picture furnished by their visors comes a sensory impression of the aircraft's movement and the changing state of its systems. The familiar grips and switches are still there for those flying without the interface, or when it fails.
-
-To a pilot wearing their flight helmet, even the floor of the cockpit need not obscure what lies beneath it. Look down and there, beyond one's boots, is Errack. A composite image drawn from the external sensors allows the visor to render the obstructing portions of the aircraft virtually transparent, even for the pilot seated at the rear.
-
-Flight data, navigation and warnings accompany the image, which remains available in darkness. Should a sensor be damaged, a portion of the world is lost to the visor. What remains of the picture, the instruments and the view through the canopy must suffice.
+Pilots with compatible neural interfaces can feel the aircraft's movement and the changing state of its systems. Their visors combine external sensor feeds with flight data, rendering even the cockpit floor virtually transparent. Should a sensor be damaged, a portion of the world is lost to the visor. What remains of the picture, the instruments and the view through the canopy must suffice.
 
 > She had buckled herself in and was feeling for the connection at the back of her helmet when her co-pilot spoke from the seat behind her.
 >
@@ -132,9 +126,7 @@ Run a hand along the flank of a cold Dart and the broad faces of her plating giv
 
 The hold is a less glamorous place. Seats, restraints and two great sliding doors occupy much of the space. The doors settle almost flush with the fuselage when shut, the door guns having been drawn inwards to make room for them. Both the hold and cockpit can be sealed independently, allowing the former to be opened to the vacuum of space whilst the pilots remain in a pressurised environment.
 
-Eight conventional soldiers sit in two forward-facing rows of four. The seats fold away independently or can be removed entirely; for a full complement of AESIR, four reinforced seats are fitted back towards the middle of the aircraft, two facing each door. GARMIR require more room still, with accommodation for one per side. Reinforced anchorages allow larger personnel to be secured whilst seated amongst their smaller comrades, without rearranging the entire hold for a mixed fireteam.
-
-Watch a GARMIR climb out of a Dart. Unable to stand to their full height within the hold, they must lean out beneath the doorframe before straightening themselves outside. Getting one in is a similarly awkward affair. Once aboard, they travel seated and secured like the others, albeit taking up a fair share of the room.
+The seats fold away or can be removed entirely. Four reinforced AESIR seats face the doors; GARMIR require more room still, with accommodation for one per side. Reinforced anchorages allow mixed fireteams to travel together. Watch a GARMIR climb out of a Dart: unable to stand to their full height within the hold, they must lean out beneath the doorframe before straightening themselves outside.
 
 At the rear sit the two door gunners. Their seats follow curved rails, allowing them to face outwards at lower speeds or turn forwards when the doors are closed for faster flight.
 
@@ -148,7 +140,7 @@ With the doors shut, the hold smells of sweat and the warm, stale air that comes
 
 Two TA-42 _NovaStorm_ engines account for much of the Dart's distinctive roar. A further pair of VK-10 thrusters sit beneath the nose. At the rear of each NovaStorm is a broad, flattened exhaust nozzle, its articulated surfaces directing the thrust. The inner faces of an old nozzle bear a dull, mottled discolouration from the heat; the outer edges catch the light quite sharply.
 
-At idle there is a deep thrum through the airframe. Under load a higher whine rises from within the engines and is all but swallowed by the roar of the exhaust. In atmosphere, the hot gases spill from the nozzles in broad ribbons, their luminous fringes wavering in the turbulent air. The engine note changes as the NovaStorms transition between atmospheric and rocket operation; in vacuum, their vibration can still be felt through the aircraft.
+At idle there is a deep thrum through the airframe. Under load a higher whine rises within the engines, all but swallowed by the roar of the exhaust. The engine note changes as the NovaStorms transition between atmospheric and rocket operation; in vacuum, their vibration can still be felt through the aircraft.
 
 > The engineer rapped the edge of a nozzle with the back of his knuckle, then bent to peer into the dark recess behind it. The metal was still warm from the last flight.
 >
@@ -170,19 +162,11 @@ The Dart also carries an ablative laser point defence system intended to damage 
 
 A Dart passing through hostile territory is often accompanied by a pair of armed Autonomous Escort Aircraft. The little wingmen need not share her destination; their endurance and the nature of the assignment dictate how far they can accompany her. The crews hope to see all three aircraft return, though the loss of an unmanned escort in defence of those aboard the Dart is an accepted cost should her own defences fail.
 
-### Emergency and survival equipment
-
-Crews who find themselves stranded have the Dart's distress beacon, portable emergency communications equipment, first-aid supplies and provisions to draw upon. What is packed amongst those provisions depends upon where they are likely to find themselves.
-
 ## Operational employment
 
-Beside a Lance, a Dart looks rather diminutive. The great transatmospheric transports can carry considerably more personnel and matériel, but lack much of the Dart's agility. Lances are the aircraft Darts most commonly escort, their two silhouettes often seen together and sometimes flanked by autonomous wingmen.
+Beside a Broadhead, a Dart looks rather diminutive. The great transatmospheric heavy-lift cargo vessels carry matériel and formations of enhanced infantry that would never fit through a Dart's doors. Their sustained, low rumble is familiar to Dart crews assigned to escort them, sometimes with autonomous wingmen in attendance.
 
-Between the Coalition's light utility aircraft and its heavy transports, the Dart carries and recovers smaller groups within the atmosphere and between orbit and the surface. She may remain in support of the troops she has delivered, though a dedicated gunship is better suited to a prolonged exchange of fire. Her modest hold limits the matériel she can carry, and orbital operations depend on the availability of refuelling infrastructure.
-
-A Lance can take aboard formations of enhanced infantry and bulky cargo that would never fit through a Dart's doors. The sustained, low rumble of its engines befits its size. At the other end of the scale, the light utility aircraft have little room beyond that afforded to a handful of passengers. Nimble and rather higher in pitch, they are well suited to reconnaissance and liaison work.
-
-The Darts of the ICAV are familiar to those who live aboard the Coalition's vessels, ferrying people to the surface and back again, accompanying Lances and bringing home the stranded. For the ICDF on the ground, fresh troops and supplies travel one way, wounded men and women the other; on other assignments a Dart remains in support of ground forces. The ICSC makes use of her speed to transport specialists and command personnel on sensitive assignments.
+For the ICAV, the Dart ferries people between the Coalition's vessels and the surface. On the ground, ICDF Darts carry fresh troops and supplies one way, wounded men and women the other. The ICSC makes use of her speed to move specialists and command personnel on sensitive assignments. She may remain in support of troops she has delivered, though a dedicated gunship is better suited to prolonged engagements. Smaller utility aircraft serve reconnaissance and liaison duties.
 
 ## Armament
 
@@ -190,65 +174,17 @@ A standard Dart carries a KW-42 beneath its nose and two Mk.82s in the transport
 
 Within the hold, the deep reports of the KW-42 can be felt through the deck. The Mk.82s have a much sharper note, their mounts shuddering under fire. With the doors open in atmosphere, the smell of hot propellant mingles with the air coming in from outside.
 
-### Weaponry
+The three-barrel, chain-driven KW-42 (_KampfWerkzeug_, or Combat Tool) uses a dual feeder for its 35 × 228 mm ammunition. The smaller Mk.82 was derived from the seven-barrel Mk.66 _Judgement_, whose barrels number one for each Nadir. The Mk.82's three barrels make it better suited to the confines of the hold.
 
-#### KW-42 — 35 mm autocannon
+Coalition weapons use cased telescopic ammunition (CTA) or caseless ammunition (CA). The KW-42 uses CTA airburst or high explosive squash head rounds, while the Mk.82 fires caseless UVc rounds which produce intense ultraviolet light and heat upon detonation.
 
-The KW-42, or _KampfWerkzeug_ (Combat Tool), is a three-barrel, chain-driven 35 × 228 mm autocannon. Its barrel arrangement prolongs service life and limits heat accumulation; a dual feeder accommodates two ammunition types.
+## Service and maintenance
 
-#### Mk.82 — 12.7 mm machine gun
+The seats and anchorages in a Dart's hold allow service crews to exchange passenger accommodation for stretchers, supplies, recovery equipment or alternative armament. More substantial alterations to the airframe and integrated systems require Sigd Aerospace or an authorised engineering facility. Adapted Darts also furnished Sigd with a starting point for a dedicated gunship.
 
-Derived from the Mk.66 _Judgement_, the Mk.82 is a smaller machine gun designed to fit within the Dart's transport hold without impeding its passengers. The Judgement has seven barrels, one for each Nadir; the Mk.82 has three. It provides supporting fire against infantry and lightly armoured targets.
+The articulated wings, independently pressurised compartments and engines capable of operating in vacuum all require their share of attention. After a flight, the nozzle surfaces can still be heard ticking as they cool.
 
-### Alternative armament
-
-Service crews may fit approved alternative armament to suit an assignment. Additional weapons and their associated equipment can come at the expense of passenger or cargo space.
-
-### Ammunition
-
-All rounds used by the Imperium Coalition are either **C**ased **T**elescopic **A**mmunition - **CTA** for short - or **C**aseless **A**mmunition - **CA** for short. As such, ejection ports are still used on all weaponry for the purpose of clearing dud rounds in the case of CA ammunition or for clearing the case of a CTA round.
-
-#### 35 mm HESH
-
-35 × 228 mm CTA High Explosive Squash Head rounds; these are often reserved for harder targets and are equally effective at being anti-structure as well as anti-armour rounds, creating high-pressure shockwaves and shrapnel upon impact.
-
-#### 35 mm ABM
-
-35 × 228 mm CTA airburst rounds utilising electronically programmed charges to adjust detonation ranges. This allows the airburst round to penetrate thinner targets and then detonate once on the other side or detonate at certain heights above a target for maximum effectiveness.
-
-#### 12.7 mm UVc
-
-12.7 × 99 mm UVc CA rounds. This caseless ammunition contains a small explosive charge and a mixture of dry chemicals that, upon detonation, burn at an incredibly high temperature whilst creating intense UVc light.
-
-## Production and maintenance
-
-The maintenance crews have rather more to contend with than those tending conventional atmospheric transports. The articulated wings, independently pressurised compartments and engines capable of working in vacuum all require their share of attention.
-
-After a flight, the nozzle surfaces can still be heard ticking as they cool.
-
-Stand two old Darts beside one another in a hangar and you might struggle to find a panel that matches. Welds trace the outlines of former damage, replacement panels differ in colour, and much of the original finish may have disappeared beneath the work of successive maintenance crews. The _Iron Viper_ is perhaps the best-known example.
-
-Crews and operational callsigns may change with reassignments, whilst an aircraft's serial and name can survive them all.
-
-## Variants and mission configurations
-
-The occupants of a Dart's hold are by no means always soldiers. The seats can be rearranged or removed to make room for approved mission equipment. Service crews can carry out much of this work themselves, although some configurations require a workshop.
-
-The aircraft retains its RD-76 designation through these changes. Distinct variants arise from alterations to the airframe or its integrated systems, carried out by Sigd Aerospace or an authorised engineering facility.
-
-The standard configurations accommodate eight conventional soldiers, four AESIR or two GARMIR, with mixed groups carried where space and payload allow. Larger formations of GARMIR are better entrusted to the Lance.
-
-In a medical evacuation Dart the seats give way to stretchers and medical equipment, with room left for those tending the wounded. On supply runs, cargo is secured to anchorages where the passengers would otherwise sit.
-
-Fire support configurations may devote some or all of the passenger accommodation to alternative armament and associated equipment without alterations to the airframe. The hold may also be adapted for search and rescue, recovery or specialist electronic support.
-
-The adapted Darts furnished Sigd Aerospace with a starting point for the development of a dedicated gunship. Much of the engineering could be inherited from the Dart programme, whilst the space previously devoted to passengers could be given over to the needs of a purpose-built combat aircraft.
-
-## Aircraft identity and service culture
-
-There are Darts which look altogether more ferocious than their neighbours in the hangar, and it has very little to do with what Sigd Aerospace did to them. Amidst the branch insignia and squadron markings one finds grinning maws, painted beasts and the symbols of rather older beliefs. Some crew members evidently take comfort in the likeness of a totem upon the nose of their aircraft. Tally marks commemorating engagements and recoveries accumulate on the fuselage alongside the names of those who have flown her, some in memoriam.
-
-Inside the cockpit, a charm or a keepsake might be amongst the few things left of a former crew. Maintenance personnel can be particular about which markings get painted over in the course of repairs, long after the pilots who put them there have moved on.
+Amongst the branch insignia and squadron markings on older Darts are grinning maws, painted beasts and symbols of older beliefs. Tally marks commemorate engagements and recoveries; names survive successive crews and callsigns, some in memoriam. Inside the cockpit, a charm or keepsake might be amongst the few things left of a former crew. Maintenance personnel can be particular about which markings get painted over.
 
 ## Notable aircraft
 
