@@ -135,6 +135,14 @@ export function installSmartTooltips(root = document) {
         if (meta.childNodes.length) meta.append(' ');
         meta.append(field);
       }
+      const phonetic = trigger.getAttribute('data-glossary-phonetic-pronunciation');
+      if (phonetic) {
+        const field = doc.createElement('span');
+        field.className = 'glossary-phonetic';
+        field.textContent = 'Pronounced: ' + phonetic;
+        if (meta.childNodes.length) meta.append(' ');
+        meta.append(field);
+      }
       const definition = doc.createElement('div');
       definition.className = 'glossary-definition';
       definition.textContent = content;
