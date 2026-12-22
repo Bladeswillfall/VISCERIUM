@@ -156,7 +156,7 @@ The patterns are seldom apparent upon examination of intact skin. An anatomist w
 
 Attunement may be present from birth, whether through inheritance or mutation, or acquired through exposure to a rare crystalline substance known as [Tideglass](var:tideglass).
 
-During a flare of the Wyrdweave, when it draws close to the surface of Errack, Tideglass may bloom beneath the soil. Its growth is sustained by the Wyrdweave rather than by sunlight; deposits may develop far from the surface.
+During a flare of the Wyrdweave, when it draws close to the surface of Harth, Tideglass may bloom beneath the soil. Its growth is sustained by the Wyrdweave rather than by sunlight; deposits may develop far from the surface.
 
 The means by which Tideglass is administered vary between cultures, as do the rites surrounding its use. It is commonly reduced to a powder and inhaled, or taken in liquid. A less abrupt experience is not necessarily a less dangerous one.
 
