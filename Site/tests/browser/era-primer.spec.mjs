@@ -63,6 +63,21 @@ for (const era of eraPages) {
     await expect(map.locator('.era-primer__map-art')).toHaveAttribute('href', /\/attribution\//);
     await expect(map.locator('img')).toHaveAttribute('src', era.map);
 
+    // The artwork fills the frame inside its border, without Markdown image gutters.
+    const mapEdgeGap = await map.evaluate((element) => {
+      const frame = element.getBoundingClientRect();
+      const artwork = element.querySelector('img').getBoundingClientRect();
+      const left = frame.left + element.clientLeft;
+      const top = frame.top + element.clientTop;
+      return Math.max(
+        Math.abs(artwork.left - left),
+        Math.abs(artwork.top - top),
+        Math.abs(artwork.right - left - element.clientWidth),
+        Math.abs(artwork.bottom - top - element.clientHeight),
+      );
+    });
+    expect(mapEdgeGap).toBeLessThanOrEqual(1);
+
     const geometry = await primer.evaluate((element) => {
       const mapElement = element.querySelector('.era-primer__map');
       const essentials = [...element.querySelectorAll('.era-primer__essential')];
