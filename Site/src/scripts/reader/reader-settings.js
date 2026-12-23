@@ -222,7 +222,6 @@ class VisceriumReaderSettings extends HTMLElement {
 
     const trigger = this.querySelector('[data-reader-settings-trigger]');
     const panel = this.querySelector('[data-reader-settings-panel]');
-    const close = this.querySelector('[data-reader-settings-close]');
     const sensitiveToggle = this.querySelector('[data-reader-sensitive-toggle]');
     const previewsToggle = this.querySelector('[data-reader-previews-toggle]');
     const themeOptions = [...this.querySelectorAll('[data-reader-theme-option]')];
@@ -230,24 +229,32 @@ class VisceriumReaderSettings extends HTMLElement {
 
     if (!(trigger instanceof HTMLButtonElement) || !(panel instanceof HTMLElement)) return;
 
+    const openLabel = trigger.title;
+    const closeLabel = trigger.dataset.closeLabel || openLabel;
+
+    const setExpanded = (expanded) => {
+      trigger.setAttribute('aria-expanded', String(expanded));
+      const label = expanded ? closeLabel : openLabel;
+      trigger.setAttribute('aria-label', label);
+      trigger.title = label;
+    };
+
     const closePanel = ({ restoreFocus = false } = {}) => {
       panel.hidden = true;
-      trigger.setAttribute('aria-expanded', 'false');
+      setExpanded(false);
       if (restoreFocus) trigger.focus();
     };
 
     const openPanel = () => {
       panel.hidden = false;
-      trigger.setAttribute('aria-expanded', 'true');
-      close?.focus();
+      setExpanded(true);
+      panel.querySelector('#reader-settings-title')?.focus();
     };
 
     trigger.addEventListener('click', () => {
       if (panel.hidden) openPanel();
-      else closePanel();
+      else closePanel({ restoreFocus: true });
     }, { signal });
-
-    close?.addEventListener('click', () => closePanel({ restoreFocus: true }), { signal });
 
     document.addEventListener('pointerdown', (event) => {
       if (!panel.hidden && event.target instanceof Node && !this.contains(event.target)) closePanel();

@@ -169,6 +169,7 @@ test('enabled private contact form exercises every changed control', async ({ pa
   const form = page.locator('form.contact-form');
   await expect(form).toBeVisible();
   await expect(form).toHaveAttribute('action', enabledContactEndpoint);
+  await expect(form.getByRole('link', { name: 'Privacy notice' })).toHaveAttribute('href', '/privacy/');
 
 
   await page.locator('#contact-name').fill('Review Test');

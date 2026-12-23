@@ -23,3 +23,5 @@ tags:
 Choose a year to explore the Okse calendar. Engimanutur marks the turn of the year, with an additional day in leap years.
 
 [Calendar:ID-0001]
+
+For the detail page, see the [Okse Calendar Detail](/calendar/okse/).

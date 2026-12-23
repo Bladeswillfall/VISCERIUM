@@ -17,6 +17,10 @@ const routes = [
   ['Okse', '/eras/citadel/nations/okse-dominion/'],
   ['support', '/support/'],
   ['contact', '/contact/'],
+  ['privacy', '/privacy/'],
+  ['community guidelines', '/community-guidelines/'],
+  ['copyright', '/copyright/'],
+  ['accessibility', '/accessibility/'],
 ];
 
 const skipTargetRoutes = [

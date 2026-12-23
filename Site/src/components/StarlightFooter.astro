@@ -1,6 +1,6 @@
 ---
 import Pagination from '@astrojs/starlight/components/Pagination.astro';
-import { classifyCodexPage } from '../lib/page-kind.mjs';
+import { classifyCodexPage, isDocumentPage } from '../lib/page-kind.mjs';
 import ArticleDates from './ArticleDates.astro';
 import CodexEditLink from './CodexEditLink.astro';
 import ContributorStrip from './ContributorStrip.astro';
@@ -23,7 +23,7 @@ const pageKind = classifyCodexPage(starlightRoute.entry.data, starlightRoute.ent
   <div class="codex-site-footer sl-flex">
     <div class="meta sl-flex">
       <CodexEditLink />
-      <ArticleDates />
+      {!isDocumentPage(pageKind.slug) && <ArticleDates />}
     </div>
   </div>
 </div>

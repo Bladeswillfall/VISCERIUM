@@ -116,7 +116,7 @@ test('readers can disable previews across reloads without disabling links', asyn
   await expect(page.getByRole('button', { name: 'Preview Resonance', exact: true }).first()).toBeAttached();
   await page.locator('[data-reader-settings-trigger]').click();
   await page.locator('label:has([data-reader-previews-toggle])').click();
-  await page.locator('[data-reader-settings-close]').click();
+  await page.getByRole('button', { name: 'Close reader settings', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Preview Resonance', exact: true })).toHaveCount(0);
   await page.reload();
   await link.hover();

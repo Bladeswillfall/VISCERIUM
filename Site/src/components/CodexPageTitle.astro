@@ -3,8 +3,9 @@ import { getCollection } from 'astro:content';
 import '../styles/storyteller-view.css';
 import { resolveFrontmatterReference } from '../lib/frontmatter-reference.mjs';
 import { attributionRouteForAsset } from '../lib/image-attribution.ts';
-import { classifyCodexPage } from '../lib/page-kind.mjs';
+import { classifyCodexPage, isDocumentPage } from '../lib/page-kind.mjs';
 import ArticleReadingTime from './ArticleReadingTime.astro';
+import ArticleDates from './ArticleDates.astro';
 import CalendarDateBadge from './calendar/CalendarDateBadge.astro';
 import CodexIcon from './CodexIcon.astro';
 import CodexEditLink from './CodexEditLink.astro';
@@ -73,6 +74,10 @@ const headerClass = entry.type === 'image' ? 'codex-header-image codex-header-im
 const titleIcon = entry.titleIcon ?? entry.icon;
 const slugPath = entry.slug ?? starlightRoute.entry.id.replace(/\.(md|mdx)$/, '');
 const normalisedSlugPath = normaliseSlug(slugPath);
+const documentPage = isDocumentPage(normalisedSlugPath);
+const headerOrder = documentPage
+  ? ['breadcrumbs', 'title', 'reading-time', 'document-meta']
+  : ['title', 'reading-time', 'breadcrumbs'];
 const isDegelSystemIndex = normalisedSlugPath === 'degel-system';
 const breadcrumbParts = slugPath === 'index' ? [] : normalisedSlugPath.split('/').filter(Boolean);
 const breadcrumbEntries = await getCollection('docs');
@@ -197,38 +202,48 @@ const breadcrumbs = breadcrumbParts.map((part, index) => {
     </figure>
   </>
 )}
-{!isExplorationPage && (
-  <h1 id="_top" class:list={{ 'codex-page-title': Boolean(titleIcon) }}>
-    {titleIcon && <CodexIcon spec={titleIcon} class="codex-title-icon" />}
-    <span>{entry.title}</span>
-    {entry.pronunciation && <span class="codex-title-pronunciation">{entry.pronunciation}</span>}
-  </h1>
-)}
-{!isExplorationPage && <ArticleReadingTime />}
-{!isExplorationPage && breadcrumbs.length > 0 && (
-  <nav class="codex-breadcrumbs" aria-label={t('viscerium.article.breadcrumbs')}>
-    <a href="/" class="codex-breadcrumb-item">
-      <CodexIcon spec="home" class="codex-breadcrumb-icon" />
-      <span>{t('viscerium.article.home')}</span>
-    </a>
-    {breadcrumbs.map((crumb) => (
+{!isExplorationPage && headerOrder.map((part) => (
+  <>
+    {part === 'title' && (
+      <h1 id="_top" class:list={{ 'codex-page-title': Boolean(titleIcon), 'codex-document-title': documentPage }}>
+        {titleIcon && <CodexIcon spec={titleIcon} class="codex-title-icon" />}
+        <span>{entry.title}</span>
+        {entry.pronunciation && <span class="codex-title-pronunciation">{entry.pronunciation}</span>}
+      </h1>
+    )}
+    {part === 'reading-time' && <ArticleReadingTime />}
+    {part === 'breadcrumbs' && breadcrumbs.length > 0 && (
+      <nav class="codex-breadcrumbs" aria-label={t('viscerium.article.breadcrumbs')}>
+        <a href="/" class="codex-breadcrumb-item">
+          <CodexIcon spec="home" class="codex-breadcrumb-icon" />
+          <span>{t('viscerium.article.home')}</span>
+        </a>
+        {breadcrumbs.map((crumb) => (
+          <>
+            <span aria-hidden="true">/</span>
+            {crumb.current ? (
+              <span class="codex-breadcrumb-item" aria-current="page">
+                {crumb.icon && <CodexIcon spec={crumb.icon} class="codex-breadcrumb-icon" />}
+                <span>{crumb.label}</span>
+              </span>
+            ) : (
+              <a href={crumb.href} class="codex-breadcrumb-item">
+                {crumb.icon && <CodexIcon spec={crumb.icon} class="codex-breadcrumb-icon" />}
+                <span>{crumb.label}</span>
+              </a>
+            )}
+          </>
+        ))}
+      </nav>
+    )}
+    {part === 'document-meta' && (
       <>
-        <span aria-hidden="true">/</span>
-        {crumb.current ? (
-          <span class="codex-breadcrumb-item" aria-current="page">
-            {crumb.icon && <CodexIcon spec={crumb.icon} class="codex-breadcrumb-icon" />}
-            <span>{crumb.label}</span>
-          </span>
-        ) : (
-          <a href={crumb.href} class="codex-breadcrumb-item">
-            {crumb.icon && <CodexIcon spec={crumb.icon} class="codex-breadcrumb-icon" />}
-            <span>{crumb.label}</span>
-          </a>
-        )}
+        <ArticleDates document />
+        <hr class="codex-document-divider" />
       </>
-    ))}
-  </nav>
-)}
+    )}
+  </>
+))}
 {showStubNotice && (
   <div class="codex-stub-notice-wrap">
     <aside class="codex-stub-notice" aria-labelledby="codex-stub-notice-title">

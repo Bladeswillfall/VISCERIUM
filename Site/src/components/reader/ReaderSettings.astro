@@ -31,9 +31,11 @@ const sensitiveMediaManifestJson = JSON.stringify(sensitiveMediaManifest).replac
     aria-controls="reader-settings-panel"
     aria-label={t('viscerium.settings.open')}
     title={t('viscerium.settings.open')}
+    data-close-label={t('viscerium.settings.close')}
     data-reader-settings-trigger
   >
-    <CodexIcon spec="settings" />
+    <CodexIcon spec="settings" class="reader-settings-icon-open" />
+    <CodexIcon spec="close" class="reader-settings-icon-close" />
   </button>
 
   <div
@@ -45,25 +47,11 @@ const sensitiveMediaManifestJson = JSON.stringify(sensitiveMediaManifest).replac
     data-reader-settings-panel
   >
     <div class="reader-settings-heading">
-      <div>
-
-        <h2 id="reader-settings-title">{t('viscerium.settings.title')}</h2>
-      </div>
-      <button
-        class="reader-settings-close"
-        type="button"
-        aria-label={t('viscerium.settings.close')}
-        data-reader-settings-close
-      >
-        <CodexIcon spec="close" />
-      </button>
+      <h2 id="reader-settings-title" tabindex="-1">{t('viscerium.settings.title')}</h2>
     </div>
 
     <fieldset class="reader-settings-section" data-reader-theme-group>
-      <legend>
-        <CodexIcon spec="palette" class="reader-settings-section-icon" />
-        <span>{t('viscerium.settings.appearance')}</span>
-      </legend>
+      <legend>{t('viscerium.settings.appearance')}</legend>
       <div class="reader-theme-options">
         <label>
           <input type="radio" name="reader-theme" value="auto" data-reader-theme-option />
@@ -113,10 +101,7 @@ const sensitiveMediaManifestJson = JSON.stringify(sensitiveMediaManifest).replac
     </fieldset>
 
     <fieldset class="reader-settings-section">
-      <legend>
-        <CodexIcon spec="visibility" class="reader-settings-section-icon" />
-        <span>{t('viscerium.settings.content')}</span>
-      </legend>
+      <legend>{t('viscerium.settings.content')}</legend>
       <label class="reader-settings-switch-row">
         <span>
           <strong>{t('viscerium.settings.concealSensitive')}</strong>
