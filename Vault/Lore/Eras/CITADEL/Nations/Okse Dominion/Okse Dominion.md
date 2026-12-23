@@ -101,16 +101,14 @@ tags:
   - faction
   - Factions
   - Nations
-updated: 2026-08-23
-word_count: 2599
+updated: 2026-12-21
+word_count: 2107
 community_id: 95761564-e482-4b06-971a-e619e32dd711
 ---
 
 :::caution[Content warning]
 This article contains references to slavery, coercion, brutality, and systemic exploitation.
 :::
-
-This article is a work in progress.
 
 **Iron roots, blood fruit.**
 The **Okse Dominion does not wait to learn what will kill it. It braces first.** Across the [[Halvmane Mountains]], the Oksmun have taken an old Vetruxi virtue - endurance - and built walls, armies, mines and laws around it until survival became something that could be counted, stocked, guarded and forced from somebody else's back.
@@ -124,9 +122,9 @@ They are still fishers, farmers, herders, smiths, sailors and families huddled a
 ## [Icon:location] A Dominion of Several Weathers
 There is no single Okse landscape, only several varieties of inconvenience. The highlands rise into tundra and sheer mountain country; elsewhere temperate rainforest crowds the stone, deciduous woodland gives way to conifer, and rivers bind inland settlements to the coast. Snow buries one road while rain turns another to sucking mud. Oksmun have opinions about which is worse. Those opinions are usually loud.
 
-At [[Aldaness]], the Sverd trölla gulf brings foreign crews, salt, seafood and enough trade to soften some of the Dominion's suspicion of outsiders. Music and drink spill around a city still watched by [[Aldaborg fortress]], patrol boats and pyres kept for things that do not stay dead politely. Far inland, [[Hjalliberg]] sits between three mountains where tundra stands within reach of temperate rainforest; game, furs and wood make a different kind of Oksmun wealth. South of [[Lore/Eras/CITADEL/Nations/Okse Dominion/Regions/Halvmaneheimr/Settlements/Valenheim|Valenheim]], [[Vagrvik]] crowds two rivers and the [[Issvatn river|Issvatn]] carries trade north. On the western gulf, [[Strondverdir]] watches the approaches toward [[Republic of Askal|Askal]] from beneath the coastal mountains.
+At [[Aldaness]], the Sverd trölla gulf brings foreign crews, salt, seafood and enough trade to soften some of the Dominion's suspicion of outsiders. Music and drink spill around a city still watched by [[Aldaborg fortress]], patrol boats and pyres kept for things that do not stay dead politely. Far inland, the ancient city of [[Hjalliberg]] sits between three mountains where tundra stands within reach of temperate rainforest; game, furs and wood make a different kind of Oksmun wealth. South of [[Lore/Eras/CITADEL/Nations/Okse Dominion/Regions/Halvmaneheimr/Settlements/Valenheim|Valenheim]], [[Vagrvik]] crowds two rivers. The Dominion's largest port, [[Hofn Heillfranvagr]], lies here; the [[Issvatn river|Issvatn]] carries trade north to the black stone of the capital and the [[Mestrvirki]]. On the western gulf, [[Strondverdir]] watches the approaches toward [[Republic of Askal|Askal]], its road inland sheltered beneath the coastal mountains.
 
-They do not all live like Valenheimers. A fisher in Aldaness, a hunter outside Hjalliberg and a labourer in a Valenheim oil yard may share gods, colours, kinship and the same irritating belief that everyone else complains too much; their days still smell different. Fish guts and salt. Wet bark and blood. Hot iron, oil and old snow.
+Resonant engineering and industry have transformed Valenheim, but the Oksmun do not all live like Valenheimers. A fisher in Aldaness, a hunter outside Hjalliberg and a labourer in a Valenheim oil yard may share gods, colours, kinship and the same irritating belief that everyone else complains too much; their days still smell different. Fish guts and salt. Wet bark and blood. Hot iron, oil and old snow.
 
 ### What survives
 The Oksmun praise stamina and endurance above almost everything else. That does not make every Oksmun a warrior. It makes warrior virtues hard to keep out of ordinary life. A roof is good if it survives winter. A blade is good if it still takes an edge after abuse. A worker earns respect by finishing the job. A child who falls is expected to get back up before somebody turns sympathy into mockery.
@@ -154,27 +152,18 @@ There is warmth here too, because otherwise nobody would bother defending any of
 
 The Okse still raid and pillage for labour as their ancestors raided for wealth, cattle, prestige and captives. Industrialisation did not erase the old practice; it gave the state more places to put the people dragged home.
 
-Thralls and Ambátts work the oil pits, mines and forges, marked by masters who may call the system necessity long after necessity has become profit. Some are raised to Leysingi and find freedom does not scrub the mine from a person's face or other people's memory. The Dominion's ugliest habit is not simply cruelty. It is its talent for making cruelty sound practical.
+Thralls and Ambátts work the oil pits, mines and forges, marked by masters who may call the system necessity long after necessity has become profit. Some are raised to Leysingi and find freedom does not scrub the mine from a person's face or other people's memory.
 
 Rauthrbak Min is that argument given stone walls. Prison, mine, forge and place of punishment fold together inside the Halvmane Mountains until confinement and production are difficult to separate. Its harsher traditions have attracted people who enjoy suffering for reasons far less defensible than state necessity, but the Dominion does not need every overseer to be a sadist. The machine works perfectly well with men who think they are doing their duty.
 
 ## [Icon:bar-chart] Black Gold
 Oil arrived in a culture already obsessed with self-sufficiency and found itself immediately useful. It treats weapons and armour against rust, feeds lamps through long winters, supplies industry and powers specialised fire-weapons. In a wetter settlement it keeps metal from rotting. In a forge it extends what can be done. In a harbour it fills barrels where old raiding holds once expected plunder.
 
-The visual change is easy to romanticise: darkened steel, black smoke, steady lamps, longboats heavy with trade. The social change is uglier. Oil pulls labour toward dangerous extraction, deepens the Dominion's appetite for slaves and makes places such as Rauthrbak economically harder to condemn. New deposits promise security, wealth and military advantage, so exploration keeps moving into terrain where the cheapest person to lose is usually the person already in chains.
+Longboats sit heavy with barrels of oil; black smoke hangs over the forges. Oil pulls labour toward dangerous extraction, deepens the Dominion's appetite for slaves and makes places such as Rauthrbak economically harder to condemn. New deposits promise security, wealth and military advantage, so exploration keeps moving into terrain where the cheapest person to lose is usually the person already in chains.
 
 The Oksmun did not stop using whale, pork and beef fat. They did what they usually do: kept the old thing, added the useful new thing, and then built a system around both.
 
-### Major exports
-**Ore and ingots.** Mines and metalworks make raw and worked metal one of the Dominion's most guarded sources of wealth.
-
-**Arms and armour.** Oksmun-made equipment carries a reputation for hard use, darkened steel and the same preference for durability that shapes their walls.
-
-**Structural engineers.** The people who make the Dominion so difficult to invade have discovered that foreign rulers will pay extremely well to borrow the talent.
-
-**Oil.** Increasingly important to lighting, metalwork, industry and war — and increasingly difficult to separate from the coerced labour that extracts it.
-
-The contradiction is difficult to miss: the Dominion prides itself on self-sufficiency while depending heavily on imported slave labour to feed the industry that makes that independence possible.
+Foreign rulers pay well for Oksmun ore, ingots, arms and armour, and for the engineers who make their own country so difficult to invade. The wealth of those trades rests in part upon labour brought home in chains. Ralof's old ambition of independence has left his descendants dependent upon the people they take from other shores.
 
 ## [Icon:wyrd] Power Under Seal
 Few Resonants emerge within the Dominion, but those who do are too useful to be left alone. [[Law-Muld-991|Muld]] and [[Law-Svar-a56|Svar]] affinities are the clearest examples.
@@ -194,38 +183,10 @@ Oksmun warfare is easiest to understand by looking at the shield. Broad, angular
 
 Oil extends the same philosophy into flame. Engineering extends it into fortification. Raiding extends it into labour and supply. An Oksmun army is dangerous not because every soldier is some frothing berserker, but because the culture behind him understands roads, walls, metal, stores and the miserable value of preparing before everybody else.
 
-That power carries attitude with it. The Okse can look at the Krass and say, with some historical justification, that softer choices eventually required harder neighbours. The Krass can look back and ask whether a nation that survives by putting chains on other people has confused endurance with righteousness.
-
-## [Icon:map] Faces of the Dominion
-The Dominion works best as a hub when its settlements are allowed to disagree with one another. **Valenheim is not the entire Okse experience; it is the most concentrated expression of it.**
-
-**[[Lore/Eras/CITADEL/Nations/Okse Dominion/Regions/Halvmaneheimr/Settlements/Valenheim|Valenheim]]** — The Dominion's fortified heart, where black stone, river trade, Resonant engineering and industrial growth gather behind the [[Mestrvirki]].
-
-**Rauthrbak Min** — A mountain prison whose mines, forges and punishments make the Dominion's habit of turning suffering into output difficult to ignore.
-
-**[[Vagrvik]]** — A bustling city between two rivers, linked to Valenheim by the [[Issvatn river|Issvatn]] and home to the Dominion's largest port, [[Hofn Heillfranvagr]].
-
-**[[Aldaness]]** — A wealthy gulf settlement shaped by foreign trade, seafood, year-round beacon pyres and an openness outsiders do not always expect from the Okse.
-
-**[[Hjalliberg]]** — An ancient mountainside city between three peaks, where nearby tundra and temperate rainforest supply game, fur and timber.
-
-**[[Strondverdir]]** — A western-gulf city guarding approaches toward [[Republic of Askal|Askal]], tied inland by a north-south road sheltered beneath the coastal mountains.
-
 ## [Icon:fauna] A Country That Bites Back
-The Dominion's wildlife follows the same rule as its people: endure the climate or become somebody else's meal. Thick-furred animals dominate the cold country. Highland cattle graze open slopes. Deer, wolves, bears and foxes haunt the wooded zones, while berries and fungi fill the softer ground beneath the trees. [[Sigdfugl]] hunt overhead. Whales, seals, pike and [[Elvormr]] turn the rivers and sea into their own contested territories.
+Thick-furred animals dominate the cold country. Highland cattle graze open slopes. Deer, wolves, bears and foxes haunt the wooded zones, while berries and fungi fill the softer ground beneath the trees. [[Sigdfugl]] hunt overhead. Whales, seals, pike and [[Elvormr]] turn the rivers and sea into their own contested territories.
 
-Mammoths are the most Oksmun answer to the question of what to do with something enormous: tame it, armour the idea in military language and turn the beast into a living battering ram.
-
-## [Icon:character] The Character of the Okse
-Strip away the black steel and the oil smoke and the Oksmun are not complicated to understand. **They hate being helpless.**
-
-Everything else follows from how far they are willing to go to avoid it. They build too thick, store too much, train too hard and distrust the useful thing they cannot control. They can be generous inside the hall and merciless beyond it; deeply loyal to family and perfectly capable of benefiting from another family's chains. Their history gives them reasons for both pride and paranoia.
-
-That is why the Dominion works best when it is neither romantic Viking hardiness nor faceless industrial cruelty. It is both, layered together. Timber villages and black-stone forts. Whale tallow and oil lamps. Raiders and clerks. Bone charms on armour designed by engineers. An old song sung in a forge that did not exist in the singer's grandfather's time.
-
-They did not abandon what they were after the Vetruxi split.
-
-They took it somewhere harsher.
+The Oksmun tame mammoths for war, turning the beasts into living battering rams.
 
 <!-- viscerium:storyteller:start -->
 

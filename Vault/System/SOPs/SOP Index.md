@@ -42,6 +42,8 @@ Do not renumber an existing SOP to close a gap.
 | `SOP-015` | Capture a private dated creator journal and seal the day's vault activity | [[015 - Daily Journal Workflow SOP]] |
 | `SOP-016` | Review or steer VISCERIUM work across Daily, Weekly, Monthly, Quarterly, or Yearly periods | [[016 - Chronicle Workflow SOP]] |
 
+| `SOP-017` | Curate lore and select what to develop, establish, imply or leave unknown | [[017 - Lore Curation and Implied Depth SOP]] |
+
 ## Verification and development tools
 
 Use [[Checklists/Checklist Index|Checklist Index]] after the article work is complete.

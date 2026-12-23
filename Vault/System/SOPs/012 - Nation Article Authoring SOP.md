@@ -143,6 +143,10 @@ Research provides constraints and questions. It does not become canon automatica
 
 Keep encyclopaedic facts in Lore. Follow [[Storyteller View SOP]] for practical story guidance.
 
+## Curate for publication
+
+Apply [[017 - Lore Curation and Implied Depth SOP]] before publication checks. Use the development questions above to test coherence, not as mandatory public sections. Select thematic anchors and retain incidental detail at the appropriate depth.
+
 ## Verification checklists
 
 Use these after the article work is complete:
