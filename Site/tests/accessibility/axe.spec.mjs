@@ -9,9 +9,9 @@ const routes = [
   ['start here', '/start-here/'],
   ['article', '/eras/citadel/'],
   ['calendar', '/calendar/'],
-  ['world graph', '/graph/'],
+  ['world graph', '/index/'],
   ['relationships', '/relationships/'],
-  ['atlas', '/maps/errack-citadel/'],
+  ['atlas', '/maps/harth-citadel/'],
   ['Askalia', '/eras/citadel/nations/republic-of-askalia/'],
   ['Satol', '/eras/citadel/nations/kingdom-of-satol/'],
   ['Okse', '/eras/citadel/nations/okse-dominion/'],
@@ -21,8 +21,8 @@ const routes = [
 
 const skipTargetRoutes = [
   '/relationships/',
-  '/graph/',
-  '/maps/errack-citadel/',
+  '/index/',
+  '/maps/harth-citadel/',
   '/eras/citadel/relationships/',
   '/eras/smog/relationships/',
   '/eras/nearsight/relationships/',
@@ -35,7 +35,7 @@ const boundaryRoutes = [
     '.relationship-control select',
     '.relationship-explorer__reset',
   ]],
-  ['atlas', '/maps/errack-citadel/', [
+  ['atlas', '/maps/harth-citadel/', [
     '.atlas-search input',
     '.atlas__reset',
   ]],
@@ -155,21 +155,20 @@ test('audited legacy articles expose semantic headings and no dead image wrapper
     expect(filenameAlts, `${path} should not expose filenames as image alternatives`).toEqual([]);
   }
 
-  for (const path of [
-    '/eras/citadel/nations/republic-of-askalia/',
-    '/eras/citadel/nations/kingdom-of-satol/',
+  for (const [path, headings] of [
+    ['/eras/citadel/nations/republic-of-askalia/', ['History', 'Government and politics', 'People and society', 'Trade and industry', 'Defence and security', 'Places of note', 'Wildlife']],
+    ['/eras/citadel/nations/kingdom-of-satol/', ['History', 'People', 'Major Exports', 'Wildlife']],
+    ['/eras/citadel/nations/krass-dominion/', ['History', 'People', 'Major Exports', 'Wildlife', 'Armed forces']],
   ]) {
     await page.goto(`${baseUrl}${path}`, { waitUntil: 'networkidle' });
-    for (const heading of ['History', 'People', 'Major Exports', 'Wildlife']) {
-      const element = page.getByRole('heading', { name: heading, exact: true });
-      await expect(element).toHaveCount(1);
-      expect(await element.evaluate((node) => node.tagName)).toBe('H2');
+    for (const heading of headings) {
+      await expect(page.getByRole('heading', { name: heading, exact: true, level: 2 })).toHaveCount(1);
     }
   }
 });
 
 test('audited image alternatives do not expose filenames', async ({ page }) => {
-  await page.goto(`${baseUrl}/degel-system/errack/`, { waitUntil: 'networkidle' });
+  await page.goto(`${baseUrl}/degel-system/harth/`, { waitUntil: 'networkidle' });
   const filenameAlts = await page.locator('main img[alt]').evaluateAll((images) => images
     .map((image) => image.getAttribute('alt') ?? '')
     .filter((alt) => /\.(?:avif|gif|jpe?g|png|svg|webp)$/i.test(alt.trim())));

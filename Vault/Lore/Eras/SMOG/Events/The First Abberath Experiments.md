@@ -6,6 +6,7 @@ published: 2026-10-02
 updated: 2026-10-02
 status: published
 type: event
+titleIcon: event
 era: SMOG
 headerImage:
 calendarDate:
@@ -47,25 +48,25 @@ related:
 
 %% Working chronology pin. Date is deliberately approximate and remains editable until the wider chronology is reconciled. Do not infer a continuous research programme from neighbouring pins. %%
 
-## Summary
+## [Icon:article] Summary
 
 Two previously separate problems met: bodies that could be extensively reconstructed, and weapons ordinary bodies could no longer support.
 
-## Context and Course
+## [Icon:event] Context and Course
 
 The early work was experimental and institution-specific. It should not imply that all Hollowed research or heavy-weapons programmes shared the same aims.
 
-## Consequences and Memory
+## [Icon:status] Consequences and Memory
 
 The Abberath concept emerged: a reconstructed former Resonant built around strength, endurance and weapon carriage rather than recovery of ordinary human form.
 
-## Related
+## [Icon:relationships] Related
 
 This pin belongs to a local research lineage. Similar work elsewhere may be unknown to its participants and only connected retrospectively by later scholars.
 
 <!-- viscerium:storyteller:start -->
 
-## Storyteller View
+## [Icon:codex] Storyteller View
 
 Treat this as a thread to pull later, not a complete account. Preserve uncertainty around institutions, personnel, locations and exact dates until those stories are developed.
 

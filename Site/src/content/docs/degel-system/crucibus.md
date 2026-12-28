@@ -5,6 +5,7 @@ description: >-
   barren desert on the other.
 status: published
 type: article
+sidebarIcon: globe
 slug: degel-system/crucibus
 sourcePath: Degel System/Crucibus.md
 giscus: true

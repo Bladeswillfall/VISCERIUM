@@ -46,7 +46,7 @@
   }
 
   .expressive-code .copy button {
-    border-radius: 8px !important;
+    border-radius: var(--codex-radius-control) !important;
   }
 
   .expressive-code .copy button div {

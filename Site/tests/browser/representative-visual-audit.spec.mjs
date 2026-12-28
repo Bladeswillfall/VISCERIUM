@@ -13,9 +13,9 @@ for (const theme of ['dark', 'light']) {
       await page.addInitScript((selectedTheme) => {
         localStorage.setItem('starlight-theme', selectedTheme);
       }, theme);
-      await page.goto('http://127.0.0.1:4321/degel-system/errack/', { waitUntil: 'networkidle' });
+      await page.goto('http://127.0.0.1:4321/degel-system/harth/', { waitUntil: 'networkidle' });
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-      await expect(page.getByRole('heading', { level: 1, name: 'Errack' })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1, name: 'Harth' })).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
 
       const layout = await page.evaluate(() => ({

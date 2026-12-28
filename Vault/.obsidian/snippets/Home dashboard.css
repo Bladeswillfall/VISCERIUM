@@ -38,8 +38,6 @@
   --max-width: 100%;
   --file-line-width: 100%;
   color: var(--vc-home-text);
-  container-name: viscerium-home;
-  container-type: inline-size;
 }
 
 /* Home owns the visible page title and keeps the workspace chrome quiet. */
@@ -53,8 +51,9 @@
 .markdown-preview-view.viscerium-home .markdown-preview-sizer,
 .markdown-preview-view.viscerium-home.is-readable-line-width .markdown-preview-sizer,
 .markdown-source-view.mod-cm6.viscerium-home .cm-sizer {
-  width: min(var(--vc-home-max), calc(100% - (var(--file-margins) * 2))) !important;
+  width: 100% !important;
   max-width: var(--vc-home-max) !important;
+  container: viscerium-home / inline-size;
   margin-inline: auto !important;
   padding-inline: 0 !important;
   box-sizing: border-box;
@@ -75,10 +74,10 @@
 .viscerium-home .vc-header-figure { display: none !important; }
 
 /* -------------------------------------------------------------------------- */
-/* Shared callout reset                                                       */
+/* Shared callout reset: outrank theme callout variants only inside Home.     */
 /* -------------------------------------------------------------------------- */
 
-.viscerium-home .callout:is(
+body .viscerium-home .callout[data-callout]:is(
   [data-callout="home-hero"],
   [data-callout="home-continue"],
   [data-callout="home-attention"],
@@ -93,13 +92,29 @@
   border-radius: 0;
   background: transparent;
   box-shadow: none;
+  min-width: 0;
 }
 
-.viscerium-home .callout:is([data-callout="home-hero"], [data-callout="home-secondary"]) > .callout-title {
+body .viscerium-home .callout[data-callout][data-callout^="home-"] > .callout-content {
+  margin: 0 !important;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+body .viscerium-home .callout[data-callout][data-callout^="home-"] > .callout-content > :first-child {
+  margin-block-start: 0;
+}
+
+body .viscerium-home .callout[data-callout][data-callout^="home-"] > .callout-title {
+  transform: none;
+}
+
+body .viscerium-home .callout[data-callout]:is([data-callout="home-hero"], [data-callout="home-secondary"]) > .callout-title {
   display: none;
 }
 
-.viscerium-home .callout:is([data-callout="home-hero"], [data-callout="home-secondary"]) > .callout-content {
+body .viscerium-home .callout[data-callout]:is([data-callout="home-hero"], [data-callout="home-secondary"]) > .callout-content {
   padding: 0;
 }
 
@@ -107,7 +122,7 @@
 /* Hero / creator invitation                                                  */
 /* -------------------------------------------------------------------------- */
 
-.viscerium-home .callout[data-callout="home-hero"] {
+body .viscerium-home .callout[data-callout][data-callout="home-hero"] {
   position: relative;
   min-height: var(--vc-home-hero-art-height);
   margin-inline: -18px;
@@ -117,7 +132,7 @@
   isolation: isolate;
 }
 
-.viscerium-home .callout[data-callout="home-hero"]::before {
+body .viscerium-home .callout[data-callout][data-callout="home-hero"]::before {
   content: "";
   position: absolute;
   top: 0;
@@ -135,7 +150,7 @@
   mask-image: linear-gradient(to bottom, #000 0%, #000 54%, rgb(0 0 0 / 78%) 68%, rgb(0 0 0 / 28%) 84%, transparent 100%);
 }
 
-.viscerium-home .callout[data-callout="home-hero"]::after {
+body .viscerium-home .callout[data-callout][data-callout="home-hero"]::after {
   content: "";
   position: absolute;
   top: 0;
@@ -277,7 +292,7 @@
 .viscerium-home button.vc-home-button:hover:not(:disabled) {
   background: var(--vc-home-button-hover);
   color: #f2ede4;
-  transform: translateY(-1px);
+  transform: none;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 9%), inset 0 -3px 0 rgb(0 0 0 / 38%), 0 2px 3px rgb(0 0 0 / 22%);
 }
 
@@ -350,7 +365,7 @@
 /* Editorial section headings                                                 */
 /* -------------------------------------------------------------------------- */
 
-.viscerium-home .callout:is(
+body .viscerium-home .callout[data-callout]:is(
   [data-callout="home-continue"],
   [data-callout="home-attention"],
   [data-callout="home-chronicle"],
@@ -360,7 +375,7 @@
   margin-top: 28px;
 }
 
-.viscerium-home .callout:is(
+body .viscerium-home .callout[data-callout]:is(
   [data-callout="home-continue"],
   [data-callout="home-attention"],
   [data-callout="home-chronicle"],
@@ -377,7 +392,7 @@
   color: #e7e2d9;
 }
 
-.viscerium-home .callout:is(
+body .viscerium-home .callout[data-callout]:is(
   [data-callout="home-continue"],
   [data-callout="home-attention"],
   [data-callout="home-chronicle"],
@@ -391,7 +406,7 @@
   background: #2d2b28;
 }
 
-.viscerium-home .callout:is(
+body .viscerium-home .callout[data-callout]:is(
   [data-callout="home-continue"],
   [data-callout="home-attention"],
   [data-callout="home-chronicle"],
@@ -401,7 +416,7 @@
   display: none;
 }
 
-.viscerium-home .callout:is(
+body .viscerium-home .callout[data-callout]:is(
   [data-callout="home-continue"],
   [data-callout="home-attention"],
   [data-callout="home-chronicle"],
@@ -418,10 +433,10 @@
   letter-spacing: 0;
   line-height: 1.15;
   text-transform: none;
-  white-space: nowrap;
+  white-space: normal;
 }
 
-.viscerium-home .callout:is(
+body .viscerium-home .callout[data-callout]:is(
   [data-callout="home-continue"],
   [data-callout="home-attention"],
   [data-callout="home-chronicle"],
@@ -437,15 +452,15 @@
   mask: var(--vc-home-section-icon) center / contain no-repeat;
 }
 
-.viscerium-home .callout[data-callout="home-continue"] { --vc-home-section-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3a9 9 0 1 1-8.3 5.5L1 6v7h7L5.3 10.3A7 7 0 1 0 12 5V3Zm-1 4h2v5.2l3.4 2-1 1.7L11 13.3V7Z'/%3E%3C/svg%3E"); }
-.viscerium-home .callout[data-callout="home-attention"] { --vc-home-section-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 1 21h22L12 2Zm-1 7h2v6h-2V9Zm0 8h2v2h-2v-2Z'/%3E%3C/svg%3E"); }
-.viscerium-home .callout[data-callout="home-chronicle"] { --vc-home-section-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3h2v2h10V3h2v2h2v16H3V5h2V3Zm0 7v9h14v-9H5Z'/%3E%3C/svg%3E"); }
-.viscerium-home .callout[data-callout="home-activity"] { --vc-home-section-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 14h4v7H4v-7Zm6-5h4v12h-4V9Zm6-6h4v18h-4V3Z'/%3E%3C/svg%3E"); }
-.viscerium-home .callout[data-callout="home-navigate"] { --vc-home-section-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2 4 8 6 2-6 2-4 8-4-8-6-2 6-2 4-8Zm0 6-2 4 2 4 2-4-2-4Z'/%3E%3C/svg%3E"); }
+body .viscerium-home .callout[data-callout][data-callout="home-continue"] { --vc-home-section-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3a9 9 0 1 1-8.3 5.5L1 6v7h7L5.3 10.3A7 7 0 1 0 12 5V3Zm-1 4h2v5.2l3.4 2-1 1.7L11 13.3V7Z'/%3E%3C/svg%3E"); }
+body .viscerium-home .callout[data-callout][data-callout="home-attention"] { --vc-home-section-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 1 21h22L12 2Zm-1 7h2v6h-2V9Zm0 8h2v2h-2v-2Z'/%3E%3C/svg%3E"); }
+body .viscerium-home .callout[data-callout][data-callout="home-chronicle"] { --vc-home-section-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3h2v2h10V3h2v2h2v16H3V5h2V3Zm0 7v9h14v-9H5Z'/%3E%3C/svg%3E"); }
+body .viscerium-home .callout[data-callout][data-callout="home-activity"] { --vc-home-section-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 14h4v7H4v-7Zm6-5h4v12h-4V9Zm6-6h4v18h-4V3Z'/%3E%3C/svg%3E"); }
+body .viscerium-home .callout[data-callout][data-callout="home-navigate"] { --vc-home-section-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 2 4 8 6 2-6 2-4 8-4-8-6-2 6-2 4-8Zm0 6-2 4 2 4 2-4-2-4Z'/%3E%3C/svg%3E"); }
 
-.viscerium-home .callout[data-callout="home-attention"] > .callout-title .callout-title-inner::before { background: var(--vc-home-red); }
+body .viscerium-home .callout[data-callout][data-callout="home-attention"] > .callout-title .callout-title-inner::before { background: var(--vc-home-red); }
 
-.viscerium-home .callout:is(
+body .viscerium-home .callout[data-callout]:is(
   [data-callout="home-continue"],
   [data-callout="home-attention"],
   [data-callout="home-chronicle"],
@@ -468,11 +483,11 @@
 /* Continue working                                                           */
 /* -------------------------------------------------------------------------- */
 
-.viscerium-home .callout[data-callout="home-continue"] { margin-bottom: 36px; }
+body .viscerium-home .callout[data-callout][data-callout="home-continue"] { margin-bottom: 36px; }
 
 .viscerium-home .vc-home-continue-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -672,7 +687,7 @@
 /* Needs attention                                                            */
 /* -------------------------------------------------------------------------- */
 
-.viscerium-home .callout[data-callout="home-attention"] {
+body .viscerium-home .callout[data-callout][data-callout="home-attention"] {
   margin-top: 0;
   margin-bottom: 38px;
   overflow: hidden;
@@ -681,13 +696,13 @@
   background: linear-gradient(145deg, #251c1a, #1d1918);
 }
 
-.viscerium-home .callout[data-callout="home-attention"] > .callout-title {
+body .viscerium-home .callout[data-callout][data-callout="home-attention"] > .callout-title {
   padding: 17px 18px 0;
   margin: 0;
 }
 
-.viscerium-home .callout[data-callout="home-attention"] > .callout-title::after { background: #3b2824; }
-.viscerium-home .callout[data-callout="home-attention"] > .callout-title .callout-title-inner { color: #e3d7d2; }
+body .viscerium-home .callout[data-callout][data-callout="home-attention"] > .callout-title::after { background: #3b2824; }
+body .viscerium-home .callout[data-callout][data-callout="home-attention"] > .callout-title .callout-title-inner { color: #e3d7d2; }
 
 .viscerium-home .vc-home-attention-summary {
   display: grid;
@@ -806,15 +821,15 @@
 /* Chronicle + Progress                                                       */
 /* -------------------------------------------------------------------------- */
 
-.viscerium-home .callout[data-callout="home-secondary"] > .callout-content {
+body .viscerium-home .callout[data-callout][data-callout="home-secondary"] > .callout-content {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
-.viscerium-home .callout[data-callout="home-secondary"] > .callout-content > p { display: none; }
+body .viscerium-home .callout[data-callout][data-callout="home-secondary"] > .callout-content > p { display: none; }
 
-.viscerium-home .callout:is([data-callout="home-chronicle"], [data-callout="home-activity"]) {
+body .viscerium-home .callout[data-callout]:is([data-callout="home-chronicle"], [data-callout="home-activity"]) {
   margin-top: 0;
   padding: 17px 17px 15px;
   border: 1px solid #302f2c;
@@ -822,24 +837,24 @@
   background: #191918;
 }
 
-.viscerium-home .callout:is([data-callout="home-chronicle"], [data-callout="home-activity"]) > .callout-title {
+body .viscerium-home .callout[data-callout]:is([data-callout="home-chronicle"], [data-callout="home-activity"]) > .callout-title {
   margin-bottom: 8px;
 }
 
-.viscerium-home .callout:is([data-callout="home-chronicle"], [data-callout="home-activity"]) > .callout-title::after { display: none; }
+body .viscerium-home .callout[data-callout]:is([data-callout="home-chronicle"], [data-callout="home-activity"]) > .callout-title::after { display: none; }
 
-.viscerium-home .callout:is([data-callout="home-chronicle"], [data-callout="home-activity"]) > .callout-title .callout-title-inner {
+body .viscerium-home .callout[data-callout]:is([data-callout="home-chronicle"], [data-callout="home-activity"]) > .callout-title .callout-title-inner {
   font-size: 19px;
   color: #ddd7cd;
 }
 
-.viscerium-home .callout:is([data-callout="home-chronicle"], [data-callout="home-activity"]) > .callout-title .callout-title-inner::before {
+body .viscerium-home .callout[data-callout]:is([data-callout="home-chronicle"], [data-callout="home-activity"]) > .callout-title .callout-title-inner::before {
   width: 17px;
   height: 17px;
   background: #a79c8a;
 }
 
-.viscerium-home .callout:is([data-callout="home-chronicle"], [data-callout="home-activity"]) .vc-home-section-copy {
+body .viscerium-home .callout[data-callout]:is([data-callout="home-chronicle"], [data-callout="home-activity"]) .vc-home-section-copy {
   margin: 0 0 14px;
   font-size: 10px;
 }
@@ -886,7 +901,7 @@
 
 .viscerium-home .vc-home-activity-metrics {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 7px;
   margin-bottom: 13px;
 }
@@ -935,11 +950,11 @@
 /* Navigate                                                                   */
 /* -------------------------------------------------------------------------- */
 
-.viscerium-home .callout[data-callout="home-navigate"] { margin: 34px 0 64px; }
+body .viscerium-home .callout[data-callout][data-callout="home-navigate"] { margin: 34px 0 64px; }
 
 .viscerium-home .vc-home-nav-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 30px;
   padding: 3px 2px 0;
 }
@@ -980,21 +995,21 @@
   .viscerium-home .vc-home-launch { grid-template-columns: 1fr; align-items: start; }
   .viscerium-home .vc-home-launch-actions { justify-content: flex-start; }
   .viscerium-home .vc-home-continue-grid,
-  .viscerium-home .callout[data-callout="home-secondary"] > .callout-content { grid-template-columns: 1fr; }
+  body .viscerium-home .callout[data-callout][data-callout="home-secondary"] > .callout-content { grid-template-columns: 1fr; }
   .viscerium-home .vc-home-attention-row { grid-template-columns: 62px minmax(0, 1fr) auto; }
   .viscerium-home .vc-home-attention-detail { grid-column: 2 / -1; margin-top: -4px; }
-  .viscerium-home .vc-home-nav-grid { grid-template-columns: 1fr 1fr; gap: 22px 26px; }
+  .viscerium-home .vc-home-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 26px; }
 }
 
 @container viscerium-home (max-width: 600px) {
-  .viscerium-home .callout[data-callout="home-hero"] { --vc-home-hero-art-height: 350px; margin-inline: 0; min-height: var(--vc-home-hero-art-height); }
+  body .viscerium-home .callout[data-callout][data-callout="home-hero"] { --vc-home-hero-art-height: 350px; margin-inline: 0; min-height: var(--vc-home-hero-art-height); }
   .viscerium-home .vc-home-hero-content { min-height: 350px; padding: 55px 16px 22px; }
-  .viscerium-home .vc-home-hero-content > h1 { font-size: clamp(40px, 15vw, 58px); }
+  .viscerium-home .vc-home-hero-content > h1 { font-size: clamp(24px, 8cqw, 58px); }
   .viscerium-home .vc-home-creative-line { margin-bottom: 20px; font-size: 15px; }
   .viscerium-home .vc-home-launch { padding: 14px; }
-  .viscerium-home .vc-home-launch-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
-  .viscerium-home button.vc-home-button { width: 100%; }
-  .viscerium-home .callout:is([data-callout="home-continue"], [data-callout="home-attention"], [data-callout="home-navigate"]) > .callout-title .callout-title-inner { font-size: 21px; }
+  .viscerium-home .vc-home-launch-actions { width: 100%; display: flex; flex-wrap: wrap; }
+  .viscerium-home button.vc-home-button { max-width: 100%; height: auto; padding-block: 12px; white-space: normal; line-height: 1.25; }
+  body .viscerium-home .callout[data-callout]:is([data-callout="home-continue"], [data-callout="home-attention"], [data-callout="home-navigate"]) > .callout-title .callout-title-inner { font-size: 21px; }
   .viscerium-home .vc-home-attention-summary { grid-template-columns: 1fr; }
   .viscerium-home .vc-home-attention-stats { justify-content: flex-start; }
   .viscerium-home .vc-home-attention-row { grid-template-columns: 58px minmax(0, 1fr); gap: 8px; }
@@ -1004,7 +1019,7 @@
   .viscerium-home .vc-home-ready-note { align-items: flex-start; flex-direction: column; gap: 3px; }
   .viscerium-home .vc-home-chronicle-prompt { grid-template-columns: 1fr; }
   .viscerium-home .vc-home-chronicle-periods { grid-template-columns: 1fr 1fr 1fr; }
-  .viscerium-home .vc-home-nav-grid { grid-template-columns: 1fr 1fr; gap: 22px 18px; }
+  .viscerium-home .vc-home-nav-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; }
   .viscerium-home .vc-home-recent-all-row { grid-template-columns: minmax(0, 1fr) auto; }
   .viscerium-home .vc-home-recent-all-area { display: none; }
 }

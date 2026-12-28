@@ -242,16 +242,16 @@ export async function onRequestGet(context) {
   if (typeof communityId !== 'string' || !COMMUNITY_UUID_RE.test(communityId)) {
     return jsonResponse({ error: 'Invalid community ID' }, 400);
   }
-  if (!visitorId || !VISITOR_UUID_RE.test(visitorId)) {
+  if (visitorId !== null && !VISITOR_UUID_RE.test(visitorId)) {
     return jsonResponse({ error: 'Invalid visitor ID' }, 400);
   }
-  if (!context.env.KUDOS_HMAC_KEY) {
+  if (visitorId && !context.env.KUDOS_HMAC_KEY) {
     return jsonResponse({ error: 'Kudos service unavailable' }, 503);
   }
 
   const page = await ensureCommunityPage(context, communityId);
   if (!page) return jsonResponse({ error: 'Unknown community ID' }, 404);
 
-  const actorHash = await hashVisitor(context.env.KUDOS_HMAC_KEY, visitorId);
+  const actorHash = visitorId ? await hashVisitor(context.env.KUDOS_HMAC_KEY, visitorId) : null;
   return jsonResponse(await buildKudosState(context, page, actorHash));
 }

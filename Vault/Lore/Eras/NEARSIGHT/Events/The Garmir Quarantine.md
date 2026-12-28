@@ -3,6 +3,7 @@ title: "The Garmir Quarantine"
 description: "A mechanised exclusion cordon sealed the Garmir basin after instrument stations detected a moving subterranean signal."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: NEARSIGHT
 calendarDate:
@@ -53,16 +54,10 @@ community_id: 5846289e-326c-4fa8-b980-8274bd35ca09
 
 A mechanised exclusion cordon sealed the Garmir basin after instrument stations detected a moving subterranean signal.
 
-## What happened
+## [Icon:location] What happened
 
 Movement sensors tracked something beneath roads and foundations, always arriving moments after witnesses heard it overhead.
 
-## Outcome
+## [Icon:status] Outcome
 
 The basin population was evacuated and the central anomaly was never publicly recovered.
-
-## Timeline role
-
-This entry demonstrates a **period** with **standard** importance, **exact** certainty and **day** date precision.
-
-It also demonstrates a ranged event rendered across its full start and end dates.

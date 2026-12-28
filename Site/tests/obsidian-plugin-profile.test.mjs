@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -16,22 +17,7 @@ function readJson(relativePath) {
 }
 
 function trackedFilesFromIndex() {
-  const index = fs.readFileSync(path.join(repo, '.git/index'));
-  assert.equal(index.subarray(0, 4).toString(), 'DIRC', 'Git index signature must be readable');
-  const version = index.readUInt32BE(4);
-  assert.ok(version === 2 || version === 3, `Unsupported Git index version ${version}`);
-
-  const files = [];
-  let offset = 12;
-  for (let entry = 0; entry < index.readUInt32BE(8); entry += 1) {
-    const start = offset;
-    const flags = index.readUInt16BE(start + 60);
-    const nameStart = start + 62 + (version === 3 && (flags & 0x4000) ? 2 : 0);
-    const nameEnd = index.indexOf(0, nameStart);
-    files.push(index.subarray(nameStart, nameEnd).toString());
-    offset = start + Math.ceil((nameEnd + 1 - start) / 8) * 8;
-  }
-  return files;
+  return execFileSync('git', ['ls-files', '-z'], { cwd: repo, encoding: 'utf8' }).split('\0').filter(Boolean);
 }
 
 test('Obsidian plugin profile matches the enabled plugin list', () => {

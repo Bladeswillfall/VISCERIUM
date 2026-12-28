@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import '../../styles/era-primer-pages.css';
 import { normaliseInternalRoute, slugToRoute } from '../../lib/codex-paths.mjs';
 import { validateEraPrimerData } from '../../lib/era-primer-data.mjs';
+import { attributionRouteForAsset } from '../../lib/image-attribution.ts';
 
 type EraPrimerId = 'citadel' | 'smog' | 'nearsight' | 'entropy';
 type PrimerLink = { label: string; href: string };
@@ -78,7 +79,7 @@ const powers = primer.powers.map((power) => {
   style={`--era-primer-accent: ${eraAccent};`}
 >
   <section class="era-primer__hero" aria-labelledby={sectionId('hero-title')}>
-    <p class="era-primer__eyebrow">{primer.number} · {primer.title}</p>
+
     <h2 id={sectionId('hero-title')}>{primer.tagline}</h2>
     <p class="era-primer__lead">{primer.lead}</p>
 
@@ -105,18 +106,24 @@ const powers = primer.powers.map((power) => {
   </section>
 
   <section class="era-primer__world" id={sectionId('world')} aria-labelledby={sectionId('world-title')}>
-    <a class="era-primer__map" href={primer.map.href} aria-label={`${primer.map.action}: ${primer.map.label}`}>
-      <img src={primer.map.src} alt={primer.map.alt} loading="lazy" />
+    <div class="era-primer__map">
+      <a
+        class="era-primer__map-art"
+        href={attributionRouteForAsset(primer.map.src)}
+        aria-label={`Image attribution: ${primer.map.label}`}
+      >
+        <img src={primer.map.src} alt={primer.map.alt} loading="lazy" />
+      </a>
       <span class="era-primer__map-vignette" aria-hidden="true"></span>
-      <span class="era-primer__map-label">
-        <small>{primer.map.eyebrow}</small>
+      <a class="era-primer__map-label" href={primer.map.href}>
+
         <strong>{primer.map.label}</strong>
-      </span>
-      <span class="era-primer__map-action">{primer.map.action} <span aria-hidden="true">→</span></span>
-    </a>
+      </a>
+      <a class="era-primer__map-action" href={primer.map.href}>{primer.map.action} <span aria-hidden="true">→</span></a>
+    </div>
 
     <div class="era-primer__world-copy">
-      <p class="era-primer__eyebrow">{primer.worldNow.eyebrow}</p>
+
       <h3 id={sectionId('world-title')}>{primer.worldNow.title}</h3>
       {worldParagraphs.map((paragraph) => <p>{paragraph}</p>)}
 
@@ -148,15 +155,15 @@ const powers = primer.powers.map((power) => {
 
   <section class="era-primer__section" id={sectionId('essentials')} aria-labelledby={sectionId('essentials-title')}>
     <header class="era-primer__section-head">
-      <p class="era-primer__eyebrow">Primer</p>
+
       <h3 id={sectionId('essentials-title')}>What you need to know</h3>
-      <p>Enough context to enter the era without front-loading the encyclopaedia.</p>
+
     </header>
 
     <div class="era-primer__essentials">
       {primer.essentials.map((item) => (
         <article class="era-primer__essential">
-          <p class="era-primer__eyebrow">{item.eyebrow}</p>
+
           <h4>{item.title}</h4>
           <p>{item.body}</p>
           {item.link && (
@@ -172,16 +179,22 @@ const powers = primer.powers.map((power) => {
   <section class="era-primer__section" id={sectionId('powers')} aria-labelledby={sectionId('powers-title')}>
     <header class="era-primer__section-head era-primer__section-head--row">
       <div>
-        <p class="era-primer__eyebrow">Powers of the age</p>
+
         <h3 id={sectionId('powers-title')}>The banners that shape {primer.title}</h3>
       </div>
-      <p>{primer.powersIntro ?? 'Major powers only. The full index remains below the timeline.'}</p>
+      <p>{primer.powersIntro ?? 'Major powers of this era.'}</p>
     </header>
 
     <div class="era-primer__powers">
       {powers.map((power) => (
         <article class="era-primer__power">
-          <img class={power.sigilLayout === "banner" ? "era-primer__power-sigil--banner" : undefined} src={power.sigil} alt="" loading="lazy" aria-hidden="true" />
+          <a
+            class="era-primer__power-sigil"
+            href={attributionRouteForAsset(power.sigil)}
+            aria-label={`Image attribution: ${power.title}`}
+          >
+            <img class={power.sigilLayout === "banner" ? "era-primer__power-sigil--banner" : undefined} src={power.sigil} alt="" loading="lazy" aria-hidden="true" />
+          </a>
           <div>
             <h4>
               {power.href
@@ -197,8 +210,8 @@ const powers = primer.powers.map((power) => {
 
   <section class="era-primer__knowledge" id={sectionId('knowledge')} aria-labelledby={sectionId('knowledge-title')}>
     <div class="era-primer__knowledge-intro">
-      <p class="era-primer__eyebrow">What people know</p>
-      <h3 id={sectionId('knowledge-title')}>The world is understood from inside the century.</h3>
+
+      <h3 id={sectionId('knowledge-title')}>What people know</h3>
       <p>Each age interprets its evidence through the institutions, instruments and fears it possesses. Greater visibility does not guarantee a complete explanation.</p>
     </div>
 
@@ -214,7 +227,7 @@ const powers = primer.powers.map((power) => {
 
   <section class="era-primer__record" aria-labelledby={sectionId('record-title')}>
     <div>
-      <p class="era-primer__eyebrow">{primer.record.eyebrow}</p>
+
       <h3 id={sectionId('record-title')}>{primer.record.title}</h3>
       <p>{primer.record.body}</p>
     </div>

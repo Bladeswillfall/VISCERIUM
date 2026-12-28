@@ -6,6 +6,7 @@ published: 2026-10-02
 updated: 2026-10-02
 status: published
 type: event
+titleIcon: event
 
 headerImage:
 calendarDate:
@@ -47,25 +48,25 @@ related:
 
 %% Working chronology pin. Date is deliberately approximate and remains editable until the wider chronology is reconciled. Do not infer a continuous research programme from neighbouring pins. %%
 
-## Summary
+## [Icon:article] Summary
 
 Attempts to restore the physical wasting of Hollowed patients produced unexpected regenerative and reconstructive responses.
 
-## Context and Course
+## [Icon:event] Context and Course
 
 The work began as treatment, not weapons research. Practitioners were trying to preserve bodies already damaged by Hollowing.
 
-## Consequences and Memory
+## [Icon:status] Consequences and Memory
 
 Much later, military programmes would reinterpret the discovery as proof that Hollowed physiology could support extensive reconstruction.
 
-## Related
+## [Icon:relationships] Related
 
 This pin belongs to a local research lineage. Similar work elsewhere may be unknown to its participants and only connected retrospectively by later scholars.
 
 <!-- viscerium:storyteller:start -->
 
-## Storyteller View
+## [Icon:codex] Storyteller View
 
 Treat this as a thread to pull later, not a complete account. Preserve uncertainty around institutions, personnel, locations and exact dates until those stories are developed.
 

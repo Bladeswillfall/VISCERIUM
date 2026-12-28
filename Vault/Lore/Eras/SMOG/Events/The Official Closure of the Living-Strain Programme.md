@@ -6,6 +6,7 @@ published: 2026-10-02
 updated: 2026-10-02
 status: published
 type: event
+titleIcon: event
 era: SMOG
 headerImage:
 calendarDate:
@@ -46,25 +47,25 @@ related:
 
 %% Working chronology pin. Date is deliberately approximate and remains editable until the wider chronology is reconciled. Do not infer a continuous research programme from neighbouring pins. %%
 
-## Summary
+## [Icon:article] Summary
 
 The programme was declared ended after investigation and public pressure.
 
-## Context and Course
+## [Icon:event] Context and Course
 
 Closure applied to the visible programme. Surviving institutions had strong incentives to preserve the research, especially after the catastrophe generated new biological data.
 
-## Consequences and Memory
+## [Icon:status] Consequences and Memory
 
 Official termination and clandestine continuation became separate historical tracks, allowing public memory and actual research activity to diverge.
 
-## Related
+## [Icon:relationships] Related
 
 This pin belongs to a local research lineage. Similar work elsewhere may be unknown to its participants and only connected retrospectively by later scholars.
 
 <!-- viscerium:storyteller:start -->
 
-## Storyteller View
+## [Icon:codex] Storyteller View
 
 Treat this as a thread to pull later, not a complete account. Preserve uncertainty around institutions, personnel, locations and exact dates until those stories are developed.
 

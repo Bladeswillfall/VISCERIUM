@@ -154,7 +154,7 @@ test('client timeline messages interpolate, pluralise, and fail loudly', () => {
     'records.other': '{count} records',
   };
 
-  assert.equal(timelineMessage(messages, 'greeting', { name: 'Errack' }), 'Hello Errack');
+  assert.equal(timelineMessage(messages, 'greeting', { name: 'Harth' }), 'Hello Harth');
   assert.equal(timelinePlural(messages, 'records', 2, 'en-GB'), '2 records');
   assert.throws(() => timelineMessage(messages, 'missing'), /Missing timeline UI message/);
 });

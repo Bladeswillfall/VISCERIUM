@@ -3,6 +3,7 @@ title: "The Trench Line at Orra Vale"
 description: "Three winters of static warfare turned Orra Vale into the model for industrial fortification and generational siege."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: SMOG
 calendarDate:
@@ -52,18 +53,10 @@ community_id: 58df2a8c-1c3d-4725-9825-7f87cacaf849
 
 Three winters of static warfare turned Orra Vale into the model for industrial fortification and generational siege.
 
-## What happened
+## [Icon:weapons-armour] What happened
 
 Concrete galleries, gas locks, listening shafts and Resonant counter-mines transformed the valley into a machine for consuming soldiers.
 
-## Outcome
+## [Icon:status] Outcome
 
 Neither side gained the valley; both copied its defences.
-
-## Timeline role
-
-This entry demonstrates a **period** with **major** importance, **exact** certainty and **month** date precision.
-
-It also demonstrates a ranged event rendered across its full start and end dates.
-
-Its super-timeline behaviour is explicitly set to `exclude`.

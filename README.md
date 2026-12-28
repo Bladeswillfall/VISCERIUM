@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://www.viscerium.co.uk/">
+  <a href="https://www.viscerium.co.uk/attribution/images/viscerium-banner-webp/">
     <img src="Vault/Assets/Images/viscerium-banner.webp" alt="VISCERIUM banner" width="100%" />
   </a>
 
@@ -17,7 +17,7 @@
 </div>
 
 VISCERIUM is a dark transmedia universe built across one continuous history.
-On Errack, beneath the shadow-veiled Degel System, humanity survives lethal beauty, inherited warfare, occult power and things that should not exist.
+On Harth, beneath the shadow-veiled Degel System, humanity survives lethal beauty, inherited warfare, occult power and things that should not exist.
 Resonance can reshape matter and reality. Kingdoms become republics. Ritual becomes science. Fortress walls become orbital defences.
 Nothing resets between eras.
 History accumulates.

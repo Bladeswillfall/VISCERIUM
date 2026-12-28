@@ -1,6 +1,6 @@
 ---
 title: Okse Calendar
-description: "The first implemented VISCERIUM calendar, rendered from structured calendar data and absolute world-time."
+description: "Explore the Okse calendar and its intercalary days."
 status: published
 type: calendar
 calendarBlocks:
@@ -20,10 +20,6 @@ tags:
   - Calendars
 ---
 
-The Okse Calendar is the first implemented calendar system in the codex. It is rendered from structured calendar data rather than a static image, so event articles can link back to individual days and the site can later show equivalent dates in other cultural calendars.
+Choose a year to explore the Okse calendar. Engimanutur marks the turn of the year, with an additional day in leap years.
 
 [Calendar:ID-0001]
-
-The rendered year is currently `4`, a leap year, so both Engimanutur days appear in the grid.
-
-Editors can find frontmatter and date-link instructions in the [calendar authoring guide](https://github.com/Bladeswillfall/VISCERIUM/blob/main/Site/CALENDAR_AUTHORING.md).

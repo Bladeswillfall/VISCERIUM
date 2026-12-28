@@ -1,7 +1,7 @@
 ---
 cssclasses:
   - viscerium-home
-headerImage: Assets/Images/errack-header.webp
+headerImage: Assets/Images/harth-header.webp
 decorativeImage: true
 homeImagePosition: 50% 46%
 homeCreativeLine: Make something worth returning to.

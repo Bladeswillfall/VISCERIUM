@@ -1,16 +1,14 @@
 ---
-import { createHash } from 'node:crypto';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import RelationshipGraph from '../../../../components/RelationshipGraph.astro';
+import RelationshipGraph from '../../../../components/graphs/RelationshipGraph.astro';
 import graph from '../../../../data/relationships.json';
 import { HISTORICAL_ERAS } from '../../../../lib/era-context.mjs';
 
 export function getStaticPaths() {
-  const graphCacheKey = createHash('sha256').update(JSON.stringify(graph)).digest('hex');
+  // Render the shared Codex shell on every build; its asset URLs can change independently of graph data.
   return HISTORICAL_ERAS.map((era) => ({
     params: { era: era.toLowerCase() },
     props: { era },
-    cacheKey: `${graphCacheKey}:${era}`,
   }));
 }
 
@@ -34,9 +32,9 @@ const scopedGraph = { nodes, edges, relationTypes };
   giscus: false,
 }}>
   <section class="relationship-page">
-    <p class="atlas__eyebrow">Explore {era}</p>
+
     <h1 id="_top">Relationships</h1>
-    <p>This view contains only structured relationships whose participating entities are available in {era} or are explicitly Universal. Exit {era} mode to explore the complete cross-era graph.</p>
+    <p>Showing relationships in {era}, including those that span all eras. Exit {era} mode to explore all relationships.</p>
     <RelationshipGraph graph={scopedGraph} />
   </section>
 </StarlightPage>

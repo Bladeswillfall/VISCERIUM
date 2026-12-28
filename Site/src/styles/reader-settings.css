@@ -19,7 +19,7 @@
   display: inline-grid;
   place-items: center;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--codex-radius-pill);
   background: transparent;
   color: var(--sl-color-gray-2);
   cursor: pointer;
@@ -281,7 +281,7 @@
   position: relative;
   width: 2.5rem;
   height: 1.4rem;
-  border-radius: 999px;
+  border-radius: var(--codex-radius-pill);
   background: var(--sl-color-gray-5);
   box-shadow: inset 0 0 0 1px var(--sl-color-gray-4);
   transition:
@@ -296,7 +296,7 @@
   inset-inline-start: .2rem;
   width: 1rem;
   height: 1rem;
-  border-radius: 999px;
+  border-radius: var(--codex-radius-pill);
   background: var(--sl-color-white);
   transition: transform .16s cubic-bezier(.2, .8, .2, 1);
 }
@@ -358,7 +358,7 @@ html[data-conceal-sensitive-media] [data-sensitive-media='true']:not([data-sensi
   transform: translate(-50%, -50%);
   padding: .7rem .9rem;
   border: 0;
-  border-radius: .5rem;
+  border-radius: var(--codex-radius-control);
   background: var(--codex-nav-bg);
   color: var(--codex-fixed-light);
   box-shadow:
@@ -411,4 +411,103 @@ html[data-conceal-sensitive-media] [data-sensitive-media='true']:not([data-sensi
     opacity: .15;
     filter: none;
   }
+}
+
+/* Optional reader accommodations use existing colours and switch geometry. */
+.reader-settings-accessibility-row {
+  min-block-size: 44px;
+}
+.reader-shortcut-reference {
+  margin-block-start: .6rem;
+  font-family: var(--vc-font-ui, system-ui, sans-serif);
+  font-size: var(--sl-text-sm);
+}
+.reader-shortcut-reference summary {
+  display: list-item;
+  min-block-size: 44px;
+  padding-block: .65rem;
+  cursor: pointer;
+  color: var(--sl-color-white);
+}
+.reader-shortcut-reference summary:focus-visible {
+  outline: 2px solid var(--sl-color-accent-high);
+  outline-offset: 2px;
+}
+.reader-shortcut-reference dl {
+  margin: 0;
+}
+.reader-shortcut-reference dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .6rem;
+  padding-block: .35rem;
+}
+.reader-shortcut-reference dd {
+  margin: 0;
+  text-align: end;
+}
+.reader-shortcut-reference kbd {
+  font: inherit;
+  font-weight: 600;
+  color: var(--sl-color-white);
+  background: var(--sl-color-bg-inline-code);
+  padding: .1rem .3rem;
+  border-radius: .2rem;
+}
+.reader-shortcut-reference p {
+  margin: .5rem 0 0;
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-2);
+}
+
+/* Apply the reading rhythm to ordinary prose, not fixed-format artifact
+   facsimiles, data visualisations, code or compact navigation controls.
+   The font tokens themselves apply site-wide (see typography.css). */
+html[data-dyslexia-reading] .sl-markdown-content {
+  font-size: max(1rem, var(--sl-text-body));
+  line-height: 1.8;
+}
+
+html[data-dyslexia-reading] :is(
+  .sl-markdown-content :is(p, li, dd, blockquote),
+  .home-gateway :is(.home-hero__deck, .home-era-card__description, .home-lead, .home-body-copy p, .home-route-card p, .home-tech-era > span:last-child),
+  .recent :is(.recent__intro, .record__description)
+):not(:where(.cx-artifact-paper *, pre *, code *)) {
+  font-family: var(--vc-font-body);
+  line-height: 1.8;
+  letter-spacing: .035em;
+  word-spacing: .13em;
+  text-align: start;
+  text-wrap: wrap;
+  hyphens: none;
+}
+
+html[data-dyslexia-reading] .sl-markdown-content p:not(:where(.cx-artifact-paper *)) {
+  max-inline-size: 65ch;
+}
+
+html[data-dyslexia-reading] .sl-markdown-content :is(h2, h3, h4, h5, h6):not(:where(.cx-artifact-paper *)) {
+  font-family: var(--vc-font-body);
+  text-align: start;
+  letter-spacing: .015em;
+  text-transform: none;
+}
+
+html[data-dyslexia-reading] .home-gateway :is(.home-era-card__description, .home-route-card p, .home-tech-era > span:last-child),
+html[data-dyslexia-reading] .recent .record__description {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+/* A reader must not lose prose because wider glyph spacing takes more lines. */
+html[data-dyslexia-reading] .recent .record__description {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+}
+html[data-dyslexia-reading] .home-gateway .home-hero__deck {
+  max-inline-size: 65ch;
+  text-align: center;
 }

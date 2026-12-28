@@ -182,7 +182,7 @@ test('creator tools provide disposable World Anvil review context in the right s
 
 test('World Anvil review tasks use the note checklist as source and keep generated issue mirrors aligned', () => {
   assert.match(creatorPlugin, /setImportReviewTask/);
-  assert.match(creatorPlugin, /await this\.app\.vault\.modify\(file, after\)/);
+  assert.match(creatorPlugin, /await this\.app\.vault\.process\(file/);
   assert.match(creatorPlugin, /syncImportIssueMirror/);
   assert.match(creatorPlugin, /await this\.syncImportIssueMirror\(file\)/);
   assert.match(creatorPlugin, /processFrontMatter\(file/);
@@ -270,8 +270,8 @@ test('note context keeps Atlas placement pending until a linked marker exists', 
     basename: 'Test Location',
   };
   const mapNote = {
-    path: 'Lore/Eras/CITADEL/Errack CITADEL Map.md',
-    basename: 'Errack CITADEL Map',
+    path: 'Lore/Eras/CITADEL/Harth CITADEL Map.md',
+    basename: 'Harth CITADEL Map',
   };
   const frontmatter = new Map([
     [location, {
@@ -280,13 +280,13 @@ test('note context keeps Atlas placement pending until a linked marker exists', 
       type: 'location',
       status: 'published',
       development_level: 'complete',
-      map: { id: 'errack-citadel' },
+      map: { id: 'harth-citadel' },
     }],
     [mapNote, {
-      title: 'Errack CITADEL',
+      title: 'Harth CITADEL',
       type: 'map',
-      mapId: 'errack-citadel',
-      mapMarkers: 'Assets/Maps/Errack-CITADEL.canonical.markers.json',
+      mapId: 'harth-citadel',
+      mapMarkers: 'Assets/Maps/Harth-CITADEL.canonical.markers.json',
     }],
   ]);
   let sidecar = { markers: [] };

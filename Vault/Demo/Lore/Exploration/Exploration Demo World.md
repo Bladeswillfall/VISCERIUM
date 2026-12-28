@@ -1,12 +1,12 @@
 ---
 title: Exploration Demo World
-description: "NON-CANON Atlas test overlay using the real CITADEL map of Errack to verify raster rendering, search, layers, marker types, zoom thresholds, nested maps, and plugin-backed visual authoring."
+description: "NON-CANON Atlas test overlay using the real CITADEL map of Harth to verify raster rendering, search, layers, marker types, zoom thresholds, nested maps, and plugin-backed visual authoring."
 status: draft
 type: map
 era: CITADEL
 mapId: exploration-demo-world
-image: /assets/maps/Errack-CITADEL.webp
-mapMarkers: Demo/Assets/Maps/Errack-CITADEL.webp.markers.json
+image: /assets/maps/Harth-CITADEL.webp
+mapMarkers: Demo/Assets/Maps/Harth-CITADEL.webp.markers.json
 width: 7680
 height: 3840
 maxZoom: 3
@@ -24,7 +24,7 @@ related:
 ---
 
 > [!caution]
-> This page is deliberately **non-canon test content**. The background is the real CITADEL map of Errack; the demo markers and relationships overlaid on it are not canon.
+> This page is deliberately **non-canon test content**. The background is the real CITADEL map of Harth; the demo markers and relationships overlaid on it are not canon.
 
 <!-- obsidian-only:start -->
 ## Authoring map
@@ -35,8 +35,8 @@ Use this map inside Obsidian to place and move markers visually. Each publishabl
 > Drag to pan. Use the mouse wheel or **+ / -** to zoom. **Shift-click** to add a marker. **Right-click** for marker, layer, drawing, measurement, and map options.
 
 ```zoommap
-image: Assets/Maps/Errack-CITADEL.webp
-markers: Demo/Assets/Maps/Errack-CITADEL.webp.markers.json
+image: Assets/Maps/Harth-CITADEL.webp
+markers: Demo/Assets/Maps/Harth-CITADEL.webp.markers.json
 id: exploration-demo-world-authoring
 height: 720px
 width: 100%

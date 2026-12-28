@@ -6,6 +6,7 @@ published: 2026-10-02
 updated: 2026-10-02
 status: published
 type: event
+titleIcon: event
 
 headerImage:
 calendarDate:
@@ -46,25 +47,25 @@ related:
 
 %% Working chronology pin. Date is deliberately approximate and remains editable until the wider chronology is reconciled. Do not infer a continuous research programme from neighbouring pins. %%
 
-## Summary
+## [Icon:article] Summary
 
 Weapon systems outgrew what ordinary infantry could carry, control and survive using for long periods.
 
-## Context and Course
+## [Icon:event] Context and Course
 
 This engineering problem developed independently from medical work on the Hollowed. The two lines did not need to know of each other yet.
 
-## Consequences and Memory
+## [Icon:status] Consequences and Memory
 
 When military engineering later encountered controlled Hollowed reconstruction, a new solution became imaginable: change the body rather than keep shrinking the weapon.
 
-## Related
+## [Icon:relationships] Related
 
 This pin belongs to a local research lineage. Similar work elsewhere may be unknown to its participants and only connected retrospectively by later scholars.
 
 <!-- viscerium:storyteller:start -->
 
-## Storyteller View
+## [Icon:codex] Storyteller View
 
 Treat this as a thread to pull later, not a complete account. Preserve uncertainty around institutions, personnel, locations and exact dates until those stories are developed.
 

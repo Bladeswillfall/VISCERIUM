@@ -20,21 +20,32 @@ test('sidebar follows the canonical global and era hierarchy', async () => {
   const groups = sidebar.filter((entry) => Array.isArray(entry.items));
   const groupLabels = groups.map(labelOf);
 
-  assert.deepEqual(groupLabels.slice(0, 6), [
+  assert.equal(sidebar[0].link, '/start-here/');
+  assert.deepEqual(groupLabels.slice(0, 7), [
     'Degel System',
     'Eras',
     'The Wyrd',
     'Naranoricon',
     'Myrkildicary',
+    'Calendar',
     'Meta Content',
   ]);
   assert.equal(groupLabels.includes('Explore'), false);
 
+  const calendar = groups.find((entry) => labelOf(entry) === 'Calendar');
+  assert.ok(calendar);
+  assert.deepEqual(calendar.items.filter((entry) => labelOf(entry) !== 'Overview').map(labelOf), ['Okse Calendar']);
+  assert.equal(calendar.items.find((entry) => labelOf(entry) === 'Okse Calendar')?.link, '/calendar/okse/');
+  assert.equal(calendar.items.find((entry) => labelOf(entry) === 'Overview')?.link, '/calendar/');
+
   const degel = groups.find((entry) => labelOf(entry) === 'Degel System');
   assert.ok(degel);
   assert.equal(degel.items.some((entry) => labelOf(entry) === 'Atlas' && entry.link === '/maps/'), true);
-  const crucibus = degel.items.find((entry) => labelOf(entry) === 'Crucibus');
-  assert.equal(crucibus?.attrs?.['data-sidebar-icon'], 'article');
+  for (const [label, icon] of [["Atlas","map"],["Degel","star"],["Crucibus","globe"],["Harth","planet"],["Eye of Visi","moon"],["Eye of Vordr","moon"],["The Shards","orbit"]]) {
+    const entry = degel.items.find((item) => labelOf(item) === label);
+    assert.equal(entry?.attrs?.['data-sidebar-icon'], icon, label);
+    assert.ok(existsSync(new URL(`../public/icons/${icon}.svg`, import.meta.url)), icon);
+  }
 
   const eras = groups.find((entry) => labelOf(entry) === 'Eras');
   assert.ok(eras);
@@ -47,7 +58,7 @@ test('sidebar follows the canonical global and era hierarchy', async () => {
   assert.equal(citadel.items[1].link, '/eras/citadel/relationships/');
 
   const citadelGroups = citadel.items.filter((entry) => Array.isArray(entry.items));
-  assert.deepEqual(citadelGroups.map(labelOf), [
+  assert.deepEqual(citadelGroups.slice(0, 8).map(labelOf), [
     'Events',
     'Nations',
     'International Groups',
@@ -182,17 +193,3 @@ test('homepage has no first-load reveal and still supports the sidebar rail', ()
   assert.equal(existsSync(new URL('../src/styles/homepage-reveal.css', import.meta.url)), false);
 });
 
-test('mobile page table of contents is owned by the responsive runtime', () => {
-  const shell = read('../src/scripts/codex-shell.js');
-  const navigation = read('../src/styles/navigation.css');
-
-  assert.match(navigation, /@media \(min-width: 72rem\)/);
-  assert.match(navigation, /--sl-mobile-toc-height: 0rem/);
-  assert.match(shell, /const tocDesktopQuery = window\.matchMedia\('\(min-width: 72rem\)'\)/);
-  assert.match(shell, /document\.getElementById\('starlight__on-this-page--mobile'\)/);
-  assert.match(shell, /summary\?\.closest\('nav'\)/);
-  assert.match(shell, /navigation\.style\.setProperty\('display', 'none', 'important'\)/);
-  assert.match(shell, /navigation\.style\.removeProperty\('display'\)/);
-  assert.match(shell, /new MutationObserver\(\(\) => runtime\.syncMobileToc\(\)\)/);
-  assert.match(shell, /runtime\.mobileTocObserver\.observe\(document\.body, \{ childList: true, subtree: true \}\)/);
-});

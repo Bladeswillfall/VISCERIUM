@@ -453,20 +453,3 @@
     line-height: 1.2;
   }
 }
-
-/* --------------------------------------------------------------------------
-   Timeline buttons
-   Origin: timeline-buttons.css
-
-   Normalises button geometry and interactive states.
-   -------------------------------------------------------------------------- */
-
-/*
- * Shared affordance for native timeline action buttons. Date fields, event cards
- * and timeline geometry use their dedicated style owners.
- */
-
-/* Keep the shared affordance scoped to the two timeline action surfaces. */
-.vc-timeline-app :is(.vc-timeline-toolbar, .vc-timeline-filter-actions) button {
-  border-radius: var(--vc-timeline-button-radius);
-}

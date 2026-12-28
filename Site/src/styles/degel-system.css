@@ -73,7 +73,7 @@
     display: inline-grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     border: 1px solid var(--codex-border);
-    background: var(--codex-surface-raised);
+    background: var(--codex-surface-raised-color);
   }
 
   .degel-system-view-switch button {
@@ -207,6 +207,8 @@
   .degel-system-object__art {
     position: relative;
     display: block;
+    color: inherit;
+    text-decoration: none;
     width: 100%;
     aspect-ratio: 1;
     border: 1px solid color-mix(in oklch, var(--codex-fixed-light) 18%, transparent);
@@ -249,14 +251,14 @@
   .degel-system-object--rocky .degel-system-object__placeholder {
     background:
       radial-gradient(circle at 72% 30%, color-mix(in oklch, var(--degel-star-core) 22%, transparent) 0 4%, transparent 5%),
-      radial-gradient(circle at 34% 68%, color-mix(in oklch, var(--degel-errack-dark) 34%, transparent) 0 9%, transparent 10%),
+      radial-gradient(circle at 34% 68%, color-mix(in oklch, var(--degel-harth-dark) 34%, transparent) 0 9%, transparent 10%),
       conic-gradient(
         from 20deg,
-        var(--degel-errack-mid),
-        var(--degel-errack-light),
-        var(--degel-errack-dark),
-        var(--degel-errack-warm),
-        var(--degel-errack-mid)
+        var(--degel-harth-mid),
+        var(--degel-harth-light),
+        var(--degel-harth-dark),
+        var(--degel-harth-warm),
+        var(--degel-harth-mid)
       );
   }
 
@@ -305,6 +307,8 @@
 
   .degel-system-object__annotation {
     position: absolute;
+    color: inherit;
+    text-decoration: none;
     top: 50%;
     left: calc(100% + .5rem);
     display: flex;
@@ -386,16 +390,16 @@
     background: color-mix(in oklch, var(--codex-accent) 16%, transparent);
   }
 
-  .degel-system-object:focus-visible {
-    outline: none;
-  }
-
-  .degel-system-object:focus-visible .degel-system-object__art {
+  .degel-system-object__art:focus-visible {
     outline: 3px solid var(--sl-color-accent-high);
     outline-offset: 5px;
   }
 
-  .degel-system-object:focus-visible .degel-system-object__label {
+  .degel-system-object__annotation:focus-visible {
+    outline: none;
+  }
+
+  .degel-system-object__annotation:focus-visible .degel-system-object__label {
     outline: 2px solid var(--sl-color-accent-high);
     outline-offset: 2px;
     background: color-mix(in oklch, var(--codex-accent) 20%, transparent);
@@ -440,7 +444,7 @@
     min-height: 8rem;
     padding: 1rem;
     border: 1px solid var(--codex-border);
-    background: var(--codex-surface-raised);
+    background: var(--codex-surface-raised-color);
     color: inherit;
     text-decoration: none;
   }

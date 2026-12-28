@@ -202,6 +202,15 @@
   }
 }
 
+/* The Archive is a gallery, not a prose column. Retain the main-frame gutters. */
+.main-frame > .codex-two-column-content:has([data-archive]),
+.main-frame > .codex-two-column-content > .codex-main-pane > main > .content-panel:has([data-archive]) > .sl-container,
+.main-frame > .codex-two-column-content .sl-markdown-content:has([data-archive]) {
+  inline-size: 100%;
+  max-inline-size: none;
+  margin-inline: 0;
+}
+
 @layer starlight.core {
   .codex-site-footer {
     margin-top: 1.5625rem;

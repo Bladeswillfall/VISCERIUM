@@ -11,10 +11,10 @@ const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
 test('internal article links are indexed while embeds, external links, comments and code examples are ignored', () => {
   const routes = extractInternalRoutes(`
-[Errack](/degel-system/errack/)
-[Errack again](/degel-system/errack/#tides)
-![Errack artwork](/assets/images/errack.webp)
-[External](https://example.com/errack)
+[Harth](/degel-system/harth/)
+[Harth again](/degel-system/harth/#tides)
+![Harth artwork](/assets/images/harth.webp)
+[External](https://example.com/harth)
 <!-- [Commented reference](/hidden-comment/) -->
 \`[Not prose](/hidden/)\`
 \`\`\`
@@ -22,7 +22,7 @@ test('internal article links are indexed while embeds, external links, comments 
 \`\`\`
 `);
 
-  assert.deepEqual(routes, ['/degel-system/errack/']);
+  assert.deepEqual(routes, ['/degel-system/harth/']);
 });
 
 test('comment stripping removes tokens reconstructed across an earlier boundary', () => {
@@ -40,24 +40,24 @@ test('reference records are automatic, bidirectional, deduplicated and exclude g
       slug: 'eras/citadel/okse-dominion',
       route: '/eras/citadel/okse-dominion/',
       data: { title: 'Okse Dominion', type: 'faction', era: 'CITADEL', sourcePath: 'Eras/CITADEL/Factions/Okse Dominion.md' },
-      content: '[Errack](/degel-system/errack/) and [Errack again](/degel-system/errack/).',
+      content: '[Harth](/degel-system/harth/) and [Harth again](/degel-system/harth/).',
     },
     {
       slug: 'categories/locations',
       route: '/categories/locations/',
       data: { title: 'Locations', type: 'category' },
-      content: '[Errack](/degel-system/errack/)',
+      content: '[Harth](/degel-system/harth/)',
     },
     {
-      slug: 'degel-system/errack',
-      route: '/degel-system/errack/',
-      data: { title: 'Errack', type: 'location', era: 'Universal', sourcePath: 'Degel System/Errack.md' },
+      slug: 'degel-system/harth',
+      route: '/degel-system/harth/',
+      data: { title: 'Harth', type: 'location', era: 'Universal', sourcePath: 'Degel System/Harth.md' },
       content: '',
     },
   ];
 
   const { inbound, outbound } = buildReferenceIndexes(records);
-  const references = inbound.get('/degel-system/errack/');
+  const references = inbound.get('/degel-system/harth/');
   assert.deepEqual(references, [{
     title: 'Okse Dominion',
     href: '/eras/citadel/okse-dominion/',
@@ -66,15 +66,15 @@ test('reference records are automatic, bidirectional, deduplicated and exclude g
   }]);
 
   assert.deepEqual(outbound.get('/eras/citadel/okse-dominion/'), [{
-    title: 'Errack',
-    href: '/degel-system/errack/',
+    title: 'Harth',
+    href: '/degel-system/harth/',
     type: 'location',
     era: 'Universal',
   }]);
   assert.equal(outbound.has('/categories/locations/'), false);
 
   // Preserve the old helper for callers that only need inbound references.
-  assert.deepEqual(buildReferencedInIndex(records).get('/degel-system/errack/'), references);
+  assert.deepEqual(buildReferencedInIndex(records).get('/degel-system/harth/'), references);
 });
 
 test('reference indexing runs before generated navigation is appended', () => {

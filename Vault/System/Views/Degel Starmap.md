@@ -11,14 +11,14 @@ The Obsidian authoring workspace for the Degel System. This note is private to t
 
 - [[Degel]]: system star
 - [[Crucibus]]: planet
-- [[Errack]]: planet
-- [[The Shards]]: ring fortresses associated with Errack
+- [[Harth]]: planet
+- [[The Shards]]: ring fortresses associated with Harth
 - [[Eye of Vordr]]: moon
 - [[Eye of Visi]]: moon
 
 ## PlanetViews
 
-Use the v2 PlanetView template for close-up views of Errack and the other planets once their system-map entries exist. Use `Assets/Images/` for author-owned source images, and link only to public Lore. Do not publish private story notes or authoring state.
+Use the v2 PlanetView template for close-up views of Harth and the other planets once their system-map entries exist. Use `Assets/Images/` for author-owned source images, and link only to public Lore. Do not publish private story notes or authoring state.
 
 ## Publishing boundary
 

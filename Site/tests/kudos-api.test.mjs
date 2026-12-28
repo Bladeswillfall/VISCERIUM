@@ -5,6 +5,7 @@ import {
   VISITOR_UUID_RE,
   fetchCommunityRecord,
   hashVisitor,
+  onRequestGet,
 } from '../functions/api/kudos/[community_id].js';
 
 test('kudos identifiers accept UUIDv4 values only', () => {
@@ -50,4 +51,51 @@ test('community records are read through the Pages assets binding', async () => 
     communityId,
     currentUrl: 'https://www.viscerium.co.uk/degel-system/degel/',
   });
+});
+
+test('a public Kudos count does not require a visitor identifier or HMAC key', async () => {
+  const communityId = '11111111-1111-4111-8111-111111111111';
+  const currentUrl = 'https://www.viscerium.co.uk/degel-system/degel/';
+  const context = {
+    params: { community_id: communityId },
+    request: new Request(`https://preview.example/api/kudos/${communityId}`),
+    env: {
+      DB: {
+        prepare(sql) {
+          return {
+            bind(...args) {
+              return {
+                async first() {
+                  if (sql.includes('FROM community_pages')) return { current_url: currentUrl, updated_at: 1 };
+                  if (sql.includes('AS native')) {
+                    assert.equal(args[2], null);
+                    return { native: 2, liked: 0 };
+                  }
+                  throw new Error('Unexpected query');
+                },
+                async all() { return { results: [] }; },
+              };
+            },
+          };
+        },
+      },
+    },
+  };
+  const response = await onRequestGet(context);
+  assert.equal(response.status, 200);
+  const state = await response.json();
+  assert.equal(state.native, 2);
+  assert.equal(state.liked, false);
+});
+
+test('a malformed supplied visitor identifier is still rejected', async () => {
+  const communityId = '11111111-1111-4111-8111-111111111111';
+  const response = await onRequestGet({
+    params: { community_id: communityId },
+    request: new Request(`https://preview.example/api/kudos/${communityId}`, {
+      headers: { 'X-Viscerium-Visitor': 'invalid' },
+    }),
+    env: {},
+  });
+  assert.equal(response.status, 400);
 });

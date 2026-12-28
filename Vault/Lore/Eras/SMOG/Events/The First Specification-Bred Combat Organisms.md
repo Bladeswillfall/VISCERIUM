@@ -6,6 +6,7 @@ published: 2026-10-02
 updated: 2026-10-02
 status: published
 type: event
+titleIcon: event
 era: SMOG
 headerImage:
 calendarDate:
@@ -46,25 +47,25 @@ related:
 
 %% Working chronology pin. Date is deliberately approximate and remains editable until the wider chronology is reconciled. Do not infer a continuous research programme from neighbouring pins. %%
 
-## Summary
+## [Icon:article] Summary
 
 A small number of military programmes moved from useful altered animals to organisms developed for a specified combat role.
 
-## Context and Course
+## [Icon:event] Context and Course
 
 Earlier precedents such as Vihakult husbandry and Verazemian horticulture were local practices, not steps in a shared programme. Later historians connected them retrospectively.
 
-## Consequences and Memory
+## [Icon:status] Consequences and Memory
 
 Assault, tracking, breaching, contaminated-terrain transport and anti-Myrkild hunting became plausible design briefs for purpose-bred organisms.
 
-## Related
+## [Icon:relationships] Related
 
 This pin belongs to a local research lineage. Similar work elsewhere may be unknown to its participants and only connected retrospectively by later scholars.
 
 <!-- viscerium:storyteller:start -->
 
-## Storyteller View
+## [Icon:codex] Storyteller View
 
 Treat this as a thread to pull later, not a complete account. Preserve uncertainty around institutions, personnel, locations and exact dates until those stories are developed.
 

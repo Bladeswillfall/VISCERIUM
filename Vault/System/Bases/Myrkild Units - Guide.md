@@ -33,6 +33,20 @@ They live under `Drafts/Databases/Myrkild Units/` and are deliberately marked `s
 
 Repeated constructs across eras are treated as era-specific profiles. This preserves era-specific threat ratings, tactics, counterplay, and visual notes rather than flattening them into one record.
 
+## Creature and encounter profiles
+
+A Myrkild profile may represent a predator, parasite, scavenger, excavator, territorial construct, cult figure, or organised combat formation. Do not force a military role onto a creature whose normal behaviour is ecological.
+
+- Use `profile_scope: entity` for one creature or named individual, and `unit` for a group acting together.
+- Distinguish a recurring creature family from a named individual. Use the same species and origin vocabulary; a local legend is not a new species.
+- Use `natural_host` for Mutated records. Purespawn does not require a host.
+- Use the description for identity and a visible or behavioural distinction, not a placeholder imported-profile summary.
+- Record habitat, feeding, and signs of presence where useful. Keep observed behaviour separate from beliefs, rumours, and unverified remedies.
+- Threat is the response required by the represented entity or group in its era. Leave it unknown when not established. Do not use a creature level or external game statistic.
+- Use the Storyteller footer for cultural consequences, encounter signs, and informed responses.
+
+Draft profiles belong in the private Workshop. The shared Base and renderer remain in the public repository; the Workshop links to shared System and Templates and copies the plugin runtime through its sync script.
+
 ## Adding a new unit
 
 1. Create the note inside the appropriate `Drafts/Databases/Myrkild Units/<Origin>/<ERA>/` folder.
@@ -46,7 +60,7 @@ Because the Base filters on `type: myrkild-unit` rather than folder path, a revi
 
 ## Storyteller section
 
-The profile framework keeps canonical VISCERIUM data system-neutral. Battlefield role, response-based Threat, behaviour, tactics, countermeasures and availability belong here; external game-system conversions do not.
+The profile framework keeps canonical VISCERIUM data system-neutral. Ecological function or battlefield role, response-based Threat, behaviour, countermeasures and availability belong here; external game-system conversions do not.
 
 When a specific story needs more, write normal Markdown inside the marked `## Storyteller View` footer. Useful material may include:
 

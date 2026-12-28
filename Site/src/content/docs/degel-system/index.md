@@ -27,7 +27,7 @@ Browse every public Codex page filed beneath **Degel System**.
 <ul class="codex-alpha-index__items">
 <li class="codex-alpha-index__item">
 <div class="codex-alpha-index__line"><a class="codex-alpha-index__link" href="/degel-system/degel/">Degel</a></div>
-<p class="codex-alpha-index__description">Named after the winter thaw, Degel heats the icy cold of space and provides warmth to Errack and the rest of the Degel System.</p>
+<p class="codex-alpha-index__description">Named after the winter thaw, Degel heats the icy cold of space and provides warmth to Harth and the rest of the Degel System.</p>
 </li>
 </ul>
 </section>
@@ -35,16 +35,16 @@ Browse every public Codex page filed beneath **Degel System**.
 <h3 id="pages-e" class="codex-alpha-index__letter">E</h3>
 <ul class="codex-alpha-index__items">
 <li class="codex-alpha-index__item">
-<div class="codex-alpha-index__line"><a class="codex-alpha-index__link" href="/degel-system/errack/">Errack</a><span class="codex-alpha-index__meta">location</span></div>
+<div class="codex-alpha-index__line"><a class="codex-alpha-index__link" href="/degel-system/harth/">Harth</a><span class="codex-alpha-index__meta">location</span></div>
 <p class="codex-alpha-index__description">The core planet of VISCERIUM&#39;s tales: a life-sustaining world of savage beauty, ecological extremes and enduring human civilisation.</p>
 </li>
 <li class="codex-alpha-index__item">
 <div class="codex-alpha-index__line"><a class="codex-alpha-index__link" href="/degel-system/eye-of-visi/">Eye of Visi</a></div>
-<p class="codex-alpha-index__description">The smaller of Errack&#39;s two moons, the eye of the Sage.</p>
+<p class="codex-alpha-index__description">The smaller of Harth&#39;s two moons, the eye of the Sage.</p>
 </li>
 <li class="codex-alpha-index__item">
 <div class="codex-alpha-index__line"><a class="codex-alpha-index__link" href="/degel-system/eye-of-vordr/">Eye of Vordr</a></div>
-<p class="codex-alpha-index__description">The larger of Errack&#39;s twin moons, the eye of the Warden</p>
+<p class="codex-alpha-index__description">The larger of Harth&#39;s twin moons, the eye of the Warden</p>
 </li>
 </ul>
 </section>
@@ -53,7 +53,7 @@ Browse every public Codex page filed beneath **Degel System**.
 <ul class="codex-alpha-index__items">
 <li class="codex-alpha-index__item">
 <div class="codex-alpha-index__line"><a class="codex-alpha-index__link" href="/degel-system/the-shards/">The Shards</a></div>
-<p class="codex-alpha-index__description">Errack&#39;s orbital fortresses nestled in the planetary ring.</p>
+<p class="codex-alpha-index__description">Harth&#39;s orbital fortresses nestled in the planetary ring.</p>
 </li>
 </ul>
 </section>

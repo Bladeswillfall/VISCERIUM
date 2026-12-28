@@ -3,6 +3,7 @@ title: "The RD-76 Dart Plunge Trial"
 description: "An RD-76 Dart completed a controlled near-orbital nose-down plunge and recovered under its own power."
 status: published
 type: event
+titleIcon: event
 stub: true
 era: NEARSIGHT
 calendarDate:
@@ -42,16 +43,12 @@ community_id: 13a8fe54-ec6b-42e1-8edf-ca07b3a6baf2
 
 # The RD-76 Dart Plunge Trial
 
-An RD-76 Dart completed a controlled near-orbital nose-down plunge and recovered under its own power.
+An [[RD-76 Dart]] completed a controlled near-orbital nose-down plunge and recovered under its own power.
 
-## What happened
+## [Icon:transportation] What happened
 
 The craft crossed the sound barrier nose-first, shed heat through sacrificial surfaces and transitioned to powered atmospheric flight.
 
-## Outcome
+## [Icon:status] Outcome
 
 Rapid orbital insertion became credible for cargo, troops and strategic recovery.
-
-## Timeline role
-
-This entry demonstrates an **event** with **major** importance, **exact** certainty and **day** date precision.

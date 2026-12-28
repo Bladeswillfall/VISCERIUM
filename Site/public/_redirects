@@ -1,2 +1,5 @@
 # Keep historical Community URLs useful after a source-file route move.
 /statements/human-authorship,-ai-&-the-tools-we-use/ /statements/human-authorship-and-ai/ 301
+
+# Preserve links to the former World Graph.
+/graph/ /index/ 301

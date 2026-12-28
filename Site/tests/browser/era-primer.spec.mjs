@@ -8,30 +8,30 @@ const eraPages = [
     source: 'CITADEL.md',
     marker: 'Beyond the walls, the lone traveller courts death.',
     map: '/assets/images/citadel-era-map.webp',
-    mapHref: '/maps/errack-citadel/',
+    mapHref: '/maps/harth-citadel/',
   },
   {
     id: 'smog',
     title: 'SMOG',
     source: 'SMOG.md',
     marker: 'Progress has learned to march in formation.',
-    map: '/assets/maps/variants/Errack-SMOG-960.webp',
-    mapHref: '/maps/errack-smog/',
+    map: '/assets/maps/variants/Harth-SMOG-960.webp',
+    mapHref: '/maps/harth-smog/',
   },
   {
     id: 'nearsight',
     title: 'NEARSIGHT',
     source: 'NEARSIGHT.md',
     marker: 'The world can be watched from orbit and still remain unseen.',
-    map: '/assets/maps/variants/Errack-NEARSIGHT-960.webp',
-    mapHref: '/maps/errack-nearsight/',
+    map: '/assets/maps/variants/Harth-NEARSIGHT-960.webp',
+    mapHref: '/maps/harth-nearsight/',
   },
   {
     id: 'entropy',
     title: 'ENTROPY',
     source: 'ENTROPY.md',
     marker: 'The old dominion is ash. Survival has become a multi-world campaign.',
-    map: '/assets/images/errack.webp',
+    map: '/assets/images/harth.webp',
     mapHref: '/maps/',
   },
 ];
@@ -58,21 +58,38 @@ for (const era of eraPages) {
     await expect(editPage).toHaveAttribute('href', /github\.com\/Bladeswillfall\/VISCERIUM\/edit\/main\/Vault\/Lore\//);
 
     const map = primer.locator('.era-primer__map');
-    await expect(map).toHaveAttribute('href', era.mapHref);
+    await expect(map.locator('.era-primer__map-label')).toHaveAttribute('href', era.mapHref);
+    await expect(map.locator('.era-primer__map-action')).toHaveAttribute('href', era.mapHref);
+    await expect(map.locator('.era-primer__map-art')).toHaveAttribute('href', /\/attribution\//);
     await expect(map.locator('img')).toHaveAttribute('src', era.map);
+
+    // The artwork fills the frame inside its border, without Markdown image gutters.
+    const mapEdgeGap = await map.evaluate((element) => {
+      const frame = element.getBoundingClientRect();
+      const artwork = element.querySelector('img').getBoundingClientRect();
+      const left = frame.left + element.clientLeft;
+      const top = frame.top + element.clientTop;
+      return Math.max(
+        Math.abs(artwork.left - left),
+        Math.abs(artwork.top - top),
+        Math.abs(artwork.right - left - element.clientWidth),
+        Math.abs(artwork.bottom - top - element.clientHeight),
+      );
+    });
+    expect(mapEdgeGap).toBeLessThanOrEqual(1);
 
     const geometry = await primer.evaluate((element) => {
       const mapElement = element.querySelector('.era-primer__map');
       const essentials = [...element.querySelectorAll('.era-primer__essential')];
       const powers = [...element.querySelectorAll('.era-primer__power')];
-      const eyebrow = element.querySelector('.era-primer__eyebrow');
+      const link = element.querySelector('.era-primer__record-links a');
       if (
         !(mapElement instanceof HTMLElement)
         || !(essentials[0] instanceof HTMLElement)
         || !(essentials[1] instanceof HTMLElement)
         || !(powers[0] instanceof HTMLElement)
         || !(powers[1] instanceof HTMLElement)
-        || !(eyebrow instanceof HTMLElement)
+        || !(link instanceof HTMLElement)
       ) return null;
 
       const mapRect = mapElement.getBoundingClientRect();
@@ -82,7 +99,7 @@ for (const era of eraPages) {
         secondEssentialMarginTop: getComputedStyle(essentials[1]).marginTop,
         firstPowerMarginTop: getComputedStyle(powers[0]).marginTop,
         secondPowerMarginTop: getComputedStyle(powers[1]).marginTop,
-        accent: getComputedStyle(eyebrow).color,
+        accent: getComputedStyle(link).color,
       };
     });
 
@@ -112,7 +129,7 @@ test('the four primers use distinct era accents', async ({ page }) => {
 
   for (const era of eraPages) {
     await page.goto(eraUrl(era.id), { waitUntil: 'domcontentloaded' });
-    const accent = await page.locator(`[data-era-primer="${era.id}"] .era-primer__eyebrow`).first().evaluate(
+    const accent = await page.locator(`[data-era-primer="${era.id}"] .era-primer__record-links a`).first().evaluate(
       (element) => getComputedStyle(element).color,
     );
     accents.push(accent);
@@ -157,12 +174,15 @@ test('CITADEL retains its supplied map and flat editorial information blocks', a
 
 test('CITADEL map opens the canonical Atlas entry', async ({ page }) => {
   await page.goto(eraUrl('citadel'), { waitUntil: 'domcontentloaded' });
-  await page.locator('[data-era-primer="citadel"] .era-primer__map').click();
+  await page.locator('[data-era-primer="citadel"] .era-primer__map-action').click();
 
-  await expect(page).toHaveURL(`${preview}/maps/errack-citadel/`);
-  await expect(page.getByRole('heading', { name: 'Errack — CITADEL', level: 1 })).toBeVisible();
-  await expect(page.locator('[data-atlas]')).toBeVisible();
-  await expect(page.locator('.atlas__empty-note')).toContainText('no positioned markers');
+  await expect(page).toHaveURL(`${preview}/maps/harth-citadel/`);
+  await expect(page.getByRole('heading', { name: 'Harth — CITADEL', level: 1 })).toBeVisible();
+  const atlas = page.locator('[data-atlas]');
+  await expect(atlas).toBeVisible();
+  await expect(atlas).toHaveAttribute('data-atlas-ready', 'true');
+  await expect(atlas.locator('.atlas__empty-note')).toHaveCount(0);
+  await expect(atlas.locator('.leaflet-marker-icon[title="Valenheim"]')).toHaveCount(1);
 });
 
 test('CITADEL power cards use canonical nation links and linked header artwork', async ({ page }) => {

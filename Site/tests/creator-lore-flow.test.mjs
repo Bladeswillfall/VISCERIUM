@@ -62,13 +62,13 @@ function mockTemplater({ title, titleRetries = [], description, era, locationKin
     app: {
       metadataCache: {
         getFileCache: (file) => ({
-          frontmatter: file?.path === 'Lore/Maps/Errack CITADEL Map.md'
-            ? { title: 'Errack CITADEL Map', type: 'map', era: 'CITADEL', mapId: 'errack-citadel' }
+          frontmatter: file?.path === 'Lore/Maps/Harth CITADEL Map.md'
+            ? { title: 'Harth CITADEL Map', type: 'map', era: 'CITADEL', mapId: 'harth-citadel' }
             : {},
         }),
       },
       vault: {
-        getMarkdownFiles: () => mapId ? [{ path: 'Lore/Maps/Errack CITADEL Map.md', basename: 'Errack CITADEL Map' }] : [],
+        getMarkdownFiles: () => mapId ? [{ path: 'Lore/Maps/Harth CITADEL Map.md', basename: 'Harth CITADEL Map' }] : [],
         getAbstractFileByPath: (relativePath) => {
           if (relativePath.startsWith('Templates/')) return { path: relativePath };
           if (relativePath === existingDestination) return { path: relativePath };
@@ -95,7 +95,7 @@ test('direct Location creation writes the shared Lore baseline', async () => {
     description: 'A fortified harbour built around a volcanic inlet.',
     era: 'CITADEL',
     locationKind: 'settlement',
-    mapId: 'errack-citadel',
+    mapId: 'harth-citadel',
   });
 
   const rendered = await creator(tp, { type: 'location' });
@@ -106,7 +106,7 @@ test('direct Location creation writes the shared Lore baseline', async () => {
   assert.equal(parsed.data.development_level, 'stub');
   assert.equal(parsed.data.era, 'CITADEL');
   assert.equal(parsed.data.location_kind, 'settlement');
-  assert.equal(parsed.data.map.id, 'errack-citadel');
+  assert.equal(parsed.data.map.id, 'harth-citadel');
   assert.equal(parsed.data.entity_id, 'glass-harbour');
   assert.equal(parsed.data.description, 'A fortified harbour built around a volcanic inlet.');
   assert.deepEqual(referenceOptions.map((options) => [options.label, options.era]), [

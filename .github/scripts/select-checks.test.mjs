@@ -43,11 +43,11 @@ test('generic UI changes run only the core functional browser checks', () => {
 });
 
 test('feature changes run only their functional browser specs', () => {
-  assert.deepEqual(selectPlan(['Site/src/components/WorldGraph.astro']), {
+  assert.deepEqual(selectPlan(['Site/src/components/graphs/WorldGraph.astro']), {
     checks: only('build', 'browser'),
     browserSpecs: specs('graph'),
   });
-  assert.deepEqual(selectPlan(['Site/src/lib/site-graph.mjs']), {
+  assert.deepEqual(selectPlan(['Site/src/lib/graphs/site-graph.mjs']), {
     checks: only('unit', 'build', 'browser'),
     browserSpecs: specs('graph'),
   });
@@ -110,7 +110,7 @@ test('tested runtime config sources still select unit tests', () => {
     checks: only('unit', 'build'),
     browserSpecs: [],
   });
-  assert.deepEqual(selectPlan(['Site/src/scripts/reader-settings.js']), {
+  assert.deepEqual(selectPlan(['Site/src/scripts/reader/reader-settings.js']), {
     checks: only('unit', 'build', 'browser'),
     browserSpecs: specs('core'),
   });
@@ -148,7 +148,7 @@ test('browser and Axe test-file edits run their specs', () => {
 
 test('combined changes select the union of affected functional checks', () => {
   assert.deepEqual(selectPlan([
-    'Site/src/components/WorldGraph.astro',
+    'Site/src/components/graphs/WorldGraph.astro',
     'Site/src/pages/maps/[id].astro',
     'Services/comment-gateway/tests/server.test.mjs',
   ]), {

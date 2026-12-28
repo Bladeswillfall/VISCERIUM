@@ -76,7 +76,7 @@ test('chronicle control retains its icon and mode label', async ({ page }) => {
   await expect(toggle.locator('.vc-timeline-command-label')).toHaveText('Chronicle');
 });
 
-test('timeline action buttons use a visible rounded-corner affordance', async ({ page }) => {
+test('timeline action buttons use the standard half-rem radius', async ({ page }) => {
   await openTimeline(page);
   await page.locator('.vc-timeline-filters > summary').click();
 
@@ -86,7 +86,8 @@ test('timeline action buttons use a visible rounded-corner affordance', async ({
     Number.parseFloat(getComputedStyle(button).borderTopLeftRadius)
   )));
 
-  expect(radii.every((radius) => radius >= 6)).toBe(true);
+  const rootFontSize = await page.locator('html').evaluate((html) => Number.parseFloat(getComputedStyle(html).fontSize));
+  expect(radii).toEqual(Array(7).fill(rootFontSize / 2));
 });
 
 test('toolbar responds to its own width when the sidebar constrains the content area', async ({ page }) => {

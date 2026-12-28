@@ -234,16 +234,27 @@
   isolation: isolate;
 }
 
-.era-primer__map img {
+.era-primer__map-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.era-primer__map > a.era-primer__map-art > img {
   width: 100%;
   height: 100%;
   display: block;
+  margin: 0;
+  border-radius: 0;
   object-fit: cover;
   transition: transform .35s ease, filter .35s ease;
 }
 
-.era-primer__map:hover img,
-.era-primer__map:focus-visible img {
+.era-primer__map-art:hover img,
+.era-primer__map-art:focus-visible img {
   transform: scale(1.025);
   filter: contrast(1.04);
 }
@@ -262,6 +273,8 @@
 .era-primer__map-action {
   position: absolute;
   z-index: 2;
+  color: inherit;
+  text-decoration: none;
 }
 
 .era-primer__map-label {

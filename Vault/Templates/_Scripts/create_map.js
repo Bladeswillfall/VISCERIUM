@@ -86,7 +86,7 @@ module.exports = async function createMap(tp) {
   const suggested = suggestedMapId(tp, title);
   const mapId = String(await tp.system.prompt("Map ID", suggested, true) ?? "").trim();
   if (!MAP_ID_PATTERN.test(mapId)) {
-    throw new Error("Map ID must use lowercase kebab-case, for example errack-citadel.");
+    throw new Error("Map ID must use lowercase kebab-case, for example harth-citadel.");
   }
   if (usedMapIds(tp).has(mapId)) throw new Error(`Map ID already exists: ${mapId}`);
 

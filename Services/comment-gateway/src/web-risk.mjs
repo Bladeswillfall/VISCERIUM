@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { GatewayError } from './errors.mjs';
 
+const MAX_CACHE_ENTRIES = 5000;
 const threatTypes = ['MALWARE', 'SOCIAL_ENGINEERING', 'UNWANTED_SOFTWARE'];
 
 export class WebRiskClient {
@@ -24,6 +25,8 @@ export class WebRiskClient {
       if (cached.unsafe) throw new GatewayError(422, 'unsafe_url', 'That link is currently classified as unsafe and cannot be posted.');
       return;
     }
+
+    this.cache.delete(key);
 
     const endpoint = new URL('https://webrisk.googleapis.com/v1/uris:search');
     for (const type of threatTypes) endpoint.searchParams.append('threatTypes', type);
@@ -53,18 +56,12 @@ export class WebRiskClient {
       if (Number.isFinite(serviceExpiry) && serviceExpiry > now) expiresAt = serviceExpiry;
     }
     this.cache.set(key, { unsafe: matched, expiresAt });
-    if (this.cache.size > 5000) this.prune(now);
+    if (this.cache.size > MAX_CACHE_ENTRIES) this.cache.delete(this.cache.keys().next().value);
 
     if (matched) throw new GatewayError(422, 'unsafe_url', 'That link is currently classified as unsafe and cannot be posted.');
   }
 
   async assertAllSafe(urls) {
     await Promise.all([...new Set(urls)].map((url) => this.assertSafe(url)));
-  }
-
-  prune(now = Date.now()) {
-    for (const [key, entry] of this.cache) {
-      if (entry.expiresAt <= now) this.cache.delete(key);
-    }
   }
 }

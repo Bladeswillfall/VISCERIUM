@@ -14,6 +14,19 @@ species: Myrkild
 myrkild_species: null
 origin: null
 natural_host: null
+profile_scope: null
+unit_class: myrkild
+physical_scale: null
+formation_scale: null
+composition: null
+engagement: null
+primary_role: null
+traits: []
+protection: null
+mobility: null
+disposition: null
+intelligence: null
+threat_notes: null
 role: null
 size_class: null
 threat_rating: null
@@ -38,13 +51,13 @@ tags:
 ---
 
 > [!tip] Stop when usable
-> Keep structured properties focused on placement, battlefield behaviour and counterplay. Put scene-facing guidance inside the Storyteller section at the end of the note, where normal headings, tables, links and images remain available.
+> Keep structured properties focused on placement, ecological or battlefield function, and counterplay. Put scene-facing guidance inside the Storyteller section at the end of the note, where normal headings, tables, links and images remain available.
 
-## Battlefield profile
+## Behaviour and ecology
 
 Use the properties panel for structured fields. Keep the body for useful prose, edge cases, behaviour, and setting context.
 
-## Tactics and behaviour
+## Encounter behaviour
 
 %% Add prose only when the structured tactics field is not enough to explain how this construct actually behaves in a scene. %%
 

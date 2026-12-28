@@ -4,7 +4,7 @@ test('ordinary articles do not load specialist route assets', async ({ page }) =
   const requested = [];
   page.on('request', (request) => requested.push(request.url()));
 
-  await page.goto('http://127.0.0.1:4321/degel-system/errack/', { waitUntil: 'networkidle' });
+  await page.goto('http://127.0.0.1:4321/degel-system/harth/', { waitUntil: 'networkidle' });
   await page.waitForTimeout(250);
 
   const specialist = requested.filter((url) => (

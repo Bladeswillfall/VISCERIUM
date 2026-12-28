@@ -7,27 +7,27 @@ export const githubSupportLinks = repoUrl
   ? [
       {
         title: 'Report a site bug',
-        text: 'Use this for rendering problems, broken widgets, layout regressions, build oddities, or technical faults.',
+        text: 'Report pages that display incorrectly or controls that do not work.',
         href: `${newIssueUrl}?template=bug_report.yml`,
       },
       {
         title: 'Report a typo or broken link',
-        text: 'Flag spelling errors, dead links, missing redirects, or small copy fixes.',
+        text: 'Report spelling errors and links that lead to the wrong page or nowhere.',
         href: `${newIssueUrl}?template=typo_or_broken_link.yml`,
       },
       {
         title: 'Suggest a content correction',
-        text: 'Use this for lore consistency issues, unclear wording, missing context, or article-level corrections.',
+        text: 'Report inconsistencies in the lore, unclear wording or missing context.',
         href: `${newIssueUrl}?template=content_correction.yml`,
       },
       {
         title: 'Request a feature',
-        text: 'Suggest new page features, navigation improvements, reference tools, or quality-of-life changes.',
+        text: 'Suggest new tools or ways to make the Codex easier to use.',
         href: `${newIssueUrl}?template=feature_request.yml`,
       },
       {
         title: 'View the GitHub repository',
-        text: 'Browse the source, open issues, changelog work, and public development history.',
+        text: 'Browse the source code, open issues and development history.',
         href: repoUrl,
       },
     ]

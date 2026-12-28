@@ -5,7 +5,7 @@ const preview = 'http://127.0.0.1:4321';
 test.use({ viewport: { width: 3018, height: 1698 } });
 
 test('wide article pages keep the main, community, and footer lanes aligned', async ({ page }) => {
-  await page.goto(`${preview}/degel-system/errack/`, { waitUntil: 'networkidle' });
+  await page.goto(`${preview}/degel-system/harth/`, { waitUntil: 'networkidle' });
 
   await expect(page.locator('html')).toHaveClass(/codex-sidebar-collapsed/);
   await expect(page.locator('.codex-discussions')).toBeVisible();
@@ -36,7 +36,7 @@ test('wide article pages keep the main, community, and footer lanes aligned', as
 });
 
 test('World Graph fills the wide lane and grows with viewport height', async ({ page }) => {
-  await page.goto(`${preview}/graph/`, { waitUntil: 'networkidle' });
+  await page.goto(`${preview}/index/`, { waitUntil: 'networkidle' });
 
   const graph = page.locator('[data-world-graph]');
   await expect(graph).toHaveAttribute('data-world-graph-ready', 'true');

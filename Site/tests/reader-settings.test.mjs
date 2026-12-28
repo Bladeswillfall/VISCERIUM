@@ -5,8 +5,8 @@ import { readFileSync } from 'node:fs';
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
 test('reader settings preserve Starlight theme semantics behind a three-way segmented control', () => {
-  const component = read('../src/components/ReaderSettings.astro');
-  const script = read('../src/scripts/reader-settings.js');
+  const component = read('../src/components/reader/ReaderSettings.astro');
+  const script = read('../src/scripts/reader/reader-settings.js');
 
   assert.match(component, /import ThemeSelect from 'virtual:starlight\/components\/ThemeSelect'/);
   assert.match(component, /value="auto" data-reader-theme-option/);
@@ -18,7 +18,7 @@ test('reader settings preserve Starlight theme semantics behind a three-way segm
 });
 
 test('reader settings popover keeps the approved compact visual hierarchy', () => {
-  const component = read('../src/components/ReaderSettings.astro');
+  const component = read('../src/components/reader/ReaderSettings.astro');
   const styles = read('../src/styles/reader-settings.css');
 
   assert.doesNotMatch(component, /viscerium\.settings\.appearanceDescription/);
@@ -27,13 +27,12 @@ test('reader settings popover keeps the approved compact visual hierarchy', () =
   assert.match(component, /This setting only changes how marked images are shown\./);
   assert.match(styles, /\.reader-theme-options::before/);
   assert.match(styles, /transform 180ms cubic-bezier\(\.2, \.8, \.2, 1\)/);
-  assert.match(styles, /border-radius: 999px/);
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
 });
 
 test('sensitive imagery is opt-in concealment and persists as a reader preference', () => {
-  const component = read('../src/components/ReaderSettings.astro');
-  const script = read('../src/scripts/reader-settings.js');
+  const component = read('../src/components/reader/ReaderSettings.astro');
+  const script = read('../src/scripts/reader/reader-settings.js');
   const styles = read('../src/styles/reader-settings.css');
   const config = read('../astro.config.mjs');
 
@@ -49,8 +48,8 @@ test('sensitive imagery is opt-in concealment and persists as a reader preferenc
 });
 
 test('published image sidecars are the source of truth for sensitive media', () => {
-  const component = read('../src/components/ReaderSettings.astro');
-  const script = read('../src/scripts/reader-settings.js');
+  const component = read('../src/components/reader/ReaderSettings.astro');
+  const script = read('../src/scripts/reader/reader-settings.js');
   const schema = read('../src/content.config.ts');
   const template = read('../../Vault/Templates/Publishing/Image Metadata Template.md');
 
@@ -72,7 +71,7 @@ test('published image sidecars are the source of truth for sensitive media', () 
 test('content notes stay compact and include image-sidecar warnings before JavaScript runs', () => {
   const readingTime = read('../src/components/ArticleReadingTime.astro');
   const notes = read('../src/components/ContentNotes.astro');
-  const script = read('../src/scripts/reader-settings.js');
+  const script = read('../src/scripts/reader/reader-settings.js');
 
   assert.match(readingTime, /import ContentNotes from '\.\/ContentNotes\.astro'/);
   assert.match(readingTime, /<ContentNotes \{docs\} \{sourceEntry\} \/>/);
@@ -89,7 +88,7 @@ test('content notes stay compact and include image-sidecar warnings before JavaS
 });
 
 test('Escape closes reader settings even after focus leaves the settings element', () => {
-  const script = read('../src/scripts/reader-settings.js');
+  const script = read('../src/scripts/reader/reader-settings.js');
 
   assert.match(script, /document\.addEventListener\('keydown'/);
   assert.match(script, /event\.key === 'Escape' && !panel\.hidden/);
@@ -101,4 +100,28 @@ test('reader settings translations remain valid JSON', () => {
 
   assert.equal(translations['viscerium.settings.title'], 'Reader settings');
   assert.equal(translations['viscerium.settings.concealSensitive'], 'Conceal sensitive imagery');
+});
+
+test('accessibility preferences remain optional and initialise before article rendering', () => {
+  const component = read('../src/components/reader/ReaderSettings.astro');
+  const script = read('../src/scripts/reader/reader-settings.js');
+  const config = read('../astro.config.mjs');
+  for (const key of ['viscerium-dyslexia-reading', 'viscerium-single-key-shortcuts']) {
+    assert.ok(script.includes(key));
+    assert.ok(config.includes(key));
+  }
+  assert.match(component, /data-reader-dyslexia-toggle/);
+  assert.match(component, /data-reader-shortcuts-toggle/);
+  assert.match(component, /Shortcut reference/);
+});
+
+test('reading font preference is defined at the root rather than scoped to articles', () => {
+  const typography = read('../src/styles/typography.css');
+  const styles = read('../src/styles/reader-settings.css');
+  const root = typography.match(/html\[data-dyslexia-reading\]\s*\{([^}]+)\}/)?.[1] ?? '';
+  for (const token of ['body', 'ui', 'display']) {
+    assert.ok(root.includes(`--vc-font-${token}: Arial, Verdana, sans-serif;`));
+  }
+  assert.match(styles, /\.home-era-card__description/);
+  assert.match(styles, /\.record__description/);
 });

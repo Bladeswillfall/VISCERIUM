@@ -34,13 +34,13 @@ The order is deliberate: layers and tokens, typography, layout, shared component
 | `article-pages.css` | Non-homepage Codex routes through `route-data.ts` |
 | `category-index.css` | Category routes through `route-data.ts` |
 | `releases.css` | Generated Starlight Changelogs routes through `route-data.ts` |
-| `maps.css` | `WorldMap.astro` and the Atlas index route |
-| `relationships.css` | `RelationshipGraph.astro` |
-| `exploration-pages.css` | `WorldMap.astro` and `RelationshipGraph.astro` |
+| `maps.css` | `components/maps/WorldMap.astro` and the Atlas index route |
+| `relationships.css` | `components/graphs/RelationshipGraph.astro` |
+| `exploration-pages.css` | `components/maps/WorldMap.astro` and `components/graphs/RelationshipGraph.astro` |
 | `editorial-shell.css` | Shared full-width shell for Support, Contact and `StartHerePrimer.astro` |
 | `support-redesign.css` | Support route |
 | `contact.css` | Contact route |
-| `graph.css` | `WorldGraph.astro` on the Graph route |
+| `graph.css` | `components/graphs/WorldGraph.astro` on the Graph route |
 | `calendar-date-badge.css` | `CalendarDateBadge.astro` |
 | `calendar-year.css` | `CalendarYear.astro` |
 | `homepage.css` | Public homepage route |
@@ -62,4 +62,7 @@ Astro component and Starlight styles can be emitted in a different order from th
 - Era-specific tokens and overrides belong in `era-styles.css`, loaded last globally.
 - Keep a feature in one clearly named sheet unless it has a genuine shared and full-interface split, as the calendar does.
 - Keep shared colours in `color-tokens.css` and section provenance comments inside consolidated files.
+- Use `--codex-radius-control` for ordinary action buttons and `--codex-radius-pill` for intentional pills. Keep structural radius tokens at zero. Shared timeline CSS uses a fallback for the Obsidian renderer.
+- Reuse the `--codex-space-*` tokens for common UI spacing. Full-width editorial pages share width and gutter tokens in `editorial-shell.css`. Preserve bespoke spacing and responsive rules.
+- Use the existing semantic token when it already expresses the required role. Keep theme, era, renderer and Starlight mappings where they represent separate contracts. Do not introduce a second name for an identical role.
 - Explain non-obvious third-party and cascade requirements. Do not add CSS `@import` aggregators.

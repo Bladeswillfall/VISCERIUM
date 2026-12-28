@@ -6,6 +6,7 @@ test.use({ viewport: { width: 1326, height: 1184 } });
 
 async function openEntropyTimeline(page) {
   await page.goto('http://127.0.0.1:4321/eras/entropy/', { waitUntil: 'networkidle' });
+  await page.locator('[data-vc-timeline-island]').evaluate((node) => node.scrollIntoView({ block: 'start' }));
   await expect(page.locator('[data-vc-island-mounted="true"]')).toHaveCount(1, { timeout: 5_000 });
   await expect(page.locator('[data-vc-canvas] > .vis-timeline')).toBeVisible();
   await page.locator('[data-vc-lane]').selectOption('lane');
@@ -14,7 +15,6 @@ async function openEntropyTimeline(page) {
 }
 
 async function readHoverState(page, item) {
-  // eslint-disable-next-line complexity
   return page.evaluate((element) => {
     const visible = (node) => {
       const style = getComputedStyle(node);

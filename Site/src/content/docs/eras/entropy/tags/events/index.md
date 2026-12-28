@@ -44,7 +44,7 @@ Browse **#Events** within ENTROPY. Universal material is included because it is 
 </li>
 <li class="codex-alpha-index__item">
 <div class="codex-alpha-index__line"><a class="codex-alpha-index__link" href="/eras/entropy/events/the-pathfinder-exodus/">The Pathfinder Exodus</a><span class="codex-alpha-index__meta">event</span></div>
-<p class="codex-alpha-index__description">Civilian pathfinder fleets departed Errack in staggered waves to establish redundant human settlements beyond mapped war corridors.</p>
+<p class="codex-alpha-index__description">Civilian pathfinder fleets departed Harth in staggered waves to establish redundant human settlements beyond mapped war corridors.</p>
 </li>
 <li class="codex-alpha-index__item">
 <div class="codex-alpha-index__line"><a class="codex-alpha-index__link" href="/eras/entropy/events/the-vacuum-siege-of-satol-reach/">The Vacuum Siege of Satol Reach</a><span class="codex-alpha-index__meta">event</span></div>

@@ -103,3 +103,25 @@ test('Turnstile requires a token and fails closed when verification is unavailab
     (error) => error?.code === 'turnstile_unavailable',
   );
 });
+
+test('Web Risk bounds fresh decisions and rechecks evicted or expired URLs', async () => {
+  let calls = 0;
+  const client = new WebRiskClient(webRiskConfig, async () => {
+    calls += 1;
+    return jsonResponse({});
+  });
+  for (let index = 0; index < 5001; index += 1) {
+    await client.assertSafe(`https://example.com/${index}`);
+    assert.ok(client.cache.size <= 5000);
+  }
+  assert.equal(client.cache.size, 5000);
+  assert.equal(client.cache.has(client.cacheKey('https://example.com/0')), false);
+  await client.assertSafe('https://example.com/5000');
+  assert.equal(calls, 5001);
+  await client.assertSafe('https://example.com/0');
+  assert.equal(calls, 5002);
+  client.cache.get(client.cacheKey('https://example.com/0')).expiresAt = 0;
+  await client.assertSafe('https://example.com/0');
+  assert.equal(calls, 5003);
+  assert.equal(client.cache.size, 5000);
+});

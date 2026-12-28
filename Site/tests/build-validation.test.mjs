@@ -8,7 +8,7 @@ test('build validation stays enabled outside Cloudflare Pages', () => {
   ]);
   assert.deepEqual(validationCommands('post', {}), [
     ['npm', ['run', 'validate:icons']],
-    ['node', ['--test', 'tests/i18n-output.postbuild.mjs']],
+    ['node', ['--test', 'tests/i18n-output.postbuild.mjs', 'tests/glossary-output.postbuild.mjs']],
     ['npm', ['run', 'security:artifacts']],
     ['npm', ['run', 'performance:check']],
   ]);
@@ -17,7 +17,7 @@ test('build validation stays enabled outside Cloudflare Pages', () => {
 test('Cloudflare Pages keeps cheap deploy-output safety checks', () => {
   assert.deepEqual(validationCommands('pre', { CF_PAGES: '1' }), []);
   assert.deepEqual(validationCommands('post', { CF_PAGES: '1' }), [
-    ['node', ['--test', 'tests/i18n-output.postbuild.mjs']],
+    ['node', ['--test', 'tests/i18n-output.postbuild.mjs', 'tests/glossary-output.postbuild.mjs']],
     ['npm', ['run', 'security:artifacts']],
   ]);
 });

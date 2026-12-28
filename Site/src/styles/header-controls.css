@@ -38,7 +38,9 @@ header.header *::after,
   border: 0 !important;
 }
 
-header.header {
+/* Fixed navigation palette shared by the header and sidebar. */
+header.header,
+#starlight__sidebar {
   --codex-accent: var(--codex-nav-text);
   --codex-accent-high: var(--codex-nav-text);
   --codex-border: var(--codex-nav-border);
@@ -56,6 +58,9 @@ header.header {
   --sl-color-hairline: var(--codex-nav-border);
   --sl-color-hairline-light: var(--codex-nav-border);
   --sl-border: var(--codex-nav-border);
+}
+
+header.header {
   z-index: var(--codex-z-navigation);
   background-color: var(--sl-color-bg-nav);
 }

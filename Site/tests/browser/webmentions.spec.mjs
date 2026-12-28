@@ -11,7 +11,7 @@ test('article webmentions explain the feature after comments', async ({ page }) 
     });
   });
 
-  await page.goto(`${preview}/degel-system/errack/`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${preview}/degel-system/harth/`, { waitUntil: 'domcontentloaded' });
 
   const comments = page.locator('viscerium-comments');
   const webmentions = page.locator('.codex-webmentions');
@@ -31,7 +31,7 @@ test('article webmentions explain the feature after comments', async ({ page }) 
 
   await expect(webmentions.getByRole('heading', { level: 2, name: 'Responses from elsewhere' })).toBeVisible();
   await expect(webmentions).toContainText(
-    'Webmentions are enabled. If you publish a response to this article on your own website, it can appear here.',
+    'If you publish a response to this article on your own website, it can appear here.',
   );
 
   const explainer = webmentions.getByRole('link', { name: 'What is a Webmention?' });

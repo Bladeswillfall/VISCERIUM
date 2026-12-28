@@ -107,6 +107,7 @@ async function waitForTimeline(page) {
 
 async function openEra(page, era) {
   await page.goto(`http://127.0.0.1:4321/eras/${era}/`, { waitUntil: 'networkidle' });
+  await page.locator('[data-vc-timeline-island]').evaluate((node) => node.scrollIntoView({ block: 'start' }));
   await waitForTimeline(page);
 }
 

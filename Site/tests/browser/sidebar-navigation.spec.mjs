@@ -177,16 +177,18 @@ test('mobile On this page control only appears below the desktop breakpoint', as
   const mobileToc = page.locator('#starlight__on-this-page--mobile');
 
   await page.goto('http://127.0.0.1:4321/start-here/', { waitUntil: 'networkidle' });
-  await expect(mobileToc).toBeHidden();
+  const navigation = mobileToc.locator('xpath=ancestor::nav[1]');
+  await expect(navigation).toBeHidden();
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.reload({ waitUntil: 'networkidle' });
   await expect(mobileToc).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(navigation).toBeHidden();
 });
 
 test('article TOC stays available between the sidebar and reference-rail breakpoints', async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 900 });
-  await page.goto('http://127.0.0.1:4321/degel-system/errack/', { waitUntil: 'networkidle' });
+  await page.goto('http://127.0.0.1:4321/degel-system/harth/', { waitUntil: 'networkidle' });
   await expect(page.locator('#starlight__on-this-page--mobile')).toBeVisible();
 
   await page.setViewportSize({ width: 1152, height: 900 });
@@ -200,7 +202,7 @@ test('desktop HTML sidebar remains usable without JavaScript', async ({ browser 
   });
   try {
     const page = await context.newPage();
-    await page.goto('http://127.0.0.1:4321/degel-system/errack/', { waitUntil: 'domcontentloaded' });
+    await page.goto('http://127.0.0.1:4321/degel-system/harth/', { waitUntil: 'domcontentloaded' });
     const sidebar = page.locator('#starlight__sidebar');
     await expect(sidebar).toBeVisible();
     // The first DOM link is the hidden "Exit · All eras" action. Open
@@ -231,4 +233,86 @@ test('desktop Codex grain texture is painted from the committed asset', async ({
   expect(grain.display).not.toBe('none');
   expect(grain.opacity).toBeGreaterThan(0);
   expect(grain.pointerEvents).toBe('none');
+});
+
+test('the mobile table of contents respects the breakpoint without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 900 },
+    javaScriptEnabled: false,
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto('http://127.0.0.1:4321/degel-system/harth/');
+    const toc = page.locator('#starlight__on-this-page--mobile');
+    await expect(toc.locator('xpath=ancestor::nav[1]')).toBeHidden();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(toc).toBeVisible();
+  } finally {
+    await context.close();
+  }
+});
+
+
+test('sidebar groups the reader entry point, world content and site information in order', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4321/start-here/', { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Show sidebar' }).click();
+  const sidebar = page.locator('#starlight__sidebar');
+  const mainRows = sidebar.locator('.codex-sidebar-main > ul > li');
+  expect((await mainRows.evaluateAll((rows) => rows.map((row) => row.getAttribute('data-sidebar-row')))).slice(0, 8)).toEqual([
+    'Start Here', 'Degel System', 'Eras', 'The Wyrd', 'Naranoricon', 'Myrkildicary', 'Calendar', 'Meta Content',
+  ]);
+  await expect(sidebar.locator('.codex-sidebar-main > ul > li[data-sidebar-row="Start Here"] > a')).toHaveAttribute('href', '/start-here/');
+  const siteRows = sidebar.locator('.codex-sidebar-articles > ul > li');
+  expect((await siteRows.evaluateAll((rows) => rows.map((row) => row.getAttribute('data-sidebar-row')))).slice(0, 3)).toEqual(['Policies', 'Statements', 'Index']);
+  await expect(sidebar.locator('.codex-changelog-sidebar [data-sidebar-row="Releases"]')).toBeVisible();
+
+  const calendar = sidebar.locator('.codex-sidebar-main > ul > li[data-sidebar-row="Calendar"]');
+  await calendar.locator(':scope > details > summary').click();
+  await expect(calendar.getByRole('link', { name: 'Okse Calendar', exact: true })).toHaveAttribute('href', '/calendar/okse/');
+  const eras = sidebar.locator('.codex-sidebar-main > ul > li[data-sidebar-row="Eras"]');
+  if (!(await eras.locator(':scope > details').evaluate((details) => details.open))) {
+    await eras.locator(':scope > details > summary').click();
+  }
+  const interyearsRow = eras.locator('[data-sidebar-row="Interyears"]');
+  const interyears = interyearsRow.locator(':scope > details > summary');
+  await expect(interyears).toBeVisible();
+  await interyears.click();
+  const events = interyearsRow.locator(':scope > details > ul > li[data-sidebar-row="Events"]');
+  await events.locator(':scope > details > summary').click();
+  await expect(events.getByRole('link', { name: 'The Glass Doctrine', exact: true })).toBeVisible();
+  await expect(events.getByRole('link', { name: 'The Glass Doctrine', exact: true })).toHaveAttribute('href', '/events/interyears/the-glass-doctrine/');
+  const eraSize = await eras.locator('[data-era-sidebar-branch="CITADEL"] > details > summary .large').evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
+  const interyearsSize = await interyears.locator('.large').evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
+  expect(interyearsSize).toBeLessThan(eraSize);
+});
+
+test('Interyears remains available in an active era and retains a mobile touch target', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('http://127.0.0.1:4321/eras/citadel/', { waitUntil: 'networkidle' });
+  await page.locator('.sidebar > .sl-menu-button').click();
+  const sidebar = page.locator('#starlight__sidebar');
+  await expect(sidebar.getByRole('link', { name: 'Start Here', exact: true })).toBeVisible();
+  const interyears = sidebar.locator('[data-sidebar-row="Interyears"] > details > summary');
+  await expect(interyears).toBeVisible();
+  expect(await interyears.evaluate((element) => element.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+  await interyears.focus();
+  await page.keyboard.press('Enter');
+  const events = sidebar.locator('[data-sidebar-row="Interyears"] > details > ul > li[data-sidebar-row="Events"] > details > summary');
+  await expect(events).toBeVisible();
+  await events.focus();
+  await page.keyboard.press('Enter');
+  await expect(sidebar.getByRole('link', { name: 'The Glass Doctrine', exact: true })).toBeVisible();
+});
+
+test('Degel System sidebar uses astronomical icons', async ({ page }) => {
+  await page.goto('http://127.0.0.1:4321/degel-system/harth/');
+  await page.getByRole('button', { name: 'Show sidebar' }).click();
+  const sidebar = page.locator('#starlight__sidebar');
+  const group = sidebar.locator('li[data-sidebar-row="Degel System"] > details');
+  if (!(await group.evaluate((details) => details.open))) await group.locator(':scope > summary').click();
+  for (const [slug, icon] of [["degel","star"],["crucibus","globe"],["harth","planet"],["eye-of-visi","moon"],["eye-of-vordr","moon"],["the-shards","orbit"]]) {
+    const link = group.locator(`a[href="/degel-system/${slug}/"]`);
+    await expect(link).toBeVisible();
+    await expect(link.locator('.codex-local-icon')).toHaveAttribute('style', new RegExp('/icons/' + icon + '\\.svg'));
+  }
 });

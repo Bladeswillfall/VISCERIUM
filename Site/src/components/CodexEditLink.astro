@@ -1,4 +1,5 @@
 ---
+import ExternalLinkMark from './ExternalLinkMark.astro';
 import siteConfig from '../../site.config.mjs';
 
 const { starlightRoute } = Astro.locals;
@@ -17,6 +18,6 @@ const editUrl = siteConfig.githubRepoUrl && encodedSourcePath
 
 {editUrl && (
   <a class="codex-edit-link" href={editUrl} target="_blank" rel="noreferrer">
-    {label}<span class="codex-sr-only">{t('viscerium.common.newTab')}</span>
+    {label}<ExternalLinkMark href={editUrl} /><span class="codex-sr-only">{t('viscerium.common.newTab')}</span>
   </a>
 )}

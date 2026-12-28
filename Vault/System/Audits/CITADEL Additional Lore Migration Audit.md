@@ -140,7 +140,7 @@ Use the source brief to modernise and expand the current article, not to discard
 No nation article under the Earth-placeholder name was found.
 
 **Migration rule:**
-Do **not** create `[Sami].md`. The placeholder describes inspiration, not final Errack canon.
+Do **not** create `[Sami].md`. The placeholder describes inspiration, not final Harth canon.
 
 **Recommended action:**
 - [ ] Choose the canonical in-world polity/culture name first.

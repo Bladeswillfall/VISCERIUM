@@ -12,7 +12,7 @@ const RARITY_FIELD = {
 const entityTypes = {
   fauna: {
     label: "Fauna",
-    descriptionPrompt: "What makes this animal recognisably Errackian rather than an Earth default?",
+    descriptionPrompt: "What makes this animal recognisably Harthian rather than an Earth default?",
     quickFields: [
       { key: "fauna_kind", prompt: "Broad kind of animal (for example: browsing herd animal, burrowing scavenger)" },
       { key: "size_class", label: "Size", options: ["Leave undefined", "Tiny", "Small", "Human-scale", "Large", "Massive"], values: ["", "Tiny", "Small", "Human-scale", "Large", "Massive"] }
@@ -68,7 +68,7 @@ const entityTypes = {
   },
   fungi: {
     label: "Fungi",
-    descriptionPrompt: "What makes this fungus useful, unsettling or ecologically distinctive in Errack?",
+    descriptionPrompt: "What makes this fungus useful, unsettling or ecologically distinctive in Harth?",
     quickFields: [
       { key: "growth_form", prompt: "Growth form (for example: shelf fungus, mould, fruiting caps, subterranean network)" },
       { key: "substrate", prompt: "Primary substrate or host, if important" }

@@ -1,19 +1,17 @@
 ---
+import ExternalLinkMark from './ExternalLinkMark.astro';
 import { getCollection } from 'astro:content';
+import { createSidebarTargetResolver } from '../lib/sidebar-links.ts';
 import { isExternalNavigationReference, resolveFrontmatterReference } from '../lib/frontmatter-reference.mjs';
 import MobileTableOfContents from 'virtual:starlight/components/MobileTableOfContents';
 import TableOfContents from 'virtual:starlight/components/TableOfContents';
 import { formatList } from '../lib/i18n.mjs';
+import { attributionRouteForAsset } from '../lib/image-attribution.ts';
 
 const { starlightRoute, t } = Astro.locals;
 const locale = starlightRoute.lang;
 const entry = starlightRoute.entry.data;
 const docs = await getCollection('docs');
-
-type SidebarTarget = {
-  route: string;
-  era: unknown;
-};
 
 type SidebarField = {
   label: unknown;
@@ -41,64 +39,7 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
-function sidebarLinkKey(value: unknown) {
-  return String(value ?? '')
-    .trim()
-    .replace(/\\/g, '/')
-    .replace(/\.mdx?$/i, '')
-    .replace(/^\.\//, '')
-    .replace(/^\/+|\/+$/g, '')
-    .toLowerCase();
-}
-
-function eraKey(value: unknown) {
-  return String(value ?? '').trim().toLowerCase().replace(/[\s_-]+/g, '');
-}
-
-function routeFromSlug(value: unknown) {
-  const slug = String(value ?? '').trim().replace(/^\/+|\/+$/g, '');
-  return slug ? `/${slug}/` : undefined;
-}
-
-const sidebarTargetIndex = new Map<string, SidebarTarget[]>();
-
-function addSidebarTarget(rawKey: unknown, candidate: SidebarTarget) {
-  const normalized = sidebarLinkKey(rawKey);
-  if (!normalized) return;
-  const candidates = sidebarTargetIndex.get(normalized) ?? [];
-  if (!candidates.some((entry) => entry.route === candidate.route)) candidates.push(candidate);
-  sidebarTargetIndex.set(normalized, candidates);
-}
-
-for (const doc of docs) {
-  const slug = typeof doc.data.slug === 'string' && doc.data.slug.trim() ? doc.data.slug : doc.id;
-  const route = routeFromSlug(slug);
-  if (!route) continue;
-  const sourcePath = typeof doc.data.sourcePath === 'string' ? doc.data.sourcePath.replace(/\\/g, '/') : '';
-  const sourceNoExt = sourcePath.replace(/\.(md|mdx)$/i, '');
-  const basename = sourceNoExt.split('/').pop();
-  const candidate = {
-    route,
-    era: doc.data.era,
-  };
-
-  for (const key of [doc.data.title, doc.id, slug, sourceNoExt, basename, sourceNoExt ? `Lore/${sourceNoExt}` : undefined]) {
-    if (key) addSidebarTarget(key, candidate);
-  }
-}
-
-function resolveSidebarTarget(rawTarget: unknown) {
-  const target = String(rawTarget ?? '').trim();
-  if (!target) return undefined;
-  const candidates = sidebarTargetIndex.get(sidebarLinkKey(target)) ?? [];
-  if (candidates.length === 0) return undefined;
-  if (target.includes('/') && candidates.length === 1) return candidates[0].route;
-
-  const currentEra = eraKey(entry.era);
-  const sameEra = candidates.filter((candidate) => eraKey(candidate.era) === currentEra);
-  if (sameEra.length === 1) return sameEra[0].route;
-  return candidates.length === 1 ? candidates[0].route : undefined;
-}
+const resolveSidebarTarget = createSidebarTargetResolver(docs, entry.era);
 
 function normaliseRoute(value: unknown) {
   return resolveFrontmatterReference(value, {
@@ -163,7 +104,7 @@ function normaliseSidebarSection(section: unknown): SidebarSection | null {
 
 const rawImageSource = entry.image ?? (entry.type === 'image' ? entry.asset : undefined);
 const sidebarImage = resolveFrontmatterReference(rawImageSource, { kind: 'asset' });
-const imageDetailHref = normaliseRoute(entry.imagePage);
+const imageDetailHref = attributionRouteForAsset(sidebarImage) ?? normaliseRoute(entry.imagePage);
 const isDecorativeImage = entry.decorativeImage === true;
 const imageAlt = isDecorativeImage ? '' : imageTextAlternative(entry.alt ?? `${entry.title} image`, entry.imageText);
 const imageDescription = [entry.imageDescription, entry.imageText ? `Text shown in image: ${entry.imageText}` : undefined]
@@ -175,7 +116,7 @@ const artworkArtist = entry.artist ?? entry.credit;
 const resolution = entry.width && entry.height ? `${entry.width} × ${entry.height}` : undefined;
 const defaultSidebarFields: SidebarField[] = [
   ['Type', entry.type],
-  ['Status', entry.status],
+  ['Status', entry.status === 'published' ? undefined : entry.status],
   ['Era', entry.era],
   ['Faction', entry.faction],
   ['Capital', entry.capital],
@@ -238,9 +179,9 @@ const customSidebarSections = Array.isArray(sidebarConfig?.sections)
               </div>
             )}
             <div class="codex-sidebar-body">
-              <p class="codex-sidebar-kicker">{entry.type ?? t('viscerium.sidebar.entry')}</p>
+
               <h2 id="codex-sidebar-title">{entry.title}</h2>
-              {entry.description && <p class="codex-sidebar-description">{entry.description}</p>}
+
               {sidebarFields.length > 0 && (
                 <dl class="codex-sidebar-meta" data-reference-label={t('viscerium.sidebar.reference')}>
                   {sidebarFields.map(({ label, value, href }) => {
@@ -253,11 +194,11 @@ const customSidebarSections = Array.isArray(sidebarConfig?.sections)
                         <dd>
                           {href ? (
                             <a href={href} target={linkedExternally ? '_blank' : undefined} rel={linkedExternally ? 'noreferrer' : undefined}>
-                              {formatValue(value)}{linkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}
+                              {formatValue(value)}<ExternalLinkMark href={href} />{linkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}
                             </a>
                           ) : valueHref ? (
                             <a href={valueHref} target={valueLinkedExternally ? '_blank' : undefined} rel={valueLinkedExternally ? 'noreferrer' : undefined}>
-                              {t('viscerium.sidebar.openField', { label, interpolation: { escapeValue: false } })}{valueLinkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}
+                              {t('viscerium.sidebar.openField', { label, interpolation: { escapeValue: false } })}<ExternalLinkMark href={valueHref} />{valueLinkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}
                             </a>
                           ) : formatValue(value)}
                         </dd>
@@ -283,11 +224,11 @@ const customSidebarSections = Array.isArray(sidebarConfig?.sections)
                                 <dd>
                                   {href ? (
                                     <a href={href} target={linkedExternally ? '_blank' : undefined} rel={linkedExternally ? 'noreferrer' : undefined}>
-                                      {formatValue(value)}{linkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}
+                                      {formatValue(value)}<ExternalLinkMark href={href} />{linkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}
                                     </a>
                                   ) : valueHref ? (
                                     <a href={valueHref} target={valueLinkedExternally ? '_blank' : undefined} rel={valueLinkedExternally ? 'noreferrer' : undefined}>
-                                      {t('viscerium.sidebar.openField', { label, interpolation: { escapeValue: false } })}{valueLinkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}
+                                      {t('viscerium.sidebar.openField', { label, interpolation: { escapeValue: false } })}<ExternalLinkMark href={valueHref} />{valueLinkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}
                                     </a>
                                   ) : formatValue(value)}
                                 </dd>
@@ -300,7 +241,7 @@ const customSidebarSections = Array.isArray(sidebarConfig?.sections)
                         <ul class="codex-sidebar-list">
                           {section.items.map((item) => {
                             const linkedExternally = item.href && isExternalNavigationReference(item.href);
-                            return <li>{item.href ? <a href={item.href} target={linkedExternally ? '_blank' : undefined} rel={linkedExternally ? 'noreferrer' : undefined}>{item.label}{linkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}</a> : item.label}</li>;
+                            return <li>{item.href ? <a href={item.href} target={linkedExternally ? '_blank' : undefined} rel={linkedExternally ? 'noreferrer' : undefined}>{item.label}<ExternalLinkMark href={item.href} />{linkedExternally && <span class="codex-sr-only">{externalNotice(true)}</span>}</a> : item.label}</li>;
                           })}
                         </ul>
                       )}
@@ -389,6 +330,10 @@ const customSidebarSections = Array.isArray(sidebarConfig?.sections)
       line-height: 1.55;
       margin: 0.25rem 0 0;
       padding-inline-start: 1.1rem;
+    }
+
+    .codex-sidebar-list a {
+      min-block-size: 24px;
     }
 
     .codex-sidebar-list li + li {

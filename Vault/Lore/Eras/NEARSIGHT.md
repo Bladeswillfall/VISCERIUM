@@ -34,7 +34,7 @@ eraPrimer:
   number: Era III
   title: NEARSIGHT
   tagline: The world is visible. The truth remains out of frame.
-  lead: Errack is ensnared in a relentless flow of information. Satellites carve pathways through the heavens, their digital eyes tracking Myrkild movements in a choreographed dance of surveillance and strategy. Drones, remote vehicles and exoskeletons extend the reach of armies, while every screen promises that distance has finally been conquered. Humanity can see more of its world than ever before—and mistakes that visibility for understanding.
+  lead: Harth is ensnared in a relentless flow of information. Satellites carve pathways through the heavens, their digital eyes tracking Myrkild movements in a choreographed dance of surveillance and strategy. Drones, remote vehicles and exoskeletons extend the reach of armies, while every screen promises that distance has finally been conquered. Humanity can see more of its world than ever before—and mistakes that visibility for understanding.
   traits:
     - label: Global surveillance
       tip: Satellites, sensor grids and persistent aerial systems make large movements difficult to hide, but interpretation still depends on incomplete models and political access.
@@ -45,11 +45,11 @@ eraPrimer:
     - label: Managed truth
       tip: States, corporations and military blocs compete not only over territory but over which footage, casualty count and explanation becomes public reality.
   map:
-    src: /assets/maps/variants/Errack-NEARSIGHT-960.webp
-    alt: The map of Errack during the NEARSIGHT era.
-    href: /maps/errack-nearsight/
-    eyebrow: 'NEARSIGHT: Errack'
-    label: Errack beneath the sensor net
+    src: /assets/maps/variants/Harth-NEARSIGHT-960.webp
+    alt: The map of Harth during the NEARSIGHT era.
+    href: /maps/harth-nearsight/
+    eyebrow: 'NEARSIGHT: Harth'
+    label: Harth beneath the sensor net
     action: Open in Atlas
   worldNow:
     eyebrow: The world right now

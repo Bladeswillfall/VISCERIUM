@@ -172,7 +172,7 @@
       "name": "Telescope",
       "scope": "web",
       "purpose": "Provide fuzzy public search with Fuse.js.",
-      "integration": "Site/src/scripts/telescope-scope.js",
+      "integration": "Site/src/scripts/search/telescope-scope.js",
       "rule": "VISCERIUM scopes Telescope to the active era plus Universal. Pagefind is disabled."
     },
     {
@@ -374,7 +374,7 @@
     },
     {
       "feature": "public search",
-      "start": ["Site/src/scripts/telescope-scope.js", "Site/astro.config.mjs"],
+      "start": ["Site/src/scripts/search/telescope-scope.js", "Site/astro.config.mjs"],
       "never": ["re-enable Pagefind as a second search provider"],
       "tests": ["telescope scope unit tests", "Telescope contract test", "browser era search test"]
     },
@@ -398,7 +398,7 @@
     },
     {
       "feature": "map behaviour",
-      "start": ["Vault/System/SOPs/Atlas Authoring SOP.md", "Site/scripts/generate-map-data.mjs", "Site/src/components/WorldMap.astro"],
+      "start": ["Vault/System/SOPs/Atlas Authoring SOP.md", "Site/scripts/generate-map-data.mjs", "Site/src/components/maps/WorldMap.astro"],
       "never": ["hand-edit Site/src/data/maps.json"],
       "tests": ["npm run build", "browser tests when interaction changes"]
     },
@@ -460,7 +460,7 @@
     "Site/scripts/generate-relationship-data.mjs",
     "Site/scripts/vault-doctor.mjs",
     "Site/src/lib/era-context.mjs",
-    "Site/src/scripts/telescope-scope.js",
+    "Site/src/scripts/search/telescope-scope.js",
     "Site/src/content.config.ts",
     "Site/astro.config.mjs",
     "Vault/Home.md",

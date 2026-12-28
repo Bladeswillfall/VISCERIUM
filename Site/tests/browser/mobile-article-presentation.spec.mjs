@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 
-const errackUrl = 'http://127.0.0.1:4321/degel-system/errack/';
+const harthUrl = 'http://127.0.0.1:4321/degel-system/harth/';
 
 test.describe('mobile article presentation', () => {
   test.use({ viewport: { width: 402, height: 874 } });
 
-  test('Errack uses the compact mobile article composition without horizontal overflow', async ({ page }) => {
-    await page.goto(errackUrl, { waitUntil: 'networkidle' });
+  test('Harth uses the compact mobile article composition without horizontal overflow', async ({ page }) => {
+    await page.goto(harthUrl, { waitUntil: 'networkidle' });
 
     const result = await page.evaluate(() => {
       const content = document.querySelector('.sl-markdown-content');
@@ -75,7 +75,7 @@ test.describe('mobile article presentation', () => {
 
 test('mobile article overrides do not leak to desktop', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 900 });
-  await page.goto(errackUrl, { waitUntil: 'networkidle' });
+  await page.goto(harthUrl, { waitUntil: 'networkidle' });
 
   const result = await page.evaluate(() => {
     const content = document.querySelector('.sl-markdown-content');

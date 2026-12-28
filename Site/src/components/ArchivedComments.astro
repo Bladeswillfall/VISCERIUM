@@ -1,4 +1,5 @@
 ---
+import ExternalLinkMark from './ExternalLinkMark.astro';
 import { worldAnvilArchives } from '../data/world-anvil-archive.mjs';
 
 type ArchivedComment = { author: string; date: string; replyTo?: string; body?: string; summary?: string };
@@ -23,7 +24,7 @@ const displayDate = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDate
         href="https://www.worldanvil.com/"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="World Anvil (opens in a new tab)"
+        aria-label="World Anvil (external website) (opens in a new tab)"
       >
         <img
           src="/assets/contributors/worldanvil-mark.svg"
@@ -34,15 +35,13 @@ const displayDate = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDate
           decoding="async"
         />
         <span class="codex-archive__identity">
-          <strong>WORLD ANVIL</strong>
+          <strong>WORLD ANVIL<ExternalLinkMark href="https://www.worldanvil.com/" /></strong>
           <span>Archive</span>
         </span>
       </a>
       <a class="codex-archive__original" href={archive.sourceUrl} target="_blank" rel="noopener noreferrer">
         Original {entry.data.title} article
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 17 17 7M8 7h9v9" />
-        </svg>
+        <ExternalLinkMark href={archive.sourceUrl} />
       </a>
     </header>
 
@@ -156,12 +155,6 @@ const displayDate = (date: string) => new Date(`${date}T12:00:00Z`).toLocaleDate
     font-size: .8rem;
     font-weight: 600;
     text-underline-offset: .2em;
-  }
-
-  .codex-archive__original svg {
-    inline-size: .9rem;
-    block-size: .9rem;
-    flex: none;
   }
 
   .codex-archive a:focus-visible {

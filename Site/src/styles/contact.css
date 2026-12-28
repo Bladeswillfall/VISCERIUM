@@ -19,8 +19,6 @@
   --contact-void: var(--home-void);
   --contact-fixed-text: var(--home-text-fixed);
   --contact-fixed-body: var(--home-text-soft-fixed);
-  --contact-wide: 118rem;
-  --contact-gutter: clamp(1.25rem, 4vw, 5.5rem);
   min-width: 0;
   overflow: clip;
   background: var(--contact-bg);
@@ -53,9 +51,9 @@
 }
 
 .contact-shell {
-  width: min(100%, var(--contact-wide));
+  width: min(100%, var(--codex-editorial-width));
   margin-inline: auto;
-  padding-inline: var(--contact-gutter);
+  padding-inline: var(--codex-editorial-gutter);
 }
 
 .contact-eyebrow {

@@ -2,15 +2,16 @@
 title: Degel
 description: >-
   Named after the winter thaw, Degel heats the icy cold of space and provides
-  warmth to Errack and the rest of the Degel System.
+  warmth to Harth and the rest of the Degel System.
 status: published
 type: article
+sidebarIcon: star
 slug: degel-system/degel
 sourcePath: Degel System/Degel.md
 giscus: true
 referencedIn:
-  - title: Errack
-    href: /degel-system/errack/
+  - title: Harth
+    href: /degel-system/harth/
     type: location
     era: Universal
 ---

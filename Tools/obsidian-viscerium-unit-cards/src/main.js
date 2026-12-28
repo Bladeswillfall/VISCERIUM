@@ -145,8 +145,9 @@ function resolveProfile(frontmatter, file) {
   const unitClass = explicitClass || (legacyType === "myrkild-unit" ? "myrkild" : "");
   const role = slug(frontmatter.primary_role || frontmatter.role);
   const engagement = slug(frontmatter.engagement);
-  const threat = Number(frontmatter.threat_rating);
-  const threatValue = Number.isFinite(threat) ? Math.max(0, Math.min(10, Math.round(threat))) : null;
+  const rawThreat = frontmatter.threat_rating;
+  const threat = (typeof rawThreat === "number" || (typeof rawThreat === "string" && rawThreat.trim() !== "")) ? Number(rawThreat) : NaN;
+  const threatValue = Number.isFinite(threat) && Number.isInteger(threat) && threat >= 0 && threat <= 10 ? threat : null;
 
   return {
     title: clean(frontmatter.title || frontmatter.unit_name || file.basename),
