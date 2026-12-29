@@ -62,7 +62,7 @@ function pageGroups(descendants, slug) {
     if (unresolved.length) groups.set('Unclassified', unresolved);
     return groups;
   }
-  if (/^eras\\/[^/]+\\/bestiary$/.test(slug)) {
+  if (/^eras\/[^/]+\/bestiary$/.test(slug)) {
     const groups = new Map();
     for (const entry of descendants) {
       const remainder = entry.slug.slice(slug.length + 1).split('/');
