@@ -11,7 +11,7 @@
 */
 .codex-article-view-switcher[data-era-style='e1'] .codex-article-view-tabs {
   align-items: end;
-  inline-size: min(100%, 52rem);
+  inline-size: 100%;
   border-block-end: 1px solid color-mix(in oklch, var(--view-tab-accent) 68%, transparent) !important;
 }
 

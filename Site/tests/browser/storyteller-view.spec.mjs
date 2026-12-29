@@ -13,6 +13,7 @@ const almostEqual = (left, right, tolerance = 1) => Math.abs(left - right) <= to
 test.use({ viewport: { width: 1280, height: 900 } });
 
 test('Lore is the default and Storyteller replaces the canonical article body without becoming a second route', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
   await page.goto(okseDominionUrl, { waitUntil: 'networkidle' });
 
   const loreTab = page.getByRole('tab', { name: 'Lore' });
@@ -33,7 +34,16 @@ test('Lore is the default and Storyteller replaces the canonical article body wi
   await expect(sidebar.locator('.codex-sidebar-meta').getByText('Type', { exact: true })).toBeVisible();
   await expect(sidebar.locator('.codex-sidebar-meta').getByText('Era', { exact: true })).toBeVisible();
 
+  const loreBounds = await loreBody.boundingBox();
+  expect(loreBounds).not.toBeNull();
   await storytellerTab.click();
+  const storyBounds = await storytellerPanel.boundingBox();
+  const tabsBounds = await storytellerTab.locator('..').boundingBox();
+  expect(storyBounds).not.toBeNull();
+  expect(tabsBounds).not.toBeNull();
+  expect(almostEqual(storyBounds.x, loreBounds.x)).toBe(true);
+  expect(almostEqual(storyBounds.width, loreBounds.width)).toBe(true);
+  expect(almostEqual(tabsBounds.width, storyBounds.width)).toBe(true);
 
   await expect(storytellerTab).toHaveAttribute('aria-selected', 'true');
   await expect(loreTab).toHaveAttribute('aria-selected', 'false');
