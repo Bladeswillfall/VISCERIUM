@@ -19,6 +19,9 @@ function edgeLabel(edge) {
     height: lines.length * 16 + 8 };
 }
 
+/** @param {any} graph
+ * @param {{ direction?: 'DOWN' | 'RIGHT', accent?: string[] }} [options]
+ */
 export async function layoutRelationshipGraph(graph, { direction = 'DOWN', accent = [] } = {}) {
   const { default: ELK } = await import('elkjs/lib/elk.bundled.js');
   const engine = new ELK();
