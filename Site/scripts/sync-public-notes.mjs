@@ -165,7 +165,11 @@ export function transformQuoteAttributions(content) {
   }).join('\n');
 }
 
-function outputExtension(file, content) {
+function hasCalendarShortcodes(content) {
+  return /^\s*\[Calendar:[^\]]+\]\s*$/im.test(content);
+}
+
+export function outputExtension(file, content) {
   const sourceIsMdx = path.extname(file).toLowerCase() === '.mdx';
   return sourceIsMdx || hasCalendarShortcodes(content) || hasRelationshipTree(content) || requiresCodexMdx(content)
     ? '.mdx' : '.md';
@@ -367,10 +371,6 @@ async function rewriteMarkdownImages(content, currentFile) {
     converted = converted.replace(original, renderMarkdownImage(alt, reference.filename, resolved.url, parsed.title));
   }
   return converted;
-}
-
-function hasCalendarShortcodes(content) {
-  return /^\s*\[Calendar:[^\]]+\]\s*$/im.test(content);
 }
 
 function stripDataviewBlocks(content) {
