@@ -37,6 +37,8 @@ These four features share a word, but they do not share content or behaviour.
 
 Published notes with `type: myrkild-unit`, or with a `unit_id` and an explicit `profile_scope: entity` or `unit`, use a UNIT reference card in place of the sidebar artwork. The same flat properties drive Obsidian Bases and the Codex card. The card does not replace the rest of the sidebar. The same resolved profile automatically provides a Storyteller reference, including scale, threat, protection and mobility. The reference also appears when the article has no authored Storyteller section. All ordered levels, labels, numerals, colours and scale definitions are maintained in [[Unit Scales]]. The build imports them into the glossary, card and Storyteller rulers. Both Obsidian vaults read the same shared note. Edit the unit properties for one unit or the scale note to update all units.
 
+Publish Myrkild unit profiles (`type: myrkild-unit`) beneath `Lore/Myrkildicary/`, not an era's `Bestiary`. Use origin folders such as `Mutated` and `Purespawn` and an era subfolder where needed to distinguish editions. Retain the explicit `era` property. The build rejects published Myrkild units outside the Myrkildicary. The Bestiary is reserved for natural fauna. Other article types with linked UNIT profiles retain their own categories.
+
 For an article that refers to a separate published profile, specify its exact `unit_id`:
 
 ```yaml

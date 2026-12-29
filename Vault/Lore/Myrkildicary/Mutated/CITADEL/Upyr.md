@@ -27,7 +27,6 @@ alt: "Illustration of a Gluttony Myrkild cell with dark masses connected by oliv
 searchable: false
 community: false
 navigation:
-  section: bestiary
   hidden: true
 sidebar:
   sections:
@@ -59,7 +58,7 @@ sidebar:
 
 ## Storyteller View
 
-- Individual Threat III.
+- Individual Threat 3.
 - Cultists, other constructs and contaminated lairs are separate encounter complications.
 
 <!-- viscerium:storyteller:end -->

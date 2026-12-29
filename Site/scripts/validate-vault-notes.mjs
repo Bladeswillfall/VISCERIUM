@@ -186,6 +186,10 @@ function validateRecord(record, fail) {
   }
   if (data.status !== 'published') return;
 
+  if (data.type === 'myrkild-unit' && !vaultSourceSlug(relativePath).startsWith('myrkildicary/')) {
+    fail(`Published Myrkild unit must live beneath Lore/Myrkildicary/: ${relative(file)}. The Bestiary is for natural fauna.`);
+  }
+
   validatePublishedMetadata(record, fail);
   validatePublishedContinuity(record, folderEra, effectiveEra, fail);
   validateActiveContent(content, file, fail);

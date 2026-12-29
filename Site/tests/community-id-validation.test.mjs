@@ -60,3 +60,12 @@ test('Community opt-outs do not require an ID', () => {
   assert.equal(validate([record('legacy', { giscus: false })]).valid, true);
   assert.equal(validate([record('structural', { type: 'category' })]).valid, true);
 });
+
+test('published Myrkild units belong to the Myrkildicary, not the Bestiary', () => {
+  const profile = { type: 'myrkild-unit', era: 'CITADEL', community: false };
+  const misplaced = validate([record('Eras/CITADEL/Bestiary/Example', profile)]);
+  assert.equal(misplaced.valid, false);
+  assert.match(misplaced.errors.join('\n'), /must live beneath Lore\/Myrkildicary/);
+  assert.equal(validate([record('Myrkildicary/Mutated/CITADEL/Example', profile)]).valid, true);
+  assert.equal(validate([record('Eras/CITADEL/Bestiary/Example', { ...profile, type: 'species' })]).valid, true);
+});

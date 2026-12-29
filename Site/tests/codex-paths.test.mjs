@@ -27,3 +27,9 @@ test('nested nation content keeps meaningful path segments', () => {
     'eras/citadel/organisations/house/house',
   );
 });
+
+test('Myrkild unit routes retain the Myrkildicary origin and era hierarchy', () => {
+  assert.equal(vaultSourceSlug('Myrkildicary/Mutated/CITADEL/Upyr.md'), 'myrkildicary/mutated/citadel/upyr');
+  assert.equal(vaultSourceSlug('Myrkildicary/Purespawn/SMOG/Example.md'), 'myrkildicary/purespawn/smog/example');
+  assert.equal(vaultSourceSlug('Eras/CITADEL/Bestiary/Natural Animal.md'), 'eras/citadel/bestiary/natural-animal');
+});
