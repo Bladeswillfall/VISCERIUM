@@ -1,6 +1,17 @@
 import { test, expect } from '@playwright/test';
 
 const url = 'http://127.0.0.1:4321/myrkildicary/myrkild/';
+async function expectNodeLinkAlignment(tree, id) {
+  const link = tree.locator('[data-diagram-article="' + id + '"]');
+  const node = tree.locator('[data-diagram-node="' + id + '"] rect');
+  const [linkBox, nodeBox] = await Promise.all([link.boundingBox(), node.boundingBox()]);
+  expect(linkBox).not.toBeNull();
+  expect(nodeBox).not.toBeNull();
+  for (const dimension of ['x', 'y', 'width', 'height']) {
+    expect(Math.abs(linkBox[dimension] - nodeBox[dimension]), id + ' ' + dimension).toBeLessThan(2);
+  }
+}
+
 for (const width of [1440, 390, 402]) {
   test('Myrkild developmental schematic fits the article at ' + width + 'px', async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -40,6 +51,7 @@ for (const width of [1440, 390, 402]) {
     expect(sizes.diagram).toBeLessThanOrEqual(sizes.frame + 1);
     expect(sizes.scroll).toBeLessThanOrEqual(sizes.frame + 1);
     expect(sizes.centreOffset).toBeLessThan(2);
+    for (const id of ['K', 'P']) await expectNodeLinkAlignment(tree, id);
     const enlarge = tree.getByRole('checkbox', { name: 'Enlarge diagram' });
     if (width < 650) {
       await expect(enlarge).toBeVisible();
@@ -55,6 +67,7 @@ for (const width of [1440, 390, 402]) {
       expect(enlarged.width).toBeGreaterThanOrEqual(650);
       expect(enlarged.centreError).toBeLessThan(2);
       expect(enlarged.documentWidth).toBeLessThanOrEqual(width);
+      for (const id of ['K', 'P']) await expectNodeLinkAlignment(tree, id);
       await enlarge.uncheck();
       await expect.poll(() => diagram.evaluate(svg => svg.getBoundingClientRect().width)).toBeLessThanOrEqual(sizes.frame + 1);
     } else {
@@ -94,12 +107,7 @@ test('linked diagram nodes open existing article previews and navigate to the ar
     await expect(link).toHaveAttribute('href', route);
     await expect(tree.getByRole('button', { name: 'Preview ' + title, exact: true })).toBeAttached();
     await link.scrollIntoViewIfNeeded();
-    const node = tree.locator('[data-diagram-node="' + id + '"] rect');
-    const [linkBox, nodeBox] = await Promise.all([link.boundingBox(), node.boundingBox()]);
-    expect(Math.abs(linkBox.x - nodeBox.x)).toBeLessThan(2);
-    expect(Math.abs(linkBox.y - nodeBox.y)).toBeLessThan(2);
-    expect(Math.abs(linkBox.width - nodeBox.width)).toBeLessThan(2);
-    expect(Math.abs(linkBox.height - nodeBox.height)).toBeLessThan(2);
+    await expectNodeLinkAlignment(tree, id);
     await link.hover();
     const preview = page.getByRole('dialog', { name: title, exact: true });
     await expect(preview).toBeVisible();
