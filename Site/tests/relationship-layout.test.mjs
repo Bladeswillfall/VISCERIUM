@@ -58,3 +58,21 @@ test('a simple hierarchy has compact rank spacing and inline edge labels', async
       || (Math.abs(ay - by) < 0.001 && Math.abs(y - ay) < 2 && x >= Math.min(ax, bx) - 2 && x <= Math.max(ax, bx) + 2);
   }), 'the label centre should lie on its connector');
 });
+
+test('forks and joins share attachment points without merging relationship identities', async () => {
+  const graph = {
+    nodes: ['A', 'B', 'C', 'D'].map(id => ({ id, title: id })),
+    edges: [
+      { source: 'A', target: 'B', label: 'Left' },
+      { source: 'A', target: 'C', label: 'Right' },
+      { source: 'B', target: 'D', label: 'First' },
+      { source: 'C', target: 'D', label: 'Second' },
+    ],
+  };
+  const { nodes, edges } = await layoutRelationshipGraph(graph);
+  assert.equal(Object.keys(edges).length, 4);
+  assert.deepEqual(edges['A-B'].points[0], edges['A-C'].points[0]);
+  assert.deepEqual(edges['B-D'].points.at(-1), edges['C-D'].points.at(-1));
+  assert.equal(nodes.B[1], nodes.C[1], 'siblings occupy the same rank');
+  assert.ok(nodes.B[0] < nodes.C[0], 'model order is preferred when there are no crossings');
+});

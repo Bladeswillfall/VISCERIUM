@@ -27,6 +27,16 @@ function edgeLabel(edge) {
 export async function layoutRelationshipGraph(graph, { direction = 'DOWN', accent = [] } = {}) {
   const { default: ELK } = await import('elkjs/lib/elk.bundled.js');
   const engine = new ELK();
+  const incoming = new Map();
+  const outgoing = new Map();
+  for (const edge of graph.edges) {
+    incoming.set(edge.target, (incoming.get(edge.target) ?? 0) + 1);
+    outgoing.set(edge.source, (outgoing.get(edge.source) ?? 0) + 1);
+  }
+  // Preserve simple chains preferentially. Cross-links between branching
+  // nodes have less influence on the main alignment.
+  const straightness = edge => Number(incoming.get(edge.target) === 1) * 2
+    + Number(outgoing.get(edge.source) === 1) * 2;
   const input = {
     id: 'root',
     layoutOptions: {
@@ -41,7 +51,11 @@ export async function layoutRelationshipGraph(graph, { direction = 'DOWN', accen
       'elk.spacing.edgeLabel': '4',
       'elk.layered.spacing.nodeNodeBetweenLayers': '24',
       'elk.layered.spacing.edgeNodeBetweenLayers': '12',
+      'elk.layered.mergeEdges': 'true',
+      'elk.layered.feedbackEdges': 'true',
+      'elk.layered.considerModelOrder.strategy': 'PREFER_NODES',
       'elk.layered.nodePlacement.strategy': 'BRANDES_KOEPF',
+      'elk.layered.nodePlacement.bk.edgeStraightening': 'IMPROVE_STRAIGHTNESS',
       'elk.layered.nodePlacement.bk.fixedAlignment': 'BALANCED',
       'elk.layered.edgeLabels.sideSelection': 'SMART_DOWN',
     },
@@ -52,6 +66,7 @@ export async function layoutRelationshipGraph(graph, { direction = 'DOWN', accen
     })),
     edges: graph.edges.map(edge => ({
       id: edgeKey(edge), sources: [edge.source], targets: [edge.target],
+      layoutOptions: { 'elk.layered.priority.straightness': String(straightness(edge)) },
       labels: edge.label ? [edgeLabel(edge)] : [],
     })),
   };

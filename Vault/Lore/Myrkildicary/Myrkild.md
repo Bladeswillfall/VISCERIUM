@@ -124,27 +124,27 @@ flowchart TD
 U["Uravand cell"]
 M["Myrkild cell"]
 C["Cellular accumulation"]
+K["Kildhornd"]
 P["Purespawn"]
 E["Myrkild ecology and carriers"]
+H["Hornd-bound"]
 X["Host exposure"]
 I["Infested host"]
-T["Mutated construct"]
 L["Host consumed"]
-K["Kildhornd"]
-H["Hornd-bound"]
+T["Mutated construct"]
 U -->|Species mutation| M
 M -->|Replication| C
-C -->|Independent formation| P
 M -->|Viable cells| E
-C -->|Environmental growth| E
-E -->|Transmission vector| X
-P -->|Encounter| X
-T -->|Further exposure| X
-X -->|Compatible route and colonisation| I
-I -->|Successful transformation| T
-I -->|No viable construct| L
 C -->|Specialised construct| K
+C -->|Independent formation| P
+C -->|Environmental growth| E
 K -->|Mediated symbiosis| H
+P -->|Encounter| X
+E -->|Transmission vector| X
+X -->|Compatible route and colonisation| I
+I -->|No viable construct| L
+I -->|Successful transformation| T
+T -->|Further exposure| X
 ```
 
 ## [Icon:wyrd] The Drowning of Resonance
