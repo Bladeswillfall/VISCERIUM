@@ -202,7 +202,7 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   const distant = ruler.getByRole('link', { name: 'X', exact: true });
   await expect(distant).toHaveCSS('opacity', '1');
   await distant.focus();
-  await expect(segments.last()).toHaveCSS('opacity', '1');
+  await expect(distant.locator('..').locator('.unit-guide-tick')).toHaveCSS('opacity', '1');
   await page.keyboard.press('Escape');
   const padding = await guide.locator('.unit-guide-row').first().evaluate((row) => parseFloat(getComputedStyle(row).paddingBlockStart));
   expect(padding).toBeLessThanOrEqual(4);

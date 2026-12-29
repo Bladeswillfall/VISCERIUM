@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { unitScales } from '../src/lib/unit-scales.mjs';
 import { selectSidebarUnitProfile, unitReferenceScales } from '../src/lib/unit-reference-card.mjs';
 
 const entity = {
@@ -42,7 +43,8 @@ test('only a unique published unit ID can resolve a linked reference', () => {
 });
 
 test('unknown stats stay unknown and explicit zero stays zero', () => {
-  for (const threat_rating of [undefined, null, '', ' ', false, [], 'unknown', -1, 11, 1.5]) {
+  const outsideScale = Math.max(...unitScales.threat.levels.map(level => level.value)) + 1;
+  for (const threat_rating of [undefined, null, '', ' ', false, [], 'unknown', -1, outsideScale, 1.5]) {
     const card = selectSidebarUnitProfile({ ...entity, threat_rating, protection: null, mobility: 'unknown' });
     assert.deepEqual(card.stats.map((stat) => stat.numeral), ['?', '?', '?']);
   }
@@ -62,13 +64,14 @@ test('formation cards show composition and formation rather than entity scale', 
 
 test('reference guide uses the same selected ordinal values as the card', () => {
   const rows = unitReferenceScales(selectSidebarUnitProfile(entity));
-  assert.deepEqual(rows.map(row => [row.key, row.current.label, row.levels.length]), [
-    ['scale', 'Huge', 6], ['threat', 'VI', 11], ['protection', 'Standard', 5], ['mobility', 'High', 5],
+  assert.deepEqual(rows.map(row => [row.key, row.current.label]), [
+    ['scale', 'Huge'], ['threat', 'VI'], ['protection', 'Standard'], ['mobility', 'High'],
   ]);
+  for (const row of rows) assert.deepEqual(row.levels, unitScales[row.key].levels);
   assert.equal(rows[1].current.glossaryId, 'unit-threat-5-6');
   assert.equal(rows[2].current.numeral, 'II');
   assert.equal(rows[3].current.numeral, 'III');
-  assert.equal(rows[1].levels[5].glossaryId, rows[1].levels[6].glossaryId);
+  assert.equal(rows[1].levels.find(level => level.value === 5).glossaryId, rows[1].levels.find(level => level.value === 6).glossaryId);
 });
 
 test('reference guide separates formation from physical scale and never guesses unknown values', () => {
@@ -80,6 +83,6 @@ test('reference guide separates formation from physical scale and never guesses 
   assert.equal(rows[0].current.label, 'Major Formation');
   assert.equal(rows[1].current, null);
   assert.equal(rows[2].current, null);
-  assert.equal(rows[3].selectedIndex, 0);
+  assert.equal(rows[3].current.value, 'static');
   assert.equal(unitReferenceScales(null).length, 0);
 });
