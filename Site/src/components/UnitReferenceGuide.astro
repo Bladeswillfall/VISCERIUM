@@ -10,6 +10,10 @@ interface Props {
 const { profile } = Astro.props;
 const scales = unitReferenceScales(profile);
 const definition = (id: string) => glossaryVariables.get(id)?.definition;
+// Keep the selected segment and its immediate neighbours at full strength.
+const tickOpacity = (index: number, selected: number) => selected < 0
+  ? 1
+  : Math.max(.08, .5 ** Math.max(0, Math.abs(index - selected) - 1));
 const uniqueLevels = (levels: (typeof scales)[number]['levels']) =>
   [...new Map(levels.map((level) => [level.glossaryId, glossaryVariables.get(level.glossaryId)])).values()];
 ---
@@ -25,7 +29,7 @@ const uniqueLevels = (levels: (typeof scales)[number]['levels']) =>
       <ol class="unit-guide-scale" style={'--unit-level-count:' + scale.levels.length} aria-label={scale.label + ' levels'}>
         {scale.levels.map((level, index) => (
           <li aria-current={index === scale.selectedIndex ? 'true' : undefined}>
-            <span class="unit-guide-tick" aria-hidden="true"></span>
+            <span class="unit-guide-tick" aria-hidden="true" style={'--unit-tick-opacity:' + tickOpacity(index, scale.selectedIndex)}></span>
             <GlossaryTerm id={level.glossaryId}>{level.numeral && <span class="unit-guide-numeral">{level.numeral}</span>}{level.label}</GlossaryTerm>
           </li>
         ))}
@@ -50,35 +54,37 @@ const uniqueLevels = (levels: (typeof scales)[number]['levels']) =>
 
 <style>
   .unit-reference-guide {
-    margin-block-end: 2rem;
-    padding-block-end: 1.25rem;
+    margin-block-end: 1rem;
+    padding-block-end: .5rem;
     border-block-end: 1px solid var(--codex-border);
     color: var(--sl-color-text);
   }
   .unit-reference-guide h2 { color: var(--sl-color-white); margin: 0 0 .5rem; }
-  .unit-guide-intro { font-size: var(--sl-text-sm); margin: 0 0 1.2rem; }
-  .unit-guide-row { padding-block: .85rem; border-block-start: 1px solid var(--codex-border); }
+  .unit-guide-intro { font-size: var(--sl-text-sm); margin: 0 0 .6rem; }
+  .unit-guide-row { padding-block: .2rem; border-block-start: 1px solid var(--codex-border); }
   .unit-guide-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
   .unit-guide-heading h3, .unit-guide-heading strong { margin: 0; color: var(--sl-color-white); font-size: var(--sl-text-base); }
   .unit-guide-scale {
     display: grid;
     grid-template-columns: repeat(var(--unit-level-count), minmax(0, 1fr));
     gap: .15rem;
-    margin: .8rem 0 .65rem;
+    margin: .2rem 0;
     padding: 0;
     list-style: none;
     font-size: .72rem;
     font-family: var(--sl-font);
     text-align: center;
   }
-  .unit-guide-scale li { min-width: 0; display: grid; align-content: start; justify-items: center; gap: .35rem; overflow-wrap: anywhere; }
+  .unit-guide-scale li { min-width: 0; display: grid; align-content: start; justify-items: center; gap: .12rem; overflow-wrap: anywhere; }
   .unit-guide-tick {
     display: grid;
     place-items: center;
     width: 100%;
     height: 1rem;
+    opacity: var(--unit-tick-opacity, 1);
     background: linear-gradient(var(--codex-border-strong), var(--codex-border-strong)) center / 100% 2px no-repeat;
   }
+  .unit-guide-scale li:is(:hover, :focus-within) .unit-guide-tick { opacity: 1; }
   .unit-guide-tick::before {
     content: '';
     width: .4rem;
@@ -98,13 +104,16 @@ const uniqueLevels = (levels: (typeof scales)[number]['levels']) =>
   .unit-guide-definition { margin: 0; font-size: var(--sl-text-sm); }
   .unit-reference-guide :global(a.codex-glossary-term) { color: inherit; text-decoration: underline dotted; text-underline-offset: .2em; }
   .unit-reference-guide :global(a.codex-glossary-term:focus-visible) { outline: 2px solid var(--sl-color-accent-high); outline-offset: 2px; }
-  .unit-guide-key { margin-block-start: .75rem; font-size: var(--sl-text-sm); }
+  .unit-guide-key { margin-block-start: .4rem; font-size: var(--sl-text-sm); }
   .unit-guide-key summary { cursor: pointer; font-weight: 600; color: var(--sl-color-white); }
   .unit-guide-key h3 { margin-block: 1rem .25rem; font-size: var(--sl-text-base); }
   .unit-guide-key dl { margin: 0; }
   .unit-guide-key dl > div { display: grid; grid-template-columns: minmax(7rem, 1fr) 2fr; gap: .5rem 1rem; padding-block: .45rem; border-block-end: 1px solid var(--codex-border); }
   .unit-guide-key dt { font-weight: 600; color: var(--sl-color-white); }
   .unit-guide-key dd { margin: 0; }
+  @media (forced-colors: active) {
+    .unit-guide-tick { opacity: 1; }
+  }
   @media (max-width: 31rem) {
     .unit-guide-scale { font-size: .65rem; gap: .1rem; }
     .unit-guide-key dl > div { grid-template-columns: 1fr; gap: .15rem; }

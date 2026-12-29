@@ -177,6 +177,24 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   await expect(guide.getByRole('list', { name: 'Protection levels' }).locator('[aria-current="true"]')).toContainText('Light');
   await expect(guide.getByRole('list', { name: 'Mobility levels' }).locator('[aria-current="true"]')).toContainText('Standard');
   await expect(guide).toContainText('Beyond normal human parity');
+
+  // The decorative ruler fades away from the chosen level without fading its links.
+  await page.mouse.move(1, 1);
+  const ruler = guide.getByRole('list', { name: 'Threat levels' });
+  const segments = ruler.locator('.unit-guide-tick');
+  const strength = await segments.evaluateAll((items) => items.map((item) => Number(getComputedStyle(item).opacity)));
+  expect(strength.slice(2, 5)).toEqual([1, 1, 1]);
+  expect(strength[0]).toBeLessThan(strength[1]);
+  expect(strength[1]).toBeLessThan(strength[2]);
+  expect(strength[5]).toBeGreaterThan(strength[6]);
+  expect(strength[6]).toBeGreaterThan(strength[7]);
+  const distant = ruler.getByRole('link', { name: 'X', exact: true });
+  await expect(distant).toHaveCSS('opacity', '1');
+  await distant.focus();
+  await expect(segments.last()).toHaveCSS('opacity', '1');
+  await page.keyboard.press('Escape');
+  const padding = await guide.locator('.unit-guide-row').first().evaluate((row) => parseFloat(getComputedStyle(row).paddingBlockStart));
+  expect(padding).toBeLessThanOrEqual(4);
   await guide.getByText('All scale definitions', { exact: true }).click();
   await expect(guide.getByText('Threat X: Existential', { exact: true })).toBeVisible();
 
