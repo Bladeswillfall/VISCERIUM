@@ -176,7 +176,8 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   await expect(guide.getByRole('list', { name: 'Threat levels' }).locator('[aria-current="true"]')).toHaveText('III');
   await expect(guide.getByRole('list', { name: 'Protection levels' }).locator('[aria-current="true"]')).toContainText('Light');
   await expect(guide.getByRole('list', { name: 'Mobility levels' }).locator('[aria-current="true"]')).toContainText('Standard');
-  await expect(guide).toContainText('Beyond normal human parity');
+  await expect(guide.getByText('Beyond normal human parity', { exact: false })).toBeHidden();
+  await expect(guide.getByRole('heading', { name: 'Unit reference: Upyr' })).toHaveCount(0);
 
   // The decorative ruler fades away from the chosen level without fading its links.
   await page.mouse.move(1, 1);
@@ -197,6 +198,7 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   expect(padding).toBeLessThanOrEqual(4);
   await guide.getByText('All scale definitions', { exact: true }).click();
   await expect(guide.getByText('Threat X: Existential', { exact: true })).toBeVisible();
+  await expect(guide.getByText('Beyond normal human parity', { exact: false })).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(guide).toBeVisible();
