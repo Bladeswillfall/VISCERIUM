@@ -1,12 +1,6 @@
 // The public card reads the same flat profile properties as Obsidian Bases.
 // Only the already-published docs collection may supply a linked profile.
-const THREAT_COLORS = ['#6f747c', '#727b62', '#9d8b48', '#c99b3f', '#db7928', '#d84a32', '#c8322d', '#ad2029', '#861823', '#63131d', '#3f0b15'];
-const NUMERALS = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
-const PROTECTION = ['none', 'light', 'standard', 'heavy', 'fortified'];
-const MOBILITY = ['static', 'limited', 'standard', 'high', 'extreme'];
-const PHYSICAL_SCALE = ['tiny', 'small', 'human', 'large', 'huge', 'colossal'];
-const FORMATION_SCALE = ['element', 'formation', 'major-formation', 'operational-force', 'strategic-force'];
-const THREAT_BANDS = ['0', '1', '2', '3-4', '3-4', '5-6', '5-6', '7-8', '7-8', '9', '10'];
+import { unitScales, selectUnitLevel } from './unit-scales.mjs';
 
 const clean = (value) => typeof value === 'string' ? value.trim() : '';
 const values = (value) => (Array.isArray(value) ? value : clean(value).split(',')).map(clean).filter(Boolean);
@@ -18,35 +12,36 @@ function isPublishedProfile(data) {
     || (Boolean(clean(data.unit_id)) && ['entity', 'unit'].includes(slug(data.profile_scope))));
 }
 
-function threatValue(value) {
-  if (typeof value !== 'number' && !clean(value)) return null;
-  const number = Number(value);
-  return Number.isInteger(number) && number >= 0 && number <= 10 ? number : null;
+function referenceScale(key, raw, scales) {
+  const scale = scales[key];
+  const current = selectUnitLevel(scale, raw);
+  return { ...scale, current, selectedIndex: current ? scale.levels.indexOf(current) : -1 };
 }
 
-function stat(label, raw, levels) {
-  const level = levels.indexOf(slug(raw));
-  return { label, numeral: level < 0 ? '?' : NUMERALS[level], detail: level < 0 ? '' : humanize(raw) };
+function referenceRows(data, scope, scales) {
+  const rows = [];
+  if (scope === 'entity') rows.push(referenceScale('scale', data.physical_scale, scales));
+  if (scope === 'unit') rows.push(referenceScale('formation', data.formation_scale, scales));
+  rows.push(referenceScale('threat', data.threat_rating, scales));
+  rows.push(referenceScale('protection', data.protection, scales));
+  rows.push(referenceScale('mobility', data.mobility, scales));
+  return rows;
 }
 
-function known(value) {
-  return !['', 'unknown', 'not-applicable'].includes(slug(value));
+function profileDetails(data, scope, rows) {
+  const size = rows.find(row => row.key === (scope === 'unit' ? 'formation' : 'scale'))?.current?.label;
+  if (scope === 'unit') return [{ label: 'Composition', value: clean(data.composition) }, { label: 'Formation', value: size }].filter(detail => detail.value);
+  return scope === 'entity' && size ? [{ label: 'Scale', value: size }] : [];
 }
 
-function profileDetails(data, scope) {
-  if (scope === 'unit') {
-    return [
-      { label: 'Composition', value: clean(data.composition) },
-      { label: 'Formation', value: known(data.formation_scale) ? humanize(data.formation_scale) : '' },
-    ].filter((detail) => detail.value);
-  }
-  return scope === 'entity' && known(data.physical_scale)
-    ? [{ label: 'Scale', value: humanize(data.physical_scale) }] : [];
+function stat(row) {
+  return { label: row.label, numeral: row.current?.numeral ?? '?', detail: row.current?.label ?? '' };
 }
 
-function cardModel(data) {
+function cardModel(data, scales) {
   const scope = slug(data.profile_scope) || 'profile';
-  const threat = threatValue(data.threat_rating);
+  const rows = referenceRows(data, scope, scales);
+  const threatLevel = rows.find(row => row.key === 'threat').current;
   const unitClass = slug(data.unit_class) || (data.type === 'myrkild-unit' ? 'myrkild' : 'profile');
   const era = Array.isArray(data.era) ? values(data.era).join(' / ') : clean(data.era);
   return {
@@ -56,61 +51,34 @@ function cardModel(data) {
     context: values(data.faction).join(' · ') || clean(data.myrkild_species) || values(data.species).join(' · ') || clean(data.origin),
     unitClass,
     identity: [unitClass, slug(data.engagement), slug(data.primary_role || data.role)].filter(Boolean).map(humanize),
-    details: profileDetails(data, scope),
+    details: profileDetails(data, scope, rows),
     meta: [data.origin, data.strain, data.subtype].map(clean).filter(Boolean),
     traits: values(data.traits).slice(0, 5).map(humanize),
-    threat,
-    threatColor: THREAT_COLORS[threat ?? 0],
+    threat: threatLevel?.value ?? null,
+    threatColor: threatLevel?.color ?? scales.threat.levels[0].color,
+    scales: rows,
     stats: [
-      { label: 'Threat', numeral: threat === null ? '?' : NUMERALS[threat], detail: '' },
-      stat('Protection', data.protection, PROTECTION),
-      stat('Mobility', data.mobility, MOBILITY),
+      { label: 'Threat', numeral: threatLevel?.label ?? '?', detail: '' },
+      ...rows.filter(row => ['protection', 'mobility'].includes(row.key)).map(stat),
     ],
   };
 }
 
-export function selectSidebarUnitProfile(article, docs = []) {
+export function selectSidebarUnitProfile(article, docs = [], scales = unitScales) {
   if (article?.status !== 'published') return null;
   const reference = clean(article.sidebar?.unitProfile);
-  if (!reference) return isPublishedProfile(article) ? cardModel(article) : null;
+  if (!reference) return isPublishedProfile(article) ? cardModel(article, scales) : null;
 
   const matches = docs.map((entry) => entry.data).filter((data) =>
     isPublishedProfile(data) && clean(data.unit_id) === reference);
-  return matches.length === 1 ? cardModel(matches[0]) : null;
+  return matches.length === 1 ? cardModel(matches[0], scales) : null;
 }
 
 export function unitTermId(value) {
   return 'unit-' + slug(value);
 }
 
-function referenceScale(key, label, labels, ids, selectedIndex) {
-  const levels = labels.map((value, index) => ({
-    label: value,
-    glossaryId: 'unit-' + key + '-' + ids[index],
-    ...(['protection', 'mobility'].includes(key) && { numeral: NUMERALS[index] }),
-  }));
-  return {
-    key, label, levels, selectedIndex,
-    glossaryId: 'unit-' + key,
-    current: levels[selectedIndex] ?? null,
-  };
-}
-
-// Both views share the ordinal scales; the glossary owns their definitions.
+// The card and Storyteller reference use the same resolved rows.
 export function unitReferenceScales(profile) {
-  if (!profile) return [];
-  const rows = [];
-  if (profile.scope === 'entity') {
-    const size = profile.details.find((detail) => detail.label === 'Scale')?.value;
-    rows.push(referenceScale('scale', 'Physical scale', PHYSICAL_SCALE.map(humanize), PHYSICAL_SCALE, PHYSICAL_SCALE.indexOf(slug(size))));
-  } else if (profile.scope === 'unit') {
-    const size = profile.details.find((detail) => detail.label === 'Formation')?.value;
-    rows.push(referenceScale('formation', 'Formation scale', FORMATION_SCALE.map(humanize), FORMATION_SCALE, FORMATION_SCALE.indexOf(slug(size))));
-  }
-  rows.push(referenceScale('threat', 'Threat', NUMERALS, THREAT_BANDS, profile.threat ?? -1));
-  for (const [key, label, values] of [['protection', 'Protection', PROTECTION], ['mobility', 'Mobility', MOBILITY]]) {
-    const value = profile.stats.find((stat) => stat.label === label)?.detail;
-    rows.push(referenceScale(key, label, values.map(humanize), values, values.indexOf(slug(value))));
-  }
-  return rows;
+  return profile?.scales ?? [];
 }

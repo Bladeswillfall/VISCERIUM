@@ -35,7 +35,7 @@ These four features share a word, but they do not share content or behaviour.
 
 ### UNIT reference card
 
-Published notes with `type: myrkild-unit`, or with a `unit_id` and an explicit `profile_scope: entity` or `unit`, use a UNIT reference card in place of the sidebar artwork. The same flat properties drive Obsidian Bases and the Codex card. The card does not replace the rest of the sidebar. The same resolved profile automatically provides a Storyteller reference, including scale, threat, protection and mobility. The reference also appears when the article has no authored Storyteller section. Rating definitions are maintained in `Vault/Glossary.md`; do not repeat them in individual articles.
+Published notes with `type: myrkild-unit`, or with a `unit_id` and an explicit `profile_scope: entity` or `unit`, use a UNIT reference card in place of the sidebar artwork. The same flat properties drive Obsidian Bases and the Codex card. The card does not replace the rest of the sidebar. The same resolved profile automatically provides a Storyteller reference, including scale, threat, protection and mobility. The reference also appears when the article has no authored Storyteller section. All ordered levels, labels, numerals, colours and scale definitions are maintained in [[Unit Scales]]. The build imports them into the glossary, card and Storyteller rulers. Both Obsidian vaults read the same shared note. Edit the unit properties for one unit or the scale note to update all units.
 
 For an article that refers to a separate published profile, specify its exact `unit_id`:
 
