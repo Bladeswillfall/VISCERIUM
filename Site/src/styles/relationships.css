@@ -349,34 +349,48 @@ body .sl-markdown-content .relationship-explorer__empty h2::after {
   }
 }
 
-/* Inline relationship trees use the same graph, palette and accessible list. */
-.relationship-explorer--embedded .relationship-explorer__toolbar {
-  display: flex;
-  justify-content: flex-end;
+/* Article diagrams retain the text fallback, without explorer chrome. */
+.relationship-explorer--embedded {
+  min-width: 0;
+  max-width: 100%;
 }
-.relationship-explorer--embedded .relationship-explorer__toolbar :is(.relationship-search, .relationship-control),
-.relationship-explorer--embedded .relationship-explorer__mobile-controls {
-  display: none;
+.relationship-explorer--embedded :is(
+  .relationship-explorer__toolbar,
+  .relationship-explorer__details,
+  .relationship-explorer__mobile-controls,
+  .relationship-explorer__pending,
+  .relationship-explorer__preview
+) {
+  display: none !important;
 }
 .relationship-explorer--embedded .relationship-explorer__frame {
-  grid-template-columns: minmax(0, 1fr);
+  display: block;
   min-height: 0;
+  min-width: 0;
   max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.relationship-explorer--embedded .relationship-explorer__frame:focus-visible {
+  outline: 2px solid var(--codex-accent);
+  outline-offset: 2px;
 }
 .relationship-explorer--embedded .relationship-explorer__canvas {
   min-height: 0;
-  height: clamp(31rem, 90vw, 44rem);
+  width: 100%;
+  height: 36rem;
+  cursor: default;
+  pointer-events: none;
 }
-.relationship-explorer--embedded .relationship-explorer__details {
-  grid-column: 1;
-  grid-row: auto;
-  max-height: none;
-  border-inline-start: 0;
-  border-top: 1px solid var(--codex-border);
-}
-.relationship-explorer--embedded .relationship-explorer__list {
-  grid-column: 1;
-}
-.relationship-explorer--embedded .relationship-explorer__reset {
-  width: auto;
+.relationship-explorer--embedded[data-relationship-ready] .relationship-explorer__list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }

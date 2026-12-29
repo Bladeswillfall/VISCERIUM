@@ -89,8 +89,8 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
         <button type="button" class="relationship-explorer__reset" data-relationship-reset>{t('viscerium.common.reset')}</button>
       </div>
 
-      <div class="relationship-explorer__frame">
-        <div class="relationship-explorer__canvas" data-relationship-canvas role="region" tabindex="0" aria-label={`${t('viscerium.relationship.interactiveLabel')}. ${t('viscerium.relationship.keyboardHint')}`}></div>
+      <div class="relationship-explorer__frame" tabindex={embedded ? 0 : undefined} role={embedded ? 'region' : undefined} aria-label={embedded ? t('viscerium.relationship.hierarchy') : undefined}>
+        <div class="relationship-explorer__canvas" data-relationship-canvas role={embedded ? undefined : 'region'} tabindex={embedded ? undefined : 0} aria-hidden={embedded ? 'true' : undefined} aria-label={embedded ? undefined : `${t('viscerium.relationship.interactiveLabel')}. ${t('viscerium.relationship.keyboardHint')}`}></div>
         <p class="relationship-explorer__preview" data-relationship-preview aria-hidden="true" hidden></p>
         <p class="codex-sr-only" role="status" data-relationship-keyboard-status></p>
         <p class="relationship-explorer__pending">
@@ -274,6 +274,90 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
     return resolved;
   }
 
+  // Canvas colour parsing expects sRGB; CSS custom properties can resolve to OKLCH.
+  function diagramColor(root: HTMLElement, name: string, fallback: string) {
+    const sample = document.createElement('canvas');
+    sample.width = sample.height = 1;
+    const context = sample.getContext('2d');
+    if (!context) return fallback;
+    context.fillStyle = fallback;
+    context.fillStyle = resolvedCssColor(root, name, fallback);
+    context.fillRect(0, 0, 1, 1);
+    const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+    return `rgb(${r}, ${g}, ${b})`;
+  }
+
+  function initialiseEmbeddedDiagram(root: HTMLElement, canvas: HTMLElement, cy: cytoscape.Core) {
+    const ink = diagramColor(root, '--relationship-node-text', '#292824');
+    const paper = diagramColor(root, '--relationship-canvas', '#d8d2c4');
+    const surface = diagramColor(root, '--relationship-node-bg', '#e0dacb');
+
+    cy.style()
+      .selector('node').style({
+        'background-color': surface,
+        'border-color': ink,
+        'border-width': 1.2,
+        color: ink,
+        width: 166,
+        height: 52,
+        padding: '8px',
+        'font-size': 15,
+        'text-max-width': '164px',
+      })
+      .selector('edge').style({
+        width: 1.6,
+        'line-color': ink,
+        'line-opacity': 0.85,
+        color: ink,
+        'font-size': 13,
+        'font-weight': 500,
+        'text-wrap': 'wrap',
+        'text-max-width': '132px',
+        'text-background-color': paper,
+        'text-background-opacity': 1,
+        'text-background-padding': '3px',
+        'text-outline-opacity': 0,
+        'text-margin-y': 0,
+        'min-zoomed-font-size': 0,
+      })
+      .selector('edge.directed').style({
+        'target-arrow-color': ink,
+        'arrow-scale': 0.9,
+      })
+      .selector('edge.diagram-feedback').style({
+        'line-style': 'dashed',
+        'curve-style': 'unbundled-bezier',
+        'control-point-distances': 100,
+        'control-point-weights': 0.5,
+      })
+      .update();
+    cy.autoungrabify(true);
+    cy.autounselectify(true);
+    cy.userPanningEnabled(false);
+    cy.userZoomingEnabled(false);
+
+    root.dataset.relationshipReady = 'true';
+    cy.resize();
+    cy.layout({ name: 'dagre', rankDir: 'TB', rankSep: 96, nodeSep: 92, edgeSep: 38, fit: false, animate: false } as cytoscape.LayoutOptions).run();
+    cy.edges().forEach((edge) => {
+      if (edge.source().position('y') > edge.target().position('y')) edge.addClass('diagram-feedback');
+    });
+
+    const padding = 24;
+    const bounds = cy.elements().boundingBox({ includeLabels: true });
+    // On small screens, keep text readable and scroll only inside the figure.
+    canvas.style.minWidth = `${Math.ceil(bounds.w * 0.9 + padding * 2)}px`;
+    const fit = () => {
+      const zoom = Math.min(1.15, (canvas.clientWidth - padding * 2) / bounds.w);
+      canvas.style.height = `${Math.ceil(bounds.h * zoom + padding * 2)}px`;
+      cy.resize();
+      cy.zoom(zoom);
+      cy.center();
+    };
+    fit();
+    new ResizeObserver(fit).observe(root);
+  }
+
   function appendMetadata(container: HTMLElement, values: unknown[], listFormatter: Intl.ListFormat) {
     const metadata = values
       .flatMap((value) => Array.isArray(value) ? value : [value])
@@ -307,7 +391,6 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
     );
 
     const embedded = root.dataset.relationshipEmbedded === 'true';
-    const fitPadding = embedded ? 18 : 78;
     const mobileQuery = explorationMobileQuery();
     const details = root.querySelector<HTMLElement>('[data-relationship-details]');
     const inspector = root.querySelector<HTMLDialogElement>('[data-relationship-inspector]');
@@ -353,14 +436,14 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
             color: text,
             label: 'data(label)',
             'font-family': 'Atkinson Hyperlegible Next, system-ui, sans-serif',
-            'font-size': embedded ? 13 : 10.5,
+            'font-size': 10.5,
             'font-weight': 600,
             'text-valign': 'center',
             'text-halign': 'center',
             'text-wrap': 'wrap',
             'text-max-width': '126px',
             width: 112,
-            height: embedded ? 46 : 38,
+            height: 38,
             padding: '9px',
             'overlay-opacity': 0,
           },
@@ -399,7 +482,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
             color: muted,
             'text-opacity': 1,
             'font-family': 'Atkinson Hyperlegible Next, system-ui, sans-serif',
-            'font-size': embedded ? 10.5 : 8.5,
+            'font-size': 8.5,
             'font-weight': 400,
             'min-zoomed-font-size': 6.5,
             'text-outline-color': canvasBackground,
@@ -467,6 +550,11 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
         componentSpacing: 140,
       },
     });
+
+    if (embedded) {
+      initialiseEmbeddedDiagram(root, canvas, cy);
+      return;
+    }
 
     const buildNodeDetails = (node: cytoscape.NodeSingular) => {
       const container = document.createElement('div');
@@ -674,11 +762,11 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
       clearHover();
       const name = currentLayout();
       const options = name === 'dagre'
-        ? { name: 'dagre', rankDir: embedded ? 'TB' : 'LR', rankSep: embedded ? 52 : 145, nodeSep: embedded ? 34 : 86, edgeSep: embedded ? 16 : 38, padding: embedded ? 18 : 72, animate: false }
+        ? { name: 'dagre', rankDir: 'LR', rankSep: 145, nodeSep: 86, edgeSep: 38, padding: 72, animate: false }
         : { name: 'cose', animate: false, padding: 72, nodeRepulsion: 16500, idealEdgeLength: 210, edgeElasticity: 80, gravity: 0.24, componentSpacing: 140 };
       cy.elements(':visible').layout(options).run();
       layoutRelation = currentRelation();
-      cy.fit(cy.elements(':visible'), fitPadding);
+      cy.fit(cy.elements(':visible'), 78);
     };
 
     const applyRelationFilter = () => {
@@ -700,7 +788,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
       else updateContext();
       // A complete network layout already contains positions for every filter.
       // Hierarchies and layouts calculated on subsets still need reflow.
-      if (currentLayout() === 'cose' && !layoutRelation) cy.fit(cy.elements(':visible'), fitPadding);
+      if (currentLayout() === 'cose' && !layoutRelation) cy.fit(cy.elements(':visible'), 78);
       else runLayout();
     };
 
@@ -801,7 +889,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
     root.querySelectorAll<HTMLElement>('[data-relationship-search-shell]').forEach(bindSearch);
     const resetExplorer = () => {
       relationFilters.forEach((control) => { control.value = ''; });
-      layoutSelects.forEach((control) => { control.value = embedded ? 'dagre' : 'cose'; });
+      layoutSelects.forEach((control) => { control.value = 'cose'; });
       root.querySelectorAll<HTMLInputElement>('[data-relationship-search]').forEach((input) => { input.value = ''; });
       root.querySelectorAll<HTMLElement>('[data-relationship-search-results]').forEach((results) => {
         results.hidden = true;
@@ -818,17 +906,13 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
 
     const resizeGraph = () => {
       cy.resize();
-      cy.fit(cy.elements(':visible'), fitPadding);
+      cy.fit(cy.elements(':visible'), 78);
     };
-    if (!embedded) bindExplorationFocus(root, () => requestAnimationFrame(resizeGraph));
+    bindExplorationFocus(root, () => requestAnimationFrame(resizeGraph));
 
     const observer = new ResizeObserver(resizeGraph);
     observer.observe(canvas);
     root.dataset.relationshipReady = 'true';
-    if (embedded) {
-      cy.resize();
-      runLayout();
-    }
   }
 
   function bootRelationshipExplorers() {
