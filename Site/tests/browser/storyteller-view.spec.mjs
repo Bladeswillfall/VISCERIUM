@@ -158,17 +158,10 @@ test('CITADEL presents anchored chronicle tabs on a deliberate era-coloured page
   expect(switched.storytellerTop).toBeLessThan(switched.loreTop);
 });
 
-test('Upyr reference card and Storyteller scales share the glossary definitions', async ({ page }) => {
-  let route;
-  try {
-    route = await findVaultNoteRoute({ unit_id: 'MYR-FOL-0003', status: 'published' });
-  } catch (error) {
-    if (!String(error.message).startsWith('No Vault/Lore note matched')) throw error;
-    test.skip(true, 'Upyr has no published profile; the temporary preview may have been removed.');
-    return;
-  }
+test('UNIT reference card and Storyteller scales share the glossary definitions', async ({ page }) => {
+  const route = await findVaultNoteRoute({ unit_id: 'TEST-UNIT-0001', status: 'published' });
   await page.goto(new URL(route, 'http://127.0.0.1:4321').href);
-  const card = page.getByRole('region', { name: 'Unit profile: Upyr' });
+  const card = page.getByRole('region', { name: 'Unit profile: Unit Reference Fixture' });
   const threat = card.locator('a[href="/glossary/#unit-threat-3"]');
   await expect(card).toBeVisible();
   const reference = page.locator('.codex-sidebar-body > .codex-sidebar-meta');
@@ -294,5 +287,5 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   }
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect(card).toHaveCount(1);
-  await expect(page.locator('.right-sidebar-container').getByRole('region', { name: 'Unit profile: Upyr' })).toBeVisible();
+  await expect(page.locator('.right-sidebar-container').getByRole('region', { name: 'Unit profile: Unit Reference Fixture' })).toBeVisible();
 });

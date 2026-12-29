@@ -1,11 +1,11 @@
 ---
-title: Upyr
-aliases: [Upir, Vampire, Vampires]
-description: "Temporary Upyr UNIT card preview for PR #367. Not a finished lore article."
+title: Unit Reference Fixture
+aliases: [Reference fixture alias]
+description: "Technical UNIT reference browser test fixture."
 status: published
 type: myrkild-unit
-unit_id: MYR-FOL-0003
-unit_name: Upyr
+unit_id: TEST-UNIT-0001
+unit_name: Unit Reference Fixture
 era: CITADEL
 species: Myrkild
 myrkild_species: Gluttony
@@ -22,7 +22,7 @@ protection: light
 mobility: standard
 titleIcon: myrkild
 image: myrkild-gluttony-cell.webp
-imageTitle: "Gluttony Myrkild cell (temporary preview artwork)"
+imageTitle: "Gluttony Myrkild cell (test artwork)"
 artist: Elias Vail
 alt: "Illustration of a Gluttony Myrkild cell with dark masses connected by olive-gold filaments."
 searchable: false
@@ -40,26 +40,16 @@ sidebar:
         - label: Species
           value: Gluttony
 ---
-> **Technical preview only.** This temporary note tests the UNIT reference card in PR #367. The artwork depicts a Gluttony cell, not an Upyr. Remove this note before merging or replace it with creator-authored publication-ready content.
-
 ## Profile
 
-- Feral, human-derived Gluttony construct.
-- Host identity consumed; residual human anatomy.
-- Blood-preferring predator; not a Horndbearer.
+- Technical fixture for reference cards and responsive layout.
 - Related classification: [[Myrkild]].
-
-## Regional context
-
-- Proposed primary range: Voldrith.
-- Crimson Novena: cult of Gluttony in the Zărava Voivodeships.
-- Wild or captive Upyr remain hostile to cultists.
 
 <!-- viscerium:storyteller:start -->
 
 ## Storyteller View
 
 - Individual Threat 3.
-- Cultists, other constructs and contaminated lairs are separate encounter complications.
+- Technical fixture for the Storyteller body.
 
 <!-- viscerium:storyteller:end -->
