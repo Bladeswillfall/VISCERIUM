@@ -353,6 +353,7 @@ body .sl-markdown-content .relationship-explorer__empty h2::after {
 .relationship-explorer--embedded {
   min-width: 0;
   max-width: 100%;
+  container: relationship-diagram / inline-size;
 }
 .relationship-explorer--embedded :is(
   .relationship-explorer__toolbar,
@@ -407,7 +408,7 @@ body .sl-markdown-content .relationship-explorer__empty h2::after {
   --diagram-accent: #b77d78;
   display: block;
   width: 100%;
-  min-width: 650px;
+  min-width: 0;
   max-width: 900px;
   height: auto;
   margin: 0 auto;
@@ -458,4 +459,35 @@ body .sl-markdown-content .relationship-explorer__empty h2::after {
 }
 .relationship-diagram__label--feedback {
   fill: var(--diagram-accent);
+}
+
+/* Fit the complete diagram first. Readers can opt into the scrollable,
+   legible-size version when the article lane is too narrow. */
+.relationship-diagram-scale {
+  display: none;
+}
+
+@container relationship-diagram (max-width: 650px) {
+  .relationship-diagram-scale {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .5rem;
+    min-height: 44px;
+    margin: 0;
+    color: var(--relationship-node-text);
+    font-family: var(--vc-font-ui);
+    font-size: var(--sl-text-sm);
+    cursor: pointer;
+  }
+
+  .relationship-diagram-scale input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--codex-accent);
+  }
+
+  .relationship-diagram-scale:has(input:checked) ~ .relationship-explorer__frame .relationship-diagram {
+    min-width: 650px;
+  }
 }

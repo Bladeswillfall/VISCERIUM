@@ -95,6 +95,12 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
         <button type="button" class="relationship-explorer__reset" data-relationship-reset>{t('viscerium.common.reset')}</button>
       </div>
 
+      {authoredLayout && (
+        <label class="relationship-diagram-scale">
+          <input type="checkbox" data-relationship-diagram-enlarge />
+          <span>{t('viscerium.relationship.enlargeDiagram')}</span>
+        </label>
+      )}
       <div class="relationship-explorer__frame" tabindex={embedded ? 0 : undefined} role={embedded ? 'region' : undefined} aria-label={embedded ? t('viscerium.relationship.hierarchy') : undefined}>
         {authoredLayout ? <RelationshipTreeDiagram graph={graph} layout={authoredLayout} /> : (
         <div class="relationship-explorer__canvas" data-relationship-canvas role={embedded ? undefined : 'region'} tabindex={embedded ? undefined : 0} aria-hidden={embedded ? 'true' : undefined} aria-label={embedded ? undefined : `${t('viscerium.relationship.interactiveLabel')}. ${t('viscerium.relationship.keyboardHint')}`}></div>
@@ -884,6 +890,14 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
   function bootRelationshipExplorers() {
     document.querySelectorAll<HTMLElement>('[data-relationship-explorer]').forEach((root) => initialiseRelationshipExplorer(root));
   }
+
+  document.addEventListener('change', (event) => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || !input.matches('[data-relationship-diagram-enlarge]')) return;
+    const frame = input.closest('[data-relationship-explorer]')?.querySelector<HTMLElement>('.relationship-explorer__frame');
+    if (!frame) return;
+    frame.scrollLeft = input.checked ? (frame.scrollWidth - frame.clientWidth) / 2 : 0;
+  });
 
   bootRelationshipExplorers();
   document.addEventListener('astro:page-load', bootRelationshipExplorers);

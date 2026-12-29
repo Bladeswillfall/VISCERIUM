@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const url = 'http://127.0.0.1:4321/myrkildicary/myrkild/';
-for (const width of [1440, 390]) {
+for (const width of [1440, 390, 402]) {
   test('Myrkild developmental schematic fits the article at ' + width + 'px', async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(url, { waitUntil: 'domcontentloaded' });
@@ -27,10 +27,39 @@ for (const width of [1440, 390]) {
       article: node.closest('.sl-markdown-content').getBoundingClientRect().width,
       document: document.documentElement.scrollWidth,
       diagram: node.querySelector('svg').getBoundingClientRect().width,
+      frame: node.querySelector('.relationship-explorer__frame').clientWidth,
+      scroll: node.querySelector('.relationship-explorer__frame').scrollWidth,
+      centreOffset: Math.abs(
+        node.querySelector('svg').getBoundingClientRect().left + node.querySelector('svg').getBoundingClientRect().width / 2
+        - (node.querySelector('.relationship-explorer__frame').getBoundingClientRect().left
+          + node.querySelector('.relationship-explorer__frame').getBoundingClientRect().width / 2)
+      ),
     }));
     expect(sizes.width).toBeLessThanOrEqual(sizes.article + 1);
     expect(sizes.document).toBeLessThanOrEqual(width);
-    expect(sizes.diagram).toBeGreaterThanOrEqual(650);
+    expect(sizes.diagram).toBeLessThanOrEqual(sizes.frame + 1);
+    expect(sizes.scroll).toBeLessThanOrEqual(sizes.frame + 1);
+    expect(sizes.centreOffset).toBeLessThan(2);
+    const enlarge = tree.getByRole('checkbox', { name: 'Enlarge diagram' });
+    if (width < 650) {
+      await expect(enlarge).toBeVisible();
+      await enlarge.check();
+      const enlarged = await tree.evaluate(node => {
+        const frame = node.querySelector('.relationship-explorer__frame');
+        return {
+          width: node.querySelector('svg').getBoundingClientRect().width,
+          centreError: Math.abs(frame.scrollLeft - (frame.scrollWidth - frame.clientWidth) / 2),
+          documentWidth: document.documentElement.scrollWidth,
+        };
+      });
+      expect(enlarged.width).toBeGreaterThanOrEqual(650);
+      expect(enlarged.centreError).toBeLessThan(2);
+      expect(enlarged.documentWidth).toBeLessThanOrEqual(width);
+      await enlarge.uncheck();
+      await expect.poll(() => diagram.evaluate(svg => svg.getBoundingClientRect().width)).toBeLessThanOrEqual(sizes.frame + 1);
+    } else {
+      await expect(enlarge).toBeHidden();
+    }
     const overlaps = await diagram.evaluate(svg => {
       const rects = [...svg.querySelectorAll('[data-diagram-node] rect')].map(rect => rect.getBBox());
       const labels = [...svg.querySelectorAll('[data-diagram-label]')].map(text => text.getBBox());
