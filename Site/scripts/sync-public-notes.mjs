@@ -165,6 +165,12 @@ export function transformQuoteAttributions(content) {
   }).join('\n');
 }
 
+function outputExtension(file, content) {
+  const sourceIsMdx = path.extname(file).toLowerCase() === '.mdx';
+  return sourceIsMdx || hasCalendarShortcodes(content) || hasRelationshipTree(content) || requiresCodexMdx(content)
+    ? '.mdx' : '.md';
+}
+
 export async function syncPublicNotes() {
 const files = (await walk(sourceDir)).filter((file) => /\.(md|mdx)$/i.test(file)).sort();
 const publicNotes = [];
@@ -523,9 +529,7 @@ async function convertContent(content, currentFile, parsed, outFile, outputRequi
 
 for (const { file, parsed, slug, sourcePath } of publicNotes) {
   const sourceRepoPath = toPosixPath(path.relative(repoRoot, file));
-  const sourceIsMdx = path.extname(file).toLowerCase() === '.mdx';
-  const shortcodeRequiresMdx = hasCalendarShortcodes(parsed.content) || hasRelationshipTree(parsed.content);
-  const extension = sourceIsMdx || shortcodeRequiresMdx || requiresCodexMdx(parsed.content) ? '.mdx' : '.md';
+  const extension = outputExtension(file, parsed.content);
   const outFile = path.join(outDir, `${slug}${extension}`);
   const frontmatterAssets = {};
   await fs.mkdir(path.dirname(outFile), { recursive: true });
