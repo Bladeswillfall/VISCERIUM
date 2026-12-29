@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { selectSidebarUnitProfile } from '../src/lib/unit-reference-card.mjs';
+import { selectSidebarUnitProfile, unitReferenceScales } from '../src/lib/unit-reference-card.mjs';
 
 const entity = {
   title: 'Test entity',
@@ -58,4 +58,26 @@ test('formation cards show composition and formation rather than entity scale', 
     { label: 'Composition', value: '4 constructs' },
     { label: 'Formation', value: 'Element' },
   ]);
+});
+
+test('reference guide uses the same selected ordinal values as the card', () => {
+  const rows = unitReferenceScales(selectSidebarUnitProfile(entity));
+  assert.deepEqual(rows.map(row => [row.key, row.current.label, row.levels.length]), [
+    ['scale', 'Huge', 6], ['threat', 'VI', 11], ['protection', 'Standard', 5], ['mobility', 'High', 5],
+  ]);
+  assert.equal(rows[1].current.glossaryId, 'unit-threat-5-6');
+  assert.equal(rows[1].levels[5].glossaryId, rows[1].levels[6].glossaryId);
+});
+
+test('reference guide separates formation from physical scale and never guesses unknown values', () => {
+  const rows = unitReferenceScales(selectSidebarUnitProfile({
+    ...entity, profile_scope: 'unit', formation_scale: 'major-formation',
+    threat_rating: null, protection: 'unknown', mobility: 'static',
+  }));
+  assert.equal(rows[0].key, 'formation');
+  assert.equal(rows[0].current.label, 'Major Formation');
+  assert.equal(rows[1].current, null);
+  assert.equal(rows[2].current, null);
+  assert.equal(rows[3].selectedIndex, 0);
+  assert.equal(unitReferenceScales(null).length, 0);
 });

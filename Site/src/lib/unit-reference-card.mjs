@@ -4,6 +4,9 @@ const THREAT_COLORS = ['#6f747c', '#727b62', '#9d8b48', '#c99b3f', '#db7928', '#
 const NUMERALS = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 const PROTECTION = ['none', 'light', 'standard', 'heavy', 'fortified'];
 const MOBILITY = ['static', 'limited', 'standard', 'high', 'extreme'];
+const PHYSICAL_SCALE = ['tiny', 'small', 'human', 'large', 'huge', 'colossal'];
+const FORMATION_SCALE = ['element', 'formation', 'major-formation', 'operational-force', 'strategic-force'];
+const THREAT_BANDS = ['0', '1', '2', '3-4', '3-4', '5-6', '5-6', '7-8', '7-8', '9', '10'];
 
 const clean = (value) => typeof value === 'string' ? value.trim() : '';
 const values = (value) => (Array.isArray(value) ? value : clean(value).split(',')).map(clean).filter(Boolean);
@@ -74,4 +77,39 @@ export function selectSidebarUnitProfile(article, docs = []) {
   const matches = docs.map((entry) => entry.data).filter((data) =>
     isPublishedProfile(data) && clean(data.unit_id) === reference);
   return matches.length === 1 ? cardModel(matches[0]) : null;
+}
+
+export function unitTermId(value) {
+  return 'unit-' + slug(value);
+}
+
+function referenceScale(key, label, labels, ids, selectedIndex) {
+  const levels = labels.map((value, index) => ({
+    label: value,
+    glossaryId: 'unit-' + key + '-' + ids[index],
+  }));
+  return {
+    key, label, levels, selectedIndex,
+    glossaryId: 'unit-' + key,
+    current: levels[selectedIndex] ?? null,
+  };
+}
+
+// Both views share the ordinal scales; the glossary owns their definitions.
+export function unitReferenceScales(profile) {
+  if (!profile) return [];
+  const rows = [];
+  if (profile.scope === 'entity') {
+    const size = profile.details.find((detail) => detail.label === 'Scale')?.value;
+    rows.push(referenceScale('scale', 'Physical scale', PHYSICAL_SCALE.map(humanize), PHYSICAL_SCALE, PHYSICAL_SCALE.indexOf(slug(size))));
+  } else if (profile.scope === 'unit') {
+    const size = profile.details.find((detail) => detail.label === 'Formation')?.value;
+    rows.push(referenceScale('formation', 'Formation scale', FORMATION_SCALE.map(humanize), FORMATION_SCALE, FORMATION_SCALE.indexOf(slug(size))));
+  }
+  rows.push(referenceScale('threat', 'Threat', NUMERALS, THREAT_BANDS, profile.threat ?? -1));
+  for (const [key, label, values] of [['protection', 'Protection', PROTECTION], ['mobility', 'Mobility', MOBILITY]]) {
+    const value = profile.stats.find((stat) => stat.label === label)?.detail;
+    rows.push(referenceScale(key, label, values.map(humanize), values, values.indexOf(slug(value))));
+  }
+  return rows;
 }
