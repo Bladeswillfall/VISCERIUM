@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { outputExtension } from '../scripts/sync-public-notes.mjs';
 import { hasRelationshipTree, parseRelationshipTree, transformRelationshipTrees } from '../scripts/relationship-tree.mjs';
 
 const body = 'flowchart TD\n%% codex-relationship-tree\nA["Exposure"]\nB["Infested host"]\nA -->|Colonisation| B\n';
@@ -44,4 +45,12 @@ test('authored geometry preserves the semantic edges and rejects incomplete or d
   assert.throws(() => parseRelationshipTree(withLayout({ ...layout, edges: {
     'A-B': { points: [[150, 77], [160, 123]], label: [150, 100] },
   } })), /Non-orthogonal/);
+});
+
+test('note sync selects MDX only for supported article features or an MDX source', () => {
+  assert.equal(outputExtension('Fixture.md', 'Ordinary lore.'), '.md');
+  assert.equal(outputExtension('Fixture.mdx', 'Ordinary lore.'), '.mdx');
+  assert.equal(outputExtension('Fixture.md', '[Calendar:1]'), '.mdx');
+  assert.equal(outputExtension('Fixture.md', block), '.mdx');
+  assert.equal(outputExtension('Fixture.md', block.replace('%% codex-relationship-tree\n', '')), '.md');
 });
