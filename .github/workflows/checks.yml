@@ -244,9 +244,9 @@ jobs:
           path: |
             Site/node_modules/.astro/incremental-build.json
             Site/node_modules/.astro/dist
-          key: astro-incremental-v1-${{ runner.os }}-${{ hashFiles('Site/package-lock.json') }}-${{ github.sha }}
+          key: astro-incremental-unit-fixture-v1-${{ runner.os }}-${{ hashFiles('Site/package-lock.json') }}-${{ github.sha }}
           restore-keys: |
-            astro-incremental-v1-${{ runner.os }}-${{ hashFiles('Site/package-lock.json') }}-
+            astro-incremental-unit-fixture-v1-${{ runner.os }}-${{ hashFiles('Site/package-lock.json') }}-
 
       - name: Build and report responsive cache metrics
         run: |

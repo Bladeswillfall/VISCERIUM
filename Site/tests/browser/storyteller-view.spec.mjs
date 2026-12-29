@@ -159,7 +159,14 @@ test('CITADEL presents anchored chronicle tabs on a deliberate era-coloured page
 });
 
 test('UNIT reference card and Storyteller scales share the glossary definitions', async ({ page }) => {
-  const route = await findVaultNoteRoute({ unit_id: 'TEST-UNIT-0001', status: 'published' });
+  let route;
+  try {
+    route = await findVaultNoteRoute({ unit_id: 'TEST-UNIT-0001', status: 'published' });
+  } catch (error) {
+    if (process.env.CI || !String(error.message).startsWith('No Vault/Lore note matched')) throw error;
+    test.skip(true, 'Stage tests/fixtures/unit-reference-test.md in the matching era Myrkildicary before building to run this check locally.');
+    return;
+  }
   await page.goto(new URL(route, 'http://127.0.0.1:4321').href);
   const card = page.getByRole('region', { name: 'Unit profile: Unit Reference Fixture' });
   const threat = card.locator('a[href="/glossary/#unit-threat-3"]');
@@ -194,7 +201,7 @@ test('UNIT reference card and Storyteller scales share the glossary definitions'
   await expect(guide.getByRole('list', { name: 'Protection levels' }).locator('[aria-current="true"]')).toContainText('Light');
   await expect(guide.getByRole('list', { name: 'Mobility levels' }).locator('[aria-current="true"]')).toContainText('Standard');
   await expect(guide.getByText('Beyond normal human parity', { exact: false })).toBeHidden();
-  await expect(guide.getByRole('heading', { name: 'Unit reference: Upyr' })).toHaveCount(0);
+  await expect(guide.getByRole('heading', { name: 'Unit reference: Unit Reference Fixture' })).toHaveCount(0);
 
   // The decorative ruler fades away from the chosen level without fading its links.
   await page.mouse.move(1, 1);
