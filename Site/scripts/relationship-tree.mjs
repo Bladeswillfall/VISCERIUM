@@ -40,6 +40,20 @@ function validateLayout(layout, nodes, edges) {
   return layout;
 }
 
+function validateTreeReferences(nodes, edges, links, accent) {
+  if (!nodes.size || !edges.length) throw new Error('Relationship tree requires nodes and edges');
+  for (const edge of edges) {
+    if (!nodes.has(edge.source) || !nodes.has(edge.target)) {
+      throw new Error('Unknown relationship tree endpoint: ' + edge.source + ' -> ' + edge.target);
+    }
+  }
+  for (const [id, article] of links) {
+    if (!nodes.has(id)) throw new Error('Unknown relationship tree link node: ' + id);
+    nodes.get(id).article = article;
+  }
+  if (accent?.some(id => !nodes.has(id))) throw new Error('Unknown relationship tree accent node');
+}
+
 export function parseRelationshipTree(body) {
   if (!header.test(body)) throw new Error('Invalid relationship tree header');
   const nodes = new Map();
@@ -76,17 +90,7 @@ export function parseRelationshipTree(body) {
     if (!edge) throw new Error('Unsupported relationship tree line: ' + line);
     edges.push({ source: edge[1], target: edge[3], label: edge[2].trim(), directed: true });
   }
-  if (!nodes.size || !edges.length) throw new Error('Relationship tree requires nodes and edges');
-  for (const edge of edges) {
-    if (!nodes.has(edge.source) || !nodes.has(edge.target)) {
-      throw new Error('Unknown relationship tree endpoint: ' + edge.source + ' -> ' + edge.target);
-    }
-  }
-  for (const [id, article] of links) {
-    if (!nodes.has(id)) throw new Error('Unknown relationship tree link node: ' + id);
-    nodes.get(id).article = article;
-  }
-  if (accent?.some(id => !nodes.has(id))) throw new Error('Unknown relationship tree accent node');
+  validateTreeReferences(nodes, edges, links, accent);
   return { nodes: [...nodes.values()], edges, ...(accent ? { accent } : {}), ...(layout !== undefined ? { layout: validateLayout(layout, nodes, edges) } : {}) };
 }
 
