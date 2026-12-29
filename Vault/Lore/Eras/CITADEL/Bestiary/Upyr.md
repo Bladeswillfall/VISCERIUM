@@ -1,10 +1,11 @@
 ---
-title: Upir
-description: "Temporary Upir UNIT card preview for PR #367. Not a finished lore article."
+title: Upyr
+aliases: [Upir, Vampire, Vampires]
+description: "Temporary Upyr UNIT card preview for PR #367. Not a finished lore article."
 status: published
 type: myrkild-unit
 unit_id: MYR-FOL-0003
-unit_name: Upir
+unit_name: Upyr
 era: CITADEL
 species: Myrkild
 myrkild_species: Gluttony
@@ -39,7 +40,7 @@ sidebar:
         - label: Species
           value: Gluttony
 ---
-> **Technical preview only.** This temporary note tests the UNIT reference card in PR #367. The artwork depicts a Gluttony cell, not an Upir. Remove this note before merging or replace it with creator-authored publication-ready content.
+> **Technical preview only.** This temporary note tests the UNIT reference card in PR #367. The artwork depicts a Gluttony cell, not an Upyr. Remove this note before merging or replace it with creator-authored publication-ready content.
 
 ## Profile
 
@@ -52,7 +53,7 @@ sidebar:
 
 - Proposed primary range: Voldrith.
 - Crimson Novena: cult of Gluttony in the Zărava Voivodeships.
-- Wild or captive Upir remain hostile to cultists.
+- Wild or captive Upyr remain hostile to cultists.
 
 <!-- viscerium:storyteller:start -->
 
