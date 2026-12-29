@@ -1,0 +1,111 @@
+---
+import GlossaryTerm from './GlossaryTerm.astro';
+import { glossaryVariables } from '../lib/glossary.mjs';
+import { unitReferenceScales } from '../lib/unit-reference-card.mjs';
+import type { selectSidebarUnitProfile } from '../lib/unit-reference-card.mjs';
+
+interface Props {
+  profile: NonNullable<ReturnType<typeof selectSidebarUnitProfile>>;
+}
+const { profile } = Astro.props;
+const scales = unitReferenceScales(profile);
+const definition = (id: string) => glossaryVariables.get(id)?.definition;
+const uniqueLevels = (levels: (typeof scales)[number]['levels']) =>
+  [...new Map(levels.map((level) => [level.glossaryId, glossaryVariables.get(level.glossaryId)])).values()];
+---
+<section class="unit-reference-guide" aria-labelledby="unit-reference-guide-title" data-unit-reference-guide>
+  <h2 id="unit-reference-guide-title">Unit reference: {profile.title}</h2>
+  <p class="unit-guide-intro">Ratings describe the recorded entity or formation. They are relative categories, not measurements or game statistics.</p>
+  {scales.map((scale) => (
+    <section class="unit-guide-row" aria-label={scale.label}>
+      <div class="unit-guide-heading">
+        <h3><GlossaryTerm id={scale.glossaryId}>{scale.label}</GlossaryTerm></h3>
+        <strong>{scale.current?.label ?? 'Unknown'}</strong>
+      </div>
+      <ol class="unit-guide-scale" style={'--unit-level-count:' + scale.levels.length} aria-label={scale.label + ' levels'}>
+        {scale.levels.map((level, index) => (
+          <li aria-current={index === scale.selectedIndex ? 'true' : undefined}>
+            <span class="unit-guide-tick" aria-hidden="true"></span>
+            <GlossaryTerm id={level.glossaryId}>{level.label}</GlossaryTerm>
+          </li>
+        ))}
+      </ol>
+      <p class="unit-guide-definition">{definition(scale.current?.glossaryId ?? 'unit-unknown')}</p>
+    </section>
+  ))}
+  <details class="unit-guide-key">
+    <summary>All scale definitions</summary>
+    {scales.map((scale) => (
+      <section>
+        <h3>{scale.label}</h3>
+        <dl>
+          {uniqueLevels(scale.levels).map((entry) => entry && (
+            <div><dt>{entry.term}</dt><dd>{entry.definition}</dd></div>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </details>
+</section>
+
+<style>
+  .unit-reference-guide {
+    margin-block-end: 2rem;
+    padding-block-end: 1.25rem;
+    border-block-end: 1px solid var(--codex-border);
+    color: var(--sl-color-text);
+  }
+  .unit-reference-guide h2 { color: var(--sl-color-white); margin: 0 0 .5rem; }
+  .unit-guide-intro { font-size: var(--sl-text-sm); margin: 0 0 1.2rem; }
+  .unit-guide-row { padding-block: .85rem; border-block-start: 1px solid var(--codex-border); }
+  .unit-guide-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+  .unit-guide-heading h3, .unit-guide-heading strong { margin: 0; color: var(--sl-color-white); font-size: var(--sl-text-base); }
+  .unit-guide-scale {
+    display: grid;
+    grid-template-columns: repeat(var(--unit-level-count), minmax(0, 1fr));
+    gap: .15rem;
+    margin: .8rem 0 .65rem;
+    padding: 0;
+    list-style: none;
+    font-size: .72rem;
+    font-family: var(--sl-font);
+    text-align: center;
+  }
+  .unit-guide-scale li { min-width: 0; display: grid; align-content: start; justify-items: center; gap: .35rem; overflow-wrap: anywhere; }
+  .unit-guide-tick {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 1rem;
+    background: linear-gradient(var(--codex-border-strong), var(--codex-border-strong)) center / 100% 2px no-repeat;
+  }
+  .unit-guide-tick::before {
+    content: '';
+    width: .4rem;
+    height: .4rem;
+    border: 1px solid var(--codex-border-strong);
+    border-radius: 50%;
+    background: var(--codex-bg-soft);
+  }
+  li[aria-current='true'] .unit-guide-tick::before {
+    width: .9rem;
+    height: .9rem;
+    background: var(--sl-color-white);
+    border-color: var(--sl-color-white);
+  }
+  li[aria-current='true'] { color: var(--sl-color-white); font-weight: 700; }
+  .unit-guide-definition { margin: 0; font-size: var(--sl-text-sm); }
+  .unit-reference-guide :global(a.codex-glossary-term) { color: inherit; text-decoration: underline dotted; text-underline-offset: .2em; }
+  .unit-reference-guide :global(a.codex-glossary-term:focus-visible) { outline: 2px solid var(--sl-color-accent-high); outline-offset: 2px; }
+  .unit-guide-key { margin-block-start: .75rem; font-size: var(--sl-text-sm); }
+  .unit-guide-key summary { cursor: pointer; font-weight: 600; color: var(--sl-color-white); }
+  .unit-guide-key h3 { margin-block: 1rem .25rem; font-size: var(--sl-text-base); }
+  .unit-guide-key dl { margin: 0; }
+  .unit-guide-key dl > div { display: grid; grid-template-columns: minmax(7rem, 1fr) 2fr; gap: .5rem 1rem; padding-block: .45rem; border-block-end: 1px solid var(--codex-border); }
+  .unit-guide-key dt { font-weight: 600; color: var(--sl-color-white); }
+  .unit-guide-key dd { margin: 0; }
+  @media (max-width: 31rem) {
+    .unit-guide-scale { font-size: .65rem; gap: .1rem; }
+    .unit-guide-key dl > div { grid-template-columns: 1fr; gap: .15rem; }
+  }
+</style>

@@ -12,6 +12,7 @@ import ImageAttributionTable from './ImageAttributionTable.astro';
 import ContinuitySwitcher from './ContinuitySwitcher.astro';
 import DegelSystemExplorer from './degel-system/DegelSystemExplorer.astro';
 import StorytellerSwitcher from './StorytellerSwitcher.astro';
+import { selectSidebarUnitProfile } from '../lib/unit-reference-card.mjs';
 
 const { starlightRoute } = Astro.locals;
 const { t } = Astro.locals;
@@ -243,7 +244,7 @@ const breadcrumbs = breadcrumbParts.map((part, index) => {
 {!isExplorationPage && isImageAttributionPage && <ImageAttributionTable />}
 {!isExplorationPage && <ContinuitySwitcher />}
 {!isExplorationPage && entry.calendarDate && <CalendarDateBadge date={entry.calendarDate} title={t('viscerium.article.eventDate')} />}
-{!isExplorationPage && <StorytellerSwitcher />}
+{!isExplorationPage && <StorytellerSwitcher profile={selectSidebarUnitProfile(entry, breadcrumbEntries)} />}
 {!isExplorationPage && isDegelSystemIndex && <DegelSystemExplorer />}
 
 <style>
