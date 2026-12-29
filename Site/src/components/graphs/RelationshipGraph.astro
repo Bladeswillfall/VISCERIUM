@@ -122,14 +122,14 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
               const target = nodeById.get(edge.target);
               return (
                 <li class="relationship-list__item">
-                  {source?.page
+                  {!embedded && source?.page
                     ? <a href={source.page} data-relationship-list-node={source.id}>{source.title}</a>
                     : <span>{source?.title ?? edge.source}</span>}
                   <span class="relationship-list__relation">
                     <strong>{edge.label ?? edge.type}</strong>
                     <span aria-hidden="true">{edge.directed ? '→' : '↔'}</span>
                   </span>
-                  {target?.page
+                  {!embedded && target?.page
                     ? <a href={target.page} data-relationship-list-node={target.id}>{target.title}</a>
                     : <span>{target?.title ?? edge.target}</span>}
                   {edge.description && <p>{edge.description}</p>}

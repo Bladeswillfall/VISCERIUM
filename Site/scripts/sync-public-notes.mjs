@@ -475,7 +475,7 @@ function transformCalendarShortcodes(content, parsed, currentFile, outFile) {
 }
 
 async function convertContent(content, currentFile, parsed, outFile, outputRequiresMdx) {
-  const relationshipTree = transformRelationshipTrees(content);
+  const relationshipTree = transformRelationshipTrees(content, target => resolvedRoute(target, currentFile, parsed));
   let converted = stripDataviewBlocks(relationshipTree.content).replace(/^%%[\s\S]*?%%\s*/gm, '');
   converted = await rewriteMarkdownImages(converted, currentFile);
   const embeds = [...converted.matchAll(/!\[\[([^\]]+)\]\]/g)];

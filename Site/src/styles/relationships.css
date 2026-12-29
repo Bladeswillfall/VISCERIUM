@@ -401,6 +401,14 @@ body .sl-markdown-content .relationship-explorer__empty h2::after {
 .relationship-explorer--embedded .relationship-explorer__frame {
   position: relative;
 }
+.relationship-diagram-surface {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
 .relationship-diagram {
   --diagram-ink: var(--relationship-node-text);
   --diagram-rule: color-mix(in srgb, var(--diagram-ink) 72%, var(--relationship-canvas));
@@ -408,10 +416,8 @@ body .sl-markdown-content .relationship-explorer__empty h2::after {
   --diagram-accent: #b77d78;
   display: block;
   width: 100%;
-  min-width: 0;
-  max-width: 900px;
   height: auto;
-  margin: 0 auto;
+  margin: 0;
   font-family: var(--vc-font-ui);
 }
 :root[data-theme='light'] .relationship-diagram {
@@ -487,7 +493,41 @@ body .sl-markdown-content .relationship-explorer__empty h2::after {
     accent-color: var(--codex-accent);
   }
 
-  .relationship-diagram-scale:has(input:checked) ~ .relationship-explorer__frame .relationship-diagram {
+  .relationship-diagram-scale:has(input:checked) ~ .relationship-explorer__frame .relationship-diagram-surface {
     min-width: 650px;
+  }
+}
+
+/* HTML anchors share the SVG node bounds and use the existing article previews.
+   Keeping links outside the SVG preserves native keyboard and touch behaviour. */
+.relationship-diagram__node--linked text {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.relationship-diagram-link {
+  position: absolute;
+}
+.relationship-diagram-link > a {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border: 0;
+  border-radius: 7px;
+  padding: 0;
+  background: transparent;
+}
+.relationship-diagram-link > a:is(:hover, :focus-visible) {
+  outline: 2px solid var(--codex-accent);
+  outline-offset: -2px;
+}
+.relationship-diagram-link > .codex-article-preview-trigger {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-end: 2px;
+  margin: 0;
+}
+@container relationship-diagram (max-width: 650px) {
+  .relationship-diagram-scale:not(:has(input:checked)) ~ .relationship-explorer__frame .relationship-diagram-link > .codex-article-preview-trigger:not(:focus-visible) {
+    display: none;
   }
 }

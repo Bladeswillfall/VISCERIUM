@@ -81,3 +81,45 @@ test('the authored diagram and accessible text remain available without JavaScri
     await context.close();
   }
 });
+
+test('linked diagram nodes open existing article previews and navigate to the article', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(url);
+  const tree = page.locator('.relationship-explorer--embedded');
+  for (const [title, id, route] of [
+    ['Kildhornd', 'K', '/myrkildicary/kildhornd/'],
+    ['Purespawn', 'P', '/myrkildicary/purespawn/'],
+  ]) {
+    const link = tree.getByRole('link', { name: title, exact: true });
+    await expect(link).toHaveAttribute('href', route);
+    await expect(tree.getByRole('button', { name: 'Preview ' + title, exact: true })).toBeAttached();
+    await link.scrollIntoViewIfNeeded();
+    const node = tree.locator('[data-diagram-node="' + id + '"] rect');
+    const [linkBox, nodeBox] = await Promise.all([link.boundingBox(), node.boundingBox()]);
+    expect(Math.abs(linkBox.x - nodeBox.x)).toBeLessThan(2);
+    expect(Math.abs(linkBox.y - nodeBox.y)).toBeLessThan(2);
+    expect(Math.abs(linkBox.width - nodeBox.width)).toBeLessThan(2);
+    expect(Math.abs(linkBox.height - nodeBox.height)).toBeLessThan(2);
+    await link.hover();
+    const preview = page.getByRole('dialog', { name: title, exact: true });
+    await expect(preview).toBeVisible();
+    await expect(preview.getByRole('link', { name: 'Read full article' })).toHaveAttribute('href', 'http://127.0.0.1:4321' + route);
+    await page.keyboard.press('Escape');
+    await expect(preview).toBeHidden();
+    await page.mouse.move(1, 1);
+  }
+  const purespawn = tree.getByRole('link', { name: 'Purespawn', exact: true });
+  await purespawn.focus();
+  await expect(page.getByRole('dialog', { name: 'Purespawn', exact: true })).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/myrkildicary\/purespawn\/$/);
+});
+
+test('diagram article links remain usable in the enlarged mobile view', async ({ page }) => {
+  await page.setViewportSize({ width: 402, height: 874 });
+  await page.goto(url);
+  const tree = page.locator('.relationship-explorer--embedded');
+  await tree.getByRole('checkbox', { name: 'Enlarge diagram' }).check();
+  await tree.getByRole('link', { name: 'Kildhornd', exact: true }).click();
+  await expect(page).toHaveURL(/\/myrkildicary\/kildhornd\/$/);
+});

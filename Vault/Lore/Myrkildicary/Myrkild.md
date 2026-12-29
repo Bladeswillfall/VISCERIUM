@@ -14,6 +14,9 @@ tags:
   - Myrkild
   - Species
 era: Universal
+related:
+  - "[[Kildhornd]]"
+  - "[[Purespawn]]"
 word_count: 3020
 open_task_count: 0
 sidebar:
@@ -121,6 +124,8 @@ Once the Myrkild's shadow has cast itself upon a host, an eerie equilibrium may 
 flowchart TD
 %% codex-relationship-tree
 %% codex-accent X I L T
+%% codex-link K [[Kildhornd]]
+%% codex-link P [[Purespawn]]
 U["Uravand cell"]
 M["Myrkild cell"]
 C["Cellular accumulation"]
