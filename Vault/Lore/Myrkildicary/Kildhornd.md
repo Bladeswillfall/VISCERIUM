@@ -7,6 +7,7 @@ type: article
 titleIcon: myrkild
 development_level: stub
 era: Universal
+community_id: 41f965ae-934c-4d5e-b719-0cd12556b4bd
 tags:
   - Myrkild
   - Kildhornd

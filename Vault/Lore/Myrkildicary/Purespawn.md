@@ -7,6 +7,7 @@ type: article
 titleIcon: myrkild
 development_level: stub
 era: Universal
+community_id: 8e21d0f8-ad6b-4911-af6f-36827261d52e
 tags:
   - Myrkild
   - Purespawn
