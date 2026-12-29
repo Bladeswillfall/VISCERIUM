@@ -14,7 +14,7 @@ const tickOpacity = (index: number, selected: number) => selected < 0
   ? 1
   : Math.max(.08, .5 ** Math.max(0, Math.abs(index - selected) - 1));
 const uniqueLevels = (levels: (typeof scales)[number]['levels']) =>
-  [...new Map(levels.map((level) => [level.glossaryId, glossaryVariables.get(level.glossaryId)])).values()];
+  [...new Set(levels.map((level) => level.glossaryId))].map((id) => glossaryVariables.get(id));
 ---
 <section class="unit-reference-guide" aria-label={`Unit reference: ${profile.title}`} data-unit-reference-guide>
   {scales.map((scale) => (

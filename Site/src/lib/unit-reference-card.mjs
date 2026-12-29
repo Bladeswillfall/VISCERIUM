@@ -78,7 +78,11 @@ export function unitTermId(value) {
   return 'unit-' + slug(value);
 }
 
+/** @typedef {{ value: string | number, label: string, glossaryId: string, numeral?: string, color?: string }} UnitScaleLevel */
+/** @typedef {{ key: string, label: string, glossaryId: string, levels: UnitScaleLevel[], current: UnitScaleLevel | null, selectedIndex: number }} UnitReferenceRow */
+
 // The card and Storyteller reference use the same resolved rows.
+/** @returns {UnitReferenceRow[]} */
 export function unitReferenceScales(profile) {
   return profile?.scales ?? [];
 }
