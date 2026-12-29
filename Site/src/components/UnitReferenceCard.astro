@@ -1,5 +1,7 @@
 ---
 import CodexIcon from './CodexIcon.astro';
+import GlossaryTerm from './GlossaryTerm.astro';
+import { unitReferenceScales, unitTermId } from '../lib/unit-reference-card.mjs';
 import type { selectSidebarUnitProfile } from '../lib/unit-reference-card.mjs';
 
 interface Props {
@@ -7,17 +9,20 @@ interface Props {
   hasArtwork: boolean;
 }
 const { profile, hasArtwork } = Astro.props;
+const scales = unitReferenceScales(profile);
+const scaleFor = (key: string) => scales.find((scale) => scale.key === key);
+const detailScale = (label: string) => scaleFor(label.toLowerCase());
 ---
 
 {profile ? (
   <section class="codex-unit-reference" aria-label={`Unit profile: ${profile.title}`} style={`--unit-threat-color: ${profile.threatColor}`}>
     <div class="unit-card-heading">
       <p class="unit-card-name">{profile.title}</p>
-      <span class="unit-card-scope">{profile.scope}</span>
+      <span class="unit-card-scope"><GlossaryTerm id={unitTermId(profile.scope)}>{profile.scope}</GlossaryTerm></span>
     </div>
     <div class="unit-card-era">
       <span>{profile.era}</span>
-      {profile.context && <span>{profile.context}</span>}
+      {profile.context && <span><GlossaryTerm id={unitTermId(profile.context)}>{profile.context}</GlossaryTerm></span>}
     </div>
     {hasArtwork ? (
       <div class="unit-card-art"><slot /></div>
@@ -27,26 +32,25 @@ const { profile, hasArtwork } = Astro.props;
       </div>
     )}
     <div class="unit-card-identity">
-      {profile.identity.map((value) => <span>{value}</span>)}
+      {profile.identity.map((value) => <span><GlossaryTerm id={unitTermId(value)}>{value}</GlossaryTerm></span>)}
     </div>
     {(profile.details.length > 0 || profile.meta.length > 0 || profile.traits.length > 0) && (
       <div class="unit-card-detail">
         {profile.details.length > 0 && (
           <dl>
-            {profile.details.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+            {profile.details.map(({ label, value }) => <div><dt><GlossaryTerm id={detailScale(label)?.glossaryId ?? unitTermId(label)}>{label}</GlossaryTerm></dt><dd><GlossaryTerm id={detailScale(label)?.current?.glossaryId ?? unitTermId(value)}>{value}</GlossaryTerm></dd></div>)}
           </dl>
         )}
-        {profile.meta.length > 0 && <p>{profile.meta.join(' · ')}</p>}
-        {profile.traits.length > 0 && <p class="unit-card-traits">{profile.traits.join(' · ')}</p>}
+        {profile.meta.length > 0 && <p>{profile.meta.map((value, index) => <>{index > 0 && ' · '}<GlossaryTerm id={unitTermId(value)}>{value}</GlossaryTerm></>)}</p>}
+        {profile.traits.length > 0 && <p class="unit-card-traits">{profile.traits.map((value, index) => <>{index > 0 && ' · '}<GlossaryTerm id={unitTermId(value)}>{value}</GlossaryTerm></>)}</p>}
       </div>
     )}
     <dl class="unit-card-stats">
       {profile.stats.map(({ label, numeral, detail }) => (
         <div class:list={{ 'unit-card-stat': true, 'unit-card-threat': label === 'Threat' }}>
-          <dt>{label}</dt>
+          <dt><GlossaryTerm id={unitTermId(label)}>{label}</GlossaryTerm></dt>
           <dd>
-            <span class="unit-card-numeral" aria-label={numeral === '?' ? 'Unknown' : undefined}>{numeral}</span>
-            {detail && <span class="unit-card-stat-detail">{detail}</span>}
+            <GlossaryTerm id={scaleFor(label.toLowerCase())?.current?.glossaryId ?? 'unit-unknown'}><span class="unit-card-numeral" aria-label={numeral === '?' ? 'Unknown' : undefined}>{numeral}</span>{detail && <span class="unit-card-stat-detail">{detail}</span>}</GlossaryTerm>
           </dd>
         </div>
       ))}
@@ -179,5 +183,16 @@ const { profile, hasArtwork } = Astro.props;
     background: var(--sl-color-bg);
     background: color-mix(in oklch, var(--sl-color-bg) 86%, var(--unit-threat-color));
   }
-  .unit-card-stat-detail { font-size: .65rem; color: var(--sl-color-gray-2); }
+  .unit-card-stat-detail { display: block; font-size: .65rem; color: var(--sl-color-gray-2); }
+  .codex-unit-reference :global(a.codex-glossary-term) {
+    display: inline-block;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline dotted;
+    text-underline-offset: .2em;
+  }
+  .codex-unit-reference :global(a.codex-glossary-term:focus-visible) {
+    outline: 2px solid var(--sl-color-accent-high);
+    outline-offset: 2px;
+  }
 </style>
