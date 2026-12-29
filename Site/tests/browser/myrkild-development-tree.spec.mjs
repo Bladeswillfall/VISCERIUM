@@ -1,12 +1,16 @@
 import { test, expect } from '@playwright/test';
 
+const url = 'http://127.0.0.1:4321/myrkildicary/myrkild/';
 for (const width of [1440, 390]) {
-  test('Myrkild developmental tree fits the article at ' + width + 'px', async ({ page }) => {
+  test('Myrkild developmental schematic fits the article at ' + width + 'px', async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('http://127.0.0.1:4321/myrkildicary/myrkild/', { waitUntil: 'domcontentloaded' });
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
     const tree = page.locator('.relationship-explorer--embedded');
-    await expect(tree).toHaveAttribute('data-relationship-ready', 'true');
-    await expect(tree.locator('[data-relationship-canvas]')).toBeVisible();
+    const diagram = tree.locator('.relationship-diagram');
+    await expect(diagram).toBeVisible();
+    await expect(diagram.locator('[data-diagram-node]')).toHaveCount(11);
+    await expect(diagram.locator('[data-diagram-edge]')).toHaveCount(13);
+    await expect(diagram.locator('[data-diagram-edge="T-X"]')).toHaveAttribute('class', /--feedback/);
     const list = tree.locator('[data-relationship-list]');
     await expect(list).toContainText('Uravand cell');
     await expect(list).toContainText('Host exposure');
@@ -18,29 +22,31 @@ for (const width of [1440, 390]) {
     const textBounds = await list.boundingBox();
     expect(textBounds?.height).toBeLessThanOrEqual(1);
     expect(textBounds?.width).toBeLessThanOrEqual(1);
-    const layout = await tree.evaluate(node => ({
+    const sizes = await tree.evaluate(node => ({
       width: node.getBoundingClientRect().width,
-      frame: node.querySelector('.relationship-explorer__frame').clientWidth,
-      canvas: node.querySelector('[data-relationship-canvas]').clientWidth,
-      graphHeight: node.querySelector('[data-relationship-canvas]').clientHeight,
       article: node.closest('.sl-markdown-content').getBoundingClientRect().width,
       document: document.documentElement.scrollWidth,
+      diagram: node.querySelector('svg').getBoundingClientRect().width,
     }));
-    expect(layout.width).toBeLessThanOrEqual(layout.article + 1);
-    expect(layout.document).toBeLessThanOrEqual(width);
-    expect(layout.canvas).toBeGreaterThanOrEqual(layout.frame);
-    expect(layout.graphHeight).toBeGreaterThan(576);
+    expect(sizes.width).toBeLessThanOrEqual(sizes.article + 1);
+    expect(sizes.document).toBeLessThanOrEqual(width);
+    expect(sizes.diagram).toBeGreaterThanOrEqual(650);
+    const overlaps = await diagram.evaluate(svg => {
+      const rects = [...svg.querySelectorAll('[data-diagram-node] rect')].map(rect => rect.getBBox());
+      const labels = [...svg.querySelectorAll('[data-diagram-label]')].map(text => text.getBBox());
+      return labels.filter(a => rects.some(b => a.x < b.x+b.width && a.x+a.width > b.x && a.y < b.y+b.height && a.y+a.height > b.y)).length;
+    });
+    expect(overlaps).toBe(0);
   });
 }
 
-test('the embedded diagram has a readable text fallback without JavaScript', async ({ browser }) => {
+test('the authored diagram and accessible text remain available without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   try {
     const page = await context.newPage();
-    await page.goto('http://127.0.0.1:4321/myrkildicary/myrkild/', { waitUntil: 'domcontentloaded' });
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
     const tree = page.locator('.relationship-explorer--embedded');
-    await expect(tree.locator('[data-relationship-canvas]')).toBeHidden();
-    await expect(tree.locator('[data-relationship-list]')).toBeVisible();
+    await expect(tree.locator('.relationship-diagram')).toBeVisible();
     await expect(tree.locator('[data-relationship-list]')).toContainText('Mutated construct');
   } finally {
     await context.close();

@@ -2,6 +2,7 @@
 import '../../styles/relationships.css';
 import '../../styles/exploration-pages.css';
 import { DEFAULT_LOCALE } from '../../../site.config.mjs';
+import RelationshipTreeDiagram from './RelationshipTreeDiagram.astro';
 
 type RelationshipNode = {
   id: string;
@@ -24,10 +25,12 @@ type RelationshipGraphData = {
   nodes: RelationshipNode[];
   edges: RelationshipEdge[];
   relationTypes?: { id: string; label: string; count: number }[];
+  layout?: { width: number; height: number; nodes: Record<string, [number, number]>; accent: string[]; edges: Record<string, { points: [number, number][]; label: [number, number]; feedback?: boolean }> };
 };
 
 const { graph: suppliedGraph, embedded = false } = Astro.props as { graph?: RelationshipGraphData; embedded?: boolean };
 const graph = suppliedGraph ?? { nodes: [], edges: [], relationTypes: [] };
+const authoredLayout = embedded ? graph.layout : undefined;
 const { t } = Astro.locals;
 const locale = Astro.currentLocale ?? DEFAULT_LOCALE;
 const messages = {
@@ -52,6 +55,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
 <section
   class:list={['relationship-explorer', embedded && 'relationship-explorer--embedded']}
   data-relationship-explorer
+  data-relationship-ready={authoredLayout ? 'true' : undefined}
   data-relationship-embedded={embedded ? 'true' : undefined}
   data-focus-enter-label={t('viscerium.common.enterFocusMode')}
   data-focus-exit-label={t('viscerium.common.exitFocusMode')}
@@ -90,7 +94,9 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
       </div>
 
       <div class="relationship-explorer__frame" tabindex={embedded ? 0 : undefined} role={embedded ? 'region' : undefined} aria-label={embedded ? t('viscerium.relationship.hierarchy') : undefined}>
+        {authoredLayout ? <RelationshipTreeDiagram graph={graph} layout={authoredLayout} /> : (
         <div class="relationship-explorer__canvas" data-relationship-canvas role={embedded ? undefined : 'region'} tabindex={embedded ? undefined : 0} aria-hidden={embedded ? 'true' : undefined} aria-label={embedded ? undefined : `${t('viscerium.relationship.interactiveLabel')}. ${t('viscerium.relationship.keyboardHint')}`}></div>
+        )}
         <p class="relationship-explorer__preview" data-relationship-preview aria-hidden="true" hidden></p>
         <p class="codex-sr-only" role="status" data-relationship-keyboard-status></p>
         <p class="relationship-explorer__pending">

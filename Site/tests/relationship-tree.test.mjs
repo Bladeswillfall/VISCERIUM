@@ -33,3 +33,15 @@ test('invalid endpoints and unsupported syntax fail instead of silently losing e
   assert.throws(() => parseRelationshipTree(body + 'B -.-> A\n'), /Unsupported relationship tree line/);
   assert.throws(() => transformRelationshipTrees(block + '\n\n' + block), /Only one embedded relationship tree/);
 });
+
+test('authored geometry preserves the semantic edges and rejects incomplete or diagonal routes', () => {
+  const layout = { width: 300, height: 200, nodes: { A: [150, 50], B: [150, 150] }, accent: ['B'], edges: {
+    'A-B': { points: [[150, 77], [150, 123]], label: [150, 100] },
+  } };
+  const withLayout = value => body.replace('A["Exposure"]', '%% codex-layout ' + JSON.stringify(value) + '\nA["Exposure"]');
+  assert.deepEqual(parseRelationshipTree(withLayout(layout)).layout, layout);
+  assert.throws(() => parseRelationshipTree(withLayout({ ...layout, edges: {} })), /invalid layout route/);
+  assert.throws(() => parseRelationshipTree(withLayout({ ...layout, edges: {
+    'A-B': { points: [[150, 77], [160, 123]], label: [150, 100] },
+  } })), /Non-orthogonal/);
+});
