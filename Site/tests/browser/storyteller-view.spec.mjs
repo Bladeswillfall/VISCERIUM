@@ -29,6 +29,9 @@ test('Lore is the default and Storyteller replaces the canonical article body wi
   await expect(loreBody.getByRole('heading', { name: 'Current agenda' })).toHaveCount(0);
   await expect(storytellerPanel).toBeHidden();
   await expect(sidebar).toBeVisible();
+  await expect(sidebar.locator('.codex-unit-reference')).toHaveCount(0);
+  await expect(sidebar.locator('.codex-sidebar-meta').getByText('Type', { exact: true })).toBeVisible();
+  await expect(sidebar.locator('.codex-sidebar-meta').getByText('Era', { exact: true })).toBeVisible();
 
   await storytellerTab.click();
 
@@ -158,6 +161,13 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   const card = page.getByRole('region', { name: 'Unit profile: Upyr' });
   const threat = card.getByRole('link', { name: 'III', exact: true });
   await expect(card).toBeVisible();
+  const reference = page.locator('.codex-sidebar-body > .codex-sidebar-meta');
+  for (const label of ['Type', 'Era', 'Species', 'Artwork', 'Artist']) {
+    await expect(reference.getByText(label, { exact: true })).toHaveCount(0);
+  }
+  await expect(reference.getByText('Aliases', { exact: true })).toBeVisible();
+  await expect(page.locator('.codex-sidebar-subsections').getByText('Natural host', { exact: true })).toBeVisible();
+  await expect(card.locator('.codex-sidebar-art-caption')).toContainText('Elias Vail');
   await expect(threat).toHaveAttribute('href', '/glossary/#unit-threat-3-4');
   await threat.hover();
   const tooltip = page.getByRole('tooltip', { includeHidden: true }).filter({ hasText: 'Beyond normal human parity' });
