@@ -60,10 +60,19 @@ const detailScale = (label: string) => scaleFor(label.toLowerCase());
 
 <style>
   .codex-unit-reference {
+    --unit-card-radius: var(--codex-radius-control);
+    --unit-card-corner-shape: squircle;
+    --unit-card-border-width: 2px;
+    --unit-card-inner-radius: max(0px, calc(var(--unit-card-radius) - var(--unit-card-border-width)));
     min-width: 0;
     margin-block-end: .75rem;
-    border: 1px solid var(--sl-color-gray-5);
-    border-radius: .35rem;
+    border: var(--unit-card-border-width) solid var(--sl-color-gray-5);
+    border-radius: var(--unit-card-radius);
+    corner-shape: var(--unit-card-corner-shape);
+    overflow: hidden;
+    overflow: clip;
+    box-shadow: 0 .75rem 1.5rem rgba(0, 0, 0, .18);
+    box-shadow: 0 .75rem 1.5rem color-mix(in oklch, var(--codex-shadow-color) 18%, transparent);
     background: var(--sl-color-bg);
     color: var(--sl-color-white);
     font-family: var(--vc-font-ui, inherit);
@@ -80,6 +89,9 @@ const detailScale = (label: string) => scaleFor(label.toLowerCase());
     padding: .55rem .65rem;
   }
   .unit-card-heading {
+    border-start-start-radius: var(--unit-card-inner-radius);
+    border-start-end-radius: var(--unit-card-inner-radius);
+    corner-shape: var(--unit-card-corner-shape);
     background: var(--sl-color-bg);
     background: color-mix(in oklch, var(--sl-color-bg) 92%, var(--unit-threat-color));
   }
@@ -157,8 +169,9 @@ const detailScale = (label: string) => scaleFor(label.toLowerCase());
     grid-template-columns: repeat(3, minmax(0, 1fr));
     border-block-start: 1px solid var(--sl-color-gray-5);
     background: var(--codex-bg-soft);
-    border-end-start-radius: .3rem;
-    border-end-end-radius: .3rem;
+    border-end-start-radius: var(--unit-card-inner-radius);
+    border-end-end-radius: var(--unit-card-inner-radius);
+    corner-shape: var(--unit-card-corner-shape);
   }
   .unit-card-stat {
     min-width: 0;
@@ -179,7 +192,8 @@ const detailScale = (label: string) => scaleFor(label.toLowerCase());
   }
   .unit-card-threat .unit-card-numeral {
     border: 2px solid var(--unit-threat-color);
-    border-radius: .15rem;
+    border-radius: calc(var(--unit-card-radius) / 2);
+    corner-shape: var(--unit-card-corner-shape);
     background: var(--sl-color-bg);
     background: color-mix(in oklch, var(--sl-color-bg) 86%, var(--unit-threat-color));
   }
