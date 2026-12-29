@@ -50,7 +50,7 @@ function renderPageIndex(entries, idPrefix) {
 }
 
 function pageGroups(descendants, slug) {
-  if (slug === 'myrkildicary' || slug.startsWith('myrkildicary/')) {
+  if (/(?:^|^eras\/[^/]+\/)myrkildicary(?:\/|$)/.test(slug)) {
     const groups = new Map();
     const overview = descendants.filter(entry => entry.data.type !== 'myrkild-unit');
     if (overview.length) groups.set('Overview and other records', overview);

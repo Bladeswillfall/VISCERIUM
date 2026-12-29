@@ -161,16 +161,20 @@ function validatePublishedContinuity({ file, relativePath, data }, folderEra, ef
 function validateMyrkildPlacement({ file, relativePath, data }, fail) {
   if (data.type !== 'myrkild-unit') return;
   const segments = vaultSourceSlug(relativePath).split('/');
-  if (segments[0] !== 'myrkildicary') {
-    fail(`Published Myrkild unit must live beneath Lore/Myrkildicary/: ${relative(file)}. The Bestiary is for natural fauna.`);
+  const era = normaliseEra(data.era);
+  const root = era === 'Universal' ? 'myrkildicary' : `eras/${era?.toLowerCase()}/myrkildicary`;
+  const prefix = root.split('/');
+  if (!era || segments.slice(0, prefix.length).join('/') !== root) {
+    fail(`Published Myrkild unit must live beneath its era's Myrkildicary (or Lore/Myrkildicary for Universal): ${relative(file)}. The Bestiary is for natural fauna.`);
     return;
   }
   if (!knownMorphotype(data.morphotype)) {
     fail(`Published Myrkild unit needs a known morphotype: ${relative(file)}.`);
     return;
   }
-  if (segments[2] !== myrkildMorphotypes[data.morphotype].toLowerCase()) {
-    fail(`Myrkild morphotype folder must match morphotype: ${relative(file)}.`);
+  if (segments[prefix.length + 1] !== myrkildMorphotypes[data.morphotype].toLowerCase()
+      || segments.length !== prefix.length + 3) {
+    fail(`Myrkild morphotype folder must match morphotype: ${relative(file)}. Use <Origin>/<Morphotype>/<Name>.`);
   }
 }
 

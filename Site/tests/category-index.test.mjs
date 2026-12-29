@@ -188,9 +188,11 @@ test('Myrkildicary indexes group across origins by morphotype and Bestiary index
   const docsDir = await mkdtemp(path.join(os.tmpdir(), 'viscerium-biological-index-'));
   try {
     for (const [slug, title, type, morphotype] of [
-      ['myrkildicary/mutated/anthropomorphic/citadel/upyr', 'Upyr', 'myrkild-unit', 'anthropomorphic'],
-      ['myrkildicary/purespawn/anthropomorphic/citadel/doppelwight', 'Doppelwight', 'myrkild-unit', 'anthropomorphic'],
-      ['myrkildicary/purespawn/environmental/citadel/thornlock', 'Thornlock', 'myrkild-unit', 'environmental'],
+      ['eras/citadel/myrkildicary/mutated/anthropomorphic/upyr', 'Upyr', 'myrkild-unit', 'anthropomorphic'],
+      ['eras/citadel/myrkildicary/purespawn/anthropomorphic/doppelwight', 'Doppelwight', 'myrkild-unit', 'anthropomorphic'],
+      ['eras/citadel/myrkildicary/purespawn/environmental/thornlock', 'Thornlock', 'myrkild-unit', 'environmental'],
+      ['myrkildicary/myrkild', 'Myrkild', 'species', ''],
+      ['eras/smog/myrkildicary/mutated/anthropomorphic/other', 'SMOG example', 'myrkild-unit', 'anthropomorphic'],
       ['eras/citadel/bestiary/birds/sigdfugl', 'Sigdfugl', 'species', ''],
       ['eras/citadel/bestiary/mammals/voraegir', 'Voraegir', 'species', ''],
     ]) {
@@ -201,7 +203,11 @@ test('Myrkildicary indexes group across origins by morphotype and Bestiary index
     await execFileAsync(process.execPath, ['scripts/generate-category-pages.mjs'], {
       cwd: process.cwd(), env: { ...process.env, VISCERIUM_DOCS_DIR: docsDir },
     });
-    const myrkild = await readFile(path.join(docsDir, 'myrkildicary', 'index.md'), 'utf8');
+    const myrkild = await readFile(path.join(docsDir, 'eras', 'citadel', 'myrkildicary', 'index.md'), 'utf8');
+    const universal = await readFile(path.join(docsDir, 'myrkildicary', 'index.md'), 'utf8');
+    assert.match(universal, />Myrkild<\/a>/);
+    assert.doesNotMatch(universal, /Upyr|SMOG example/);
+    assert.doesNotMatch(myrkild, /SMOG example/);
     assert.match(myrkild, /## Anthropomorphic[\s\S]*Doppelwight[\s\S]*Upyr[\s\S]*## Environmental[\s\S]*Thornlock/);
     assert.doesNotMatch(myrkild, /## Bestial/);
     const bestiary = await readFile(path.join(docsDir, 'eras', 'citadel', 'bestiary', 'index.md'), 'utf8');

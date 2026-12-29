@@ -49,7 +49,7 @@ const body = [
   ""
 ];
 tR += `${fm.join("\n")}\n${body.join("\n")}`;
-const folder = `Drafts/Databases/Myrkild Units/${origin}/${morphotypes[morphotype] ?? "Unclassified"}/${era}`;
+const folder = `Drafts/Databases/Myrkild Units/${era}/${origin}/${morphotypes[morphotype] ?? "Unclassified"}`;
 await ensureFolder(folder);
 if (tp.file.folder(true) !== folder) await tp.file.move(`${folder}/${title}`);
 %>
