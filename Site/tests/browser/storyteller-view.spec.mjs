@@ -227,6 +227,11 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   await expect(guide.getByText('Beyond normal human parity', { exact: false })).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 844 });
+  await expect(card).toHaveCount(1);
+  await expect(card).toBeVisible();
+  await expect(card.locator('.codex-sidebar-art-caption')).toContainText('Elias Vail');
+  await expect(threat.locator('svg[data-pentadic="3"]')).toBeVisible();
+  await expect(page.locator('.codex-header-figure')).toBeHidden();
   await expect(guide).toBeVisible();
   await expect(guide.getByRole('list', { name: 'Threat levels' })).toBeVisible();
   const labelsFit = await guide.locator('.unit-guide-scale li a').evaluateAll(links => links.every(link => {
@@ -240,6 +245,21 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   }));
   expect(labelsFit).toBe(true);
   await expect(ruler.locator('..')).toHaveCSS('overflow-x', 'auto');
+  await guide.getByText('All scale definitions', { exact: true }).click();
+  const guideBounds = await guide.boundingBox();
+  const headingBounds = await page.getByRole('heading', { name: 'Storyteller View', exact: true }).boundingBox();
+  const cardBounds = await card.boundingBox();
+  expect(guideBounds).not.toBeNull();
+  expect(headingBounds).not.toBeNull();
+  expect(cardBounds).not.toBeNull();
+  expect(headingBounds.y).toBeGreaterThanOrEqual(guideBounds.y + guideBounds.height);
+  expect(cardBounds.x).toBeGreaterThanOrEqual(0);
+  expect(cardBounds.x + cardBounds.width).toBeLessThanOrEqual(391);
+  expect(cardBounds.y + cardBounds.height).toBeLessThan(guideBounds.y);
   await page.getByRole('tab', { name: 'Lore' }).click();
   await expect(guide).toBeHidden();
+  await expect(card).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(card).toHaveCount(1);
+  await expect(page.locator('.right-sidebar-container').getByRole('region', { name: 'Unit profile: Upyr' })).toBeVisible();
 });

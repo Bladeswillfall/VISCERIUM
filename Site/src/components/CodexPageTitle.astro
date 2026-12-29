@@ -12,6 +12,8 @@ import ImageAttributionTable from './ImageAttributionTable.astro';
 import ContinuitySwitcher from './ContinuitySwitcher.astro';
 import DegelSystemExplorer from './degel-system/DegelSystemExplorer.astro';
 import StorytellerSwitcher from './StorytellerSwitcher.astro';
+import UnitReferenceCard from './UnitReferenceCard.astro';
+import CodexSidebarArtwork from './CodexSidebarArtwork.astro';
 import { selectSidebarUnitProfile } from '../lib/unit-reference-card.mjs';
 
 const { starlightRoute } = Astro.locals;
@@ -77,6 +79,9 @@ const normalisedSlugPath = normaliseSlug(slugPath);
 const isDegelSystemIndex = normalisedSlugPath === 'degel-system';
 const breadcrumbParts = slugPath === 'index' ? [] : normalisedSlugPath.split('/').filter(Boolean);
 const breadcrumbEntries = await getCollection('docs');
+const unitProfile = isExplorationPage ? null : selectSidebarUnitProfile(entry, breadcrumbEntries);
+const sidebarImage = unitProfile ? resolveFrontmatterReference(entry.image ?? (entry.type === 'image' ? entry.asset : undefined), { kind: 'asset' }) : undefined;
+const mobileCardReplacesHero = Boolean(unitProfile && sidebarImage && sidebarImage === headerImage);
 const breadcrumbEntryBySlug = new Map(
   breadcrumbEntries.map((doc) => [normaliseSlug(doc.data.slug ?? doc.id), doc.data]),
 );
@@ -172,7 +177,7 @@ const breadcrumbs = breadcrumbParts.map((part, index) => {
       </filter>
     </svg>
 
-    <figure class="codex-header-figure">
+    <figure class:list={["codex-header-figure", { "codex-mobile-card-artwork sl-hidden lg:sl-block": mobileCardReplacesHero }]}>
       {headerImageHref ? (
         <a class="codex-header-image-link" href={headerImageHref}>
           <img
@@ -244,10 +249,24 @@ const breadcrumbs = breadcrumbParts.map((part, index) => {
 {!isExplorationPage && isImageAttributionPage && <ImageAttributionTable />}
 {!isExplorationPage && <ContinuitySwitcher />}
 {!isExplorationPage && entry.calendarDate && <CalendarDateBadge date={entry.calendarDate} title={t('viscerium.article.eventDate')} />}
-{!isExplorationPage && <StorytellerSwitcher profile={selectSidebarUnitProfile(entry, breadcrumbEntries)} />}
+{unitProfile && (
+  <div class="codex-mobile-unit-card lg:sl-hidden">
+    <UnitReferenceCard profile={unitProfile} hasArtwork={Boolean(sidebarImage)}>
+      <CodexSidebarArtwork docs={breadcrumbEntries} sidebarImage={sidebarImage} descriptionId="codex-mobile-unit-image-description" />
+    </UnitReferenceCard>
+  </div>
+)}
+{!isExplorationPage && <StorytellerSwitcher profile={unitProfile} />}
 {!isExplorationPage && isDegelSystemIndex && <DegelSystemExplorer />}
 
 <style>
+  .codex-mobile-unit-card {
+    max-inline-size: 26rem;
+    margin: 1.25rem auto;
+  }
+  @media (width < 72rem) {
+    .codex-mobile-card-artwork + h1 { margin-top: 1rem; }
+  }
   @layer starlight.core {
     .codex-stub-notice-wrap {
       padding-block-end: .5rem;
