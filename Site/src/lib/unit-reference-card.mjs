@@ -57,10 +57,7 @@ function cardModel(data, scales) {
     threat: threatLevel?.value ?? null,
     threatColor: threatLevel?.color ?? scales.threat.levels[0].color,
     scales: rows,
-    stats: [
-      { key: 'threat', label: scales.threat.label, numeral: threatLevel?.label ?? '?', detail: '' },
-      ...rows.filter(row => ['protection', 'mobility'].includes(row.key)).map(stat),
-    ],
+    stats: rows.filter(row => ['threat', 'protection', 'mobility'].includes(row.key)).map(stat),
   };
 }
 

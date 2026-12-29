@@ -71,60 +71,49 @@ scales:
     definition: "The response required by the entity or formation represented by the profile. Not a creature level or a prediction of every encounter."
     groups:
       - id: "unit-threat-0"
-        term: "Threat 0: Noncombatant"
         definition: "No meaningful inherent combat threat."
         levels:
-          - {"value":0,"label":"0","color":"#6f747c"}
+          - {"value":0,"label":"Noncombatant","color":"#6f747c","numeral":"0"}
       - id: "unit-threat-1"
-        term: "Threat 1: Minor"
         definition: "Ordinary combat-scale danger, comparable to a trained human or dangerous predator."
         levels:
-          - {"value":1,"label":"1","color":"#727b62"}
+          - {"value":1,"label":"Minor","color":"#727b62","numeral":"1"}
       - id: "unit-threat-2"
-        term: "Threat 2: Dangerous"
         definition: "Serious individual threat; prepared opposition can prevail at substantial risk."
         levels:
-          - {"value":2,"label":"2","color":"#9d8b48"}
+          - {"value":2,"label":"Dangerous","color":"#9d8b48","numeral":"2"}
       - id: "unit-threat-3"
-        term: "Threat 3: Severe"
         definition: "Beyond normal human parity; coordinated or exceptional opposition may be required."
         levels:
-          - {"value":3,"label":"3","color":"#c99b3f"}
+          - {"value":3,"label":"Severe","color":"#c99b3f","numeral":"3"}
       - id: "unit-threat-4"
-        term: "Threat 4: Severe"
         definition: "Severe danger even to prepared opposition; a coordinated response or exceptional combatants are generally required."
         levels:
-          - {"value":4,"label":"4","color":"#db7928"}
+          - {"value":4,"label":"Severe","color":"#db7928","numeral":"4"}
       - id: "unit-threat-5"
-        term: "Threat 5: Apex"
         definition: "A specialist or organised response is expected."
         levels:
-          - {"value":5,"label":"5","color":"#d84a32"}
+          - {"value":5,"label":"Apex","color":"#d84a32","numeral":"5"}
       - id: "unit-threat-6"
-        term: "Threat 6: Apex"
         definition: "An apex threat requiring a substantial specialist or organised response."
         levels:
-          - {"value":6,"label":"6","color":"#c8322d"}
+          - {"value":6,"label":"Apex","color":"#c8322d","numeral":"6"}
       - id: "unit-threat-7"
-        term: "Threat 7: Extreme"
         definition: "A dedicated hunting force, heavy assets or exceptional individuals may be required."
         levels:
-          - {"value":7,"label":"7","color":"#ad2029"}
+          - {"value":7,"label":"Extreme","color":"#ad2029","numeral":"7"}
       - id: "unit-threat-8"
-        term: "Threat 8: Extreme"
         definition: "An extreme threat requiring a deliberate operation with substantial dedicated resources."
         levels:
-          - {"value":8,"label":"8","color":"#861823"}
+          - {"value":8,"label":"Extreme","color":"#861823","numeral":"8"}
       - id: "unit-threat-9"
-        term: "Threat 9: Catastrophic"
         definition: "Threat reaches formations, settlements or regional security."
         levels:
-          - {"value":9,"label":"9","color":"#63131d"}
+          - {"value":9,"label":"Catastrophic","color":"#63131d","numeral":"9"}
       - id: "unit-threat-10"
-        term: "Threat 10: Existential"
         definition: "Survival, containment or evacuation takes priority over conventional engagement."
         levels:
-          - {"value":10,"label":"10","color":"#3f0b15"}
+          - {"value":10,"label":"Existential","color":"#3f0b15","numeral":"10"}
   protection:
     label: "Protection"
     term: "Protection rating"
@@ -244,7 +233,7 @@ Edit this note in Source mode. Each scale's ordered groups contain the glossary 
 
 - Add a level to a group, or add a group with a unique glossary ID, term and definition.
 - Keep existing value keys and glossary IDs stable. Unit notes store these values, not ruler positions.
-- Threat values are non-negative integers. Give each its own glossary group, definition, decimal label and hex colour. In a unit note, enter `threat_rating: 1`, not `I`. Use the existing named keys for protection and mobility (for example, `light` and `standard`). Protection and mobility levels have a label and decimal numeral (quoted string). The shared `pentadic` table supplies SVG strokes for ratings 1–50. Zero, unknown and ratings without a defined glyph use plain text. Add new glyphs here if needed; no renderer changes are required.
+- Threat values are non-negative integers. Give each its own glossary group, definition, severity label, decimal numeral (quoted string) and hex colour. The glossary title is generated from the numeral and severity label. In a unit note, enter `threat_rating: 1`, not `I`. Use the existing named keys for protection and mobility (for example, `light` and `standard`). Protection and mobility levels have a label and decimal numeral (quoted string). The shared `pentadic` table supplies SVG strokes for ratings 1–50. Zero, unknown and ratings without a defined glyph use plain text. Add new glyphs here if needed; no renderer changes are required.
 - Unknown values are not zero. They show no selected marker.
 
 Both vaults share this note through the Workshop System link. Obsidian reads the note when rendering a Base; reload the Base if an external edit has not been detected. The website reads it on the next build. Do not repeat the definitions in [[Glossary]].

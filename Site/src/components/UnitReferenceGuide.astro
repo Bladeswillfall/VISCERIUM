@@ -24,11 +24,11 @@ const uniqueLevels = (levels: (typeof scales)[number]['levels']) =>
         <h2><GlossaryTerm id={scale.glossaryId}>{scale.label}</GlossaryTerm></h2>
         {!scale.current && <span class="unit-guide-unknown"><GlossaryTerm id="unit-unknown">Unknown</GlossaryTerm></span>}
       </div>
-      <ol class="unit-guide-scale" style={'--unit-level-count:' + scale.levels.length} aria-label={scale.label + ' levels'}>
+      <ol class:list={["unit-guide-scale", { "unit-guide-threat-scale": scale.key === "threat" }]} style={'--unit-level-count:' + scale.levels.length} aria-label={scale.label + ' levels'}>
         {scale.levels.map((level, index) => (
           <li aria-current={index === scale.selectedIndex ? 'true' : undefined}>
             <span class="unit-guide-tick" aria-hidden="true" style={'--unit-tick-opacity:' + tickOpacity(index, scale.selectedIndex)}></span>
-            <GlossaryTerm id={level.glossaryId}>{scale.key === 'threat' ? <PentadicNumeral value={level.label} /> : <>{level.numeral && <span class="unit-guide-numeral"><PentadicNumeral value={level.numeral} /></span>}{level.label}</>}</GlossaryTerm>
+            <GlossaryTerm id={level.glossaryId}>{level.numeral && <span class="unit-guide-numeral"><PentadicNumeral value={level.numeral} /></span>}{level.label}</GlossaryTerm>
           </li>
         ))}
       </ol>
@@ -70,6 +70,11 @@ const uniqueLevels = (levels: (typeof scales)[number]['levels']) =>
     font-size: .72rem;
     font-family: var(--sl-font);
     text-align: center;
+  }
+  .unit-guide-threat-scale {
+    grid-template-columns: repeat(var(--unit-level-count), minmax(4.5rem, 1fr));
+    overflow-x: auto;
+    padding: .2rem;
   }
   .unit-guide-scale li { min-width: 0; display: grid; align-content: start; justify-items: center; gap: .12rem; overflow-wrap: anywhere; }
   .unit-guide-tick {

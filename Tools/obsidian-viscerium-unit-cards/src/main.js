@@ -365,7 +365,8 @@ class VisceriumUnitCardsView extends BasesView {
     const top = stat.createDiv({ cls: "vuc-stat-label" });
     icon(top, "skull", "vuc-stat-icon");
     top.createSpan({ text: label });
-    addNumeral(stat.createDiv({ cls: "vuc-threat-badge" }), threat?.label, glyphs);
+    addNumeral(stat.createDiv({ cls: "vuc-threat-badge" }), threat?.numeral, glyphs);
+    if (threat) stat.createDiv({ cls: "vuc-stat-raw", text: threat.label });
   }
 
   addStat(parent, iconName, label, level, glyphs) {

@@ -9,7 +9,7 @@ const glossaryEntry = (id, entry) => ({ id, term: entry.term, definition: entry.
 function validateLevel(key, level) {
   if (!level || !nonempty(level.label)) throw new Error('Invalid UNIT level in ' + key);
   if (key === 'threat') {
-    if (!Number.isInteger(level.value) || level.value < 0 || !/^#[0-9a-f]{6}$/i.test(level.color)) throw new Error('Invalid threat level: ' + level.value);
+    if (!Number.isInteger(level.value) || level.value < 0 || level.numeral !== String(level.value) || !/^#[0-9a-f]{6}$/i.test(level.color)) throw new Error('Invalid threat level: ' + level.value);
   } else {
     if (!nonempty(level.value) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(level.value)) throw new Error('Invalid UNIT level key: ' + level.value);
     if (['unknown', 'not-applicable'].includes(level.value)) throw new Error('Reserved UNIT level: ' + level.value);
@@ -24,11 +24,15 @@ function compileScale(key, scale) {
   const levels = [];
   for (const group of scale.groups) {
     if (!group || !nonempty(group.id) || !Array.isArray(group.levels) || !group.levels.length) throw new Error('Invalid UNIT group: ' + key);
-    entries.push(glossaryEntry(group.id, group));
+    if (key === 'threat' && group.levels.length !== 1) throw new Error('Each threat rating needs its own glossary group: ' + group.id);
     for (const level of group.levels) {
       validateLevel(key, level);
       levels.push({ ...level, glossaryId: group.id });
     }
+    const entry = key === 'threat'
+      ? { ...group, term: `${scale.label} ${group.levels[0].numeral}: ${group.levels[0].label}` }
+      : group;
+    entries.push(glossaryEntry(group.id, entry));
   }
   if (new Set(levels.map(level => level.value)).size !== levels.length) throw new Error('Duplicate UNIT level: ' + key);
   return { key, label: scale.label, glossaryId, levels, entries };

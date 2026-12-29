@@ -26,6 +26,7 @@ test('published entity cards use the existing unit fields and stat scales', () =
   assert.deepEqual(card.identity, ['Myrkild', 'Melee', 'Hunter']);
   assert.deepEqual(card.details, [{ label: 'Scale', value: 'Huge' }]);
   assert.deepEqual(card.stats.map((stat) => stat.numeral), ['6', '2', '3']);
+  assert.deepEqual(card.stats.map((stat) => stat.detail), ['Apex', 'Standard', 'High']);
 });
 
 test('ordinary articles and private profiles leave the sidebar artwork unchanged', () => {
@@ -65,10 +66,11 @@ test('formation cards show composition and formation rather than entity scale', 
 test('reference guide uses the same selected ordinal values as the card', () => {
   const rows = unitReferenceScales(selectSidebarUnitProfile(entity));
   assert.deepEqual(rows.map(row => [row.key, row.current.label]), [
-    ['scale', 'Huge'], ['threat', '6'], ['protection', 'Standard'], ['mobility', 'High'],
+    ['scale', 'Huge'], ['threat', 'Apex'], ['protection', 'Standard'], ['mobility', 'High'],
   ]);
   for (const row of rows) assert.deepEqual(row.levels, unitScales[row.key].levels);
   assert.equal(rows[1].current.glossaryId, 'unit-threat-6');
+  assert.equal(rows[1].current.numeral, '6');
   assert.equal(rows[2].current.numeral, '2');
   assert.equal(rows[3].current.numeral, '3');
   for (const level of rows[1].levels) assert.equal(level.glossaryId, 'unit-threat-' + level.value);

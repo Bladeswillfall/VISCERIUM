@@ -36,7 +36,7 @@ test('entity scope and ecological role remain explicit', () => {
 test('a scale extension drives Obsidian, the website card, Storyteller and glossary from the same note', () => {
   const extended = structuredClone(scales);
   const extensionId = `unit-threat-${nextThreat}`;
-  extended.threat.groups.push({ id: extensionId, term: 'Threat extension', definition: 'Test extension.', levels: [{ value: nextThreat, label: 'Test extension', color: '#110011' }] });
+  extended.threat.groups.push({ id: extensionId, definition: 'Test extension.', levels: [{ value: nextThreat, label: 'Test extension', numeral: String(nextThreat), color: '#110011' }] });
   extended.protection.groups.push({ id: 'unit-protection-test', term: 'Protection 5: Test', definition: 'Test extension.', levels: [{ value: 'test', label: 'Test protection', numeral: '5' }] });
   extended.scale.groups.push({ id: 'unit-scale-test', term: 'Physical scale: Test', definition: 'Test extension.', levels: [{ value: 'test', label: 'Test size' }] });
   const fm = { title: 'Test', status: 'published', type: 'myrkild-unit', profile_scope: 'entity', physical_scale: 'test', threat_rating: nextThreat, protection: 'test', mobility: 'standard' };
@@ -44,7 +44,8 @@ test('a scale extension drives Obsidian, the website card, Storyteller and gloss
   const registry = compileUnitScales(extended);
   const website = selectSidebarUnitProfile(fm, [], registry.scales);
   assert.equal(obsidian.threatLevel.label, 'Test extension');
-  assert.equal(website.stats[0].numeral, 'Test extension');
+  assert.equal(website.stats[0].numeral, String(nextThreat));
+  assert.equal(website.stats[0].detail, obsidian.threatLevel.label);
   assert.equal(website.threatColor, '#110011');
   assert.equal(website.threatColor, obsidian.threatLevel.color);
   assert.equal(obsidian.protection.numeral, '5');
@@ -53,12 +54,12 @@ test('a scale extension drives Obsidian, the website card, Storyteller and gloss
   assert.equal(website.details[0].value, obsidian.physicalLevel.label);
   assert.equal(unitReferenceScales(website)[1].current.glossaryId, extensionId);
   assert.equal(unitReferenceScales(website)[1].levels.at(-1).label, 'Test extension');
-  assert.ok(registry.entries.some(entry => entry.id === extensionId && entry.definition === 'Test extension.'));
+  assert.ok(registry.entries.some(entry => entry.id === extensionId && entry.definition === 'Test extension.' && entry.term === `Threat ${nextThreat}: Test extension`));
 });
 
 test('duplicate level keys fail the scale compiler rather than silently choosing a rating', () => {
   const invalid = structuredClone(scales);
-  invalid.threat.groups[0].levels.push({ ...invalid.threat.groups[0].levels[0] });
+  invalid.threat.groups.push({ ...invalid.threat.groups[0], id: 'unit-threat-duplicate' });
   assert.throws(() => compileUnitScales(invalid), /Duplicate UNIT level/);
 });
 
