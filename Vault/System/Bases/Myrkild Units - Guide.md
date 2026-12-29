@@ -7,17 +7,21 @@ The Myrkild unit database uses **Obsidian Bases** as a browsing and editing laye
 
 ## Open the database
 
-Open [[Myrkild Units.base]] directly, or use the embedded card browser below.
+Open [[Myrkild Units.base]] directly, or use the embedded VISCERIUM card browser below.
 
 ![[Myrkild Units.base#All Units]]
 
 The Base currently provides:
 
-- **All Units** — cards grouped by Myrkild species.
-- **CITADEL / SMOG / NEARSIGHT / ENTROPY** — era-specific card browsers.
-- **Mutated / Purespawn** — origin-specific card browsers.
+- **All Units** — VISCERIUM profile cards grouped by Myrkild species.
+- **CITADEL / SMOG / NEARSIGHT / ENTROPY** — era-specific VISCERIUM card browsers.
+- **Mutated / Purespawn** — origin-specific VISCERIUM card browsers.
 - **Irradiated** — irradiated variants only.
 - **Database** — table view for bulk editing and comparison.
+
+The card renderer is supplied by the first-party **VISCERIUM Unit Cards** plugin. It uses the same Markdown/YAML source as the Base; it is presentation only.
+
+Older imported profiles may show `PROFILE` or `?` for fields introduced by the newer entity/unit framework. This is intentional. Do not invent values to make a card look complete.
 
 ## Seed data
 
@@ -28,6 +32,20 @@ The seed covers all seven Myrkild species in both Mutated and Purespawn CITADEL 
 They live under `Drafts/Databases/Myrkild Units/` and are deliberately marked `status: draft` and `review_status: imported`.
 
 Repeated constructs across eras are treated as era-specific profiles. This preserves era-specific threat ratings, tactics, counterplay, and visual notes rather than flattening them into one record.
+
+## Creature and encounter profiles
+
+A Myrkild profile may represent a predator, parasite, scavenger, excavator, territorial construct, cult figure, or organised combat formation. Do not force a military role onto a creature whose normal behaviour is ecological.
+
+- Use `profile_scope: entity` for one creature or named individual, and `unit` for a group acting together.
+- Distinguish a recurring creature family from a named individual. Use the same species and origin vocabulary; a local legend is not a new species.
+- Use `natural_host` for Mutated records. Purespawn does not require a host.
+- Use the description for identity and a visible or behavioural distinction, not a placeholder imported-profile summary.
+- Record habitat, feeding, and signs of presence where useful. Keep observed behaviour separate from beliefs, rumours, and unverified remedies.
+- Threat is the response required by the represented entity or group in its era. Leave it unknown when not established. Do not use a creature level or external game statistic.
+- Use the Storyteller footer for cultural consequences, encounter signs, and informed responses.
+
+Draft profiles belong in the private Workshop. The shared Base and renderer remain in the public repository; the Workshop links to shared System and Templates and copies the plugin runtime through its sync script.
 
 ## Adding a new unit
 
@@ -42,7 +60,7 @@ Because the Base filters on `type: myrkild-unit` rather than folder path, a revi
 
 ## Storyteller section
 
-The default unit template remains focused on battlefield role, tactics, weaknesses and availability.
+The profile framework keeps canonical VISCERIUM data system-neutral. Ecological function or battlefield role, response-based Threat, behaviour, countermeasures and availability belong here; external game-system conversions do not.
 
 When a specific story needs more, write normal Markdown inside the marked `## Storyteller View` footer. Useful material may include:
 

@@ -20,17 +20,17 @@ async function ensureFolder(folderPath) {
     if (!tp.app.vault.getAbstractFileByPath(current)) await tp.app.vault.createFolder(current);
   }
 }
-const fm = ["---", `title: ${JSON.stringify(title)}`, `description: ${JSON.stringify("A WIP Myrkild unit profile.")}`, "created:", "published:", "updated:", "status: draft", "type: myrkild-unit", "unit_id: null", "source_id: null", `unit_name: ${JSON.stringify(title)}`, `era: ${JSON.stringify(era)}`, "species: Myrkild", `myrkild_species: ${JSON.stringify(myrkildSpecies)}`, `origin: ${JSON.stringify(origin)}`, "natural_host: null", "role: null"];
+const fm = ["---", `title: ${JSON.stringify(title)}`, `description: ${JSON.stringify("A WIP Myrkild unit profile.")}`, "created:", "published:", "updated:", "status: draft", "type: myrkild-unit", "unit_id: null", "source_id: null", `unit_name: ${JSON.stringify(title)}`, `era: ${JSON.stringify(era)}`, "species: Myrkild", `myrkild_species: ${JSON.stringify(myrkildSpecies)}`, `origin: ${JSON.stringify(origin)}`, "natural_host: null", "profile_scope: null", "unit_class: myrkild", "physical_scale: null", "formation_scale: null", "composition: null", "engagement: null", "primary_role: null", "traits: []", "protection: null", "mobility: null", "disposition: null", "intelligence: null", "threat_notes: null", "role: null"];
 if (size) fm.push(`size_class: ${JSON.stringify(size)}`); else fm.push("size_class: null");
 fm.push("threat_rating: null", "strain: null", "subtype: null", "rarity: null", `locations: ${yamlList(locations)}`, "biomes: []", "tactics: null", "weaknesses: null", "visual_notes: null", "image: null", "review_status: draft", "development_level: stub", "source: null", "source_sheet: null", "source_row: null", "source_species_entry: null", "tags: [myrkild, unit]", "---");
 const body = [
   "",
   "> [!tip] Stop when usable",
-  "> Keep the structured profile focused on placement, battlefield behaviour and counterplay. Put scene-facing guidance in the marked Storyteller footer.",
+  "> Keep the structured profile focused on placement, ecological or battlefield function, and counterplay. Put scene-facing guidance in the marked Storyteller footer.",
   "",
-  "## Battlefield profile",
+  "## Behaviour and ecology",
   "",
-  "## Tactics and behaviour",
+  "## Encounter behaviour",
   "",
   "## Weaknesses and counterplay",
   "",
