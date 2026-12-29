@@ -4,6 +4,7 @@ import { parseIconSpec } from '../src/lib/icon-spec.mjs';
 import { findInvalidFrontmatterReferences } from '../src/lib/frontmatter-reference.mjs';
 import { validateEraPrimerData } from '../src/lib/era-primer-data.mjs';
 import { vaultSourceSlug } from '../src/lib/codex-paths.mjs';
+import { knownMorphotype, myrkildMorphotypes } from '../src/lib/myrkild-morphotypes.mjs';
 import { resolveCommunityForPage } from '../src/lib/page-kind.mjs';
 import {
   ERA_VALUES,
@@ -157,6 +158,22 @@ function validatePublishedContinuity({ file, relativePath, data }, folderEra, ef
   }
 }
 
+function validateMyrkildPlacement({ file, relativePath, data }, fail) {
+  if (data.type !== 'myrkild-unit') return;
+  const segments = vaultSourceSlug(relativePath).split('/');
+  if (segments[0] !== 'myrkildicary') {
+    fail(`Published Myrkild unit must live beneath Lore/Myrkildicary/: ${relative(file)}. The Bestiary is for natural fauna.`);
+    return;
+  }
+  if (!knownMorphotype(data.morphotype)) {
+    fail(`Published Myrkild unit needs a known morphotype: ${relative(file)}.`);
+    return;
+  }
+  if (segments[2] !== myrkildMorphotypes[data.morphotype].toLowerCase()) {
+    fail(`Myrkild morphotype folder must match morphotype: ${relative(file)}.`);
+  }
+}
+
 function validateRecord(record, fail) {
   const { file, relativePath, data, content } = record;
 
@@ -186,9 +203,7 @@ function validateRecord(record, fail) {
   }
   if (data.status !== 'published') return;
 
-  if (data.type === 'myrkild-unit' && !vaultSourceSlug(relativePath).startsWith('myrkildicary/')) {
-    fail(`Published Myrkild unit must live beneath Lore/Myrkildicary/: ${relative(file)}. The Bestiary is for natural fauna.`);
-  }
+  validateMyrkildPlacement(record, fail);
 
   validatePublishedMetadata(record, fail);
   validatePublishedContinuity(record, folderEra, effectiveEra, fail);

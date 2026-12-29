@@ -10,6 +10,7 @@ era: CITADEL
 species: Myrkild
 myrkild_species: Gluttony
 origin: Mutated
+morphotype: anthropomorphic
 profile_scope: entity
 unit_class: myrkild
 physical_scale: human

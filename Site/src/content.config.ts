@@ -280,6 +280,7 @@ export const collections = {
         protection: optionalString,
         mobility: optionalString,
         myrkild_species: optionalString,
+        morphotype: optionalString,
         origin: optionalString,
         strain: optionalString,
         subtype: optionalString,

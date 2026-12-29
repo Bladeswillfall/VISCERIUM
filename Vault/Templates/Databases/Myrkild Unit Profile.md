@@ -13,6 +13,7 @@ era: null
 species: Myrkild
 myrkild_species: null
 origin: null
+morphotype: unclassified
 natural_host: null
 profile_scope: null
 unit_class: myrkild

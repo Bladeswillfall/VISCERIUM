@@ -62,10 +62,12 @@ test('Community opt-outs do not require an ID', () => {
 });
 
 test('published Myrkild units belong to the Myrkildicary, not the Bestiary', () => {
-  const profile = { type: 'myrkild-unit', era: 'CITADEL', community: false };
+  const profile = { type: 'myrkild-unit', era: 'CITADEL', morphotype: 'anthropomorphic', community: false };
   const misplaced = validate([record('Eras/CITADEL/Bestiary/Example', profile)]);
   assert.equal(misplaced.valid, false);
   assert.match(misplaced.errors.join('\n'), /must live beneath Lore\/Myrkildicary/);
-  assert.equal(validate([record('Myrkildicary/Mutated/CITADEL/Example', profile)]).valid, true);
+  assert.equal(validate([record('Myrkildicary/Mutated/Anthropomorphic/CITADEL/Example', profile)]).valid, true);
   assert.equal(validate([record('Eras/CITADEL/Bestiary/Example', { ...profile, type: 'species' })]).valid, true);
+  assert.match(validate([record('Myrkildicary/Mutated/Bestial/CITADEL/Example', profile)]).errors.join('\n'), /folder must match morphotype/);
+  assert.match(validate([record('Myrkildicary/Mutated/Unclassified/CITADEL/Example', { ...profile, morphotype: 'unclassified' })]).errors.join('\n'), /known morphotype/);
 });
