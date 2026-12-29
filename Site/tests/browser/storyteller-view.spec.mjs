@@ -278,7 +278,18 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
     expect(almostEqual(storyBox.x, loreBox.x)).toBe(true);
     expect(almostEqual(storyBox.width, loreBox.width)).toBe(true);
     const storyWidth = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    expect(storyWidth).toBeLessThanOrEqual(1);
+    expect(storyWidth, `Storyteller document overflow at ${width}px`).toBeLessThanOrEqual(1);
+    const scroll = ruler.locator('..');
+    await scroll.evaluate(element => { element.scrollLeft = element.scrollWidth; });
+    const scrollState = await scroll.evaluate(element => ({
+      localOffset: element.scrollLeft,
+      pageOffset: window.scrollX,
+      documentOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    }));
+    if (width <= 480) expect(scrollState.localOffset).toBeGreaterThan(0);
+    expect(scrollState.pageOffset).toBe(0);
+    expect(scrollState.documentOverflow).toBeLessThanOrEqual(1);
+    await scroll.evaluate(element => { element.scrollLeft = 0; });
     await page.getByRole('tab', { name: 'Lore' }).click();
   }
   await page.setViewportSize({ width: 1280, height: 900 });
