@@ -168,7 +168,7 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   await expect(reference.getByText('Aliases', { exact: true })).toBeVisible();
   await expect(page.locator('.codex-sidebar-subsections').getByText('Natural host', { exact: true })).toBeVisible();
   await expect(card.locator('.codex-sidebar-art-caption')).toContainText('Elias Vail');
-  await expect(threat).toHaveAttribute('href', '/glossary/#unit-threat-3-4');
+  await expect(threat).toHaveAttribute('href', '/glossary/#unit-threat-3');
   await expect(threat.locator('svg[data-pentadic="3"]')).toBeVisible();
   await threat.hover();
   const tooltip = page.getByRole('tooltip', { includeHidden: true }).filter({ hasText: 'Beyond normal human parity' });
@@ -210,6 +210,8 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   expect(padding).toBeLessThanOrEqual(4);
   await guide.getByText('All scale definitions', { exact: true }).click();
   await expect(guide.getByText('Threat 10: Existential', { exact: true })).toBeVisible();
+  await expect(guide.getByText('Threat 3: Severe', { exact: true })).toBeVisible();
+  await expect(guide.getByText('Threat 4: Severe', { exact: true })).toBeVisible();
   await expect(guide.getByText('Beyond normal human parity', { exact: false })).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 844 });

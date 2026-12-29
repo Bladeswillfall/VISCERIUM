@@ -68,10 +68,10 @@ test('reference guide uses the same selected ordinal values as the card', () => 
     ['scale', 'Huge'], ['threat', '6'], ['protection', 'Standard'], ['mobility', 'High'],
   ]);
   for (const row of rows) assert.deepEqual(row.levels, unitScales[row.key].levels);
-  assert.equal(rows[1].current.glossaryId, 'unit-threat-5-6');
+  assert.equal(rows[1].current.glossaryId, 'unit-threat-6');
   assert.equal(rows[2].current.numeral, '2');
   assert.equal(rows[3].current.numeral, '3');
-  assert.equal(rows[1].levels.find(level => level.value === 5).glossaryId, rows[1].levels.find(level => level.value === 6).glossaryId);
+  for (const level of rows[1].levels) assert.equal(level.glossaryId, 'unit-threat-' + level.value);
 });
 
 test('reference guide separates formation from physical scale and never guesses unknown values', () => {
