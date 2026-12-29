@@ -21,6 +21,62 @@ function edgeLabel(edge) {
     height: lines.length * 16 + 8 };
 }
 
+// A tree may begin with several single-node ranks before its first fork.
+// Measure actual nodes, not ELK's invisible long-edge routing nodes.
+function openingRanks(result, direction) {
+  const axis = direction === 'DOWN' ? 'y' : 'x';
+  const size = direction === 'DOWN' ? 'height' : 'width';
+  const ordered = [...result.children].sort((a, b) => a[axis] - b[axis]);
+  const ranks = [];
+  for (const node of ordered) {
+    const last = ranks.at(-1);
+    if (last && node[axis] < last.end - 0.001) {
+      last.nodes.push(node.id);
+      last.end = Math.max(last.end, node[axis] + node[size]);
+    } else {
+      ranks.push({ nodes: [node.id], end: node[axis] + node[size] });
+    }
+  }
+  const fork = ranks.findIndex(rank => rank.nodes.length > 1);
+  if (fork <= 0) return null;
+  return { stem: ranks.slice(0, fork).flatMap(rank => rank.nodes), branches: ranks[fork].nodes };
+}
+
+function openingAlignment(result, opening, direction) {
+  const axis = direction === 'DOWN' ? 'x' : 'y';
+  const size = direction === 'DOWN' ? 'width' : 'height';
+  const nodes = new Map(result.children.map(node => [node.id, node]));
+  const branches = opening.branches.map(id => nodes.get(id));
+  const centre = (Math.min(...branches.map(node => node[axis]))
+    + Math.max(...branches.map(node => node[axis] + node[size]))) / 2;
+  const stem = opening.stem.map(id => nodes.get(id)).map(node => node[axis] + node[size] / 2);
+  // Reward centring the whole opening sequence as well as keeping it straight.
+  return Math.max(...stem.map(position => Math.abs(position - centre)))
+    + (Math.max(...stem) - Math.min(...stem));
+}
+
+async function layoutWithCentredOpening(engine, input, direction) {
+  let best = await engine.layout(structuredClone(input));
+  // ponytail: avoid extra full layout passes on very large interactive graphs.
+  // A bounded search keeps layout latency predictable without manual coordinates.
+  if (input.children.length > 80) return best;
+  const opening = openingRanks(best, direction);
+  if (!opening) return best;
+  let score = openingAlignment(best, opening, direction);
+  for (const strategy of ['LINEAR_SEGMENTS', 'SIMPLE', 'NETWORK_SIMPLEX']) {
+    if (score < 1) break;
+    const candidate = structuredClone(input);
+    candidate.layoutOptions['elk.layered.nodePlacement.strategy'] = strategy;
+    const result = await engine.layout(candidate);
+    const alignment = openingAlignment(result, opening, direction);
+    if (alignment < score - 0.001) {
+      best = result;
+      score = alignment;
+    }
+  }
+  return best;
+}
+
 /** @param {any} graph
  * @param {{ direction?: 'DOWN' | 'RIGHT', accent?: string[] }} [options]
  */
@@ -70,7 +126,7 @@ export async function layoutRelationshipGraph(graph, { direction = 'DOWN', accen
       labels: edge.label ? [edgeLabel(edge)] : [],
     })),
   };
-  const result = await engine.layout(input);
+  const result = await layoutWithCentredOpening(engine, input, direction);
   const nodes = Object.fromEntries(result.children.map(node => [node.id, [node.x + node.width / 2, node.y + node.height / 2]]));
   const nodeSizes = Object.fromEntries(result.children.map(node => [node.id, [node.width, node.height]]));
   const routes = Object.fromEntries(result.edges.map(edge => {

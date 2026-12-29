@@ -76,3 +76,24 @@ test('forks and joins share attachment points without merging relationship ident
   assert.equal(nodes.B[1], nodes.C[1], 'siblings occupy the same rank');
   assert.ok(nodes.B[0] < nodes.C[0], 'model order is preferred when there are no crossings');
 });
+
+test('a leading chain sits centrally above its first branching rank', async () => {
+  const graph = {
+    nodes: ['Root', 'Second', 'Third', 'Left', 'Middle', 'Right'].map(id => ({ id, title: id })),
+    edges: [
+      { source: 'Root', target: 'Second', label: 'First stage' },
+      { source: 'Second', target: 'Third', label: 'Second stage' },
+      { source: 'Third', target: 'Left', label: 'Left branch' },
+      { source: 'Third', target: 'Middle', label: 'Middle branch' },
+      { source: 'Third', target: 'Right', label: 'Right branch' },
+    ],
+  };
+  const result = await layoutRelationshipGraph(graph);
+  const branches = ['Left', 'Middle', 'Right'].map(id => result.nodes[id][0]);
+  const centre = (Math.min(...branches) + Math.max(...branches)) / 2;
+  for (const id of ['Root', 'Second', 'Third']) {
+    assert.ok(Math.abs(result.nodes[id][0] - centre) <= result.nodeSizes[id][0] / 4,
+      id + ' is aligned above the centre of the first branching rank');
+  }
+  assert.equal(Object.keys(result.edges).length, graph.edges.length);
+});
