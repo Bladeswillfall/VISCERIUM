@@ -1,5 +1,7 @@
 ---
 import ExternalLinkMark from './ExternalLinkMark.astro';
+import UnitReferenceCard from './UnitReferenceCard.astro';
+import { selectSidebarUnitProfile } from '../lib/unit-reference-card.mjs';
 import { getCollection } from 'astro:content';
 import { createSidebarTargetResolver } from '../lib/sidebar-links.ts';
 import { isExternalNavigationReference, resolveFrontmatterReference } from '../lib/frontmatter-reference.mjs';
@@ -12,6 +14,7 @@ const { starlightRoute, t } = Astro.locals;
 const locale = starlightRoute.lang;
 const entry = starlightRoute.entry.data;
 const docs = await getCollection('docs');
+const unitProfile = selectSidebarUnitProfile(entry, docs);
 
 type SidebarField = {
   label: unknown;
@@ -160,6 +163,7 @@ const customSidebarSections = Array.isArray(sidebarConfig?.sections)
       <aside class="right-sidebar-panel codex-page-sidebar sl-hidden lg:sl-block" aria-label={t('viscerium.sidebar.pageLabel')}>
         <div class="sl-container">
           <section class="codex-sidebar-card" aria-labelledby="codex-sidebar-title">
+            <UnitReferenceCard profile={unitProfile} hasArtwork={Boolean(sidebarImage)}>
             {sidebarImage && (
               <div class="codex-sidebar-artwork">
                 {imageDetailHref ? (
@@ -178,6 +182,7 @@ const customSidebarSections = Array.isArray(sidebarConfig?.sections)
                 )}
               </div>
             )}
+            </UnitReferenceCard>
             <div class="codex-sidebar-body">
 
               <h2 id="codex-sidebar-title">{entry.title}</h2>

@@ -1,0 +1,181 @@
+---
+import CodexIcon from './CodexIcon.astro';
+import type { selectSidebarUnitProfile } from '../lib/unit-reference-card.mjs';
+
+interface Props {
+  profile: ReturnType<typeof selectSidebarUnitProfile>;
+  hasArtwork: boolean;
+}
+const { profile, hasArtwork } = Astro.props;
+---
+
+{profile ? (
+  <section class="codex-unit-reference" aria-label={`Unit profile: ${profile.title}`} style={`--unit-threat-color: ${profile.threatColor}`}>
+    <div class="unit-card-heading">
+      <p class="unit-card-name">{profile.title}</p>
+      <span class="unit-card-scope">{profile.scope}</span>
+    </div>
+    <div class="unit-card-era">
+      <span>{profile.era}</span>
+      {profile.context && <span>{profile.context}</span>}
+    </div>
+    {hasArtwork ? (
+      <div class="unit-card-art"><slot /></div>
+    ) : (
+      <div class="unit-card-placeholder" aria-hidden="true">
+        <CodexIcon spec={profile.unitClass === 'myrkild' ? 'myrkild' : 'image'} />
+      </div>
+    )}
+    <div class="unit-card-identity">
+      {profile.identity.map((value) => <span>{value}</span>)}
+    </div>
+    {(profile.details.length > 0 || profile.meta.length > 0 || profile.traits.length > 0) && (
+      <div class="unit-card-detail">
+        {profile.details.length > 0 && (
+          <dl>
+            {profile.details.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>
+        )}
+        {profile.meta.length > 0 && <p>{profile.meta.join(' · ')}</p>}
+        {profile.traits.length > 0 && <p class="unit-card-traits">{profile.traits.join(' · ')}</p>}
+      </div>
+    )}
+    <dl class="unit-card-stats">
+      {profile.stats.map(({ label, numeral, detail }) => (
+        <div class:list={{ 'unit-card-stat': true, 'unit-card-threat': label === 'Threat' }}>
+          <dt>{label}</dt>
+          <dd>
+            <span class="unit-card-numeral" aria-label={numeral === '?' ? 'Unknown' : undefined}>{numeral}</span>
+            {detail && <span class="unit-card-stat-detail">{detail}</span>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+) : <slot />}
+
+<style>
+  .codex-unit-reference {
+    min-width: 0;
+    margin-block-end: .75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: .35rem;
+    background: var(--sl-color-bg);
+    color: var(--sl-color-white);
+    font-family: var(--vc-font-ui, inherit);
+    font-size: .75rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .unit-card-heading, .unit-card-era {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .25rem .5rem;
+    padding: .55rem .65rem;
+  }
+  .unit-card-heading {
+    background: color-mix(in oklch, var(--sl-color-bg) 92%, var(--unit-threat-color));
+  }
+  .unit-card-name {
+    margin: 0;
+    font-size: var(--sl-text-base);
+    font-weight: 700;
+    line-height: 1.25;
+    flex: 1 1 8rem;
+  }
+  .unit-card-scope {
+    color: var(--sl-color-gray-2);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: .68rem;
+  }
+  .unit-card-era {
+    background: var(--sl-color-bg-sidebar);
+    color: var(--sl-color-gray-2);
+    border-block: 1px solid var(--sl-color-gray-5);
+    font-weight: 600;
+  }
+  .unit-card-art {
+    padding: .35rem .45rem;
+  }
+  .unit-card-art :global(.codex-sidebar-artwork) {
+    margin: 0;
+  }
+  .unit-card-art :global(.codex-sidebar-image) {
+    max-height: 17rem;
+    object-fit: contain;
+  }
+  .unit-card-placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.55;
+    background: var(--sl-color-bg-sidebar);
+    color: var(--sl-color-gray-3);
+  }
+  .unit-card-placeholder :global(.codex-icon) {
+    width: 2rem;
+    height: 2rem;
+  }
+  .unit-card-identity {
+    display: flex;
+    flex-wrap: wrap;
+    border-block: 1px solid var(--sl-color-gray-5);
+    background: var(--sl-color-bg-sidebar);
+  }
+  .unit-card-identity span {
+    flex: 1 1 30%;
+    min-width: 0;
+    padding: .45rem .3rem;
+    text-align: center;
+    font-weight: 600;
+  }
+  .unit-card-detail {
+    display: grid;
+    gap: .35rem;
+    padding: .6rem .65rem;
+  }
+  .unit-card-detail dl, .unit-card-detail p, .unit-card-stats, .unit-card-stats dd { margin: 0; }
+  .unit-card-detail dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .25rem .5rem;
+  }
+  .unit-card-detail dt, .unit-card-traits {
+    color: var(--sl-color-gray-2);
+  }
+  .unit-card-detail dd { margin: 0; font-weight: 600; }
+  .unit-card-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-block-start: 1px solid var(--sl-color-gray-5);
+    background: var(--sl-color-bg-sidebar);
+    border-end-start-radius: .3rem;
+    border-end-end-radius: .3rem;
+  }
+  .unit-card-stat {
+    min-width: 0;
+    padding: .45rem .18rem;
+    text-align: center;
+  }
+  .unit-card-stat + .unit-card-stat { border-inline-start: 1px solid var(--sl-color-gray-5); }
+  .unit-card-stat dt { color: var(--sl-color-gray-2); font-size: .66rem; }
+  .unit-card-stat dd { display: grid; justify-items: center; gap: .1rem; }
+  .unit-card-numeral {
+    display: inline-grid;
+    place-items: center;
+    min-width: 2rem;
+    min-height: 2rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .unit-card-threat .unit-card-numeral {
+    border: 2px solid var(--unit-threat-color);
+    border-radius: .15rem;
+    background: color-mix(in oklch, var(--sl-color-bg) 86%, var(--unit-threat-color));
+  }
+  .unit-card-stat-detail { font-size: .65rem; color: var(--sl-color-gray-2); }
+</style>

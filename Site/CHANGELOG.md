@@ -10,6 +10,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Added
 
+- Added UNIT reference cards to article sidebars for published unit and entity profiles, using the article's existing artwork and preserving its reference fields and contents navigation.
+
 - Added The Archive, an automatically populated artwork mosaic and artifact index with category, era and creator filters. Artwork retains its original proportions and links to its attribution record.
 
 - Added external website indicators to Codex prose and component-authored text links, with accessible destination labels.

@@ -33,6 +33,19 @@ Use `titleIcon` for a public page-title icon and `[Icon:name]` in Markdown headi
 
 These four features share a word, but they do not share content or behaviour.
 
+### UNIT reference card
+
+Published notes with `type: myrkild-unit`, or with a `unit_id` and an explicit `profile_scope: entity` or `unit`, use a UNIT reference card in place of the sidebar artwork. The same flat properties drive Obsidian Bases and the Codex card. The card does not replace the rest of the sidebar.
+
+For an article that refers to a separate published profile, specify its exact `unit_id`:
+
+```yaml
+sidebar:
+  unitProfile: "EXAMPLE-UNIT-ID"
+```
+
+The target must be a unique eligible published note in the public content collection. Unpublished, missing or ambiguous references leave the ordinary artwork unchanged. The card uses the article's existing image, alt text and artwork attribution, not an image from the linked profile. A profile without artwork displays a placeholder. Do not copy private Workshop profiles or game-system statistics into published frontmatter. Use unknown values rather than inferring ratings.
+
 ### Article facts sidebar
 
 Use an article facts sidebar for short, reader-safe facts that improve orientation.
