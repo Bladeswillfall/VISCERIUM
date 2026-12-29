@@ -178,6 +178,7 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   await expect(reference.getByText('Aliases', { exact: true })).toBeVisible();
   await expect(page.locator('.codex-sidebar-subsections').getByText('Natural host', { exact: true })).toBeVisible();
   await expect(card.locator('.codex-sidebar-art-caption')).toContainText('Elias Vail');
+  await expect(card.locator('.codex-sidebar-image-link')).toHaveAttribute('href', /^\/attribution\//);
   await expect(threat).toHaveAttribute('href', '/glossary/#unit-threat-3');
   await expect(threat.locator('svg[data-pentadic="3"]')).toBeVisible();
   await expect(threat.getByText('Severe', { exact: true })).toBeVisible();
@@ -232,6 +233,7 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   await expect(card.locator('.codex-sidebar-art-caption')).toContainText('Elias Vail');
   await expect(threat.locator('svg[data-pentadic="3"]')).toBeVisible();
   await expect(page.locator('.codex-header-figure')).toBeHidden();
+  await expect(card.locator('.codex-sidebar-image-link')).toHaveAttribute('href', /^\/attribution\//);
   await expect(guide).toBeVisible();
   await expect(guide.getByRole('list', { name: 'Threat levels' })).toBeVisible();
   const labelsFit = await guide.locator('.unit-guide-scale li a').evaluateAll(links => links.every(link => {
@@ -259,6 +261,26 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   await page.getByRole('tab', { name: 'Lore' }).click();
   await expect(guide).toBeHidden();
   await expect(card).toBeVisible();
+
+  // The reading lane and viewport must remain stable in either view. Long
+  // ruler labels may scroll within their own row, never the document.
+  const lore = page.locator('#codex-lore-panel');
+  const story = page.locator('[data-codex-storyteller-panel]');
+  for (const width of [320, 390, 480, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    const loreBox = await lore.boundingBox();
+    expect(loreBox).not.toBeNull();
+    const loreWidth = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(loreWidth).toBeLessThanOrEqual(1);
+    await page.getByRole('tab', { name: 'Storyteller' }).click();
+    const storyBox = await story.boundingBox();
+    expect(storyBox).not.toBeNull();
+    expect(almostEqual(storyBox.x, loreBox.x)).toBe(true);
+    expect(almostEqual(storyBox.width, loreBox.width)).toBe(true);
+    const storyWidth = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(storyWidth).toBeLessThanOrEqual(1);
+    await page.getByRole('tab', { name: 'Lore' }).click();
+  }
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect(card).toHaveCount(1);
   await expect(page.locator('.right-sidebar-container').getByRole('region', { name: 'Unit profile: Upyr' })).toBeVisible();

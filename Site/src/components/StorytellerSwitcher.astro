@@ -166,7 +166,9 @@ const eraStyle = starlightRoute.entry.data.eraStyle;
       }
 
       for (const node of storytellerNodes) storytellerContent.append(node);
-      storytellerContent.classList.add('sl-markdown-content');
+      // Both article views occupy the same reading lane, not the title container.
+      storytellerContent.classList.add(...[...lorePanel.classList].filter((name) => name !== 'e-content'));
+      lorePanel.after(storytellerPanel);
       root.hidden = false;
 
       const lorePanelId = lorePanel.id || 'codex-lore-panel';
@@ -398,8 +400,10 @@ const eraStyle = starlightRoute.entry.data.eraStyle;
   }
 
   .codex-storyteller-panel {
-    min-width: 0;
-    padding-block-start: 1.5rem;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
   }
 
   .codex-storyteller-content > :first-child {

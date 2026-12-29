@@ -62,7 +62,14 @@ const uniqueLevels = (levels: (typeof scales)[number]['levels']) =>
   .unit-guide-heading { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
   .unit-guide-heading h2 { margin: 0; color: var(--sl-color-white); font-size: var(--sl-text-base); }
   .unit-guide-unknown { color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
-  .unit-guide-scroll { min-width: 0; max-width: 100%; overflow-x: auto; }
+  .unit-guide-scroll {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    contain: inline-size;
+    overflow-x: auto;
+  }
   .unit-guide-scale {
     display: grid;
     width: max-content;
