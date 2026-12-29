@@ -35,7 +35,7 @@ function profileDetails(data, scope, rows) {
 }
 
 function stat(row) {
-  return { label: row.label, numeral: row.current?.numeral ?? '?', detail: row.current?.label ?? '' };
+  return { key: row.key, label: row.label, numeral: row.current?.numeral ?? '?', detail: row.current?.label ?? '' };
 }
 
 function cardModel(data, scales) {
@@ -58,7 +58,7 @@ function cardModel(data, scales) {
     threatColor: threatLevel?.color ?? scales.threat.levels[0].color,
     scales: rows,
     stats: [
-      { label: 'Threat', numeral: threatLevel?.label ?? '?', detail: '' },
+      { key: 'threat', label: scales.threat.label, numeral: threatLevel?.label ?? '?', detail: '' },
       ...rows.filter(row => ['protection', 'mobility'].includes(row.key)).map(stat),
     ],
   };

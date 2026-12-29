@@ -46,11 +46,11 @@ const detailScale = (label: string) => scaleFor(label.toLowerCase());
       </div>
     )}
     <dl class="unit-card-stats">
-      {profile.stats.map(({ label, numeral, detail }) => (
-        <div class:list={{ 'unit-card-stat': true, 'unit-card-threat': label === 'Threat' }}>
-          <dt><GlossaryTerm id={unitTermId(label)}>{label}</GlossaryTerm></dt>
+      {profile.stats.map(({ key, label, numeral, detail }) => (
+        <div class:list={{ 'unit-card-stat': true, 'unit-card-threat': key === 'threat' }}>
+          <dt><GlossaryTerm id={scaleFor(key)?.glossaryId ?? unitTermId(key)}>{label}</GlossaryTerm></dt>
           <dd>
-            <GlossaryTerm id={scaleFor(label.toLowerCase())?.current?.glossaryId ?? 'unit-unknown'}><span class="unit-card-numeral" aria-label={numeral === '?' ? 'Unknown' : undefined}>{numeral}</span>{detail && <span class="unit-card-stat-detail">{detail}</span>}</GlossaryTerm>
+            <GlossaryTerm id={scaleFor(key)?.current?.glossaryId ?? 'unit-unknown'}><span class="unit-card-numeral" aria-label={numeral === '?' ? 'Unknown' : undefined}>{numeral}</span>{detail && <span class="unit-card-stat-detail">{detail}</span>}</GlossaryTerm>
           </dd>
         </div>
       ))}

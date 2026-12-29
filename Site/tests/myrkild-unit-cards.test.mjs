@@ -2,6 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import matter from 'gray-matter';
+import { compileUnitScales } from '../src/lib/unit-scales.mjs';
+import { selectSidebarUnitProfile, unitReferenceScales } from '../src/lib/unit-reference-card.mjs';
 
 const root = new URL('../../', import.meta.url);
 const source = readFileSync(new URL('Tools/obsidian-viscerium-unit-cards/src/main.js', root), 'utf8');
@@ -9,7 +12,8 @@ const runtime = readFileSync(new URL('Vault/.obsidian/plugins/viscerium-unit-car
 const context = { require: () => ({ Plugin: class {}, BasesView: class {} }), module: { exports: {} } };
 vm.createContext(context);
 vm.runInContext(source + '\nthis.resolveProfileForTest = resolveProfile;', context);
-const profile = (frontmatter) => context.resolveProfileForTest(frontmatter, { basename: 'Test' });
+const scales = matter(readFileSync(new URL('Vault/System/Unit Scales.md', root), 'utf8')).data.scales;
+const profile = (frontmatter, registry = scales) => context.resolveProfileForTest(frontmatter, { basename: 'Test' }, registry);
 
 test('checked-in unit card runtime matches source', () => assert.equal(runtime, source));
 test('unknown threat does not imply a noncombatant', () => {
@@ -26,4 +30,32 @@ test('entity scope and ecological role remain explicit', () => {
   assert.equal(result.physicalScale, 'colossal');
   assert.equal(result.threat, 7);
   assert.equal(result.description, 'An excavating construct.');
+});
+
+test('a scale extension drives Obsidian, the website card, Storyteller and glossary from the same note', () => {
+  const extended = structuredClone(scales);
+  extended.threat.groups.push({ id: 'unit-threat-11', term: 'Threat XI', definition: 'Test extension.', levels: [{ value: 11, label: 'XI', color: '#110011' }] });
+  extended.protection.groups.push({ id: 'unit-protection-test', term: 'Protection V: Test', definition: 'Test extension.', levels: [{ value: 'test', label: 'Test protection', numeral: 'V' }] });
+  extended.scale.groups.push({ id: 'unit-scale-test', term: 'Physical scale: Test', definition: 'Test extension.', levels: [{ value: 'test', label: 'Test size' }] });
+  const fm = { title: 'Test', status: 'published', type: 'myrkild-unit', profile_scope: 'entity', physical_scale: 'test', threat_rating: 11, protection: 'test', mobility: 'standard' };
+  const obsidian = profile(fm, extended);
+  const registry = compileUnitScales(extended);
+  const website = selectSidebarUnitProfile(fm, [], registry.scales);
+  assert.equal(obsidian.threatLevel.label, 'XI');
+  assert.equal(website.stats[0].numeral, 'XI');
+  assert.equal(website.threatColor, '#110011');
+  assert.equal(website.threatColor, obsidian.threatLevel.color);
+  assert.equal(obsidian.protection.numeral, 'V');
+  assert.equal(website.stats[1].numeral, 'V');
+  assert.equal(website.details[0].value, 'Test size');
+  assert.equal(website.details[0].value, obsidian.physicalLevel.label);
+  assert.equal(unitReferenceScales(website)[1].current.glossaryId, 'unit-threat-11');
+  assert.equal(unitReferenceScales(website)[1].levels.at(-1).label, 'XI');
+  assert.ok(registry.entries.some(entry => entry.id === 'unit-threat-11' && entry.definition === 'Test extension.'));
+});
+
+test('duplicate level keys fail the scale compiler rather than silently choosing a rating', () => {
+  const invalid = structuredClone(scales);
+  invalid.threat.groups[0].levels.push({ ...invalid.threat.groups[0].levels[0] });
+  assert.throws(() => compileUnitScales(invalid), /Duplicate UNIT level/);
 });
