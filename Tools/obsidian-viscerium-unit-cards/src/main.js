@@ -228,6 +228,15 @@ class VisceriumUnitCardsView extends BasesView {
     card.dataset.era = slug(data.era);
     card.dataset.threat = data.threat === null ? "unknown" : String(data.threat);
 
+    this.renderHeader(card, data);
+    this.renderArt(card, data, file);
+    this.renderIdentity(card, data);
+    this.renderBody(card, data, density);
+    this.renderStats(card, data);
+    this.bindCardNavigation(card, file, data.title);
+  }
+
+  renderHeader(card, data) {
     const header = card.createDiv({ cls: "vuc-header" });
     const title = header.createDiv({ cls: "vuc-title" });
     title.setText(data.title);
@@ -241,7 +250,9 @@ class VisceriumUnitCardsView extends BasesView {
     eraLeft.createSpan({ text: data.era || "UNASSIGNED" });
     const context = data.faction.length ? data.faction.join(" · ") : data.species || data.origin;
     if (context) eraBar.createDiv({ cls: "vuc-era-context", text: context });
+  }
 
+  renderArt(card, data, file) {
     const art = card.createDiv({ cls: "vuc-art" });
     const imageUrl = resolveImage(this.app, data.image, file);
     if (imageUrl) {
@@ -252,12 +263,16 @@ class VisceriumUnitCardsView extends BasesView {
       icon(art, data.unitClass === "myrkild" ? "biohazard" : "image", "vuc-art-placeholder-icon");
       art.createDiv({ cls: "vuc-art-placeholder-label", text: data.era || "VISCERIUM" });
     }
+  }
 
+  renderIdentity(card, data) {
     const identity = card.createDiv({ cls: "vuc-identity-strip" });
     this.addIdentity(identity, CLASS_ICONS[data.unitClass] || "badge", humanize(data.unitClass || "Profile"));
     if (data.engagement) this.addIdentity(identity, ENGAGEMENT_ICONS[data.engagement] || "swords", humanize(data.engagement));
     if (data.role) this.addIdentity(identity, ROLE_ICONS[data.role] || "target", humanize(data.role));
+  }
 
+  renderBody(card, data, density) {
     const body = card.createDiv({ cls: "vuc-body" });
 
     const details = body.createDiv({ cls: "vuc-details" });
@@ -287,15 +302,19 @@ class VisceriumUnitCardsView extends BasesView {
     if (density !== "compact" && data.description) {
       body.createDiv({ cls: "vuc-description", text: data.description });
     }
+  }
 
+  renderStats(card, data) {
     const stats = card.createDiv({ cls: "vuc-stats" });
     this.addThreat(stats, data.threat);
     this.addStat(stats, "shield", "Protection", statRoman(protectionLevel(data.protection)), data.protection);
     this.addStat(stats, "chevrons-right", "Mobility", statRoman(mobilityLevel(data.mobility)), data.mobility);
+  }
 
+  bindCardNavigation(card, file, title) {
     card.setAttr("tabindex", "0");
     card.setAttr("role", "link");
-    card.setAttr("aria-label", `Open ${data.title}`);
+    card.setAttr("aria-label", `Open ${title}`);
 
     card.addEventListener("click", (event) => {
       const target = event.target;
