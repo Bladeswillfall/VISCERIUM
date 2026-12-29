@@ -25,7 +25,7 @@ test('published entity cards use the existing unit fields and stat scales', () =
   assert.equal(card.context, 'Wrath');
   assert.deepEqual(card.identity, ['Myrkild', 'Melee', 'Hunter']);
   assert.deepEqual(card.details, [{ label: 'Scale', value: 'Huge' }]);
-  assert.deepEqual(card.stats.map((stat) => stat.numeral), ['VI', 'II', 'III']);
+  assert.deepEqual(card.stats.map((stat) => stat.numeral), ['6', '2', '3']);
 });
 
 test('ordinary articles and private profiles leave the sidebar artwork unchanged', () => {
@@ -49,7 +49,7 @@ test('unknown stats stay unknown and explicit zero stays zero', () => {
     assert.deepEqual(card.stats.map((stat) => stat.numeral), ['?', '?', '?']);
   }
   assert.equal(selectSidebarUnitProfile({ ...entity, threat_rating: 0 }).stats[0].numeral, '0');
-  assert.equal(selectSidebarUnitProfile({ ...entity, threat_rating: '5' }).stats[0].numeral, 'V');
+  assert.equal(selectSidebarUnitProfile({ ...entity, threat_rating: '5' }).stats[0].numeral, '5');
 });
 
 test('formation cards show composition and formation rather than entity scale', () => {
@@ -65,12 +65,12 @@ test('formation cards show composition and formation rather than entity scale', 
 test('reference guide uses the same selected ordinal values as the card', () => {
   const rows = unitReferenceScales(selectSidebarUnitProfile(entity));
   assert.deepEqual(rows.map(row => [row.key, row.current.label]), [
-    ['scale', 'Huge'], ['threat', 'VI'], ['protection', 'Standard'], ['mobility', 'High'],
+    ['scale', 'Huge'], ['threat', '6'], ['protection', 'Standard'], ['mobility', 'High'],
   ]);
   for (const row of rows) assert.deepEqual(row.levels, unitScales[row.key].levels);
   assert.equal(rows[1].current.glossaryId, 'unit-threat-5-6');
-  assert.equal(rows[2].current.numeral, 'II');
-  assert.equal(rows[3].current.numeral, 'III');
+  assert.equal(rows[2].current.numeral, '2');
+  assert.equal(rows[3].current.numeral, '3');
   assert.equal(rows[1].levels.find(level => level.value === 5).glossaryId, rows[1].levels.find(level => level.value === 6).glossaryId);
 });
 

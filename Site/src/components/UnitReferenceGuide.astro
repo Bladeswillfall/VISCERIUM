@@ -1,5 +1,6 @@
 ---
 import GlossaryTerm from './GlossaryTerm.astro';
+import PentadicNumeral from './PentadicNumeral.astro';
 import { glossaryVariables } from '../lib/glossary.mjs';
 import { unitReferenceScales } from '../lib/unit-reference-card.mjs';
 import type { selectSidebarUnitProfile } from '../lib/unit-reference-card.mjs';
@@ -27,7 +28,7 @@ const uniqueLevels = (levels: (typeof scales)[number]['levels']) =>
         {scale.levels.map((level, index) => (
           <li aria-current={index === scale.selectedIndex ? 'true' : undefined}>
             <span class="unit-guide-tick" aria-hidden="true" style={'--unit-tick-opacity:' + tickOpacity(index, scale.selectedIndex)}></span>
-            <GlossaryTerm id={level.glossaryId}>{level.numeral && <span class="unit-guide-numeral">{level.numeral}</span>}{level.label}</GlossaryTerm>
+            <GlossaryTerm id={level.glossaryId}>{scale.key === 'threat' ? <PentadicNumeral value={level.label} /> : <>{level.numeral && <span class="unit-guide-numeral"><PentadicNumeral value={level.numeral} /></span>}{level.label}</>}</GlossaryTerm>
           </li>
         ))}
       </ol>

@@ -82,6 +82,25 @@ function validScales(scales) {
     && scales[key].groups.every(group => Array.isArray(group?.levels) && group.levels.length > 0));
 }
 
+function addNumeral(parent, value, glyphs) {
+  const text = String(value ?? "?");
+  const path = glyphs?.[text];
+  if (!path) {
+    parent.setText(text);
+    return;
+  }
+  const doc = parent.ownerDocument;
+  const svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
+  for (const [name, attr] of Object.entries({ viewBox: "0 0 24 24", width: "1.15em", height: "1.4em", fill: "none", stroke: "currentColor", "stroke-width": "1.7", "stroke-linecap": "square", "stroke-linejoin": "round", "aria-hidden": "true", focusable: "false" })) svg.setAttribute(name, attr);
+  const shape = doc.createElementNS("http://www.w3.org/2000/svg", "path");
+  shape.setAttribute("d", path);
+  svg.appendChild(shape);
+  parent.setAttr("aria-label", text);
+  parent.setAttr("role", "img");
+  parent.setAttr("title", text);
+  parent.appendChild(svg);
+}
+
 function icon(parent, name, cls = "") {
   const el = parent.createSpan({ cls });
   try {
@@ -294,9 +313,9 @@ class VisceriumUnitCardsView extends BasesView {
 
   renderStats(card, data, scales) {
     const stats = card.createDiv({ cls: "vuc-stats" });
-    this.addThreat(stats, data.threatLevel, scales.threat.label);
-    this.addStat(stats, "shield", scales.protection.label, data.protection);
-    this.addStat(stats, "chevrons-right", scales.mobility.label, data.mobility);
+    this.addThreat(stats, data.threatLevel, scales.threat.label, scales.pentadic);
+    this.addStat(stats, "shield", scales.protection.label, data.protection, scales.pentadic);
+    this.addStat(stats, "chevrons-right", scales.mobility.label, data.mobility, scales.pentadic);
   }
 
   bindCardNavigation(card, file, title) {
@@ -341,20 +360,20 @@ class VisceriumUnitCardsView extends BasesView {
     row.createSpan({ cls: "vuc-detail-value", text: value });
   }
 
-  addThreat(parent, threat, label) {
+  addThreat(parent, threat, label, glyphs) {
     const stat = parent.createDiv({ cls: "vuc-stat is-threat" });
     const top = stat.createDiv({ cls: "vuc-stat-label" });
     icon(top, "skull", "vuc-stat-icon");
     top.createSpan({ text: label });
-    stat.createDiv({ cls: "vuc-threat-badge", text: threat?.label ?? "?" });
+    addNumeral(stat.createDiv({ cls: "vuc-threat-badge" }), threat?.label, glyphs);
   }
 
-  addStat(parent, iconName, label, level) {
+  addStat(parent, iconName, label, level, glyphs) {
     const stat = parent.createDiv({ cls: "vuc-stat" });
     const top = stat.createDiv({ cls: "vuc-stat-label" });
     icon(top, iconName, "vuc-stat-icon");
     top.createSpan({ text: label });
-    stat.createDiv({ cls: "vuc-stat-value", text: level?.numeral ?? "?" });
+    addNumeral(stat.createDiv({ cls: "vuc-stat-value" }), level?.numeral, glyphs);
     if (level) stat.createDiv({ cls: "vuc-stat-raw", text: level.label });
   }
 }

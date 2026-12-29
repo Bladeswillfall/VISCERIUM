@@ -52,3 +52,6 @@ const source = matter(readFileSync(path.resolve('../Vault/System/Unit Scales.md'
 const compiled = compileUnitScales(source);
 export const unitScales = compiled.scales;
 export const unitScaleGlossaryEntries = compiled.entries;
+
+// Shared, theme-independent stroke paths; no font or private-use characters.
+export const pentadicGlyphs = Object.freeze(source.pentadic ?? {});

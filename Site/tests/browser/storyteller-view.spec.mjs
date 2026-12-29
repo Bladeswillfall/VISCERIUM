@@ -159,7 +159,7 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   }
   await page.goto(new URL(route, 'http://127.0.0.1:4321').href);
   const card = page.getByRole('region', { name: 'Unit profile: Upyr' });
-  const threat = card.getByRole('link', { name: 'III', exact: true });
+  const threat = card.getByRole('link', { name: '3', exact: true });
   await expect(card).toBeVisible();
   const reference = page.locator('.codex-sidebar-body > .codex-sidebar-meta');
   for (const label of ['Type', 'Era', 'Species', 'Artwork', 'Artist']) {
@@ -169,6 +169,7 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   await expect(page.locator('.codex-sidebar-subsections').getByText('Natural host', { exact: true })).toBeVisible();
   await expect(card.locator('.codex-sidebar-art-caption')).toContainText('Elias Vail');
   await expect(threat).toHaveAttribute('href', '/glossary/#unit-threat-3-4');
+  await expect(threat.locator('svg[data-pentadic="3"]')).toBeVisible();
   await threat.hover();
   const tooltip = page.getByRole('tooltip', { includeHidden: true }).filter({ hasText: 'Beyond normal human parity' });
   await expect(tooltip).toBeVisible();
@@ -183,7 +184,8 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   await expect(guide).toBeVisible();
   await expect(guide.locator('li[aria-current="true"]')).toHaveCount(4);
   await expect(guide.getByRole('list', { name: 'Physical scale levels' }).locator('[aria-current="true"]')).toHaveText('Human');
-  await expect(guide.getByRole('list', { name: 'Threat levels' }).locator('[aria-current="true"]')).toHaveText('III');
+  await expect(guide.getByRole('list', { name: 'Threat levels' }).locator('[aria-current="true"]')).toHaveText('3');
+  await expect(guide.getByRole('list', { name: 'Threat levels' }).locator('[aria-current="true"] svg[data-pentadic="3"]')).toBeVisible();
   await expect(guide.getByRole('list', { name: 'Protection levels' }).locator('[aria-current="true"]')).toContainText('Light');
   await expect(guide.getByRole('list', { name: 'Mobility levels' }).locator('[aria-current="true"]')).toContainText('Standard');
   await expect(guide.getByText('Beyond normal human parity', { exact: false })).toBeHidden();
@@ -199,7 +201,7 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   expect(strength[1]).toBeLessThan(strength[2]);
   expect(strength[5]).toBeGreaterThan(strength[6]);
   expect(strength[6]).toBeGreaterThan(strength[7]);
-  const distant = ruler.getByRole('link', { name: 'X', exact: true });
+  const distant = ruler.getByRole('link', { name: '10', exact: true });
   await expect(distant).toHaveCSS('opacity', '1');
   await distant.focus();
   await expect(distant.locator('..').locator('.unit-guide-tick')).toHaveCSS('opacity', '1');
@@ -207,7 +209,7 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   const padding = await guide.locator('.unit-guide-row').first().evaluate((row) => parseFloat(getComputedStyle(row).paddingBlockStart));
   expect(padding).toBeLessThanOrEqual(4);
   await guide.getByText('All scale definitions', { exact: true }).click();
-  await expect(guide.getByText('Threat X: Existential', { exact: true })).toBeVisible();
+  await expect(guide.getByText('Threat 10: Existential', { exact: true })).toBeVisible();
   await expect(guide.getByText('Beyond normal human parity', { exact: false })).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 844 });

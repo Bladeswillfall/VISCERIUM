@@ -76,43 +76,43 @@ scales:
         levels:
           - {"value":0,"label":"0","color":"#6f747c"}
       - id: "unit-threat-1"
-        term: "Threat I: Minor"
+        term: "Threat 1: Minor"
         definition: "Ordinary combat-scale danger, comparable to a trained human or dangerous predator."
         levels:
-          - {"value":1,"label":"I","color":"#727b62"}
+          - {"value":1,"label":"1","color":"#727b62"}
       - id: "unit-threat-2"
-        term: "Threat II: Dangerous"
+        term: "Threat 2: Dangerous"
         definition: "Serious individual threat; prepared opposition can prevail at substantial risk."
         levels:
-          - {"value":2,"label":"II","color":"#9d8b48"}
+          - {"value":2,"label":"2","color":"#9d8b48"}
       - id: "unit-threat-3-4"
-        term: "Threat III–IV: Severe"
+        term: "Threat 3–4: Severe"
         definition: "Beyond normal human parity; coordinated or exceptional opposition is increasingly required."
         levels:
-          - {"value":3,"label":"III","color":"#c99b3f"}
-          - {"value":4,"label":"IV","color":"#db7928"}
+          - {"value":3,"label":"3","color":"#c99b3f"}
+          - {"value":4,"label":"4","color":"#db7928"}
       - id: "unit-threat-5-6"
-        term: "Threat V–VI: Apex"
+        term: "Threat 5–6: Apex"
         definition: "A specialist or serious organised response is expected."
         levels:
-          - {"value":5,"label":"V","color":"#d84a32"}
-          - {"value":6,"label":"VI","color":"#c8322d"}
+          - {"value":5,"label":"5","color":"#d84a32"}
+          - {"value":6,"label":"6","color":"#c8322d"}
       - id: "unit-threat-7-8"
-        term: "Threat VII–VIII: Extreme"
+        term: "Threat 7–8: Extreme"
         definition: "A dedicated hunting force, heavy assets, exceptional individuals or a deliberate operation may be required."
         levels:
-          - {"value":7,"label":"VII","color":"#ad2029"}
-          - {"value":8,"label":"VIII","color":"#861823"}
+          - {"value":7,"label":"7","color":"#ad2029"}
+          - {"value":8,"label":"8","color":"#861823"}
       - id: "unit-threat-9"
-        term: "Threat IX: Catastrophic"
+        term: "Threat 9: Catastrophic"
         definition: "Threat reaches formations, settlements or regional security."
         levels:
-          - {"value":9,"label":"IX","color":"#63131d"}
+          - {"value":9,"label":"9","color":"#63131d"}
       - id: "unit-threat-10"
-        term: "Threat X: Existential"
+        term: "Threat 10: Existential"
         definition: "Survival, containment or evacuation takes priority over conventional engagement."
         levels:
-          - {"value":10,"label":"X","color":"#3f0b15"}
+          - {"value":10,"label":"10","color":"#3f0b15"}
   protection:
     label: "Protection"
     term: "Protection rating"
@@ -124,25 +124,25 @@ scales:
         levels:
           - {"value":"none","label":"None","numeral":"0"}
       - id: "unit-protection-light"
-        term: "Protection I: Light"
+        term: "Protection 1: Light"
         definition: "Limited protection against harm. Vulnerable to ordinary threats appropriate to its era."
         levels:
-          - {"value":"light","label":"Light","numeral":"I"}
+          - {"value":"light","label":"Light","numeral":"1"}
       - id: "unit-protection-standard"
-        term: "Protection II: Standard"
+        term: "Protection 2: Standard"
         definition: "Ordinary protection for a combat-capable entity or formation in its context."
         levels:
-          - {"value":"standard","label":"Standard","numeral":"II"}
+          - {"value":"standard","label":"Standard","numeral":"2"}
       - id: "unit-protection-heavy"
-        term: "Protection III: Heavy"
+        term: "Protection 3: Heavy"
         definition: "Substantial resistance to ordinary harm; stronger or more specialised means may be required."
         levels:
-          - {"value":"heavy","label":"Heavy","numeral":"III"}
+          - {"value":"heavy","label":"Heavy","numeral":"3"}
       - id: "unit-protection-fortified"
-        term: "Protection IV: Fortified"
+        term: "Protection 4: Fortified"
         definition: "Exceptional protection intended to withstand sustained or specialised opposition."
         levels:
-          - {"value":"fortified","label":"Fortified","numeral":"IV"}
+          - {"value":"fortified","label":"Fortified","numeral":"4"}
   mobility:
     label: "Mobility"
     term: "Mobility rating"
@@ -154,25 +154,76 @@ scales:
         levels:
           - {"value":"static","label":"Static","numeral":"0"}
       - id: "unit-mobility-limited"
-        term: "Mobility I: Limited"
+        term: "Mobility 1: Limited"
         definition: "Restricted movement or repositioning compared with ordinary peers."
         levels:
-          - {"value":"limited","label":"Limited","numeral":"I"}
+          - {"value":"limited","label":"Limited","numeral":"1"}
       - id: "unit-mobility-standard"
-        term: "Mobility II: Standard"
+        term: "Mobility 2: Standard"
         definition: "Typical movement and repositioning for the entity's scale and context."
         levels:
-          - {"value":"standard","label":"Standard","numeral":"II"}
+          - {"value":"standard","label":"Standard","numeral":"2"}
       - id: "unit-mobility-high"
-        term: "Mobility III: High"
+        term: "Mobility 3: High"
         definition: "Notably capable of rapid movement or repositioning in its usual environment."
         levels:
-          - {"value":"high","label":"High","numeral":"III"}
+          - {"value":"high","label":"High","numeral":"3"}
       - id: "unit-mobility-extreme"
-        term: "Mobility IV: Extreme"
+        term: "Mobility 4: Extreme"
         definition: "Exceptional ability to move or reposition compared with ordinary peers."
         levels:
-          - {"value":"extreme","label":"Extreme","numeral":"IV"}
+          - {"value":"extreme","label":"Extreme","numeral":"4"}
+  pentadic:
+    "1": "M12 2V22 M12 12H19"
+    "2": "M12 2V22 M12 10H19 M12 14H19"
+    "3": "M12 2V22 M12 8H19 M12 12H19 M12 16H19"
+    "4": "M12 2V22 M12 6H19 M12 10H19 M12 14H19 M12 18H19"
+    "5": "M12 2V22 M12 9C21 9 21 15 12 15"
+    "6": "M12 2V22 M12 6H19 M12 9C21 9 21 15 12 15"
+    "7": "M12 2V22 M12 6H19 M12 9C21 9 21 15 12 15 M12 18H19"
+    "8": "M12 2V22 M12 5H19 M12 8H19 M12 10C21 10 21 16 12 16 M12 19H19"
+    "9": "M12 2V22 M12 4.5H19 M12 7.5H19 M12 10C21 10 21 14 12 14 M12 16.5H19 M12 19.5H19"
+    "10": "M12 2V22 M6 2H18"
+    "11": "M12 2V22 M6 2H18 M12 12H19"
+    "12": "M12 2V22 M6 2H18 M12 10H19 M12 14H19"
+    "13": "M12 2V22 M6 2H18 M12 8H19 M12 12H19 M12 16H19"
+    "14": "M12 2V22 M6 2H18 M12 6H19 M12 10H19 M12 14H19 M12 18H19"
+    "15": "M12 2V22 M6 2H18 M12 9C21 9 21 15 12 15"
+    "16": "M12 2V22 M6 2H18 M12 6H19 M12 9C21 9 21 15 12 15"
+    "17": "M12 2V22 M6 2H18 M12 6H19 M12 9C21 9 21 15 12 15 M12 18H19"
+    "18": "M12 2V22 M6 2H18 M12 5H19 M12 8H19 M12 10C21 10 21 16 12 16 M12 19H19"
+    "19": "M12 2V22 M6 2H18 M12 4.5H19 M12 7.5H19 M12 10C21 10 21 14 12 14 M12 16.5H19 M12 19.5H19"
+    "20": "M12 2V22 M6 2H18 M6 22H18"
+    "21": "M12 2V22 M6 2H18 M6 22H18 M12 12H19"
+    "22": "M12 2V22 M6 2H18 M6 22H18 M12 10H19 M12 14H19"
+    "23": "M12 2V22 M6 2H18 M6 22H18 M12 8H19 M12 12H19 M12 16H19"
+    "24": "M12 2V22 M6 2H18 M6 22H18 M12 6H19 M12 10H19 M12 14H19 M12 18H19"
+    "25": "M12 2V22 M6 2H18 M6 22H18 M12 9C21 9 21 15 12 15"
+    "26": "M12 2V22 M6 2H18 M6 22H18 M12 6H19 M12 9C21 9 21 15 12 15"
+    "27": "M12 2V22 M6 2H18 M6 22H18 M12 6H19 M12 9C21 9 21 15 12 15 M12 18H19"
+    "28": "M12 2V22 M6 2H18 M6 22H18 M12 5H19 M12 8H19 M12 10C21 10 21 16 12 16 M12 19H19"
+    "29": "M12 2V22 M6 2H18 M6 22H18 M12 4.5H19 M12 7.5H19 M12 10C21 10 21 14 12 14 M12 16.5H19 M12 19.5H19"
+    "30": "M12 2V22 M6 2H18 M6 22H18 M5 12H12"
+    "31": "M12 2V22 M6 2H18 M6 22H18 M5 12H12 M12 12H19"
+    "32": "M12 2V22 M6 2H18 M6 22H18 M5 12H12 M12 10H19 M12 14H19"
+    "33": "M12 2V22 M6 2H18 M6 22H18 M5 12H12 M12 8H19 M12 12H19 M12 16H19"
+    "34": "M12 2V22 M6 2H18 M6 22H18 M5 12H12 M12 6H19 M12 10H19 M12 14H19 M12 18H19"
+    "35": "M12 2V22 M6 2H18 M6 22H18 M5 12H12 M12 9C21 9 21 15 12 15"
+    "36": "M12 2V22 M6 2H18 M6 22H18 M5 12H12 M12 6H19 M12 9C21 9 21 15 12 15"
+    "37": "M12 2V22 M6 2H18 M6 22H18 M5 12H12 M12 6H19 M12 9C21 9 21 15 12 15 M12 18H19"
+    "38": "M12 2V22 M6 2H18 M6 22H18 M5 12H12 M12 5H19 M12 8H19 M12 10C21 10 21 16 12 16 M12 19H19"
+    "39": "M12 2V22 M6 2H18 M6 22H18 M5 12H12 M12 4.5H19 M12 7.5H19 M12 10C21 10 21 14 12 14 M12 16.5H19 M12 19.5H19"
+    "40": "M12 2V22 M6 2H18 M6 22H18 M5 14H12 M5 17H12 M5 20H12"
+    "41": "M12 2V22 M6 2H18 M6 22H18 M5 14H12 M5 17H12 M5 20H12 M12 12H19"
+    "42": "M12 2V22 M6 2H18 M6 22H18 M5 14H12 M5 17H12 M5 20H12 M12 10H19 M12 14H19"
+    "43": "M12 2V22 M6 2H18 M6 22H18 M5 14H12 M5 17H12 M5 20H12 M12 8H19 M12 12H19 M12 16H19"
+    "44": "M12 2V22 M6 2H18 M6 22H18 M5 14H12 M5 17H12 M5 20H12 M12 6H19 M12 10H19 M12 14H19 M12 18H19"
+    "45": "M12 2V22 M6 2H18 M6 22H18 M5 14H12 M5 17H12 M5 20H12 M12 9C21 9 21 15 12 15"
+    "46": "M12 2V22 M6 2H18 M6 22H18 M5 14H12 M5 17H12 M5 20H12 M12 6H19 M12 9C21 9 21 15 12 15"
+    "47": "M12 2V22 M6 2H18 M6 22H18 M5 14H12 M5 17H12 M5 20H12 M12 6H19 M12 9C21 9 21 15 12 15 M12 18H19"
+    "48": "M12 2V22 M6 2H18 M6 22H18 M5 14H12 M5 17H12 M5 20H12 M12 5H19 M12 8H19 M12 10C21 10 21 16 12 16 M12 19H19"
+    "49": "M12 2V22 M6 2H18 M6 22H18 M5 14H12 M5 17H12 M5 20H12 M12 4.5H19 M12 7.5H19 M12 10C21 10 21 14 12 14 M12 16.5H19 M12 19.5H19"
+    "50": "M12 2V22 M6 2H18 M6 22H18 M12 9C3 9 3 15 12 15"
 ---
 
 # Unit scales
@@ -181,7 +232,7 @@ Edit this note in Source mode. Each scale's ordered groups contain the glossary 
 
 - Add a level to a group, or add a group with a unique glossary ID, term and definition.
 - Keep existing value keys and glossary IDs stable. Unit notes store these values, not ruler positions.
-- Threat values are non-negative integers. Give each a label and hex colour. Protection and mobility levels have a label and numeral.
+- Threat values are non-negative integers. Give each a label and hex colour. Protection and mobility levels have a label and decimal numeral (quoted string). The shared `pentadic` table supplies SVG strokes for ratings 1–50. Zero, unknown and ratings without a defined glyph use plain text. Add new glyphs here if needed; no renderer changes are required.
 - Unknown values are not zero. They show no selected marker.
 
 Both vaults share this note through the Workshop System link. Obsidian reads the note when rendering a Base; reload the Base if an external edit has not been detected. The website reads it on the next build. Do not repeat the definitions in [[Glossary]].

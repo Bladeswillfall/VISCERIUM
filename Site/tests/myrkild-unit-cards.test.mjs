@@ -37,7 +37,7 @@ test('a scale extension drives Obsidian, the website card, Storyteller and gloss
   const extended = structuredClone(scales);
   const extensionId = `unit-threat-${nextThreat}`;
   extended.threat.groups.push({ id: extensionId, term: 'Threat extension', definition: 'Test extension.', levels: [{ value: nextThreat, label: 'Test extension', color: '#110011' }] });
-  extended.protection.groups.push({ id: 'unit-protection-test', term: 'Protection V: Test', definition: 'Test extension.', levels: [{ value: 'test', label: 'Test protection', numeral: 'V' }] });
+  extended.protection.groups.push({ id: 'unit-protection-test', term: 'Protection 5: Test', definition: 'Test extension.', levels: [{ value: 'test', label: 'Test protection', numeral: '5' }] });
   extended.scale.groups.push({ id: 'unit-scale-test', term: 'Physical scale: Test', definition: 'Test extension.', levels: [{ value: 'test', label: 'Test size' }] });
   const fm = { title: 'Test', status: 'published', type: 'myrkild-unit', profile_scope: 'entity', physical_scale: 'test', threat_rating: nextThreat, protection: 'test', mobility: 'standard' };
   const obsidian = profile(fm, extended);
@@ -47,8 +47,8 @@ test('a scale extension drives Obsidian, the website card, Storyteller and gloss
   assert.equal(website.stats[0].numeral, 'Test extension');
   assert.equal(website.threatColor, '#110011');
   assert.equal(website.threatColor, obsidian.threatLevel.color);
-  assert.equal(obsidian.protection.numeral, 'V');
-  assert.equal(website.stats[1].numeral, 'V');
+  assert.equal(obsidian.protection.numeral, '5');
+  assert.equal(website.stats[1].numeral, '5');
   assert.equal(website.details[0].value, 'Test size');
   assert.equal(website.details[0].value, obsidian.physicalLevel.label);
   assert.equal(unitReferenceScales(website)[1].current.glossaryId, extensionId);
@@ -60,4 +60,18 @@ test('duplicate level keys fail the scale compiler rather than silently choosing
   const invalid = structuredClone(scales);
   invalid.threat.groups[0].levels.push({ ...invalid.threat.groups[0].levels[0] });
   assert.throws(() => compileUnitScales(invalid), /Duplicate UNIT level/);
+});
+
+test('pentadic registry supplies unique paths for every current positive rating and preserves zero', () => {
+  const values = Object.values(scales.pentadic);
+  assert.equal(new Set(values).size, values.length);
+  assert.equal(scales.pentadic['0'], undefined);
+  for (const key of ['threat', 'protection', 'mobility']) {
+    for (const group of scales[key].groups) {
+      for (const level of group.levels) {
+        const value = level.numeral ?? level.label;
+        if (Number(value) > 0 && Number(value) <= 50) assert.ok(scales.pentadic[value], key + ' ' + value);
+      }
+    }
+  }
 });
