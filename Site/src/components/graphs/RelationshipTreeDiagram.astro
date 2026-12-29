@@ -1,10 +1,12 @@
 ---
+import { wrapRelationshipLabel as wrap } from '../../lib/relationship-layout.mjs';
 type Point = [number, number];
 type Route = { points: Point[]; label: Point; feedback?: boolean };
 type Layout = {
   width: number;
   height: number;
   nodes: Record<string, Point>;
+  nodeSizes?: Record<string, Point>;
   accent: string[];
   edges: Record<string, Route>;
 };
@@ -14,16 +16,6 @@ type Graph = {
 };
 const { graph, layout } = Astro.props as { graph: Graph; layout: Layout };
 
-// Keep semantic labels in the relationship data. Only their line breaks are visual.
-function wrap(text: string, limit: number) {
-  const lines: string[] = [];
-  for (const word of text.split(/\s+/)) {
-    const last = lines.at(-1);
-    if (last && last.length + word.length + 1 <= limit) lines[lines.length - 1] += ' ' + word;
-    else lines.push(word);
-  }
-  return lines;
-}
 const routes = graph.edges.map(edge => ({ ...edge, route: layout.edges[edge.source + '-' + edge.target] }));
 ---
 <svg class="relationship-diagram" viewBox={`0 0 ${layout.width} ${layout.height}`} aria-hidden="true" focusable="false">
@@ -43,9 +35,10 @@ const routes = graph.edges.map(edge => ({ ...edge, route: layout.edges[edge.sour
   {graph.nodes.map(node => {
     const [x, y] = layout.nodes[node.id];
     const lines = wrap(node.title, 25);
+    const [width, height] = layout.nodeSizes?.[node.id] ?? [208, 54];
     return (
       <g data-diagram-node={node.id} class:list={['relationship-diagram__node', layout.accent.includes(node.id) && 'relationship-diagram__node--accent']}>
-        <rect x={x - 104} y={y - 27} width="208" height="54" rx="7" />
+        <rect x={x - width / 2} y={y - height / 2} width={width} height={height} rx="7" />
         <text x={x} y={y - (lines.length - 1) * 9} text-anchor="middle" dominant-baseline="central">
           {lines.map((line, i) => <tspan x={x} dy={i === 0 ? 0 : 18}>{line}</tspan>)}
         </text>

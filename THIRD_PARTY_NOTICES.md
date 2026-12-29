@@ -29,7 +29,7 @@ The block below is maintained from the existing npm package manifests. It record
 | Codex (`Site/`) | `@astrojs/starlight` | runtime | `^0.42.8` |
 | Codex (`Site/`) | `astro` | runtime | `^7.4.7` |
 | Codex (`Site/`) | `cytoscape` | runtime | `3.34.3` |
-| Codex (`Site/`) | `cytoscape-dagre` | runtime | `4.0.1` |
+| Codex (`Site/`) | `elkjs` | runtime | `0.11.1` |
 | Codex (`Site/`) | `fuse.js` | runtime | `7.5.0` |
 | Codex (`Site/`) | `gray-matter` | runtime | `^4.0.3` |
 | Codex (`Site/`) | `leaflet` | runtime | `1.9.4` |
@@ -83,7 +83,7 @@ The lockfiles remain authoritative for exact resolved and transitive versions. T
 | `starlight-tags` | Tag pages and tag navigation | MIT |
 | `starlight-telescope` | Public search integration | MIT |
 | [Cytoscape.js](https://github.com/cytoscape/cytoscape.js) (`cytoscape`) | Relationship and graph visualisation | MIT |
-| [cytoscape-dagre](https://github.com/cytoscape/cytoscape.js-dagre) | Directed graph layout | MIT |
+| [ELK.js](https://github.com/kieler/elkjs/tree/0.11.1) | Orthogonal hierarchical graph layout | EPL-2.0 |
 | [Leaflet](https://github.com/Leaflet/Leaflet) (`leaflet`) | Public interactive maps | BSD-2-Clause |
 | [Leaflet type definitions](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/leaflet) (`@types/leaflet`) | TypeScript declarations for Leaflet used by Astro Check | MIT |
 | [Leaflet.Control.Layers.Tree](https://github.com/jjimenezshaw/Leaflet.Control.Layers.Tree) (`leaflet.control.layers.tree`) | Hierarchical map-layer controls | BSD-3-Clause |
@@ -102,6 +102,8 @@ The lockfiles remain authoritative for exact resolved and transitive versions. T
 | [TypeScript ESLint parser](https://github.com/typescript-eslint/typescript-eslint) (`@typescript-eslint/parser`) | Parse TypeScript source directly for ESLint | MIT |
 | [esbuild](https://github.com/evanw/esbuild) | First-party Obsidian plugin bundling | MIT |
 | [Obsidian API](https://github.com/obsidianmd/obsidian-api) | Type definitions and API surface for first-party plugins | MIT |
+
+ELK.js 0.11.1 is used without changes to upstream source. The [corresponding source](https://github.com/kieler/elkjs/tree/0.11.1) and [Eclipse Public License 2.0](Site/public/licenses/elkjs-EPL-2.0.md) are available with the Codex distribution.
 
 The direct package list and current version constraints are defined in `Site/package.json` and `Tools/obsidian-viscerium-timelines/package.json` and mirrored into the managed declaration block above.
 

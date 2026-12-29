@@ -1,0 +1,96 @@
+// Shared layout geometry for static article schematics and the Cytoscape explorer.
+// ELK is loaded only when a hierarchical layout is requested in the browser.
+export function wrapRelationshipLabel(text, limit) {
+  const lines = [];
+  for (const word of String(text ?? '').trim().split(/\s+/)) {
+    const last = lines.at(-1);
+    if (last && last.length + word.length + 1 <= limit) lines[lines.length - 1] += ' ' + word;
+    else lines.push(word);
+  }
+  return lines;
+}
+
+const asPoint = ({ x, y }) => [x, y];
+const edgeKey = edge => edge.id ?? edge.source + '-' + edge.target;
+
+function edgeLabel(edge) {
+  const lines = wrapRelationshipLabel(edge.label, 23);
+  return { text: lines.join('\n'), width: Math.max(12, ...lines.map(line => line.length * 8)) + 12,
+    height: lines.length * 16 + 8 };
+}
+
+export async function layoutRelationshipGraph(graph, { direction = 'DOWN', accent = [] } = {}) {
+  const { default: ELK } = await import('elkjs/lib/elk.bundled.js');
+  const engine = new ELK();
+  const input = {
+    id: 'root',
+    layoutOptions: {
+      'elk.algorithm': 'layered',
+      'elk.direction': direction,
+      'elk.edgeRouting': 'ORTHOGONAL',
+      'elk.padding': '[top=28,left=28,bottom=28,right=28]',
+      'elk.spacing.nodeNode': '54',
+      'elk.spacing.edgeEdge': '18',
+      'elk.spacing.edgeNode': '22',
+      'elk.spacing.labelLabel': '12',
+      'elk.spacing.edgeLabel': '10',
+      'elk.layered.spacing.nodeNodeBetweenLayers': '70',
+      'elk.layered.spacing.edgeNodeBetweenLayers': '24',
+      'elk.layered.nodePlacement.strategy': 'BRANDES_KOEPF',
+      'elk.layered.nodePlacement.bk.fixedAlignment': 'BALANCED',
+      'elk.layered.edgeLabels.sideSelection': 'SMART_DOWN',
+    },
+    children: graph.nodes.map(node => ({
+      id: node.id,
+      width: node.width ?? Math.max(208, ...wrapRelationshipLabel(node.title, 25).map(line => line.length * 9 + 20)),
+      height: node.height ?? Math.max(54, wrapRelationshipLabel(node.title, 25).length * 18 + 18),
+    })),
+    edges: graph.edges.map(edge => ({
+      id: edgeKey(edge), sources: [edge.source], targets: [edge.target],
+      labels: edge.label ? [edgeLabel(edge)] : [],
+    })),
+  };
+  const result = await engine.layout(input);
+  const nodes = Object.fromEntries(result.children.map(node => [node.id, [node.x + node.width / 2, node.y + node.height / 2]]));
+  const nodeSizes = Object.fromEntries(result.children.map(node => [node.id, [node.width, node.height]]));
+  const routes = Object.fromEntries(result.edges.map(edge => {
+    const section = edge.sections?.[0];
+    if (!section) throw new Error('ELK did not route edge ' + edge.id);
+    const points = [section.startPoint, ...(section.bendPoints ?? []), section.endPoint].map(asPoint);
+    const label = edge.labels?.[0];
+    const middle = points[Math.floor(points.length / 2)];
+    const source = nodes[edge.sources[0]];
+    const target = nodes[edge.targets[0]];
+    const axis = direction === 'DOWN' ? 1 : 0;
+    return [edge.id, {
+      points,
+      label: label ? [label.x + label.width / 2, label.y + label.height / 2] : middle,
+      feedback: target[axis] < source[axis],
+    }];
+  }));
+  return { width: result.width, height: result.height, nodes, nodeSizes, edges: routes, accent };
+}
+
+// Cytoscape's segment weights and perpendicular offsets are measured from
+// the explicit endpoints. Convert ELK's absolute orthogonal bend points.
+export function relationshipSegmentStyle(points, source, target) {
+  const start = points[0];
+  const end = points.at(-1);
+  const dx = end[0] - start[0], dy = end[1] - start[1];
+  const length = Math.hypot(dx, dy);
+  if (!length) return null;
+  const bends = points.slice(1, -1).filter(p =>
+    Math.hypot(p[0] - start[0], p[1] - start[1]) > 0.01 &&
+    Math.hypot(p[0] - end[0], p[1] - end[1]) > 0.01);
+  const endpoint = (p, c) => (p[0] - c[0]) + 'px ' + (p[1] - c[1]) + 'px';
+  return {
+    'curve-style': bends.length ? 'segments' : 'straight',
+    'edge-distances': 'endpoints',
+    'source-endpoint': endpoint(start, source),
+    'target-endpoint': endpoint(end, target),
+    ...(bends.length ? {
+      'segment-weights': bends.map(p => ((p[0]-start[0])*dx + (p[1]-start[1])*dy) / (length*length)).join(' '),
+      'segment-distances': bends.map(p => (-(p[0]-start[0])*dy + (p[1]-start[1])*dx) / length).join(' '),
+    } : {}),
+  };
+}

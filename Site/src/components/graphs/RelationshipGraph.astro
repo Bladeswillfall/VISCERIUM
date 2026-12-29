@@ -3,6 +3,7 @@ import '../../styles/relationships.css';
 import '../../styles/exploration-pages.css';
 import { DEFAULT_LOCALE } from '../../../site.config.mjs';
 import RelationshipTreeDiagram from './RelationshipTreeDiagram.astro';
+import { layoutRelationshipGraph } from '../../lib/relationship-layout.mjs';
 
 type RelationshipNode = {
   id: string;
@@ -25,12 +26,13 @@ type RelationshipGraphData = {
   nodes: RelationshipNode[];
   edges: RelationshipEdge[];
   relationTypes?: { id: string; label: string; count: number }[];
-  layout?: { width: number; height: number; nodes: Record<string, [number, number]>; accent: string[]; edges: Record<string, { points: [number, number][]; label: [number, number]; feedback?: boolean }> };
+  accent?: string[];
+  layout?: { width: number; height: number; nodes: Record<string, [number, number]>; nodeSizes?: Record<string, [number, number]>; accent: string[]; edges: Record<string, { points: [number, number][]; label: [number, number]; feedback?: boolean }> };
 };
 
 const { graph: suppliedGraph, embedded = false } = Astro.props as { graph?: RelationshipGraphData; embedded?: boolean };
 const graph = suppliedGraph ?? { nodes: [], edges: [], relationTypes: [] };
-const authoredLayout = embedded ? graph.layout : undefined;
+const authoredLayout = embedded ? (graph.layout ?? await layoutRelationshipGraph(graph, { accent: graph.accent ?? [] })) : undefined;
 const { t } = Astro.locals;
 const locale = Astro.currentLocale ?? DEFAULT_LOCALE;
 const messages = {
@@ -86,7 +88,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
           <span>{t('viscerium.relationship.layout')}</span>
           <select data-relationship-layout>
             <option value="cose">{t('viscerium.relationship.network')}</option>
-            <option value="dagre" selected={embedded}>{t('viscerium.relationship.hierarchy')}</option>
+            <option value="elk" selected={embedded}>{t('viscerium.relationship.hierarchy')}</option>
           </select>
         </label>
 
@@ -179,7 +181,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
           <span>{t('viscerium.relationship.layout')}</span>
           <select data-relationship-layout>
             <option value="cose">{t('viscerium.relationship.network')}</option>
-            <option value="dagre" selected={embedded}>{t('viscerium.relationship.hierarchy')}</option>
+            <option value="elk" selected={embedded}>{t('viscerium.relationship.hierarchy')}</option>
           </select>
         </label>
         <button type="button" class="relationship-explorer__reset" data-relationship-reset>{t('viscerium.relationship.resetGraph')}</button>
@@ -206,7 +208,6 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
 
 <script>
   import cytoscape from 'cytoscape';
-  import dagre from 'cytoscape-dagre';
   import Fuse from 'fuse.js';
   import {
     bindExplorationDialog,
@@ -217,7 +218,6 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
     showExplorationDialog,
   } from '../../lib/exploration-ui.mjs';
 
-  cytoscape.use(dagre);
 
   type RelationshipNodeData = {
     id: string;
@@ -273,95 +273,14 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
     probe.style.position = 'absolute';
     probe.style.visibility = 'hidden';
     probe.style.pointerEvents = 'none';
-    probe.style.color = `var(${name}, ${fallback})`;
+    probe.style.color = `color-mix(in srgb, var(${name}, ${fallback}) 100%, ${fallback})`;
     root.append(probe);
     const resolved = getComputedStyle(probe).color || fallback;
     probe.remove();
-    return resolved;
-  }
-
-  // Canvas colour parsing expects sRGB; CSS custom properties can resolve to OKLCH.
-  function diagramColor(root: HTMLElement, name: string, fallback: string) {
-    const sample = document.createElement('canvas');
-    sample.width = sample.height = 1;
-    const context = sample.getContext('2d');
-    if (!context) return fallback;
-    context.fillStyle = fallback;
-    context.fillStyle = resolvedCssColor(root, name, fallback);
-    context.fillRect(0, 0, 1, 1);
-    const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
-    return `rgb(${r}, ${g}, ${b})`;
-  }
-
-  function initialiseEmbeddedDiagram(root: HTMLElement, canvas: HTMLElement, cy: cytoscape.Core) {
-    const ink = diagramColor(root, '--relationship-node-text', '#292824');
-    const paper = diagramColor(root, '--relationship-canvas', '#d8d2c4');
-    const surface = diagramColor(root, '--relationship-node-bg', '#e0dacb');
-
-    cy.style()
-      .selector('node').style({
-        'background-color': surface,
-        'border-color': ink,
-        'border-width': 1.2,
-        color: ink,
-        width: 166,
-        height: 52,
-        padding: '8px',
-        'font-size': 15,
-        'text-max-width': '164px',
-      })
-      .selector('edge').style({
-        width: 1.6,
-        'line-color': ink,
-        'line-opacity': 0.85,
-        color: ink,
-        'font-size': 13,
-        'font-weight': 500,
-        'text-wrap': 'wrap',
-        'text-max-width': '132px',
-        'text-background-color': paper,
-        'text-background-opacity': 1,
-        'text-background-padding': '3px',
-        'text-outline-opacity': 0,
-        'text-margin-y': 0,
-        'min-zoomed-font-size': 0,
-      })
-      .selector('edge.directed').style({
-        'target-arrow-color': ink,
-        'arrow-scale': 0.9,
-      })
-      .selector('edge.diagram-feedback').style({
-        'line-style': 'dashed',
-        'curve-style': 'unbundled-bezier',
-        'control-point-distances': 100,
-        'control-point-weights': 0.5,
-      })
-      .update();
-    cy.autoungrabify(true);
-    cy.autounselectify(true);
-    cy.userPanningEnabled(false);
-    cy.userZoomingEnabled(false);
-
-    root.dataset.relationshipReady = 'true';
-    cy.resize();
-    cy.layout({ name: 'dagre', rankDir: 'TB', rankSep: 96, nodeSep: 92, edgeSep: 38, fit: false, animate: false } as cytoscape.LayoutOptions).run();
-    cy.edges().forEach((edge) => {
-      if (edge.source().position('y') > edge.target().position('y')) edge.addClass('diagram-feedback');
-    });
-
-    const padding = 24;
-    const bounds = cy.elements().boundingBox({ includeLabels: true });
-    // On small screens, keep text readable and scroll only inside the figure.
-    canvas.style.minWidth = `${Math.ceil(bounds.w * 0.9 + padding * 2)}px`;
-    const fit = () => {
-      const zoom = Math.min(1.15, (canvas.clientWidth - padding * 2) / bounds.w);
-      canvas.style.height = `${Math.ceil(bounds.h * zoom + padding * 2)}px`;
-      cy.resize();
-      cy.zoom(zoom);
-      cy.center();
-    };
-    fit();
-    new ResizeObserver(fit).observe(root);
+    // Cytoscape expects rgb()/hex, not the browser's color(srgb ...) notation.
+    const srgb = resolved.match(/^color\(srgb\s+([\d.e+-]+)\s+([\d.e+-]+)\s+([\d.e+-]+)(?:\s*\/[^)]+)?\)$/i);
+    if (srgb) return 'rgb(' + srgb.slice(1,4).map(channel => Math.round(Math.max(0, Math.min(1, Number(channel))) * 255)).join(', ') + ')';
+    return /^(?:rgb\(|rgba\(|#)/i.test(resolved) ? resolved : fallback;
   }
 
   function appendMetadata(container: HTMLElement, values: unknown[], listFormatter: Intl.ListFormat) {
@@ -396,7 +315,6 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
       template,
     );
 
-    const embedded = root.dataset.relationshipEmbedded === 'true';
     const mobileQuery = explorationMobileQuery();
     const details = root.querySelector<HTMLElement>('[data-relationship-details]');
     const inspector = root.querySelector<HTMLDialogElement>('[data-relationship-inspector]');
@@ -404,11 +322,11 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
     if (inspector) bindExplorationDialog(inspector);
 
     const accent = resolvedCssColor(root, '--codex-accent', '#b59058');
-    const surface = resolvedCssColor(root, '--relationship-node-bg', '#1d1d1d');
+    const surface = resolvedCssColor(root, '--relationship-node-bg', '#252525');
     const text = resolvedCssColor(root, '--relationship-node-text', '#f5f5f5');
     const isLightTheme = document.documentElement.dataset.theme === 'light';
     const muted = isLightTheme ? '#292824' : '#c8c5bd';
-    const border = resolvedCssColor(root, '--relationship-edge', '#62605a');
+    const border = resolvedCssColor(root, '--relationship-node-text', '#a6a39d');
     const canvasBackground = resolvedCssColor(root, '--relationship-canvas', '#111111');
 
     const elements = [
@@ -442,28 +360,16 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
             color: text,
             label: 'data(label)',
             'font-family': 'Atkinson Hyperlegible Next, system-ui, sans-serif',
-            'font-size': 10.5,
+            'font-size': 14,
             'font-weight': 600,
             'text-valign': 'center',
             'text-halign': 'center',
             'text-wrap': 'wrap',
-            'text-max-width': '126px',
-            width: 112,
-            height: 38,
+            'text-max-width': '180px',
+            width: 184,
+            height: 58,
             padding: '9px',
             'overlay-opacity': 0,
-          },
-        },
-        {
-          selector: 'node[type = "character"]',
-          style: {
-            shape: 'ellipse',
-            width: 82,
-            height: 82,
-            padding: '6px',
-            'font-size': 9.5,
-            'text-max-width': '66px',
-            'text-wrap': 'wrap',
           },
         },
         { selector: 'node[type = "location"]', style: { 'border-style': 'dashed' } },
@@ -479,17 +385,22 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
         {
           selector: 'edge',
           style: {
-            width: 1.05,
+            width: 1.6,
             'line-color': border,
-            'line-opacity': 0.56,
+            'line-opacity': 0.72,
             'curve-style': 'bezier',
             opacity: 1,
             label: 'data(label)',
             color: muted,
             'text-opacity': 1,
             'font-family': 'Atkinson Hyperlegible Next, system-ui, sans-serif',
-            'font-size': 8.5,
-            'font-weight': 400,
+            'font-size': 13,
+            'font-weight': 500,
+            'text-wrap': 'wrap',
+            'text-max-width': '185px',
+            'text-background-color': canvasBackground,
+            'text-background-opacity': 1,
+            'text-background-padding': '3px',
             'min-zoomed-font-size': 6.5,
             'text-outline-color': canvasBackground,
             'text-outline-width': 0.22,
@@ -503,7 +414,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
           style: {
             'target-arrow-shape': 'triangle',
             'target-arrow-color': border,
-            'arrow-scale': 0.62,
+            'arrow-scale': 0.9,
           },
         },
         {
@@ -514,8 +425,8 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
             'line-opacity': 1,
             'target-arrow-color': accent,
             color: text,
-            'font-size': 9.5,
-            'font-weight': 500,
+            'font-size': 13,
+            'font-weight': 600,
             'text-outline-color': canvasBackground,
             opacity: 1,
           },
@@ -546,7 +457,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
         { selector: 'edge.is-muted', style: { opacity: .12 } },
       ],
       layout: {
-        name: embedded ? 'preset' : 'cose',
+        name: 'cose',
         animate: false,
         padding: 72,
         nodeRepulsion: 16500,
@@ -556,11 +467,6 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
         componentSpacing: 140,
       },
     });
-
-    if (embedded) {
-      initialiseEmbeddedDiagram(root, canvas, cy);
-      return;
-    }
 
     const buildNodeDetails = (node: cytoscape.NodeSingular) => {
       const container = document.createElement('div');
@@ -760,19 +666,73 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
       });
     };
 
-    const currentLayout = () => layoutSelects[0]?.value === 'dagre' ? 'dagre' : 'cose';
+    const currentLayout = () => layoutSelects[0]?.value === 'elk' ? 'elk' : 'cose';
     const currentRelation = () => relationFilters[0]?.value || '';
     let layoutRelation = '';
-
-    const runLayout = () => {
-      clearHover();
-      const name = currentLayout();
-      const options = name === 'dagre'
-        ? { name: 'dagre', rankDir: 'LR', rankSep: 145, nodeSep: 86, edgeSep: 38, padding: 72, animate: false }
-        : { name: 'cose', animate: false, padding: 72, nodeRepulsion: 16500, idealEdgeLength: 210, edgeElasticity: 80, gravity: 0.24, componentSpacing: 140 };
-      cy.elements(':visible').layout(options).run();
+    let layoutRevision = 0;
+    const routeStyles = 'curve-style edge-distances source-endpoint target-endpoint segment-weights segment-distances text-margin-x text-margin-y line-style';
+    const networkLayout = () => {
+      cy.edges().removeStyle(routeStyles);
+      cy.nodes().grabify();
+      cy.elements(':visible').layout({ name: 'cose', animate: false, padding: 72, nodeRepulsion: 16500,
+        idealEdgeLength: 210, edgeElasticity: 80, gravity: 0.24, componentSpacing: 140 }).run();
       layoutRelation = currentRelation();
       cy.fit(cy.elements(':visible'), 78);
+    };
+
+    const runLayout = async () => {
+      clearHover();
+      const revision = ++layoutRevision;
+      if (currentLayout() !== 'elk') {
+        delete root.dataset.relationshipLayoutPending;
+        networkLayout();
+        return;
+      }
+
+      root.dataset.relationshipLayoutPending = 'true';
+      try {
+        const { layoutRelationshipGraph, relationshipSegmentStyle } = await import('../../lib/relationship-layout.mjs');
+        const nodes = cy.nodes(':visible');
+        const edges = cy.edges(':visible');
+        if (!nodes.length) return;
+        const layout = await layoutRelationshipGraph({
+          nodes: nodes.map(node => ({ id: node.id(), title: node.data('title'), width: node.outerWidth(), height: node.outerHeight() })),
+          edges: edges.map(edge => ({ id: edge.id(), source: edge.source().id(), target: edge.target().id(), label: edge.data('label') })),
+        }, { direction: 'DOWN' });
+        // A later layout or filter selection wins over an in-flight ELK request.
+        if (revision !== layoutRevision || !root.isConnected) return;
+        cy.batch(() => {
+          cy.nodes().ungrabify();
+          cy.edges().removeStyle(routeStyles);
+          nodes.positions(node => {
+            const [x, y] = layout.nodes[node.id()];
+            return { x, y };
+          });
+          edges.forEach(edge => {
+            const route = layout.edges[edge.id()];
+            if (edge.source().id() === edge.target().id()) return;
+            const style = relationshipSegmentStyle(route.points, layout.nodes[edge.source().id()], layout.nodes[edge.target().id()]);
+            if (style) edge.style(style);
+            if (route.feedback && edge.data('directed')) edge.style('line-style', 'dashed');
+          });
+        });
+        edges.forEach(edge => {
+          const route = layout.edges[edge.id()];
+          const mid = edge.midpoint();
+          if (mid && Number.isFinite(mid.x) && Number.isFinite(mid.y)) {
+            edge.style({ 'text-margin-x': route.label[0] - mid.x, 'text-margin-y': route.label[1] - mid.y });
+          }
+        });
+        layoutRelation = currentRelation();
+        cy.fit(cy.elements(':visible'), 78);
+      } catch (error) {
+        if (revision !== layoutRevision) return;
+        console.error('Relationship hierarchy layout failed', error);
+        layoutSelects.forEach(control => { control.value = 'cose'; });
+        networkLayout();
+      } finally {
+        if (revision === layoutRevision) delete root.dataset.relationshipLayoutPending;
+      }
     };
 
     const applyRelationFilter = () => {
@@ -795,7 +755,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
       // A complete network layout already contains positions for every filter.
       // Hierarchies and layouts calculated on subsets still need reflow.
       if (currentLayout() === 'cose' && !layoutRelation) cy.fit(cy.elements(':visible'), 78);
-      else runLayout();
+      else return runLayout();
     };
 
     relationFilters.forEach((control) => control.addEventListener('change', () => {
@@ -822,13 +782,13 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
       ],
     });
 
-    const focusNode = (nodeId: string | undefined) => {
+    const focusNode = async (nodeId: string | undefined) => {
       if (!nodeId) return;
       const node = cy.$id(nodeId);
       if (!node.length) return;
       if (node.style('display') === 'none') {
         relationFilters.forEach((control) => { control.value = ''; });
-        applyRelationFilter();
+        await applyRelationFilter();
       }
       const zoom = Math.max(cy.zoom(), 1.15);
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

@@ -44,12 +44,18 @@ export function parseRelationshipTree(body) {
   const nodes = new Map();
   const edges = [];
   let layout;
+  let accent;
   for (const raw of body.replace(header, '').split(/\r?\n/)) {
     const line = raw.trim();
     if (!line) continue;
     if (line.startsWith('%% codex-layout ')) {
       if (layout !== undefined) throw new Error('Duplicate relationship tree layout');
       layout = JSON.parse(line.slice('%% codex-layout '.length));
+      continue;
+    }
+    if (line.startsWith('%% codex-accent ')) {
+      if (accent !== undefined) throw new Error('Duplicate relationship tree accent');
+      accent = line.slice('%% codex-accent '.length).trim().split(/\s+/);
       continue;
     }
     const node = line.match(nodeLine);
@@ -68,7 +74,8 @@ export function parseRelationshipTree(body) {
       throw new Error('Unknown relationship tree endpoint: ' + edge.source + ' -> ' + edge.target);
     }
   }
-  return { nodes: [...nodes.values()], edges, ...(layout !== undefined ? { layout: validateLayout(layout, nodes, edges) } : {}) };
+  if (accent?.some(id => !nodes.has(id))) throw new Error('Unknown relationship tree accent node');
+  return { nodes: [...nodes.values()], edges, ...(accent ? { accent } : {}), ...(layout !== undefined ? { layout: validateLayout(layout, nodes, edges) } : {}) };
 }
 
 export function hasRelationshipTree(markdown) {

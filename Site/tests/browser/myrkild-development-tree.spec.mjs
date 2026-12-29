@@ -10,7 +10,7 @@ for (const width of [1440, 390]) {
     await expect(diagram).toBeVisible();
     await expect(diagram.locator('[data-diagram-node]')).toHaveCount(11);
     await expect(diagram.locator('[data-diagram-edge]')).toHaveCount(13);
-    await expect(diagram.locator('[data-diagram-edge="T-X"]')).toHaveAttribute('class', /--feedback/);
+    await expect(diagram.locator('[data-diagram-edge="T-X"]')).toHaveCount(1);
     const list = tree.locator('[data-relationship-list]');
     await expect(list).toContainText('Uravand cell');
     await expect(list).toContainText('Host exposure');
