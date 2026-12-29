@@ -20,13 +20,13 @@ const uniqueLevels = (levels: (typeof scales)[number]['levels']) =>
     <section class="unit-guide-row" aria-label={scale.label}>
       <div class="unit-guide-heading">
         <h3><GlossaryTerm id={scale.glossaryId}>{scale.label}</GlossaryTerm></h3>
-        <strong>{scale.current?.label ?? 'Unknown'}</strong>
+        <strong>{scale.current ? [scale.current.numeral, scale.current.label].filter(Boolean).join(' · ') : 'Unknown'}</strong>
       </div>
       <ol class="unit-guide-scale" style={'--unit-level-count:' + scale.levels.length} aria-label={scale.label + ' levels'}>
         {scale.levels.map((level, index) => (
           <li aria-current={index === scale.selectedIndex ? 'true' : undefined}>
             <span class="unit-guide-tick" aria-hidden="true"></span>
-            <GlossaryTerm id={level.glossaryId}>{level.label}</GlossaryTerm>
+            <GlossaryTerm id={level.glossaryId}>{level.numeral && <span class="unit-guide-numeral">{level.numeral}</span>}{level.label}</GlossaryTerm>
           </li>
         ))}
       </ol>
@@ -94,6 +94,7 @@ const uniqueLevels = (levels: (typeof scales)[number]['levels']) =>
     border-color: var(--sl-color-white);
   }
   li[aria-current='true'] { color: var(--sl-color-white); font-weight: 700; }
+  .unit-guide-numeral { display: block; }
   .unit-guide-definition { margin: 0; font-size: var(--sl-text-sm); }
   .unit-reference-guide :global(a.codex-glossary-term) { color: inherit; text-decoration: underline dotted; text-underline-offset: .2em; }
   .unit-reference-guide :global(a.codex-glossary-term:focus-visible) { outline: 2px solid var(--sl-color-accent-high); outline-offset: 2px; }

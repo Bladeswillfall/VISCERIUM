@@ -66,6 +66,8 @@ test('reference guide uses the same selected ordinal values as the card', () => 
     ['scale', 'Huge', 6], ['threat', 'VI', 11], ['protection', 'Standard', 5], ['mobility', 'High', 5],
   ]);
   assert.equal(rows[1].current.glossaryId, 'unit-threat-5-6');
+  assert.equal(rows[2].current.numeral, 'II');
+  assert.equal(rows[3].current.numeral, 'III');
   assert.equal(rows[1].levels[5].glossaryId, rows[1].levels[6].glossaryId);
 });
 

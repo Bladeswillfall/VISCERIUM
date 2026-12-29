@@ -87,6 +87,7 @@ function referenceScale(key, label, labels, ids, selectedIndex) {
   const levels = labels.map((value, index) => ({
     label: value,
     glossaryId: 'unit-' + key + '-' + ids[index],
+    ...(['protection', 'mobility'].includes(key) && { numeral: NUMERALS[index] }),
   }));
   return {
     key, label, levels, selectedIndex,

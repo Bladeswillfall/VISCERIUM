@@ -144,3 +144,45 @@ test('CITADEL presents anchored chronicle tabs on a deliberate era-coloured page
   expect(switched.storytellerHeight).toBeGreaterThan(switched.loreHeight);
   expect(switched.storytellerTop).toBeLessThan(switched.loreTop);
 });
+
+test('Upyr reference card and Storyteller scales share the glossary definitions', async ({ page }) => {
+  let route;
+  try {
+    route = await findVaultNoteRoute({ unit_id: 'MYR-FOL-0003', status: 'published' });
+  } catch (error) {
+    if (!String(error.message).startsWith('No Vault/Lore note matched')) throw error;
+    test.skip(true, 'Upyr has no published profile; the temporary preview may have been removed.');
+    return;
+  }
+  await page.goto(new URL(route, 'http://127.0.0.1:4321').href);
+  const card = page.getByRole('region', { name: 'Unit profile: Upyr' });
+  const threat = card.getByRole('link', { name: 'III', exact: true });
+  await expect(card).toBeVisible();
+  await expect(threat).toHaveAttribute('href', '/glossary/#unit-threat-3-4');
+  await threat.hover();
+  const tooltip = page.getByRole('tooltip', { includeHidden: true }).filter({ hasText: 'Beyond normal human parity' });
+  await expect(tooltip).toBeVisible();
+  await page.keyboard.press('Escape');
+  await threat.focus();
+  await expect(tooltip).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  const guide = page.locator('[data-unit-reference-guide]');
+  await expect(guide).toBeHidden();
+  await page.getByRole('tab', { name: 'Storyteller' }).click();
+  await expect(guide).toBeVisible();
+  await expect(guide.locator('li[aria-current="true"]')).toHaveCount(4);
+  await expect(guide.getByRole('list', { name: 'Physical scale levels' }).locator('[aria-current="true"]')).toHaveText('Human');
+  await expect(guide.getByRole('list', { name: 'Threat levels' }).locator('[aria-current="true"]')).toHaveText('III');
+  await expect(guide.getByRole('list', { name: 'Protection levels' }).locator('[aria-current="true"]')).toContainText('Light');
+  await expect(guide.getByRole('list', { name: 'Mobility levels' }).locator('[aria-current="true"]')).toContainText('Standard');
+  await expect(guide).toContainText('Beyond normal human parity');
+  await guide.getByText('All scale definitions', { exact: true }).click();
+  await expect(guide.getByText('Threat X: Existential', { exact: true })).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(guide).toBeVisible();
+  await expect(guide.getByRole('list', { name: 'Threat levels' })).toBeVisible();
+  await page.getByRole('tab', { name: 'Lore' }).click();
+  await expect(guide).toBeHidden();
+});
