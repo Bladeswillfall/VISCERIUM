@@ -24,14 +24,16 @@ const uniqueLevels = (levels: (typeof scales)[number]['levels']) =>
         <h2><GlossaryTerm id={scale.glossaryId}>{scale.label}</GlossaryTerm></h2>
         {!scale.current && <span class="unit-guide-unknown"><GlossaryTerm id="unit-unknown">Unknown</GlossaryTerm></span>}
       </div>
-      <ol class:list={["unit-guide-scale", { "unit-guide-threat-scale": scale.key === "threat" }]} style={'--unit-level-count:' + scale.levels.length} aria-label={scale.label + ' levels'}>
-        {scale.levels.map((level, index) => (
-          <li aria-current={index === scale.selectedIndex ? 'true' : undefined}>
-            <span class="unit-guide-tick" aria-hidden="true" style={'--unit-tick-opacity:' + tickOpacity(index, scale.selectedIndex)}></span>
-            <GlossaryTerm id={level.glossaryId}>{level.numeral && <span class="unit-guide-numeral"><PentadicNumeral value={level.numeral} /></span>}{level.label}</GlossaryTerm>
-          </li>
-        ))}
-      </ol>
+      <div class="unit-guide-scroll">
+        <ol class="unit-guide-scale" style={'--unit-level-count:' + scale.levels.length} aria-label={scale.label + ' levels'}>
+          {scale.levels.map((level, index) => (
+            <li aria-current={index === scale.selectedIndex ? 'true' : undefined}>
+              <span class="unit-guide-tick" aria-hidden="true" style={'--unit-tick-opacity:' + tickOpacity(index, scale.selectedIndex)}></span>
+              <GlossaryTerm id={level.glossaryId}>{level.numeral && <span class="unit-guide-numeral"><PentadicNumeral value={level.numeral} /></span>}{level.label}</GlossaryTerm>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   ))}
   <details class="unit-guide-key">
@@ -60,23 +62,29 @@ const uniqueLevels = (levels: (typeof scales)[number]['levels']) =>
   .unit-guide-heading { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
   .unit-guide-heading h2 { margin: 0; color: var(--sl-color-white); font-size: var(--sl-text-base); }
   .unit-guide-unknown { color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
+  .unit-guide-scroll { min-width: 0; max-width: 100%; overflow-x: auto; }
   .unit-guide-scale {
     display: grid;
+    width: max-content;
+    min-width: 100%;
+    box-sizing: border-box;
     grid-template-columns: repeat(var(--unit-level-count), minmax(0, 1fr));
     gap: .15rem;
     margin: .2rem 0;
-    padding: 0;
+    padding: .25rem;
     list-style: none;
     font-size: .72rem;
     font-family: var(--sl-font);
     text-align: center;
   }
-  .unit-guide-threat-scale {
-    grid-template-columns: repeat(var(--unit-level-count), minmax(4.5rem, 1fr));
-    overflow-x: auto;
-    padding: .2rem;
+  .unit-guide-scale li { min-width: 0; display: grid; align-content: start; justify-items: center; gap: .12rem; }
+  .unit-guide-scale li :global(a.codex-glossary-term) {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+    padding-inline: .25rem;
   }
-  .unit-guide-scale li { min-width: 0; display: grid; align-content: start; justify-items: center; gap: .12rem; overflow-wrap: anywhere; }
   .unit-guide-tick {
     display: grid;
     place-items: center;

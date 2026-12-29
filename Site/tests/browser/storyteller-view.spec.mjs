@@ -219,6 +219,17 @@ test('Upyr reference card and Storyteller scales share the glossary definitions'
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(guide).toBeVisible();
   await expect(guide.getByRole('list', { name: 'Threat levels' })).toBeVisible();
+  const labelsFit = await guide.locator('.unit-guide-scale li a').evaluateAll(links => links.every(link => {
+    const cell = link.closest('li').getBoundingClientRect();
+    const bounds = link.getBoundingClientRect();
+    const title = [...link.childNodes].find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+    if (!title) return false;
+    const range = document.createRange();
+    range.selectNodeContents(title);
+    return range.getClientRects().length === 1 && bounds.width <= cell.width + 1;
+  }));
+  expect(labelsFit).toBe(true);
+  await expect(ruler.locator('..')).toHaveCSS('overflow-x', 'auto');
   await page.getByRole('tab', { name: 'Lore' }).click();
   await expect(guide).toBeHidden();
 });
