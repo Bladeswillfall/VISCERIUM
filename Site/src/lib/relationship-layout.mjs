@@ -15,7 +15,9 @@ const edgeKey = edge => edge.id ?? edge.source + '-' + edge.target;
 
 function edgeLabel(edge) {
   const lines = wrapRelationshipLabel(edge.label, 23);
-  return { text: lines.join('\n'), width: Math.max(12, ...lines.map(line => line.length * 8)) + 12,
+  return { text: lines.join('\n'),
+    layoutOptions: { 'elk.edgeLabels.placement': 'CENTER', 'elk.edgeLabels.inline': 'true' },
+    width: Math.max(12, ...lines.map(line => line.length * 8)) + 12,
     height: lines.length * 16 + 8 };
 }
 
@@ -36,9 +38,9 @@ export async function layoutRelationshipGraph(graph, { direction = 'DOWN', accen
       'elk.spacing.edgeEdge': '18',
       'elk.spacing.edgeNode': '22',
       'elk.spacing.labelLabel': '12',
-      'elk.spacing.edgeLabel': '10',
-      'elk.layered.spacing.nodeNodeBetweenLayers': '70',
-      'elk.layered.spacing.edgeNodeBetweenLayers': '24',
+      'elk.spacing.edgeLabel': '4',
+      'elk.layered.spacing.nodeNodeBetweenLayers': '24',
+      'elk.layered.spacing.edgeNodeBetweenLayers': '12',
       'elk.layered.nodePlacement.strategy': 'BRANDES_KOEPF',
       'elk.layered.nodePlacement.bk.fixedAlignment': 'BALANCED',
       'elk.layered.edgeLabels.sideSelection': 'SMART_DOWN',

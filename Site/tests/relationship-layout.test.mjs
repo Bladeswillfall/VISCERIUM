@@ -41,3 +41,20 @@ test('Cytoscape segment conversion retains endpoints and right-angle bends', () 
     assert.ok(Math.abs(y - points[i+1][1]) < 0.001);
   }
 });
+
+test('a simple hierarchy has compact rank spacing and inline edge labels', async () => {
+  const graph = {
+    nodes: [{ id: 'A', title: 'Source' }, { id: 'B', title: 'Target' }],
+    edges: [{ source: 'A', target: 'B', label: 'Transformation' }],
+  };
+  const result = await layoutRelationshipGraph(graph);
+  const route = result.edges['A-B'];
+  const gap = result.nodes.B[1] - result.nodes.A[1] - (result.nodeSizes.A[1] + result.nodeSizes.B[1]) / 2;
+  assert.ok(gap <= 110, 'a short labelled edge should not create an oversized rank gap');
+  const [x, y] = route.label;
+  assert.ok(route.points.slice(1).some(([bx, by], i) => {
+    const [ax, ay] = route.points[i];
+    return (Math.abs(ax - bx) < 0.001 && Math.abs(x - ax) < 2 && y >= Math.min(ay, by) - 2 && y <= Math.max(ay, by) + 2)
+      || (Math.abs(ay - by) < 0.001 && Math.abs(y - ay) < 2 && x >= Math.min(ax, bx) - 2 && x <= Math.max(ax, bx) + 2);
+  }), 'the label centre should lie on its connector');
+});
