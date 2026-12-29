@@ -26,8 +26,8 @@ type RelationshipGraphData = {
   relationTypes?: { id: string; label: string; count: number }[];
 };
 
-const graph = (Astro.props as { graph?: RelationshipGraphData }).graph
-  ?? { nodes: [], edges: [], relationTypes: [] };
+const { graph: suppliedGraph, embedded = false } = Astro.props as { graph?: RelationshipGraphData; embedded?: boolean };
+const graph = suppliedGraph ?? { nodes: [], edges: [], relationTypes: [] };
 const { t } = Astro.locals;
 const locale = Astro.currentLocale ?? DEFAULT_LOCALE;
 const messages = {
@@ -50,8 +50,9 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
 ---
 
 <section
-  class="relationship-explorer"
+  class:list={['relationship-explorer', embedded && 'relationship-explorer--embedded']}
   data-relationship-explorer
+  data-relationship-embedded={embedded ? 'true' : undefined}
   data-focus-enter-label={t('viscerium.common.enterFocusMode')}
   data-focus-exit-label={t('viscerium.common.exitFocusMode')}
   data-focus-enter-text={t('viscerium.common.focus')}
@@ -81,7 +82,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
           <span>{t('viscerium.relationship.layout')}</span>
           <select data-relationship-layout>
             <option value="cose">{t('viscerium.relationship.network')}</option>
-            <option value="dagre">{t('viscerium.relationship.hierarchy')}</option>
+            <option value="dagre" selected={embedded}>{t('viscerium.relationship.hierarchy')}</option>
           </select>
         </label>
 
@@ -172,7 +173,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
           <span>{t('viscerium.relationship.layout')}</span>
           <select data-relationship-layout>
             <option value="cose">{t('viscerium.relationship.network')}</option>
-            <option value="dagre">{t('viscerium.relationship.hierarchy')}</option>
+            <option value="dagre" selected={embedded}>{t('viscerium.relationship.hierarchy')}</option>
           </select>
         </label>
         <button type="button" class="relationship-explorer__reset" data-relationship-reset>{t('viscerium.relationship.resetGraph')}</button>
@@ -305,6 +306,8 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
       template,
     );
 
+    const embedded = root.dataset.relationshipEmbedded === 'true';
+    const fitPadding = embedded ? 18 : 78;
     const mobileQuery = explorationMobileQuery();
     const details = root.querySelector<HTMLElement>('[data-relationship-details]');
     const inspector = root.querySelector<HTMLDialogElement>('[data-relationship-inspector]');
@@ -350,14 +353,14 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
             color: text,
             label: 'data(label)',
             'font-family': 'Atkinson Hyperlegible Next, system-ui, sans-serif',
-            'font-size': 10.5,
+            'font-size': embedded ? 13 : 10.5,
             'font-weight': 600,
             'text-valign': 'center',
             'text-halign': 'center',
             'text-wrap': 'wrap',
             'text-max-width': '126px',
             width: 112,
-            height: 38,
+            height: embedded ? 46 : 38,
             padding: '9px',
             'overlay-opacity': 0,
           },
@@ -396,7 +399,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
             color: muted,
             'text-opacity': 1,
             'font-family': 'Atkinson Hyperlegible Next, system-ui, sans-serif',
-            'font-size': 8.5,
+            'font-size': embedded ? 10.5 : 8.5,
             'font-weight': 400,
             'min-zoomed-font-size': 6.5,
             'text-outline-color': canvasBackground,
@@ -454,7 +457,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
         { selector: 'edge.is-muted', style: { opacity: .12 } },
       ],
       layout: {
-        name: 'cose',
+        name: embedded ? 'preset' : 'cose',
         animate: false,
         padding: 72,
         nodeRepulsion: 16500,
@@ -671,11 +674,11 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
       clearHover();
       const name = currentLayout();
       const options = name === 'dagre'
-        ? { name: 'dagre', rankDir: 'LR', rankSep: 145, nodeSep: 86, edgeSep: 38, padding: 72, animate: false }
+        ? { name: 'dagre', rankDir: embedded ? 'TB' : 'LR', rankSep: embedded ? 52 : 145, nodeSep: embedded ? 34 : 86, edgeSep: embedded ? 16 : 38, padding: embedded ? 18 : 72, animate: false }
         : { name: 'cose', animate: false, padding: 72, nodeRepulsion: 16500, idealEdgeLength: 210, edgeElasticity: 80, gravity: 0.24, componentSpacing: 140 };
       cy.elements(':visible').layout(options).run();
       layoutRelation = currentRelation();
-      cy.fit(cy.elements(':visible'), 78);
+      cy.fit(cy.elements(':visible'), fitPadding);
     };
 
     const applyRelationFilter = () => {
@@ -697,7 +700,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
       else updateContext();
       // A complete network layout already contains positions for every filter.
       // Hierarchies and layouts calculated on subsets still need reflow.
-      if (currentLayout() === 'cose' && !layoutRelation) cy.fit(cy.elements(':visible'), 78);
+      if (currentLayout() === 'cose' && !layoutRelation) cy.fit(cy.elements(':visible'), fitPadding);
       else runLayout();
     };
 
@@ -798,7 +801,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
     root.querySelectorAll<HTMLElement>('[data-relationship-search-shell]').forEach(bindSearch);
     const resetExplorer = () => {
       relationFilters.forEach((control) => { control.value = ''; });
-      layoutSelects.forEach((control) => { control.value = 'cose'; });
+      layoutSelects.forEach((control) => { control.value = embedded ? 'dagre' : 'cose'; });
       root.querySelectorAll<HTMLInputElement>('[data-relationship-search]').forEach((input) => { input.value = ''; });
       root.querySelectorAll<HTMLElement>('[data-relationship-search-results]').forEach((results) => {
         results.hidden = true;
@@ -815,13 +818,17 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
 
     const resizeGraph = () => {
       cy.resize();
-      cy.fit(cy.elements(':visible'), 78);
+      cy.fit(cy.elements(':visible'), fitPadding);
     };
-    bindExplorationFocus(root, () => requestAnimationFrame(resizeGraph));
+    if (!embedded) bindExplorationFocus(root, () => requestAnimationFrame(resizeGraph));
 
     const observer = new ResizeObserver(resizeGraph);
     observer.observe(canvas);
     root.dataset.relationshipReady = 'true';
+    if (embedded) {
+      cy.resize();
+      runLayout();
+    }
   }
 
   function bootRelationshipExplorers() {

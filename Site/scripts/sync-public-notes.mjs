@@ -8,6 +8,7 @@ import { attributionRouteForAsset, attributionSlugForAsset } from '../src/lib/im
 import { pageEra, resolveContextualTarget, validEntityId } from '../src/lib/era-context.mjs';
 import siteConfig from '../site.config.mjs';
 import { requiresCodexMdx, transformCodexFormatting } from './codex-formatting.mjs';
+import { hasRelationshipTree, transformRelationshipTrees } from './relationship-tree.mjs';
 import {
   markdownQuotePrefixAt,
   parseObsidianImageEmbed,
@@ -410,8 +411,8 @@ function parseInlineCalendarSpec(id, spec) {
   return normaliseCalendarBlock(block);
 }
 
-function mdxImportPath(outFile) {
-  let relative = path.relative(path.dirname(outFile), calendarComponentPath).replace(/\\/g, '/');
+function mdxImportPath(outFile, componentPath = calendarComponentPath) {
+  let relative = path.relative(path.dirname(outFile), componentPath).replace(/\\/g, '/');
   if (!relative.startsWith('.')) relative = `./${relative}`;
   return relative;
 }
@@ -468,7 +469,8 @@ function transformCalendarShortcodes(content, parsed, currentFile, outFile) {
 }
 
 async function convertContent(content, currentFile, parsed, outFile, outputRequiresMdx) {
-  let converted = stripDataviewBlocks(content).replace(/^%%[\s\S]*?%%\s*/gm, '');
+  const relationshipTree = transformRelationshipTrees(content);
+  let converted = stripDataviewBlocks(relationshipTree.content).replace(/^%%[\s\S]*?%%\s*/gm, '');
   converted = await rewriteMarkdownImages(converted, currentFile);
   const embeds = [...converted.matchAll(/!\[\[([^\]]+)\]\]/g)];
   for (const match of embeds.reverse()) {
@@ -513,13 +515,16 @@ async function convertContent(content, currentFile, parsed, outFile, outputRequi
     jsx: outputRequiresMdx,
   });
 
-  return transformCalendarShortcodes(converted, parsed, currentFile, outFile);
+  const calendar = transformCalendarShortcodes(converted, parsed, currentFile, outFile);
+  if (!relationshipTree.used) return calendar;
+  const component = path.resolve(siteRoot, 'src/components/graphs/RelationshipGraph.astro');
+  return { content: `import RelationshipGraph from '${mdxImportPath(outFile, component)}';\n\n${calendar.content}`, used: true };
 }
 
 for (const { file, parsed, slug, sourcePath } of publicNotes) {
   const sourceRepoPath = toPosixPath(path.relative(repoRoot, file));
   const sourceIsMdx = path.extname(file).toLowerCase() === '.mdx';
-  const shortcodeRequiresMdx = hasCalendarShortcodes(parsed.content);
+  const shortcodeRequiresMdx = hasCalendarShortcodes(parsed.content) || hasRelationshipTree(parsed.content);
   const extension = sourceIsMdx || shortcodeRequiresMdx || requiresCodexMdx(parsed.content) ? '.mdx' : '.md';
   const outFile = path.join(outDir, `${slug}${extension}`);
   const frontmatterAssets = {};

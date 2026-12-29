@@ -115,6 +115,37 @@ Once the Myrkild's shadow has cast itself upon a host, an eerie equilibrium may 
 > 
 > The 7 Nadirs of Sin are simply constructs from an extremely potent strain of their Myrkild species. These entities possess a unique twist upon their telepathic communion, bridging much greater distances to converse with their kin. Beyond mere words, they may also seize control of their brethren, seeing through the eyes of others and forcibly executing their malevolent will.
 
+### Formation and development
+
+```mermaid
+flowchart TD
+%% codex-relationship-tree
+U["Uravand cell"]
+M["Myrkild cell"]
+C["Cellular accumulation"]
+P["Purespawn"]
+E["Myrkild ecology and carriers"]
+X["Host exposure"]
+I["Infested host"]
+T["Mutated construct"]
+L["Host consumed"]
+K["Kildhornd"]
+H["Hornd-bound"]
+U -->|Species mutation| M
+M -->|Replication| C
+C -->|Independent formation| P
+M -->|Viable cells| E
+C -->|Environmental growth| E
+E -->|Transmission vector| X
+P -->|Encounter| X
+T -->|Further exposure| X
+X -->|Compatible route and colonisation| I
+I -->|Successful transformation| T
+I -->|No viable construct| L
+C -->|Specialised construct| K
+K -->|Mediated symbiosis| H
+```
+
 ## [Icon:wyrd] The Drowning of Resonance
 
 Though the Naranor bend the The Wyrdweave through precise bio-mechanical harmonics, the Myrkild are a fouled and wayward inheritor of that same design principle. They do not shape Resonance with elegance, nor do they wield it as Resonants do by tearing and spending its strands. Rather, the Myrkild emit crude, broken harmonic patterns - dissonant standing interferences that smother, desynchronise and muddy nearby Resonance. These suppressive emissions are often called dead-waves by scholars and chamberwrights. The Naranor’s harmonics are a choir; the Myrkild’s are its rotted echo.

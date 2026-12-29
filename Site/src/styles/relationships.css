@@ -348,3 +348,35 @@ body .sl-markdown-content .relationship-explorer__empty h2::after {
     min-height: 32rem;
   }
 }
+
+/* Inline relationship trees use the same graph, palette and accessible list. */
+.relationship-explorer--embedded .relationship-explorer__toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+.relationship-explorer--embedded .relationship-explorer__toolbar :is(.relationship-search, .relationship-control),
+.relationship-explorer--embedded .relationship-explorer__mobile-controls {
+  display: none;
+}
+.relationship-explorer--embedded .relationship-explorer__frame {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  max-width: 100%;
+}
+.relationship-explorer--embedded .relationship-explorer__canvas {
+  min-height: 0;
+  height: clamp(31rem, 90vw, 44rem);
+}
+.relationship-explorer--embedded .relationship-explorer__details {
+  grid-column: 1;
+  grid-row: auto;
+  max-height: none;
+  border-inline-start: 0;
+  border-top: 1px solid var(--codex-border);
+}
+.relationship-explorer--embedded .relationship-explorer__list {
+  grid-column: 1;
+}
+.relationship-explorer--embedded .relationship-explorer__reset {
+  width: auto;
+}
