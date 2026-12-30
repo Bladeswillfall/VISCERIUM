@@ -32,7 +32,7 @@
 .codex-article-view-switcher[data-era-style='e1'] .codex-article-view-tabs::before {
   inset: 0 0 3px;
   z-index: 2;
-  background: linear-gradient(to top, rgb(0 0 0 / .72), transparent 12px);
+  background: linear-gradient(to top, color-mix(in oklch, var(--codex-shadow-color) 18%, transparent), transparent 12px);
   mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
 }
 
@@ -57,7 +57,7 @@
   border: 0;
   background: none !important;
   box-shadow: none !important;
-  filter: drop-shadow(2px 2px 2px rgb(0 0 0 / .45)) !important;
+  filter: drop-shadow(2px 2px 2px color-mix(in oklch, var(--codex-shadow-color) 18%, transparent)) !important;
   transform: none !important;
   transition:
     block-size 140ms ease,
@@ -91,7 +91,7 @@
   block-size: 3.15rem;
   z-index: 3;
   padding-inline: 1.9rem !important;
-  filter: drop-shadow(5px 0 3px rgb(0 0 0 / .8)) !important;
+  filter: drop-shadow(5px 0 3px color-mix(in oklch, var(--codex-shadow-color) 18%, transparent)) !important;
 }
 
 .codex-article-view-switcher[data-era-style='e1'] .codex-article-view-tab[aria-selected='true']::after {
