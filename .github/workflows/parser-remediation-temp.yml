@@ -29,8 +29,14 @@ jobs:
       - name: Generate compatible parser upgrades
         run: |
           npm pkg set 'overrides.postcss-selector-parser=7.1.8'
+          npm pkg set 'overrides.svgo.css-select=7.0.0' 'overrides.svgo.css-what=8.1.0'
           npm update hast-util-from-html svgo --package-lock-only --ignore-scripts --no-audit --no-fund
           git diff -- package.json package-lock.json
           npm ls --package-lock-only postcss-selector-parser parse5 domutils css-what svgo hast-util-from-html
+      - name: Install candidate dependency tree
+        run: npm ci --no-audit --no-fund
+      - name: Check SVGO selector compatibility
+        run: |
+          node --input-type=module -e 'import { optimize } from "svgo"; const out = optimize("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\"><style>g > path.x { fill: red }</style><g><path class=\"x\" d=\"M0 0h16v16H0z\"/></g></svg>"); if (!out.data.includes("red") && !out.data.includes("#f00")) throw Error(out.data); console.log(out.data)'
       - name: Audit resulting lockfile
         run: npm audit --json
