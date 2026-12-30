@@ -1,0 +1,19 @@
+---
+import { pentadicGlyphs } from '../lib/unit-scales.mjs';
+interface Props { value: string | number; }
+const { value } = Astro.props;
+const text = String(value);
+const glyph = pentadicGlyphs[text];
+---
+{glyph ? (
+  <span class="pentadic-numeral">
+    <svg viewBox="0 0 24 24" width="1.15em" height="1.4em" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="round" data-pentadic={text}><path d={glyph} /></svg>
+    <span class="pentadic-text">{text}</span>
+  </span>
+) : text}
+<style>
+  /* Keep the screen-reader label inside its glyph, including within scrolling rulers. */
+  .pentadic-numeral { position: relative; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; }
+  .pentadic-numeral svg { display: block; flex-shrink: 0; }
+  .pentadic-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+</style>

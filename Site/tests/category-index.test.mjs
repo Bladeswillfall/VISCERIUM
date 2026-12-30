@@ -183,3 +183,36 @@ test('an authored category keeps its content when category navigation is generat
     await rm(docsDir, { recursive: true, force: true });
   }
 });
+
+test('Myrkildicary indexes group across origins by morphotype and Bestiary indexes retain biological folders', async () => {
+  const docsDir = await mkdtemp(path.join(os.tmpdir(), 'viscerium-biological-index-'));
+  try {
+    for (const [slug, title, type, morphotype] of [
+      ['eras/citadel/myrkildicary/mutated/anthropomorphic/upyr', 'Upyr', 'myrkild-unit', 'anthropomorphic'],
+      ['eras/citadel/myrkildicary/purespawn/anthropomorphic/doppelwight', 'Doppelwight', 'myrkild-unit', 'anthropomorphic'],
+      ['eras/citadel/myrkildicary/purespawn/environmental/thornlock', 'Thornlock', 'myrkild-unit', 'environmental'],
+      ['myrkildicary/myrkild', 'Myrkild', 'species', ''],
+      ['eras/smog/myrkildicary/mutated/anthropomorphic/other', 'SMOG example', 'myrkild-unit', 'anthropomorphic'],
+      ['eras/citadel/bestiary/birds/sigdfugl', 'Sigdfugl', 'species', ''],
+      ['eras/citadel/bestiary/mammals/voraegir', 'Voraegir', 'species', ''],
+    ]) {
+      const target = path.join(docsDir, slug + '.md');
+      await mkdir(path.dirname(target), { recursive: true });
+      await writeFile(target, fixture({ slug, title, type }).replace('type: ' + type, 'type: ' + type + '\nmorphotype: ' + JSON.stringify(morphotype)));
+    }
+    await execFileAsync(process.execPath, ['scripts/generate-category-pages.mjs'], {
+      cwd: process.cwd(), env: { ...process.env, VISCERIUM_DOCS_DIR: docsDir },
+    });
+    const myrkild = await readFile(path.join(docsDir, 'eras', 'citadel', 'myrkildicary', 'index.md'), 'utf8');
+    const universal = await readFile(path.join(docsDir, 'myrkildicary', 'index.md'), 'utf8');
+    assert.match(universal, />Myrkild<\/a>/);
+    assert.doesNotMatch(universal, /Upyr|SMOG example/);
+    assert.doesNotMatch(myrkild, /SMOG example/);
+    assert.match(myrkild, /## Anthropomorphic[\s\S]*Doppelwight[\s\S]*Upyr[\s\S]*## Environmental[\s\S]*Thornlock/);
+    assert.doesNotMatch(myrkild, /## Bestial/);
+    const bestiary = await readFile(path.join(docsDir, 'eras', 'citadel', 'bestiary', 'index.md'), 'utf8');
+    assert.match(bestiary, /## Birds[\s\S]*Sigdfugl[\s\S]*## Mammals[\s\S]*Voraegir/);
+  } finally {
+    await rm(docsDir, { recursive: true, force: true });
+  }
+});

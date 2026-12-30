@@ -1,0 +1,17 @@
+---
+import { glossaryVariables } from '../lib/glossary.mjs';
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const entry = glossaryVariables.get(id);
+---
+{entry?.definition ? (
+  <a class="codex-glossary-term" href={'/glossary/#' + entry.id}
+    data-smart-tooltip={entry.definition}
+    data-glossary-term={entry.term}
+    data-glossary-syllabification={entry.syllabification}
+    data-glossary-pronunciation={entry.pronunciation}
+    data-glossary-phonetic-pronunciation={entry.phoneticPronunciation}
+    data-glossary-part-of-speech={entry.partOfSpeech}><slot /></a>
+) : <slot />}

@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { createSidebarTargetResolver } from '../lib/sidebar-links.ts';
+import { resolveFrontmatterReference } from '../lib/frontmatter-reference.mjs';
+import { attributionRouteForAsset } from '../lib/image-attribution.ts';
+
+interface Props {
+  docs: CollectionEntry<'docs'>[];
+  sidebarImage?: string;
+  descriptionId: string;
+}
+const { docs, sidebarImage, descriptionId } = Astro.props;
+const { starlightRoute, t } = Astro.locals;
+const entry = starlightRoute.entry.data;
+const imageDetailHref = attributionRouteForAsset(sidebarImage) ?? resolveFrontmatterReference(entry.imagePage, {
+  resolveWikilink: createSidebarTargetResolver(docs, entry.era),
+});
+const imageAlt = entry.decorativeImage === true ? '' : [
+  entry.alt ?? `${entry.title} image`,
+  entry.imageText ? t('viscerium.sidebar.imageText', { text: entry.imageText, interpolation: { escapeValue: false } }) : undefined,
+].filter(Boolean).join('; ');
+const imageDescription = [entry.imageDescription, entry.imageText ? `Text shown in image: ${entry.imageText}` : undefined]
+  .filter(Boolean).join(' ');
+const imageDescriptionId = imageDescription ? descriptionId : undefined;
+const artworkTitle = entry.imageTitle ?? (entry.type === 'image' ? entry.title : undefined);
+const artworkArtist = entry.artist ?? entry.credit;
+---
+
+{sidebarImage && (
+  <div class="codex-sidebar-artwork">
+    {imageDetailHref ? (
+      <a class="codex-sidebar-image-link" href={imageDetailHref} aria-label={t('viscerium.sidebar.openImage', { title: artworkTitle ?? entry.title, interpolation: { escapeValue: false } })}>
+        <img class="codex-sidebar-image" src={sidebarImage} alt={imageAlt} aria-describedby={imageDescriptionId} loading="lazy" decoding="async" />
+      </a>
+    ) : (
+      <img class="codex-sidebar-image" src={sidebarImage} alt={imageAlt} aria-describedby={imageDescriptionId} loading="lazy" decoding="async" />
+    )}
+    {imageDescription && <p id={imageDescriptionId} class="codex-sr-only">{imageDescription}</p>}
+    {(artworkTitle || artworkArtist) && (
+      <div class="codex-sidebar-art-caption">
+        {artworkTitle && <p class="codex-sidebar-art-title">{artworkTitle}</p>}
+        {artworkArtist && <p class="codex-sidebar-art-artist">{t('viscerium.sidebar.by', { name: artworkArtist, interpolation: { escapeValue: false } })}</p>}
+      </div>
+    )}
+  </div>
+)}

@@ -60,3 +60,18 @@ test('Community opt-outs do not require an ID', () => {
   assert.equal(validate([record('legacy', { giscus: false })]).valid, true);
   assert.equal(validate([record('structural', { type: 'category' })]).valid, true);
 });
+
+test('published Myrkild units belong to the Myrkildicary, not the Bestiary', () => {
+  const profile = { type: 'myrkild-unit', era: 'CITADEL', morphotype: 'anthropomorphic', community: false };
+  const misplaced = validate([record('Eras/CITADEL/Bestiary/Example', profile)]);
+  assert.equal(misplaced.valid, false);
+  assert.match(misplaced.errors.join('\n'), /must live beneath its era's Myrkildicary/);
+  assert.equal(validate([record('Eras/CITADEL/Myrkildicary/Mutated/Anthropomorphic/Example', profile)]).valid, true);
+  assert.equal(validate([record('Myrkildicary/Mutated/Anthropomorphic/Example', { ...profile, era: 'Universal' })]).valid, true);
+  assert.equal(validate([record('Myrkildicary/Mutated/Anthropomorphic/Example', profile)]).valid, false);
+  assert.equal(validate([record('Eras/SMOG/Myrkildicary/Mutated/Anthropomorphic/Example', profile)]).valid, false);
+  assert.equal(validate([record('Eras/CITADEL/Myrkildicary/Mutated/Anthropomorphic/CITADEL/Example', profile)]).valid, false);
+  assert.equal(validate([record('Eras/CITADEL/Bestiary/Example', { ...profile, type: 'species' })]).valid, true);
+  assert.match(validate([record('Eras/CITADEL/Myrkildicary/Mutated/Bestial/Example', profile)]).errors.join('\n'), /folder must match morphotype/);
+  assert.match(validate([record('Eras/CITADEL/Myrkildicary/Mutated/Unclassified/Example', { ...profile, morphotype: 'unclassified' })]).errors.join('\n'), /known morphotype/);
+});

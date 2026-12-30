@@ -1,4 +1,8 @@
 ---
+import UnitReferenceGuide from './UnitReferenceGuide.astro';
+import type { selectSidebarUnitProfile } from '../lib/unit-reference-card.mjs';
+interface Props { profile?: ReturnType<typeof selectSidebarUnitProfile>; }
+const { profile } = Astro.props;
 const { starlightRoute } = Astro.locals;
 const { t } = Astro.locals;
 const eraStyle = starlightRoute.entry.data.eraStyle;
@@ -46,6 +50,7 @@ const eraStyle = starlightRoute.entry.data.eraStyle;
     hidden
     data-codex-storyteller-panel
   >
+    {profile && <UnitReferenceGuide profile={profile} />}
     <div class="codex-storyteller-content" data-codex-storyteller-content></div>
   </section>
 </div>
@@ -120,6 +125,16 @@ const eraStyle = starlightRoute.entry.data.eraStyle;
     };
   }
 
+  function takeStorytellerNodes(lorePanel: HTMLElement): Node[] {
+    const start = findBoundary(lorePanel, 'start');
+    const end = findBoundary(lorePanel, 'end');
+    if (!start || !end) return [];
+    const nodes = collectBetween(start, end);
+    start.parentNode?.removeChild(start);
+    end.parentNode?.removeChild(end);
+    return nodes;
+  }
+
   function initialiseStorytellerSwitcher() {
     const roots = [...document.querySelectorAll<HTMLElement>('[data-codex-view-root]')];
     if (!roots.length) {
@@ -141,22 +156,19 @@ const eraStyle = starlightRoute.entry.data.eraStyle;
         || !(storytellerContent instanceof HTMLElement)
         || !tabs.length) continue;
 
-      const start = findBoundary(lorePanel, 'start');
-      const end = findBoundary(lorePanel, 'end');
-      if (!start || !end) continue;
-
-      const storytellerNodes = collectBetween(start, end);
+      const storytellerNodes = takeStorytellerNodes(lorePanel);
       const hasStoryteller = storytellerNodes.some(isMeaningfulStorytellerNode);
-      start.parentNode?.removeChild(start);
-      end.parentNode?.removeChild(end);
+      const hasGuide = Boolean(storytellerPanel.querySelector('[data-unit-reference-guide]'));
 
-      if (!hasStoryteller) {
+      if (!hasStoryteller && !hasGuide) {
         for (const node of storytellerNodes) node.parentNode?.removeChild(node);
         continue;
       }
 
       for (const node of storytellerNodes) storytellerContent.append(node);
-      storytellerContent.classList.add('sl-markdown-content');
+      // Both article views occupy the same reading lane, not the title container.
+      storytellerContent.classList.add(...[...lorePanel.classList].filter((name) => name !== 'e-content'));
+      lorePanel.after(storytellerPanel);
       root.hidden = false;
 
       const lorePanelId = lorePanel.id || 'codex-lore-panel';
@@ -388,8 +400,10 @@ const eraStyle = starlightRoute.entry.data.eraStyle;
   }
 
   .codex-storyteller-panel {
-    max-width: 52rem;
-    padding-block-start: 1.5rem;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
   }
 
   .codex-storyteller-content > :first-child {
