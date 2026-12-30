@@ -49,7 +49,7 @@ test('Lore is the default and Storyteller replaces the canonical article body wi
   await expect(loreTab).toHaveAttribute('aria-selected', 'false');
   await expect(loreBody).toBeHidden();
   await expect(storytellerPanel).toBeVisible();
-  await expect(storytellerPanel.getByRole('heading', { name: 'Storyteller View' })).toBeVisible();
+  await expect(storytellerPanel.getByRole('heading', { name: 'Storyteller View', exact: true })).toHaveCount(0);
   await expect(storytellerPanel.getByRole('heading', { name: 'Recognisable presence' })).toBeVisible();
   await expect(storytellerPanel.getByRole('heading', { name: 'Current agenda' })).toBeVisible();
   await expect(storytellerPanel.getByRole('heading', { name: 'Resources and limits' })).toBeVisible();
@@ -194,6 +194,18 @@ test('UNIT reference card and Storyteller scales share the glossary definitions'
   await expect(guide).toBeHidden();
   await page.getByRole('tab', { name: 'Storyteller' }).click();
   await expect(guide).toBeVisible();
+  const referenceTabs = await page.locator('.codex-article-view-tabs').boundingBox();
+  const referenceGuide = await guide.boundingBox();
+  expect(referenceTabs).not.toBeNull();
+  expect(referenceGuide).not.toBeNull();
+  expect(referenceGuide.y - (referenceTabs.y + referenceTabs.height)).toBeLessThanOrEqual(24);
+  const storyContent = page.locator('[data-codex-storyteller-content]');
+  await expect(storyContent.getByRole('heading', { name: 'Storyteller View', exact: true })).toHaveCount(0);
+  const referenceTable = await storyContent.getByRole('table').boundingBox();
+  const afterTable = await storyContent.getByText('After the reference table.', { exact: true }).boundingBox();
+  expect(referenceTable).not.toBeNull();
+  expect(afterTable).not.toBeNull();
+  expect(afterTable.y - (referenceTable.y + referenceTable.height)).toBeGreaterThanOrEqual(8);
   await expect(guide.locator('li[aria-current="true"]')).toHaveCount(4);
   await expect(guide.getByRole('list', { name: 'Physical scale levels' }).locator('[aria-current="true"]')).toHaveText('Human');
   await expect(guide.getByRole('list', { name: 'Threat levels' }).locator('[aria-current="true"]')).toContainText('Severe');
@@ -249,7 +261,7 @@ test('UNIT reference card and Storyteller scales share the glossary definitions'
   await expect(ruler.locator('..')).toHaveCSS('overflow-x', 'auto');
   await guide.getByText('All scale definitions', { exact: true }).click();
   const guideBounds = await guide.boundingBox();
-  const headingBounds = await page.getByRole('heading', { name: 'Storyteller View', exact: true }).boundingBox();
+  const headingBounds = await page.locator('[data-codex-storyteller-content] p').filter({ hasText: 'After the reference table.' }).boundingBox();
   const cardBounds = await card.boundingBox();
   expect(guideBounds).not.toBeNull();
   expect(headingBounds).not.toBeNull();

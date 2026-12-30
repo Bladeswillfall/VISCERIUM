@@ -80,75 +80,48 @@ Among the Zărava Voivodeships there are those who would sooner nourish the retu
 AI-assisted working draft for creator review and layout testing. Not approved for publication or canon.
 :::
 
-An Upyr makes a good first encounter with Gluttony. Introduce it whilst the characters are still somewhere they consider habitable. A missing ewe is a small enough matter to bring strangers together, particularly when the owner can ill afford another loss. What they find may have belonged to a neighbouring household.
+An Upyr makes a good first encounter with Gluttony. Introduce it amongst farms, villages or ruins, where the characters still expect to find shelter. Missing livestock, displaced carcasses and the wet sounds of feeding may betray its presence. Disturbed graves and wasting sickness alone prove little. An Upyr need not have a colony nearby.
 
-Use the Upyr for rural investigations, desperate livestock hunts or the outer reaches of a Myrkild infestation. The creature can be the principal danger of an isolated adventure or one of several hazards encountered near a subterranean colony.
+### Encounter behaviour
 
-### Running the encounter
+Upyrs learn feeding routines, but retain no human identity. They act according to hunger, prey and immediate danger, not as disciplined soldiers. Decide whether a cornered specimen abandons its meal or persists.
 
-| Property | Table use |
+### Actions
+
+| Action | Effect |
 | --- | --- |
-| Threat II · Dangerous | A prepared knight or experienced hunter can prevail against one adult, but injury and infestation remain serious risks. |
-| Human scale · Light protection | Adult human-sized body; ordinary weapons remain relevant. |
-| Standard mobility · Melee | Close-range predator; use terrain, shelter and approach routes when staging the encounter. |
-| Predatory · Animalistic | Learns routines and feeding cues. Cannot converse, bargain as a person or recall its host's life. |
+| Ambush | Waits near familiar feeding grounds. Give attentive characters a chance to detect it. |
+| Bite | The nested, worm-like mouth inflicts injury and may introduce viable Myrkild-bearing parasites. |
+| Seize and drag | Attempts to pull captured prey into shelter. Allow attempts to break free. |
+| Parasitic feeding | Continued feeding on seized prey threatens further injury and exposure. Companions may intervene. |
+| Compulsive feeding | Preoccupation with food may allow characters to withdraw or reposition. |
+| Contest the kill | Competes with other Upyrs over scarce food, sometimes turning upon its own kind. |
+| Worm spill | A ruptured Redbelly releases blood and worms, creating a local contamination hazard. |
 
-#### Actions and behaviour
+### Counterplay
 
-| Action | Fictional effect and adjudication |
-| --- | --- |
-| Ambush | The Upyr waits near a successful feeding ground. Give attentive characters a chance to notice signs before resolving surprise under the chosen rules. |
-| Bite | The Upyr uses its nested, worm-like mouth appendage to inflict injury and may introduce viable Myrkild-bearing parasites. Resolve injury and exposure separately. |
-| Seize and drag | When the Upyr has hold of prey it may try to pull it into shelter. Resolve the attempt and opportunities to break free using the game's normal restraint and movement rules. |
-| Parasitic feeding | The Upyr feeds upon prey it has already seized, the worm-like appendage working at the wound. Continued feeding threatens further injury and exposure. Give the victim an opportunity to break free or companions to intervene. |
-| Compulsive feeding | A carcass or accessible prey may hold its attention. Characters may exploit this to withdraw or reposition; food is no guarantee of safety. |
-| Contest the kill | Several Upyr may compete over scarce food, tolerate one another or turn upon their own kind. Run their actions according to the circumstances rather than as a disciplined pack. |
-| Worm spill (Redbelly only) | If the distended abdomen ruptures, blood and parasitic worms spill from the membrane. Treat the spilled material as a local exposure hazard, not an automatic infection or a deliberate ranged attack. |
+- Fire is effective, though surrounding property may burn. Daylight, salt, invitations and holy symbols provide no reliable protection. Familiar sounds may attract conditioned specimens.
+- Resolve injury, exposure, infestation and transformation separately. Viable Gluttony-bearing bacteria or worms require a compatible route into the body. Make visible contamination apparent; even remains can harbour living parasites.
+- Whelps are smaller and weaker, able to shelter beneath floorboards. Redbellies are impaired when climbing or pursuing prey.
 
-For an ordinary Upyr, choose actions according to hunger, immediate prey and danger. If the characters gain the upper hand, decide whether the particular creature abandons its meal or persists. A fixed morale rule has not been established.
-
-#### Exposure and counterplay
-
-- **Fire:** An established Myrkild weakness. Apply the chosen game's fire rules and account for the danger to surrounding property.
-- **Infestation:** Determine whether viable Gluttony-bearing bacteria or parasites reached a compatible route of entry. Resolve exposure, colonisation and transformation separately. A successful attack is not automatic infestation; an afflicted host does not necessarily become an Upyr. Contaminated remains may still pose a hazard after the encounter. Where living worms remain in a carcass or spilled material, make their presence apparent to characters who examine it. Resolve subsequent exposure only if the relevant carriers find a compatible route into a host.
-- **Folklore:** Daylight is no reliable refuge. Salt, invitations, bells and holy symbols grant no inherent protection. Familiar sounds may nevertheless draw a conditioned specimen towards expected food.
-
-#### Variations
-
-| Variation | Encounter adjustment |
-| --- | --- |
-| Whelp · Threat I (Minor) | A competent farmer with a pitchfork and makeshift shield may prevail, at real risk. Smaller and weaker than an adult; can shelter in confined spaces. |
-| Redbelly · Threat II (Dangerous) | Engorgement impairs climbing and pursuit. Rupture may release parasite-bearing material, creating a separate exposure hazard. |
-
-These are individual ratings. Whelps and Redbellies remain variations of the Upyr, rather than separate UNIT profiles.
-
-#### Groups and infestations
-
-| Encounter | Illustrative Threat | Expected response |
+| Encounter | Threat | Expected response |
 | --- | --- | --- |
-| Lone Whelp | I · Minor | A competent farmer with improvised equipment may prevail. |
-| Lone adult or Redbelly | II · Dangerous | A prepared knight or experienced hunter can prevail at risk. |
-| 2–4 adults | III · Severe | An experienced knight faces serious danger; coordinated hunters are preferable. |
-| 5 or more adults | IV · Severe | A lone knight is in genuine trouble. An organised armed response may be necessary. Unprepared villagers may be overwhelmed. |
-| Established colony | V or higher · Apex or above | Specialist hunters or a larger organised response may be necessary, depending on the colony's composition and extent. |
+| Whelp | I · Minor | Competent farmer with improvised equipment. |
+| Adult / Redbelly | II · Dangerous | Prepared knight or experienced hunter. |
+| 2–4 adults | III · Severe | Coordinated hunters preferable. |
+| 5+ adults | IV · Severe | Organised armed response may be needed. |
+| Colony | V+ · Apex or higher | Specialist response, depending on composition. |
 
-The group examples describe possible encounters, not fixed ratings based on headcount. Assess terrain, surprise, numbers, coordination, equipment and other constructs. A lone Upyr remains dangerous, and several feeding together need not behave as a disciplined pack.
+Group ratings are illustrative, not fixed headcount thresholds. Consider terrain, surprise, coordination and other constructs.
 
-### Before the creature appears
+### Adventure seeds
 
-Offer clues that reward investigation. A missing animal may leave an empty enclosure; a carcass may be found away from the pasture where it was taken. Guttural feeding sounds can betray an occupied cellar. A familiar voice may draw a creature from a hiding place, but that response gives no proof of retained humanity.
+**The last ewe.** A starving farmer refuses to discard his last sheep's contaminated carcass. Finding the predator will not feed his family.
 
-Keep alternative explanations in play. Gravewights can disturb burial grounds; ordinary illness may be mistaken for infestation. An Upyr can hunt alone without any larger colony nearby.
+**Behind the door.** Neighbours suspect a family of concealing an afflicted child. Decide whether their fears are justified.
 
-### Encounters and adventure seeds
+**Bells at the sanctuary.** The Crimson Novena feeds a captive Redbelly whilst the village starves. Offerings and the feeding bell may help shape an encounter.
 
-| Situation | How to use it |
-| --- | --- |
-| The last ewe | A farmer has found a carcass bearing strange growths. His family cannot afford to discard the meat. The characters may be asked to find the predator, but the fate of the meat remains their problem even if the hunt succeeds. |
-| Behind the door | Neighbours suspect a household of concealing an afflicted relative. Determine whether the suspicion is justified before play. The family may refuse help for fear of losing the person they are trying to protect. An encounter with a Whelp is one possible outcome, not a certainty. |
-| Bells at the sanctuary | The Crimson Novena feeds a captive Redbelly whilst the surrounding households endure shortages. The characters might investigate a disappearance, recover supplies or negotiate with the faithful. The bell used to announce offerings can become a meaningful cue when the creature is encountered. |
-| Beneath the hamlet | An Upyr retreats towards ruins where other Gluttony constructs may shelter. Decide whether this is a lone lair or the edge of an established colony. Gravewights, Wyrmlings and Purespawn are separate complications, not a mandatory encounter roster. |
-
-If the characters kill the creature, consider what remains unresolved: contaminated material, an afflicted household, the loss of winter food or a congregation that still intends to feed its objects of worship. Give them room to pursue those problems without requiring another combat encounter.
+**Beneath the hamlet.** A hunt leads into ruins where Gravewights, Wyrmlings or Purespawn may lurk. Decide whether the lair is isolated or part of a colony.
 
 <!-- viscerium:storyteller:end -->
