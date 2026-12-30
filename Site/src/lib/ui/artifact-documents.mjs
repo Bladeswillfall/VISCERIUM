@@ -255,12 +255,10 @@ function createCitadelPageTurn({root,stage,previous,next,getPages,getCurrent,com
 }
 
 
-function rememberOpenArtifactNote(paper) {
-  if (!paper) return null;
-  const button = paper.querySelector('.cx-artifact-note-trigger[aria-expanded="true"]');
+function rememberArtifactNote(button) {
   const anchor = button?.previousElementSibling;
   if (!anchor?.dataset.note) return null;
-  return {note:anchor.dataset.note, text:anchor.textContent, focused:button === document.activeElement};
+  return {note:anchor.dataset.note, text:anchor.textContent};
 }
 
 function findArtifactNotePage(pages,note) {
@@ -269,13 +267,11 @@ function findArtifactNotePage(pages,note) {
     .some(anchor => anchor.dataset.note === note.note && anchor.textContent === note.text));
 }
 
-function restoreOpenArtifactNote(paper,note) {
+function findArtifactNoteButton(paper,note) {
   if (!paper || !note) return;
   const anchor = [...paper.querySelectorAll('.cx-artifact-anchor')]
     .find(item => item.dataset.note === note.note && item.textContent === note.text);
-  const button = anchor?.nextElementSibling;
-  button?.click();
-  if (note.focused) button?.focus({preventScroll:true});
+  return anchor?.nextElementSibling;
 }
 
 let artifactInstanceSequence = 0;
@@ -450,7 +446,11 @@ export function installArtifactDocuments(scope = document) {
       if (disposed) return;
       if (view !== 'rendered') {pendingFontRepagination = true;return;}
       pageTurn?.cancel(true);
-      const expandedNote = rememberOpenArtifactNote(pages[current]?.paper);
+      const currentPaper = pages[current]?.paper;
+      const expandedNote = rememberArtifactNote(currentPaper?.querySelector('.cx-artifact-note-trigger[aria-expanded="true"]'));
+      const active = document.activeElement;
+      const focusedNote = active?.matches('.cx-artifact-note-trigger') && currentPaper?.contains(active)
+        ? rememberArtifactNote(active) : null;
       const selectedUnit = pages[current]?.first ?? 0;
       const measuredWidth = Math.round(stage.getBoundingClientRect().width) || Math.min(620,Math.round(root.getBoundingClientRect().width));
       if (!measuredWidth) return;
@@ -495,11 +495,14 @@ export function installArtifactDocuments(scope = document) {
       for (const page of pages) prepareAnchors(page.paper);
       const preservedPage = pages.findIndex(page => page.first <= selectedUnit && page.last >= selectedUnit);
       current = Math.max(0,preservedPage);
+      const focusedPage = findArtifactNotePage(pages,focusedNote);
       const notePage = findArtifactNotePage(pages,expandedNote);
-      if (notePage >= 0) current = notePage;
+      if (focusedPage >= 0) current = focusedPage;
+      else if (notePage >= 0) current = notePage;
       pages.forEach((page,index) => page.paper.setAttribute('aria-label',label + ', leaf ' + (index+1) + ' of ' + pages.length));
       render();
-      restoreOpenArtifactNote(pages[current].paper,expandedNote);
+      findArtifactNoteButton(pages[current].paper,expandedNote)?.click();
+      findArtifactNoteButton(pages[current].paper,focusedNote)?.focus({preventScroll:true});
     }
 
     function schedule(reason = 'fonts') {

@@ -70,6 +70,15 @@ test('desktop annotations stay accessible even when no marginal copy fits',async
   await page.keyboard.press('Escape');
   await expect(fallback).toHaveAttribute('aria-expanded','false');
   await expect(fallback).toBeFocused();
+
+  // A later font or layout update must not discard focus on the closed note.
+  const oldTrigger=await fallback.elementHandle();
+  await artifact.locator('.cx-artifact-stage').evaluate(stage => stage.dispatchEvent(new Event('artifact:repaginate')));
+  await expect.poll(() => oldTrigger.evaluate(node=>node.isConnected)).toBe(false);
+  await expect(fallback).toHaveAttribute('aria-expanded','false');
+  await expect(fallback).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(fallback).toHaveAttribute('aria-expanded','true');
 });
 
 test('mobile manuscript keeps notes attached and preserves plain-text fallback',async ({page}) => {

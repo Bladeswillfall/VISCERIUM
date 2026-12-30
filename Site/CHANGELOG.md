@@ -55,6 +55,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Fixed
 
+- Preserve keyboard focus on manuscript annotations when the page layout is recalculated.
+
 - Removed unwanted spacing inside era-primer map artwork links so the maps fill their frames edge-to-edge ([#365](https://github.com/Bladeswillfall/VISCERIUM/pull/365)).
 
 - Serve Codex and artefact fonts from the site instead of sending browser requests to Google Fonts.
