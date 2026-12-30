@@ -442,26 +442,7 @@ export function installArtifactDocuments(scope = document) {
       }
     }
 
-    function paginate() {
-      if (disposed) return;
-      if (view !== 'rendered') {pendingFontRepagination = true;return;}
-      pageTurn?.cancel(true);
-      const currentPaper = pages[current]?.paper;
-      const expandedNote = rememberArtifactNote(currentPaper?.querySelector('.cx-artifact-note-trigger[aria-expanded="true"]'));
-      const active = document.activeElement;
-      const focusedNote = active?.matches('.cx-artifact-note-trigger') && currentPaper?.contains(active)
-        ? rememberArtifactNote(active) : null;
-      const selectedUnit = pages[current]?.first ?? 0;
-      const measuredWidth = Math.round(stage.getBoundingClientRect().width) || Math.min(620,Math.round(root.getBoundingClientRect().width));
-      if (!measuredWidth) return;
-      width = measuredWidth;
-      pages = [];
-      noteCount = 0;
-      stage.style.minHeight='';
-      stage.style.removeProperty('--citadel-stack-height');
-      delete stage.dataset.stack;
-      stage.replaceChildren();
-      if (!units.length) {render(); return;}
+    function buildLeaves() {
       let leaf = makePaper(1,width), pageFirst = 0, onPage = 0;
       for (let i=0;i<units.length;i++) {
         const unit = units[i];
@@ -493,6 +474,29 @@ export function installArtifactDocuments(scope = document) {
         stage.dataset.stack=pages.length>1?'multiple':'single';
       }
       for (const page of pages) prepareAnchors(page.paper);
+    }
+
+    function paginate() {
+      if (disposed) return;
+      if (view !== 'rendered') {pendingFontRepagination = true;return;}
+      pageTurn?.cancel(true);
+      const currentPaper = pages[current]?.paper;
+      const expandedNote = rememberArtifactNote(currentPaper?.querySelector('.cx-artifact-note-trigger[aria-expanded="true"]'));
+      const active = document.activeElement;
+      const focusedNote = active?.matches('.cx-artifact-note-trigger') && currentPaper?.contains(active)
+        ? rememberArtifactNote(active) : null;
+      const selectedUnit = pages[current]?.first ?? 0;
+      const measuredWidth = Math.round(stage.getBoundingClientRect().width) || Math.min(620,Math.round(root.getBoundingClientRect().width));
+      if (!measuredWidth) return;
+      width = measuredWidth;
+      pages = [];
+      noteCount = 0;
+      stage.style.minHeight='';
+      stage.style.removeProperty('--citadel-stack-height');
+      delete stage.dataset.stack;
+      stage.replaceChildren();
+      if (!units.length) {render(); return;}
+      buildLeaves();
       const preservedPage = pages.findIndex(page => page.first <= selectedUnit && page.last >= selectedUnit);
       current = Math.max(0,preservedPage);
       const focusedPage = findArtifactNotePage(pages,focusedNote);
