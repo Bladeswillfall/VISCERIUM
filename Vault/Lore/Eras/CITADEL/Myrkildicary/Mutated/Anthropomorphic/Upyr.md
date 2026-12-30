@@ -40,71 +40,73 @@ tags: ["myrkild","unit","citadel","gluttony","folklore"]
 AI-assisted working draft for creator review and layout testing. Not approved for publication or canon.
 :::
 
-A sheepfold built to keep out wolves offers little protection against something that still possesses a man's hands. It is often the sheep that go missing first, taken from the outlying farms before much of the land bears any outward sign of corruption.
+A sheepfold built to keep out wolves offers little protection against something that still possesses a man's hands. It is often the sheep that go missing first. A farmer might blame wolves until he finds the half-eaten remains of his flock in the cellar of an abandoned house.
 
-The Upyr is a feral construct of Gluttony, born of human infestation. They are principally associated with the temperate lands of Voldrith, though wherever the parasites of Gluttony find their way into human flesh, there is the possibility of an Upyr.
+Upyr are feral constructs of Gluttony, made from human flesh. They are most often spoken of in the temperate lands of Voldrith, though the parasites from which they arise are found elsewhere upon Harth.
 
 ## The wasting flesh
 
-The [[Myrkild|Myrkild of Gluttony]] travel within bacteria and parasites. A cut sustained whilst hunting or amongst infested flora may admit them into the body. Much depends upon the strain and the conditions within the host. Many of the afflicted are consumed without giving rise to a construct at all.
+A man comes home from the woods with a torn sleeve and a little blood on his arm. He may think nothing of it. Should the wound harbour bacteria or worms bearing the [[Myrkild|Myrkild of Gluttony]], there is every chance that he will die of the infestation. Under the right conditions, certain strains give rise to an Upyr.
 
-A newly formed Upyr may still bear some resemblance to the person from whom it was made. Within days, the wasting of the flesh can make even that difficult to recognise. Unlike the [[Kildhornd|Hornd-bound]], the Upyr has no human consciousness left within it.
+There may be enough of the man's face left for his wife to recognise him. In the days that follow, the flesh wastes and the skin draws thin across the bones. There is no man left in there to recognise her. In this respect, the Upyr differs from the [[Kildhornd|Hornd-bound]].
 
-Their limbs are long and gaunt, the gums receding until much of the teeth stand bare. As the jaw distends, a slick, worm-like appendage unfurls from within the mouth and bites into the flesh of its prey. Beneath the pallid skin of the torso, worms can be seen moving amongst the ribs. There is a putrid sweetness to the breath of an Upyr, even whilst it feeds upon fresh meat. Blood is particularly sought, though other organic matter will suffice. The limbs remain wasted however much the beast eats; it is the belly that swells.
+The gums shrink from the teeth, leaving the yellow roots exposed. Through the skin of the chest one may see worms writhing between the ribs, gorging themselves upon what remains of the innards.
+
+When an Upyr feeds, the jaw spreads and a slick, worm-like mouth thrusts out from within it, fastening upon the meat. Its breath reeks of rot. Blood is what it seeks above all else, though it will feed upon other organic matter. It may gorge itself until the belly is fit to burst, and still have the arms of a man who has not eaten in weeks.
 
 ### Whelps
 
-An infestation of Gluttony may give rise to smaller Upyr from the bodies of children. Known to some hunters as Whelps, these lack the strength of the larger specimens, though their slight build affords them access to the spaces beneath floorboards and amongst old masonry. They may sustain themselves upon vermin in the absence of larger prey.
+Children may succumb to the same infestation. Hunters call the smaller Upyr Whelps. A Whelp can crawl beneath loose floorboards or through gaps in a crumbling wall where a grown Upyr could not follow. A few rats may suffice to keep it fed for a time.
 
-There are families who keep an afflicted child behind a locked door, insisting that the little one is poorly. A Whelp may come when called by its mother, having learnt to associate her voice with food. That familiarity offers her little protection.
+There are families who keep an afflicted child behind a locked door and tell the neighbours that the little one is poorly. A mother may call to her child and find that it still comes to the sound of her voice. She has been bringing it food.
 
-Whether Whelps continue to grow remains uncertain.
+Whether Whelps continue to grow is unknown.
 
 ### Redbellies
 
-Redbellies are Upyr which have eaten to such an extent that the belly hangs beneath the wasted ribcage, a heavy sac of blood. Through the taut membrane one may see knots of worms amongst the dark vessels. The belly sways with each step, hampering the creature in its pursuit of prey and making climbing particularly arduous.
+Where there is plenty to eat, one may find an Upyr so gorged that its belly hangs like a sack of blood beneath the ribs. Hunters call these Redbellies. The skin has stretched to a thin, taut membrane through which the dark vessels and knots of worms are plain to see. The weight drags upon the creature as it walks and makes a poor climber of it.
 
-They are more readily found where nourishment is plentiful, or amongst those specimens kept and fed by the faithful. The blood sustains the infestation for a time and may attract other hungry Gluttony constructs. Should the membrane give way, the blood pours from the belly in a thick, worm-ridden slurry. There may yet be living Myrkild amongst the filth.
+Such a belly can sustain the parasites for a time. Other hungry Gluttony constructs may feed upon it in turn. Should the sac burst, out comes a foul mass of blood and writhing worms. The filth may harbour living Myrkild even after the beast is dead.
 
-Whether prolonged engorgement can permanently alter an Upyr's anatomy remains unknown.
+It is not known whether an Upyr can remain in this state permanently.
 
 ## Feeding grounds
 
-An Upyr will often return to a place where it has fed before. They learn the habits of their prey, wait in ambush and may drag a carcass into a ditch or the shelter of a cellar. From such places one may hear the low, guttural sounds of feeding, punctuated by the wet sucking of the mouth within the mouth. Much of the carcass may have been stripped of flesh by the time it is found, its remains fouled by the parasites.
+An Upyr remembers where it has fed. It may lie in wait for the shepherd who comes to tend his flock, or return to a farm where the animals have been left unattended. It often drags its meal into a ditch or a cellar. The grunting and wet suck of its feeding may be heard from within, long after the struggles of its prey have ceased. What remains of the carcass is foul with worms.
 
-Where food is plentiful, several Upyr may feed together or hunt in loose company. Where it is scarce, they drive one another from the carcass. Some will feed upon their own kind.
+Several Upyr may feed together where meat is plentiful. When there is little left, they will fight over the scraps and sometimes eat one another. A lone beast can be brought down by a capable hunter; half a dozen of the bastards in the dark of a cellar is another matter. Villagers caught unprepared by such a gathering stand little chance.
 
-A hamlet emptied of its inhabitants can remain of use to the Myrkild. There may be Whelps amongst the floorboards, Gravewights in the burial grounds and Wyrmlings in the passages beneath. The more discerning [[Purespawn]] may exert influence over Upyr in their territories. It is seldom apparent to those hunting the creatures above ground how much lies beneath them.
+In an abandoned hamlet there may be Whelps beneath the floorboards, Gravewights in the burial grounds and Wyrmlings in the passages below. Some of the more cunning [[Purespawn]] make use of Upyr in their territories. A hunter who puts down a lone beast need not find any others, though there are places where the killing of one is the least of his troubles.
 
 ## A lean winter
 
-There is seldom much to spare amongst the outlying farms. The loss of a cow before winter takes milk from a household; the loss of a horse during the harvest may leave a family unable to bring in its crop. Bringing the livestock within the settlement means finding somebody to tend them amongst those already burdened with the harvest and the keeping of watch.
+A lost cow means no milk. Lose a horse at harvest and there may be grain left rotting in the field for want of a beast to haul it. Bringing the livestock in from the pastures means finding somebody to watch them when every able pair of hands is wanted elsewhere.
 
-A man who finds the carcass of his last ewe has a choice to make. He can leave it to rot or take it home. A hungry family may be persuaded that the strange growths upon the flesh can be cut away.
+A man finds his last ewe dead in a ditch. He can leave what remains to the worms or carry it home to a hungry family. There is little comfort in telling a starving man his meat is fouled.
 
-A wasting illness in one house is a matter of concern to every house along the road, though there are many ailments which have nothing to do with the Myrkild.
+When somebody in the village begins to waste away, there is no shortage of neighbours with an opinion as to how it came about.
 
 ## The returned dead
 
-There are tales of the dead returning to their families. A familiar face at a window, or a creature drawn to the call of a relative, has been enough to convince some that the deceased lives on in the thing before them.
+The tales of the returned dead often begin with somebody recognising a face. Perhaps they saw it at a window, or heard of a beast that came when called by the name of a man long since buried.
 
-In one village bells are said to keep the Upyr from the door. Elsewhere the same sound may bring one to feed. Salt is laid upon thresholds; some believe that an Upyr must be invited inside. The first light of dawn offers little assurance of safety, though the sun has a greater effect upon Purespawn.
+In one village they ring bells to ward off Upyr. In another, the damned things come running at the sound. Salt is laid at the threshold, and there are those who swear the beast cannot enter a house uninvited. An Upyr may feed in broad daylight, though the sun is harder upon Purespawn.
 
-Of the precautions taken against the returned dead, the burning of their remains owes rather more to the nature of the Myrkild than to the rite itself. Where the bereaved will not relinquish a body to the fire, a wasting sickness or the disturbance of a grave can bring neighbours to their door. Some of the graves opened in search of an Upyr contain nothing more than the dead.
+Fire will do more for the dead than any bowl of salt. Getting a family to part with the body is another matter. A grave torn open by some scavenger, or a neighbour taken ill, may be reason enough for the bereaved to find a mob at their door. Many a grave opened in search of an Upyr contains nothing but a corpse.
 
 ## The Crimson Novena
 
-Among the Zărava Voivodeships, congregations of the Crimson Novena may regard the Upyr with reverence. Offerings are left at lairs, and specimens may be kept within their sanctuaries. A Whelp concealed by one household may be received by the faithful in another. To the faithful, the swollen belly of a Redbelly may be a sign of abundance. The stench of old blood hangs about the places where these creatures are fed, and the flesh left to them may writhe with worms whilst the families outside count the handfuls of grain left in their stores.
+Among the Zărava Voivodeships, there are congregations of the Crimson Novena who leave offerings at the lairs of Upyr. Some keep the creatures in their sanctuaries. A Whelp hidden away in shame by one family may be received with reverence by the faithful.
 
-A captive Upyr may learn to associate the ringing of a bell with the arrival of an offering. There need be no distinction, in the eyes of the beast, between the flesh brought before it and that of the hand which brings it.
+The belly of a well-fed Redbelly is a thing of abundance to them. Old blood stinks in the places where it is fed; scraps of flesh lie crawling with worms, and outside there are folk counting out the last of their grain. The ringing of a bell may bring the beast to its meal. It cares little whether it feeds upon the offering or the hand that brings it.
 
-The more intelligent Purespawn may find some use for the faithful. Whether Boleth, Nadir of Gluttony, has ever acknowledged the Novena remains unknown.
+There are Purespawn with enough wit to find a use for such worshippers. Whether Boleth, Nadir of Gluttony, has ever acknowledged the Novena is not known.
 
 ## Countermeasures
 
-Upyr may hunt in daylight. Neither salt, religious symbols nor the ringing of bells affords any inherent protection. Fire remains effective against the Myrkild, though the handling of parasite-bearing remains and contaminated matter carries its own risk.
+Sunlight will not keep an Upyr from feeding, nor will a holy symbol turn it aside. Fire is effective against the Myrkild, though the filth left behind a slain Upyr may still bear live parasites.
 
-A bite is only one possible means of exposure. Gluttony-bearing bacteria or parasites must find their way into the body. A wound sustained amongst infested flora or in a struggle with a Purespawn may admit them just as readily as an Upyr's bite, provided the relevant carriers are present.
+A bite is not a certainty of infestation. The bacteria or worms carrying Gluttony must find their way into the body, be it through a bite, a wound sustained amongst infested flora or one suffered in a struggle with Purespawn. The danger does not end with the death of the beast.
 
 <!-- viscerium:storyteller:start -->
 
