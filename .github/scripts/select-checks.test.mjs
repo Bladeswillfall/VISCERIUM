@@ -51,6 +51,13 @@ test('feature changes run only their functional browser specs', () => {
     checks: only('unit', 'build', 'browser'),
     browserSpecs: specs('graph'),
   });
+  for (const file of ['Site/src/lib/relationship-layout.mjs', 'Site/src/lib/elk-layout.mjs']) {
+    const plan = selectPlan([file]);
+    assert.deepEqual(plan.checks, only('unit', 'build', 'browser'), file);
+    for (const spec of ['tests/browser/exploration-accessibility.spec.mjs', 'tests/browser/myrkild-development-tree.spec.mjs']) {
+      assert.ok(plan.browserSpecs.includes(spec), file + ': ' + spec);
+    }
+  }
   assert.deepEqual(selectPlan(['Site/src/pages/maps/[id].astro']), {
     checks: only('build', 'browser'),
     browserSpecs: specs('atlas'),
@@ -132,7 +139,7 @@ test('browser and Axe test-file edits run their specs', () => {
     checks: only('build'), browserSpecs: [],
   });
   assert.deepEqual(selectPlan(['Site/tests/browser/graph.spec.mjs']), {
-    checks: only('build', 'browser'), browserSpecs: specs('graph'),
+    checks: only('build', 'browser'), browserSpecs: ['tests/browser/graph.spec.mjs'],
   });
   assert.deepEqual(selectPlan(['Site/tests/browser/graph-label-contrast.spec.mjs']), {
     checks: only('build', 'browser'), browserSpecs: ['tests/browser/graph-label-contrast.spec.mjs'],

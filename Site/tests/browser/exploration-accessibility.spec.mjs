@@ -198,19 +198,28 @@ test('relationship context follows hover, selection and keyboard navigation with
       positions: Object.fromEntries(cy.nodes().map((node) => [node.id(), node.position()])),
     };
   });
+  // Font arrival and ResizeObserver can refit the canvas between reading a
+  // rendered position and moving the pointer. Recompute on each hover attempt.
+  await page.evaluate(async () => { await document.fonts.ready; });
+  const hoverTarget = async (id, label) => {
+    let position;
+    await expect(async () => {
+      await page.mouse.move(1, 1);
+      position = await point(id);
+      await page.mouse.move(position.x, position.y);
+      await expect(hint).toHaveText(label, { timeout: 750 });
+      await expect(hint).toBeVisible({ timeout: 750 });
+    }).toPass({ timeout: 5000 });
+    return position;
+  };
   const before = await snapshot();
-  const a = await point('A');
-  await page.mouse.move(a.x, a.y);
-  await expect(hint).toHaveText('Review A · Faction');
-  await expect(hint).toBeVisible();
+  const a = await hoverTarget('A', 'Review A · Faction');
   await expect.poll(snapshot).toEqual({
     active: ['A'], context: ['A', 'B', 'ab'], muted: ['C', 'D', 'cd'], positions: before.positions,
   });
   await page.mouse.click(a.x, a.y);
   await expect(details.getByRole('heading')).toHaveText('Review A');
-  const edge = await point('cd');
-  await page.mouse.move(edge.x, edge.y);
-  await expect(hint).toHaveText('Rivalry: Review C ↔ Review D');
+  await hoverTarget('cd', 'Rivalry: Review C ↔ Review D');
   await expect.poll(snapshot).toMatchObject({ active: ['cd'], context: ['C', 'D', 'cd'], positions: before.positions });
   await expect(details.getByRole('heading')).toHaveText('Review A');
   await page.mouse.move(1, 1);
@@ -233,9 +242,7 @@ test('relationship context follows hover, selection and keyboard navigation with
   await expect(root).not.toHaveAttribute('data-relationship-layout-pending', 'true');
   await expect(toolbar.locator('[data-relationship-layout]')).toHaveValue('elk');
   await canvas.scrollIntoViewIfNeeded();
-  const hierarchyNode = await point('A');
-  await page.mouse.move(hierarchyNode.x, hierarchyNode.y);
-  await expect(hint).toHaveText('Review A · Faction');
+  const hierarchyNode = await hoverTarget('A', 'Review A · Faction');
   await page.mouse.click(hierarchyNode.x, hierarchyNode.y);
   const otherType = await canvas.evaluate((element) => element._cyreg.cy.$id('cd').data('type'));
   await filter.selectOption(otherType);
