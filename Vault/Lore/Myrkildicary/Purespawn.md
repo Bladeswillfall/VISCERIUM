@@ -12,6 +12,7 @@ tags:
   - Myrkild
   - Purespawn
 related:
+  - "[[Constructs]]"
   - "[[Myrkild]]"
 ---
 

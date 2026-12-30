@@ -15,6 +15,7 @@ tags:
   - Species
 era: Universal
 related:
+  - "[[Constructs]]"
   - "[[Kildhornd]]"
   - "[[Purespawn]]"
 word_count: 3020
@@ -117,6 +118,8 @@ Once the Myrkild's shadow has cast itself upon a host, an eerie equilibrium may 
 > Constructs are best defined as the being that is formed by an amalgamation of Myrkild. These often horrific creatures bear individuality derived from their species, yet their minds interlace within a tight-knit network. They share thoughts and dark whispers across their Myrkild kin. Calling such unnatural, inhuman beings _"Demons"_ is an easy stretch for the mind.
 > 
 > The 7 Nadirs of Sin are simply constructs from an extremely potent strain of their Myrkild species. These entities possess a unique twist upon their telepathic communion, bridging much greater distances to converse with their kin. Beyond mere words, they may also seize control of their brethren, seeing through the eyes of others and forcibly executing their malevolent will.
+>
+> See [[Constructs]] for the classification of these beings.
 
 ### Formation and development
 
