@@ -44,35 +44,33 @@ A sheepfold built to keep out wolves offers little protection against something 
 
 ## The wasting flesh
 
-A man may come home from the woods with little more than a cut on his arm, through which bacteria or worms bearing the [[Myrkild|Myrkild of Gluttony]] have entered his flesh. Many of the afflicted perish, though certain strains, under the right conditions, give rise to an *Upyr*. Unlike the [[Kildhornd|Hornd-bound]], these creatures retain nothing of their former selves.
-
-Their gums recede, exposing the yellow roots of the teeth, and beneath their pallid skin the innards writhe with Myrkild worms. When feeding, a slick, worm-like appendage lined with rings of teeth thrusts forth from the mouth. They gorge themselves upon blood until their bellies are fit to burst, though their limbs remain those of a starved man. Other organic matter will suffice when blood is scarce. The skin often continues to rot and wither until it is but taut leathery parchment upon the gaunt frame. The Myrkild within consume the form itself; where a colony is present, the biomass is brought back for greater constructs to be made.
+A man may come home from the woods with little more than a cut on his arm, through which bacteria or worms bearing the [[Myrkild|Myrkild of Gluttony]] have entered his flesh. Many of the afflicted perish, though certain strains, under the right conditions, give rise to an *Upyr*. The gums recede, exposing the yellow roots of the teeth, and beneath the pallid skin the innards writhe with Myrkild worms. Unlike the [[Kildhornd|Hornd-bound]], these creatures retain nothing of their former selves.
 
 ### Whelps
 
-Hunters call those Upyrs made from children Whelps. Smaller and weaker than their adult counterparts, they can crawl beneath floorboards and through gaps in old masonry, subsisting upon rats when larger prey is scarce. A mother who keeps an afflicted child behind a locked door may take some comfort in the fact that it still comes when called. She has been bringing it food. Whether Whelps continue to grow is unknown.
+Hunters call those Upyrs made from children Whelps. Smaller and weaker than their adult counterparts, they can crawl beneath floorboards and through gaps in old masonry, subsisting upon rats when larger prey is scarce. Whether Whelps continue to grow is unknown. A mother who keeps an afflicted child behind a locked door may take some comfort in the fact that it still comes when called. She has been bringing it food.
+
+## An insatiable appetite
+
+Blood is what the Upyr seek above all else, though other organic matter will suffice. When feeding, a slick, worm-like appendage lined with rings of teeth thrusts forth from the mouth. They remember where they have fed, lying in wait for shepherds and dragging their prey into ditches and cellars, where the wet suck of their feeding may be heard long after its struggles have ceased.
+
+Upyrs may hunt together when meat is plentiful, though they will often fight over scraps and sometimes eat one another. A capable hunter can bring down a lone beast; half a dozen of the bastards in the dark of a cellar is another matter.
 
 ### Redbellies
 
-Where meat is plentiful, one may find an Upyr whose belly hangs like a sack of blood beneath the ribs. Hunters call these Redbellies. Knots of Myrkild worms are visible through the taut membrane, the weight of the belly making pursuit and climbing difficult. Should the sac burst, out comes a foul mass of blood and writhing worms, the filth harbouring living Myrkild even after the beast is dead. Other Gluttony constructs may feed upon them. Whether engorgement can become permanent is unknown.
+Where there is plenty to eat, the belly of an Upyr may swell until it hangs like a sack of blood beneath the ribs, though the limbs remain those of a starved man. Hunters call these Redbellies. Knots of Myrkild worms are visible through the taut membrane, the weight of the belly making pursuit and climbing difficult. Should the sac burst, out comes a foul mass of blood and writhing worms, the filth harbouring living Myrkild even after the beast is dead. Whether engorgement can become permanent is unknown.
 
-## Feeding grounds
-
-Upyrs remember where they have fed. They lie in wait for shepherds and drag their prey into ditches and cellars, where the wet suck of their feeding may be heard long after its struggles have ceased. They may hunt together when food is plentiful, though they will often fight over scraps and sometimes eat one another. A capable hunter can bring down a lone beast; half a dozen of the bastards in the dark of a cellar is another matter.
-
-In abandoned hamlets they may be found amongst [[Gravewight|Gravewights]] and [[Wyrmling|Wyrmlings]], sometimes under the influence of cunning [[Purespawn]]. The loss of a horse at harvest or a cow before winter may be ruinous to the neighbouring farms. A man who finds his last ewe dead and crawling with worms may yet carry the carcass home. There is little comfort in telling a starving man his meat is fouled.
+Even amongst the well-fed, the skin often continues to rot and wither until it is but taut leathery parchment upon the gaunt frame. Other Gluttony constructs may feed upon the Redbellies, and the Myrkild within eventually consume the wasted form itself. Where a colony is present, the biomass is brought back for greater constructs to be made. In abandoned hamlets, Upyrs may be found amongst [[Gravewight|Gravewights]] and [[Wyrmling|Wyrmlings]], sometimes under the influence of cunning [[Purespawn]].
 
 ## The returned dead
 
-A familiar face at a window has led many to believe their dead have returned. In one village they ring bells to ward off Upyr; in another, the damned things come running at the sound. Salt and holy symbols afford no protection, nor need the beast be invited inside. Fire will do more for the dead than any bowl of salt, though a family may be loath to surrender a body to the flames. Many a grave opened by fearful neighbours contains nothing but a corpse.
+The loss of a horse at harvest or a cow before winter may be ruinous to the neighbouring farms. A man who finds his last ewe dead and crawling with worms may yet carry the carcass home. There is little comfort in telling a starving man his meat is fouled. A bite is only one means of infestation; living carriers must find their way into the body, be it through a wound sustained amongst infested flora or contact between broken skin and fouled remains.
+
+When a wasting sickness takes hold in a household, a familiar face glimpsed at a window may lend credence to tales of the returned dead. In one village they ring bells to ward off Upyr; in another, the damned things come running at the sound. Salt and holy symbols afford no protection, nor need the beast be invited inside. Upyrs may feed in broad daylight, though the sun is harder upon Purespawn. Fire will do more for the dead than any bowl of salt, though a family may be loath to surrender a body to the flames. Many a grave opened by fearful neighbours contains nothing but a corpse.
 
 ## The Crimson Novena
 
-Among the Zărava Voivodeships, congregations of the Crimson Novena leave offerings at the lairs of Upyr and may keep them in their sanctuaries. To the faithful, the swollen belly of a Redbelly is a sign of abundance. Old blood stinks and scraps of flesh lie crawling with worms whilst folk outside count out the last of their grain. A bell may bring the beast to feed upon the offering or the hand that brings it. Whether Boleth, Nadir of Gluttony, has ever acknowledged these worshippers is not known.
-
-## Countermeasures
-
-Upyrs feed in daylight, though the sun is harder upon Purespawn. Fire remains effective against the Myrkild. A bite need not result in infestation, for living carriers must find their way into the body. Wounds sustained amongst infested flora or other constructs may harbour the same parasites, as may the remains of a slain Upyr.
+Among the Zărava Voivodeships there are those who would sooner nourish the returned dead than consign them to the flames. Congregations of the Crimson Novena leave offerings at the lairs of Upyr and may keep them in their sanctuaries. To the faithful, the swollen belly of a Redbelly is a sign of abundance. Old blood stinks and scraps of flesh lie crawling with worms whilst folk outside count out the last of their grain. A bell may bring the beast to feed upon the offering or the hand that brings it. Whether Boleth, Nadir of Gluttony, has ever acknowledged these worshippers is not known.
 
 <!-- viscerium:storyteller:start -->
 
