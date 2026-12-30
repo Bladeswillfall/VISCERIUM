@@ -23,7 +23,7 @@ test('image attribution routes are deterministic', () => {
 test('core image surfaces resolve attribution links', async () => {
   const sources = await Promise.all([
     readFile(new URL('../src/components/CodexPageTitle.astro', import.meta.url), 'utf8'),
-    readFile(new URL('../src/components/CodexPageSidebar.astro', import.meta.url), 'utf8'),
+    // Sidebar and mobile card artwork attribution is covered by the browser test.
     readFile(new URL('../src/components/era/EraPrimer.astro', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/start-here/StartHerePrimer.astro', import.meta.url), 'utf8'),
     readFile(new URL('../src/components/degel-system/DegelSystemExplorer.astro', import.meta.url), 'utf8'),

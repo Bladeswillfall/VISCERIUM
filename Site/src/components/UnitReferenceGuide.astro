@@ -1,0 +1,136 @@
+---
+import GlossaryTerm from './GlossaryTerm.astro';
+import PentadicNumeral from './PentadicNumeral.astro';
+import { glossaryVariables } from '../lib/glossary.mjs';
+import { unitReferenceScales } from '../lib/unit-reference-card.mjs';
+import type { selectSidebarUnitProfile } from '../lib/unit-reference-card.mjs';
+
+interface Props {
+  profile: NonNullable<ReturnType<typeof selectSidebarUnitProfile>>;
+}
+const { profile } = Astro.props;
+const scales = unitReferenceScales(profile);
+// Keep the selected segment and its immediate neighbours at full strength.
+const tickOpacity = (index: number, selected: number) => selected < 0
+  ? 1
+  : Math.max(.08, .5 ** Math.max(0, Math.abs(index - selected) - 1));
+const uniqueLevels = (levels: (typeof scales)[number]['levels']) =>
+  [...new Set(levels.map((level) => level.glossaryId))].map((id) => glossaryVariables.get(id));
+---
+<section class="unit-reference-guide" aria-label={`Unit reference: ${profile.title}`} data-unit-reference-guide>
+  {scales.map((scale) => (
+    <section class="unit-guide-row" aria-label={scale.label}>
+      <div class="unit-guide-heading">
+        <h2><GlossaryTerm id={scale.glossaryId}>{scale.label}</GlossaryTerm></h2>
+        {!scale.current && <span class="unit-guide-unknown"><GlossaryTerm id="unit-unknown">Unknown</GlossaryTerm></span>}
+      </div>
+      <div class="unit-guide-scroll">
+        <ol class="unit-guide-scale" style={'--unit-level-count:' + scale.levels.length} aria-label={scale.label + ' levels'}>
+          {scale.levels.map((level, index) => (
+            <li aria-current={index === scale.selectedIndex ? 'true' : undefined}>
+              <span class="unit-guide-tick" aria-hidden="true" style={'--unit-tick-opacity:' + tickOpacity(index, scale.selectedIndex)}></span>
+              <GlossaryTerm id={level.glossaryId}>{level.numeral && <span class="unit-guide-numeral"><PentadicNumeral value={level.numeral} /></span>}{level.label}</GlossaryTerm>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  ))}
+  <details class="unit-guide-key">
+    <summary>All scale definitions</summary>
+    {scales.map((scale) => (
+      <section>
+        <h2>{scale.label}</h2>
+        <dl>
+          {uniqueLevels(scale.levels).map((entry) => entry && (
+            <div><dt>{entry.term}</dt><dd>{entry.definition}</dd></div>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </details>
+</section>
+
+<style>
+  .unit-reference-guide {
+    margin-block-end: 1rem;
+    padding-block-end: .5rem;
+    border-block-end: 1px solid var(--codex-border);
+    color: var(--sl-color-text);
+  }
+  .unit-guide-row { padding-block: .2rem; border-block-start: 1px solid var(--codex-border); }
+  .unit-guide-heading { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+  .unit-guide-heading h2 { margin: 0; color: var(--sl-color-white); font-size: var(--sl-text-base); }
+  .unit-guide-unknown { color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
+  .unit-guide-scroll {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    contain: inline-size;
+    overflow-x: auto;
+  }
+  .unit-guide-scale {
+    display: grid;
+    width: max-content;
+    min-width: 100%;
+    box-sizing: border-box;
+    grid-template-columns: repeat(var(--unit-level-count), minmax(0, 1fr));
+    gap: .15rem;
+    margin: .2rem 0;
+    padding: .25rem;
+    list-style: none;
+    font-size: .72rem;
+    font-family: var(--sl-font);
+    text-align: center;
+  }
+  .unit-guide-scale li { min-width: 0; display: grid; align-content: start; justify-items: center; gap: .12rem; }
+  .unit-guide-scale li :global(a.codex-glossary-term) {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+    padding-inline: .25rem;
+  }
+  .unit-guide-tick {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 1rem;
+    opacity: var(--unit-tick-opacity, 1);
+    background: linear-gradient(var(--codex-border-strong), var(--codex-border-strong)) center / 100% 2px no-repeat;
+  }
+  .unit-guide-scale li:is(:hover, :focus-within) .unit-guide-tick { opacity: 1; }
+  .unit-guide-tick::before {
+    content: '';
+    width: .4rem;
+    height: .4rem;
+    border: 1px solid var(--codex-border-strong);
+    border-radius: 50%;
+    background: var(--codex-bg-soft);
+  }
+  li[aria-current='true'] .unit-guide-tick::before {
+    width: .9rem;
+    height: .9rem;
+    background: var(--sl-color-white);
+    border-color: var(--sl-color-white);
+  }
+  li[aria-current='true'] { color: var(--sl-color-white); font-weight: 700; }
+  .unit-guide-numeral { display: block; }
+  .unit-reference-guide :global(a.codex-glossary-term) { color: inherit; text-decoration: underline dotted; text-underline-offset: .2em; }
+  .unit-reference-guide :global(a.codex-glossary-term:focus-visible) { outline: 2px solid var(--sl-color-accent-high); outline-offset: 2px; }
+  .unit-guide-key { margin-block-start: .4rem; font-size: var(--sl-text-sm); }
+  .unit-guide-key summary { cursor: pointer; font-weight: 600; color: var(--sl-color-white); }
+  .unit-guide-key h2 { margin-block: 1rem .25rem; font-size: var(--sl-text-base); }
+  .unit-guide-key dl { margin: 0; }
+  .unit-guide-key dl > div { display: grid; grid-template-columns: minmax(7rem, 1fr) 2fr; gap: .5rem 1rem; padding-block: .45rem; border-block-end: 1px solid var(--codex-border); }
+  .unit-guide-key dt { font-weight: 600; color: var(--sl-color-white); }
+  .unit-guide-key dd { margin: 0; }
+  @media (forced-colors: active) {
+    .unit-guide-tick { opacity: 1; }
+  }
+  @media (max-width: 31rem) {
+    .unit-guide-scale { font-size: .65rem; gap: .1rem; }
+    .unit-guide-key dl > div { grid-template-columns: 1fr; gap: .15rem; }
+  }
+</style>
