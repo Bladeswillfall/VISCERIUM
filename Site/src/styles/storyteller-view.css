@@ -135,7 +135,8 @@
     filter: none !important;
   }
 
-  .codex-article-view-switcher[data-era-style='e1'] .codex-article-view-tab::after {
+  .codex-article-view-switcher[data-era-style='e1'] .codex-article-view-tab::after,
+  .codex-article-view-switcher[data-era-style='e1'] .codex-article-view-tab:hover::after {
     forced-color-adjust: none;
     background: ButtonFace;
   }
