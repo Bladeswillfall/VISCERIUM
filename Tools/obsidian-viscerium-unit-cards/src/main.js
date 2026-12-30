@@ -2,19 +2,7 @@ const { Plugin, BasesView, setIcon, Keymap } = require("obsidian");
 
 const VIEW_TYPE = "viscerium-unit-cards";
 
-const THREAT_COLORS = {
-  0: "#6f747c",
-  1: "#727b62",
-  2: "#9d8b48",
-  3: "#c99b3f",
-  4: "#db7928",
-  5: "#d84a32",
-  6: "#c8322d",
-  7: "#ad2029",
-  8: "#861823",
-  9: "#63131d",
-  10: "#3f0b15",
-};
+const UNIT_SCALES_PATH = "System/Unit Scales.md";
 
 const CLASS_ICONS = {
   infantry: "shield",
@@ -81,28 +69,36 @@ function humanize(value) {
   return text.replace(/\b\w/g, (m) => m.toUpperCase());
 }
 
-function roman(value) {
-  const n = Number(value);
-  if (!Number.isFinite(n) || n < 0 || n > 10) return "?";
-  const numerals = ["0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
-  return numerals[Math.round(n)] || "?";
+function scaleLevel(scales, key, raw) {
+  if (typeof raw !== "string" && typeof raw !== "number") return null;
+  const value = slug(raw);
+  if (!value) return null;
+  return scales[key].groups.flatMap(group => group.levels).find(level => String(level.value) === value) || null;
 }
 
-function protectionLevel(value) {
-  const map = { none: 0, light: 1, standard: 2, heavy: 3, fortified: 4 };
-  const key = slug(value);
-  return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : null;
+function validScales(scales) {
+  return ["scale", "formation", "threat", "protection", "mobility"].every(key =>
+    Array.isArray(scales?.[key]?.groups) && scales[key].groups.length > 0
+    && scales[key].groups.every(group => Array.isArray(group?.levels) && group.levels.length > 0));
 }
 
-function mobilityLevel(value) {
-  const map = { static: 0, limited: 1, standard: 2, high: 3, extreme: 4 };
-  const key = slug(value);
-  return Object.prototype.hasOwnProperty.call(map, key) ? map[key] : null;
-}
-
-function statRoman(level) {
-  if (level === null || level === undefined) return "?";
-  return roman(level);
+function addNumeral(parent, value, glyphs) {
+  const text = String(value ?? "?");
+  const path = glyphs?.[text];
+  if (!path) {
+    parent.setText(text);
+    return;
+  }
+  const doc = parent.ownerDocument;
+  const svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
+  for (const [name, attr] of Object.entries({ viewBox: "0 0 24 24", width: "1.15em", height: "1.4em", fill: "none", stroke: "currentColor", "stroke-width": "1.7", "stroke-linecap": "square", "stroke-linejoin": "round", "aria-hidden": "true", focusable: "false" })) svg.setAttribute(name, attr);
+  const shape = doc.createElementNS("http://www.w3.org/2000/svg", "path");
+  shape.setAttribute("d", path);
+  svg.appendChild(shape);
+  parent.setAttr("aria-label", text);
+  parent.setAttr("role", "img");
+  parent.setAttr("title", text);
+  parent.appendChild(svg);
 }
 
 function icon(parent, name, cls = "") {
@@ -138,17 +134,14 @@ function resolveImage(app, value, contextFile) {
   return file ? app.vault.getResourcePath(file) : null;
 }
 
-function resolveProfile(frontmatter, file) {
+function resolveProfile(frontmatter, file, scales) {
   const scope = slug(frontmatter.profile_scope) || "profile";
   const explicitClass = slug(frontmatter.unit_class);
   const legacyType = slug(frontmatter.type);
   const unitClass = explicitClass || (legacyType === "myrkild-unit" ? "myrkild" : "");
   const role = slug(frontmatter.primary_role || frontmatter.role);
   const engagement = slug(frontmatter.engagement);
-  const rawThreat = frontmatter.threat_rating;
-  const threat = (typeof rawThreat === "number" || (typeof rawThreat === "string" && rawThreat.trim() !== "")) ? Number(rawThreat) : NaN;
-  const threatValue = Number.isFinite(threat) && Number.isInteger(threat) && threat >= 0 && threat <= 10 ? threat : null;
-
+  const threatLevel = scaleLevel(scales, "threat", frontmatter.threat_rating);
   return {
     title: clean(frontmatter.title || frontmatter.unit_name || file.basename),
     era: clean(frontmatter.era),
@@ -161,9 +154,12 @@ function resolveProfile(frontmatter, file) {
     engagement,
     role,
     traits: list(frontmatter.traits),
-    threat: threatValue,
-    protection: clean(frontmatter.protection),
-    mobility: clean(frontmatter.mobility),
+    threat: threatLevel?.value ?? null,
+    threatLevel,
+    protection: scaleLevel(scales, "protection", frontmatter.protection),
+    mobility: scaleLevel(scales, "mobility", frontmatter.mobility),
+    physicalLevel: scaleLevel(scales, "scale", frontmatter.physical_scale),
+    formationLevel: scaleLevel(scales, "formation", frontmatter.formation_scale),
     disposition: clean(frontmatter.disposition),
     intelligence: clean(frontmatter.intelligence),
     description: clean(frontmatter.description),
@@ -183,8 +179,19 @@ class VisceriumUnitCardsView extends BasesView {
     this.hoverPopover = null;
   }
 
+  onload() {
+    this.registerEvent(this.app.metadataCache.on("changed", file => {
+      if (file.path === UNIT_SCALES_PATH && this.data) this.onDataUpdated();
+    }));
+  }
+
   onDataUpdated() {
     this.containerEl.empty();
+    const scales = this.app.metadataCache.getCache(UNIT_SCALES_PATH)?.frontmatter?.scales;
+    if (!validScales(scales)) {
+      this.containerEl.createDiv({ text: "UNIT scales unavailable. Check System/Unit Scales.md and reload the Base." });
+      return;
+    }
 
     const cardSize = Number(this.config.get("cardSize")) || 320;
     const density = String(this.config.get("density") || "detailed");
@@ -208,19 +215,19 @@ class VisceriumUnitCardsView extends BasesView {
       }
 
       for (const entry of group.entries || []) {
-        this.renderCard(grid, entry, density);
+        this.renderCard(grid, entry, density, scales);
       }
     }
   }
 
-  renderCard(parent, entry, density) {
+  renderCard(parent, entry, density, scales) {
     const file = entry.file;
     if (!file) return;
 
     const cache = this.app.metadataCache.getFileCache(file);
     const fm = cache?.frontmatter || {};
-    const data = resolveProfile(fm, file);
-    const threatColor = data.threat === null ? THREAT_COLORS[0] : THREAT_COLORS[data.threat];
+    const data = resolveProfile(fm, file, scales);
+    const threatColor = data.threatLevel?.color || scales.threat.groups[0]?.levels?.[0]?.color || "currentColor";
 
     const card = parent.createDiv({ cls: "vuc-card" });
     card.style.setProperty("--vuc-threat-color", threatColor);
@@ -232,7 +239,7 @@ class VisceriumUnitCardsView extends BasesView {
     this.renderArt(card, data, file);
     this.renderIdentity(card, data);
     this.renderBody(card, data, density);
-    this.renderStats(card, data);
+    this.renderStats(card, data, scales);
     this.bindCardNavigation(card, file, data.title);
   }
 
@@ -277,11 +284,11 @@ class VisceriumUnitCardsView extends BasesView {
 
     const details = body.createDiv({ cls: "vuc-details" });
     if (data.scope === "unit" && data.composition) this.addDetail(details, "users-round", "Composition", data.composition);
-    if (data.scope === "unit" && data.formationScale && slug(data.formationScale) !== "unknown") {
-      this.addDetail(details, "layers-3", "Formation", humanize(data.formationScale));
+    if (data.scope === "unit" && data.formationLevel) {
+      this.addDetail(details, "layers-3", "Formation", data.formationLevel.label);
     }
-    if (data.scope === "entity" && data.physicalScale && slug(data.physicalScale) !== "unknown") {
-      this.addDetail(details, "ruler", "Scale", humanize(data.physicalScale));
+    if (data.scope === "entity" && data.physicalLevel) {
+      this.addDetail(details, "ruler", "Scale", data.physicalLevel.label);
     }
 
     const meta = [data.origin, data.strain, data.subtype].filter(Boolean);
@@ -304,11 +311,11 @@ class VisceriumUnitCardsView extends BasesView {
     }
   }
 
-  renderStats(card, data) {
+  renderStats(card, data, scales) {
     const stats = card.createDiv({ cls: "vuc-stats" });
-    this.addThreat(stats, data.threat);
-    this.addStat(stats, "shield", "Protection", statRoman(protectionLevel(data.protection)), data.protection);
-    this.addStat(stats, "chevrons-right", "Mobility", statRoman(mobilityLevel(data.mobility)), data.mobility);
+    this.addThreat(stats, data.threatLevel, scales.threat.label, scales.pentadic);
+    this.addStat(stats, "shield", scales.protection.label, data.protection, scales.pentadic);
+    this.addStat(stats, "chevrons-right", scales.mobility.label, data.mobility, scales.pentadic);
   }
 
   bindCardNavigation(card, file, title) {
@@ -353,23 +360,22 @@ class VisceriumUnitCardsView extends BasesView {
     row.createSpan({ cls: "vuc-detail-value", text: value });
   }
 
-  addThreat(parent, threat) {
+  addThreat(parent, threat, label, glyphs) {
     const stat = parent.createDiv({ cls: "vuc-stat is-threat" });
     const top = stat.createDiv({ cls: "vuc-stat-label" });
     icon(top, "skull", "vuc-stat-icon");
-    top.createSpan({ text: "Threat" });
-    stat.createDiv({ cls: "vuc-threat-badge", text: threat === null ? "?" : roman(threat) });
+    top.createSpan({ text: label });
+    addNumeral(stat.createDiv({ cls: "vuc-threat-badge" }), threat?.numeral, glyphs);
+    if (threat) stat.createDiv({ cls: "vuc-stat-raw", text: threat.label });
   }
 
-  addStat(parent, iconName, label, numeral, raw) {
+  addStat(parent, iconName, label, level, glyphs) {
     const stat = parent.createDiv({ cls: "vuc-stat" });
     const top = stat.createDiv({ cls: "vuc-stat-label" });
     icon(top, iconName, "vuc-stat-icon");
     top.createSpan({ text: label });
-    stat.createDiv({ cls: "vuc-stat-value", text: numeral });
-    if (raw && slug(raw) !== "unknown" && slug(raw) !== "not-applicable") {
-      stat.createDiv({ cls: "vuc-stat-raw", text: humanize(raw) });
-    }
+    addNumeral(stat.createDiv({ cls: "vuc-stat-value" }), level?.numeral, glyphs);
+    if (level) stat.createDiv({ cls: "vuc-stat-raw", text: level.label });
   }
 }
 

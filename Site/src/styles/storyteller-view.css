@@ -11,7 +11,7 @@
 */
 .codex-article-view-switcher[data-era-style='e1'] .codex-article-view-tabs {
   align-items: end;
-  inline-size: min(100%, 52rem);
+  inline-size: 100%;
   border-block-end: 1px solid color-mix(in oklch, var(--view-tab-accent) 68%, transparent) !important;
 }
 
@@ -36,30 +36,6 @@
   block-size: 3.15rem;
   filter: none !important;
   transform: none !important;
-}
-
-/*
-  Storyteller is another view of the same article. The component's original
-  prototype rules hid the sidebar and collapsed the desktop grid; these more
-  specific rules deliberately retain the normal article shell in both views.
-*/
-html[data-codex-article-view='storyteller'] body .main-frame .right-sidebar-container {
-  display: block !important;
-}
-
-@media (min-width: 72rem) {
-  html[data-codex-article-view='storyteller'] body
-    .main-frame > .codex-two-column-content > .codex-main-pane:has(> .right-sidebar-container) {
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 21rem) !important;
-    column-gap: clamp(1.5rem, 3vw, 3rem);
-    align-items: start;
-  }
-
-  html[data-codex-article-view='storyteller'] body
-    .main-frame > .codex-two-column-content > .codex-main-pane:has(> .right-sidebar-container)
-    > main > .content-panel > .sl-container {
-    max-width: 100% !important;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

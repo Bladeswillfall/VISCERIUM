@@ -10,11 +10,14 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Added
 
-- Added an inline developmental relationship tree to the Myrkild article, using the existing graph renderer and a Markdown source diagram compatible with Obsidian.
-
 - Replaced the relationship hierarchy layout with ELK and use its orthogonal routes for automatically laid-out article schematics. The network layout remains available.
 
 - Embedded relationship diagrams can link selected nodes to Codex articles with standard article previews.
+
+- Added an inline developmental relationship tree to the Myrkild article, using the existing graph renderer and a Markdown source diagram compatible with Obsidian.
+- Show glossary-backed UNIT ratings and comparative scale references in Storyteller view for articles with a published unit profile.
+
+- Added UNIT reference cards to article sidebars for published unit and entity profiles, using the article's existing artwork and preserving its reference fields and contents navigation.
 
 - Added The Archive, an automatically populated artwork mosaic and artifact index with category, era and creator filters. Artwork retains its original proportions and links to its attribution record.
 

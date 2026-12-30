@@ -11,6 +11,8 @@ properties:
     displayName: Era
   origin:
     displayName: Origin
+  morphotype:
+    displayName: Morphotype
   myrkild_species:
     displayName: Species
   natural_host:
@@ -65,11 +67,12 @@ views:
   - type: viscerium-unit-cards
     name: All Units
     groupBy:
-      property: myrkild_species
+      property: morphotype
       direction: ASC
     order:
       - unit_name
       - myrkild_species
+      - morphotype
       - origin
       - era
       - role
@@ -90,11 +93,12 @@ views:
       and:
         - era == "CITADEL"
     groupBy:
-      property: myrkild_species
+      property: morphotype
       direction: ASC
     order:
       - unit_name
       - myrkild_species
+      - morphotype
       - origin
       - role
       - size_class
@@ -114,11 +118,12 @@ views:
       and:
         - era == "SMOG"
     groupBy:
-      property: myrkild_species
+      property: morphotype
       direction: ASC
     order:
       - unit_name
       - myrkild_species
+      - morphotype
       - origin
       - role
       - size_class
@@ -138,11 +143,12 @@ views:
       and:
         - era == "NEARSIGHT"
     groupBy:
-      property: myrkild_species
+      property: morphotype
       direction: ASC
     order:
       - unit_name
       - myrkild_species
+      - morphotype
       - origin
       - role
       - size_class
@@ -162,11 +168,12 @@ views:
       and:
         - era == "ENTROPY"
     groupBy:
-      property: myrkild_species
+      property: morphotype
       direction: ASC
     order:
       - unit_name
       - myrkild_species
+      - morphotype
       - origin
       - role
       - size_class
@@ -191,6 +198,7 @@ views:
     order:
       - unit_name
       - myrkild_species
+      - morphotype
       - era
       - natural_host
       - role
@@ -216,6 +224,7 @@ views:
     order:
       - unit_name
       - myrkild_species
+      - morphotype
       - era
       - role
       - size_class
@@ -239,11 +248,35 @@ views:
     order:
       - unit_name
       - myrkild_species
+      - morphotype
       - origin
       - era
       - role
       - size_class
       - threat_rating
+    sort:
+      - property: threat_rating
+        direction: DESC
+      - property: unit_name
+        direction: ASC
+    cardSize: 320
+    density: detailed
+  - type: viscerium-unit-cards
+    name: By Species
+    groupBy:
+      property: myrkild_species
+      direction: ASC
+    order:
+      - unit_name
+      - myrkild_species
+      - morphotype
+      - origin
+      - era
+      - role
+      - size_class
+      - threat_rating
+      - strain
+      - subtype
     sort:
       - property: threat_rating
         direction: DESC
@@ -261,6 +294,7 @@ views:
       - unit_name
       - origin
       - myrkild_species
+      - morphotype
       - natural_host
       - role
       - size_class

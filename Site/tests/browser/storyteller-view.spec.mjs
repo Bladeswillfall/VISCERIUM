@@ -13,6 +13,7 @@ const almostEqual = (left, right, tolerance = 1) => Math.abs(left - right) <= to
 test.use({ viewport: { width: 1280, height: 900 } });
 
 test('Lore is the default and Storyteller replaces the canonical article body without becoming a second route', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
   await page.goto(okseDominionUrl, { waitUntil: 'networkidle' });
 
   const loreTab = page.getByRole('tab', { name: 'Lore' });
@@ -29,8 +30,20 @@ test('Lore is the default and Storyteller replaces the canonical article body wi
   await expect(loreBody.getByRole('heading', { name: 'Current agenda' })).toHaveCount(0);
   await expect(storytellerPanel).toBeHidden();
   await expect(sidebar).toBeVisible();
+  await expect(sidebar.locator('.codex-unit-reference')).toHaveCount(0);
+  await expect(sidebar.locator('.codex-sidebar-meta').getByText('Type', { exact: true })).toBeVisible();
+  await expect(sidebar.locator('.codex-sidebar-meta').getByText('Era', { exact: true })).toBeVisible();
 
+  const loreBounds = await loreBody.boundingBox();
+  expect(loreBounds).not.toBeNull();
   await storytellerTab.click();
+  const storyBounds = await storytellerPanel.boundingBox();
+  const tabsBounds = await storytellerTab.locator('..').boundingBox();
+  expect(storyBounds).not.toBeNull();
+  expect(tabsBounds).not.toBeNull();
+  expect(almostEqual(storyBounds.x, loreBounds.x)).toBe(true);
+  expect(almostEqual(storyBounds.width, loreBounds.width)).toBe(true);
+  expect(almostEqual(tabsBounds.width, storyBounds.width)).toBe(true);
 
   await expect(storytellerTab).toHaveAttribute('aria-selected', 'true');
   await expect(loreTab).toHaveAttribute('aria-selected', 'false');
@@ -143,4 +156,143 @@ test('CITADEL presents anchored chronicle tabs on a deliberate era-coloured page
   expect(almostEqual(switched.loreBottom, switched.storytellerBottom)).toBe(true);
   expect(switched.storytellerHeight).toBeGreaterThan(switched.loreHeight);
   expect(switched.storytellerTop).toBeLessThan(switched.loreTop);
+});
+
+test('UNIT reference card and Storyteller scales share the glossary definitions', async ({ page }) => {
+  let route;
+  try {
+    route = await findVaultNoteRoute({ unit_id: 'TEST-UNIT-0001', status: 'published' });
+  } catch (error) {
+    if (process.env.CI || !String(error.message).startsWith('No Vault/Lore note matched')) throw error;
+    test.skip(true, 'Stage tests/fixtures/unit-reference-test.md in the matching era Myrkildicary before building to run this check locally.');
+    return;
+  }
+  await page.goto(new URL(route, 'http://127.0.0.1:4321').href);
+  const card = page.getByRole('region', { name: 'Unit profile: Unit Reference Fixture' });
+  const threat = card.locator('a[href="/glossary/#unit-threat-3"]');
+  await expect(card).toBeVisible();
+  const reference = page.locator('.codex-sidebar-body > .codex-sidebar-meta');
+  for (const label of ['Type', 'Era', 'Species', 'Artwork', 'Artist']) {
+    await expect(reference.getByText(label, { exact: true })).toHaveCount(0);
+  }
+  await expect(reference.getByText('Aliases', { exact: true })).toBeVisible();
+  await expect(page.locator('.codex-sidebar-subsections').getByText('Natural host', { exact: true })).toBeVisible();
+  await expect(card.locator('.codex-sidebar-art-caption')).toContainText('Elias Vail');
+  await expect(card.locator('.codex-sidebar-image-link')).toHaveAttribute('href', /^\/attribution\//);
+  await expect(threat).toHaveAttribute('href', '/glossary/#unit-threat-3');
+  await expect(threat.locator('svg[data-pentadic="3"]')).toBeVisible();
+  await expect(threat.getByText('Severe', { exact: true })).toBeVisible();
+  await threat.hover();
+  const tooltip = page.getByRole('tooltip', { includeHidden: true }).filter({ hasText: 'Beyond normal human parity' });
+  await expect(tooltip).toBeVisible();
+  await page.keyboard.press('Escape');
+  await threat.focus();
+  await expect(tooltip).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  const guide = page.locator('[data-unit-reference-guide]');
+  await expect(guide).toBeHidden();
+  await page.getByRole('tab', { name: 'Storyteller' }).click();
+  await expect(guide).toBeVisible();
+  await expect(guide.locator('li[aria-current="true"]')).toHaveCount(4);
+  await expect(guide.getByRole('list', { name: 'Physical scale levels' }).locator('[aria-current="true"]')).toHaveText('Human');
+  await expect(guide.getByRole('list', { name: 'Threat levels' }).locator('[aria-current="true"]')).toContainText('Severe');
+  await expect(guide.getByRole('list', { name: 'Threat levels' }).locator('[aria-current="true"] svg[data-pentadic="3"]')).toBeVisible();
+  await expect(guide.getByRole('list', { name: 'Protection levels' }).locator('[aria-current="true"]')).toContainText('Light');
+  await expect(guide.getByRole('list', { name: 'Mobility levels' }).locator('[aria-current="true"]')).toContainText('Standard');
+  await expect(guide.getByText('Beyond normal human parity', { exact: false })).toBeHidden();
+  await expect(guide.getByRole('heading', { name: 'Unit reference: Unit Reference Fixture' })).toHaveCount(0);
+
+  // The decorative ruler fades away from the chosen level without fading its links.
+  await page.mouse.move(1, 1);
+  const ruler = guide.getByRole('list', { name: 'Threat levels' });
+  const segments = ruler.locator('.unit-guide-tick');
+  const strength = await segments.evaluateAll((items) => items.map((item) => Number(getComputedStyle(item).opacity)));
+  expect(strength.slice(2, 5)).toEqual([1, 1, 1]);
+  expect(strength[0]).toBeLessThan(strength[1]);
+  expect(strength[1]).toBeLessThan(strength[2]);
+  expect(strength[5]).toBeGreaterThan(strength[6]);
+  expect(strength[6]).toBeGreaterThan(strength[7]);
+  const distant = ruler.locator('a[href="/glossary/#unit-threat-10"]');
+  await expect(distant).toContainText('Existential');
+  await expect(distant).toHaveCSS('opacity', '1');
+  await distant.focus();
+  await expect(distant.locator('..').locator('.unit-guide-tick')).toHaveCSS('opacity', '1');
+  await page.keyboard.press('Escape');
+  const padding = await guide.locator('.unit-guide-row').first().evaluate((row) => parseFloat(getComputedStyle(row).paddingBlockStart));
+  expect(padding).toBeLessThanOrEqual(4);
+  await guide.getByText('All scale definitions', { exact: true }).click();
+  await expect(guide.getByText('Threat 10: Existential', { exact: true })).toBeVisible();
+  await expect(guide.getByText('Threat 3: Severe', { exact: true })).toBeVisible();
+  await expect(guide.getByText('Threat 4: Severe', { exact: true })).toBeVisible();
+  await expect(guide.getByText('Beyond normal human parity', { exact: false })).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(card).toHaveCount(1);
+  await expect(card).toBeVisible();
+  await expect(card.locator('.codex-sidebar-art-caption')).toContainText('Elias Vail');
+  await expect(threat.locator('svg[data-pentadic="3"]')).toBeVisible();
+  await expect(page.locator('.codex-header-figure')).toBeHidden();
+  await expect(card.locator('.codex-sidebar-image-link')).toHaveAttribute('href', /^\/attribution\//);
+  await expect(guide).toBeVisible();
+  await expect(guide.getByRole('list', { name: 'Threat levels' })).toBeVisible();
+  const labelsFit = await guide.locator('.unit-guide-scale li a').evaluateAll(links => links.every(link => {
+    const cell = link.closest('li').getBoundingClientRect();
+    const bounds = link.getBoundingClientRect();
+    const title = [...link.childNodes].find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+    if (!title) return false;
+    const range = document.createRange();
+    range.selectNodeContents(title);
+    return range.getClientRects().length === 1 && bounds.width <= cell.width + 1;
+  }));
+  expect(labelsFit).toBe(true);
+  await expect(ruler.locator('..')).toHaveCSS('overflow-x', 'auto');
+  await guide.getByText('All scale definitions', { exact: true }).click();
+  const guideBounds = await guide.boundingBox();
+  const headingBounds = await page.getByRole('heading', { name: 'Storyteller View', exact: true }).boundingBox();
+  const cardBounds = await card.boundingBox();
+  expect(guideBounds).not.toBeNull();
+  expect(headingBounds).not.toBeNull();
+  expect(cardBounds).not.toBeNull();
+  expect(headingBounds.y).toBeGreaterThanOrEqual(guideBounds.y + guideBounds.height);
+  expect(cardBounds.x).toBeGreaterThanOrEqual(0);
+  expect(cardBounds.x + cardBounds.width).toBeLessThanOrEqual(391);
+  expect(cardBounds.y + cardBounds.height).toBeLessThan(guideBounds.y);
+  await page.getByRole('tab', { name: 'Lore' }).click();
+  await expect(guide).toBeHidden();
+  await expect(card).toBeVisible();
+
+  // The reading lane and viewport must remain stable in either view. Long
+  // ruler labels may scroll within their own row, never the document.
+  const lore = page.locator('#codex-lore-panel');
+  const story = page.locator('[data-codex-storyteller-panel]');
+  for (const width of [320, 390, 480, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    const loreBox = await lore.boundingBox();
+    expect(loreBox).not.toBeNull();
+    const loreWidth = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(loreWidth).toBeLessThanOrEqual(1);
+    await page.getByRole('tab', { name: 'Storyteller' }).click();
+    const storyBox = await story.boundingBox();
+    expect(storyBox).not.toBeNull();
+    expect(almostEqual(storyBox.x, loreBox.x)).toBe(true);
+    expect(almostEqual(storyBox.width, loreBox.width)).toBe(true);
+    const storyWidth = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(storyWidth, `Storyteller document overflow at ${width}px`).toBeLessThanOrEqual(1);
+    const scroll = ruler.locator('..');
+    await scroll.evaluate(element => { element.scrollLeft = element.scrollWidth; });
+    const scrollState = await scroll.evaluate(element => ({
+      localOffset: element.scrollLeft,
+      pageOffset: window.scrollX,
+      documentOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    }));
+    if (width <= 480) expect(scrollState.localOffset).toBeGreaterThan(0);
+    expect(scrollState.pageOffset).toBe(0);
+    expect(scrollState.documentOverflow).toBeLessThanOrEqual(1);
+    await scroll.evaluate(element => { element.scrollLeft = 0; });
+    await page.getByRole('tab', { name: 'Lore' }).click();
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect(card).toHaveCount(1);
+  await expect(page.locator('.right-sidebar-container').getByRole('region', { name: 'Unit profile: Unit Reference Fixture' })).toBeVisible();
 });

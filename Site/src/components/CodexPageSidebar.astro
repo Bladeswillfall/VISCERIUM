@@ -1,17 +1,20 @@
 ---
 import ExternalLinkMark from './ExternalLinkMark.astro';
+import UnitReferenceCard from './UnitReferenceCard.astro';
+import CodexSidebarArtwork from './CodexSidebarArtwork.astro';
+import { selectSidebarUnitProfile } from '../lib/unit-reference-card.mjs';
 import { getCollection } from 'astro:content';
 import { createSidebarTargetResolver } from '../lib/sidebar-links.ts';
 import { isExternalNavigationReference, resolveFrontmatterReference } from '../lib/frontmatter-reference.mjs';
 import MobileTableOfContents from 'virtual:starlight/components/MobileTableOfContents';
 import TableOfContents from 'virtual:starlight/components/TableOfContents';
 import { formatList } from '../lib/i18n.mjs';
-import { attributionRouteForAsset } from '../lib/image-attribution.ts';
 
 const { starlightRoute, t } = Astro.locals;
 const locale = starlightRoute.lang;
 const entry = starlightRoute.entry.data;
 const docs = await getCollection('docs');
+const unitProfile = selectSidebarUnitProfile(entry, docs);
 
 type SidebarField = {
   label: unknown;
@@ -58,13 +61,6 @@ function formatValue(value: unknown) {
     : String(value).replace(/-/g, ' ');
 }
 
-function imageTextAlternative(base: string, text?: string | null) {
-  return [
-    base,
-    text ? t('viscerium.sidebar.imageText', { text, interpolation: { escapeValue: false } }) : undefined,
-  ].filter(Boolean).join('; ');
-}
-
 function externalNotice(isExternal: boolean) {
   return isExternal ? t('viscerium.common.newTab') : '';
 }
@@ -104,32 +100,23 @@ function normaliseSidebarSection(section: unknown): SidebarSection | null {
 
 const rawImageSource = entry.image ?? (entry.type === 'image' ? entry.asset : undefined);
 const sidebarImage = resolveFrontmatterReference(rawImageSource, { kind: 'asset' });
-const imageDetailHref = attributionRouteForAsset(sidebarImage) ?? normaliseRoute(entry.imagePage);
-const isDecorativeImage = entry.decorativeImage === true;
-const imageAlt = isDecorativeImage ? '' : imageTextAlternative(entry.alt ?? `${entry.title} image`, entry.imageText);
-const imageDescription = [entry.imageDescription, entry.imageText ? `Text shown in image: ${entry.imageText}` : undefined]
-  .filter(Boolean)
-  .join(' ');
-const imageDescriptionId = imageDescription ? 'codex-sidebar-image-description' : undefined;
-const artworkTitle = entry.imageTitle ?? (entry.type === 'image' ? entry.title : undefined);
-const artworkArtist = entry.artist ?? entry.credit;
 const resolution = entry.width && entry.height ? `${entry.width} × ${entry.height}` : undefined;
 const defaultSidebarFields: SidebarField[] = [
-  ['Type', entry.type],
+  ['Type', unitProfile ? undefined : entry.type],
   ['Status', entry.status === 'published' ? undefined : entry.status],
-  ['Era', entry.era],
+  ['Era', unitProfile ? undefined : entry.era],
   ['Faction', entry.faction],
   ['Capital', entry.capital],
   ['Territory', entry.territory],
   ['Location', entry.location],
   ['Character', entry.character],
-  ['Species', entry.species],
+  ['Species', unitProfile ? undefined : entry.species],
   ['Occupation', entry.occupation],
   ['Alignment', entry.alignment],
   ['Tags', entry.tags],
   ['Aliases', entry.aliases],
-  ['Artwork', entry.imageTitle],
-  ['Artist', entry.artist],
+  ['Artwork', unitProfile && sidebarImage ? undefined : entry.imageTitle],
+  ['Artist', unitProfile && sidebarImage ? undefined : entry.artist],
   ['Editor', entry.editor],
   ['Source', entry.source],
   ['Source URL', entry.sourceUrl],
@@ -160,24 +147,9 @@ const customSidebarSections = Array.isArray(sidebarConfig?.sections)
       <aside class="right-sidebar-panel codex-page-sidebar sl-hidden lg:sl-block" aria-label={t('viscerium.sidebar.pageLabel')}>
         <div class="sl-container">
           <section class="codex-sidebar-card" aria-labelledby="codex-sidebar-title">
-            {sidebarImage && (
-              <div class="codex-sidebar-artwork">
-                {imageDetailHref ? (
-                  <a class="codex-sidebar-image-link" href={imageDetailHref} aria-label={t('viscerium.sidebar.openImage', { title: artworkTitle ?? entry.title, interpolation: { escapeValue: false } })}>
-                    <img class="codex-sidebar-image" src={sidebarImage} alt={imageAlt} aria-describedby={imageDescriptionId} loading="lazy" decoding="async" />
-                  </a>
-                ) : (
-                  <img class="codex-sidebar-image" src={sidebarImage} alt={imageAlt} aria-describedby={imageDescriptionId} loading="lazy" decoding="async" />
-                )}
-                {imageDescription && <p id={imageDescriptionId} class="codex-sr-only">{imageDescription}</p>}
-                {(artworkTitle || artworkArtist) && (
-                  <div class="codex-sidebar-art-caption">
-                    {artworkTitle && <p class="codex-sidebar-art-title">{artworkTitle}</p>}
-                    {artworkArtist && <p class="codex-sidebar-art-artist">{t('viscerium.sidebar.by', { name: artworkArtist, interpolation: { escapeValue: false } })}</p>}
-                  </div>
-                )}
-              </div>
-            )}
+            <UnitReferenceCard profile={unitProfile} hasArtwork={Boolean(sidebarImage)}>
+              <CodexSidebarArtwork docs={docs} sidebarImage={sidebarImage} descriptionId="codex-sidebar-image-description" />
+            </UnitReferenceCard>
             <div class="codex-sidebar-body">
 
               <h2 id="codex-sidebar-title">{entry.title}</h2>

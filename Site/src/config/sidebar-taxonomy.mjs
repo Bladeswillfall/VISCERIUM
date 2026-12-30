@@ -50,6 +50,7 @@ export const ERA_SIDEBAR_SECTIONS = Object.freeze([
     aliases: ['creatures', 'creature', 'species'],
     typeAliases: ['creature', 'species', 'bestiary'],
   },
+  { key: 'myrkildicary', label: 'Myrkildicary', icon: 'myrkild', order: 65, typeAliases: ['myrkild-unit'] },
   {
     key: 'flora-fungi',
     label: 'Flora & Fungi',

@@ -4,6 +4,7 @@ import matter from 'gray-matter';
 import siteConfig from '../../site.config.mjs';
 import { slugToRoute, vaultSourceSlug } from './codex-paths.mjs';
 import { pageEra } from './era-context.mjs';
+import { unitScaleGlossaryEntries } from './unit-scales.mjs';
 
 const source = matter(readFileSync(path.resolve('../Vault/Glossary.md'), 'utf8')).data.entries;
 const loreRoot = path.resolve(siteConfig.loreSourceDir);
@@ -50,7 +51,7 @@ export function resolveGlossaryArticles(entries, readArticle) {
   });
 }
 
-export const glossaryVariables = validateGlossary(resolveGlossaryArticles(source, (relative) => {
+export const glossaryVariables = validateGlossary(resolveGlossaryArticles([...source, ...unitScaleGlossaryEntries], (relative) => {
   const file = path.resolve(loreRoot, relative);
   if (!file.startsWith(loreRoot + path.sep) || !/\.mdx?$/i.test(file)) {
     throw new Error('Invalid glossary article source: ' + relative);

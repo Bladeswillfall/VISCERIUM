@@ -17,3 +17,7 @@ Use the ordinary Obsidian article link when a dedicated published article exists
 The `var:` syntax explicitly requests a dictionary definition, even when the registry has an article `href`. The linking convention above is an authoring rule, not automatic rewriting. See [Wikipedia's linking guidance](https://en.wikipedia.org/wiki/Wikipedia:Manual_of_Style/Linking#Duplicate_and_repeat_links) for the editorial principle.
 
 The initial entries are based on the published Resonance and Muld articles, including the five variants. The Resonance and Muld articles demonstrate ordinary article links alongside dictionary-only terms. Add or revise further definitions through normal canon review.
+
+## UNIT scales
+
+Edit [Unit scales](../Vault/System/Unit%20Scales.md) for rating levels, labels, numerals, threat colours and definitions. The build imports these definitions into the same glossary registry. Keep existing value keys and glossary IDs stable; do not duplicate these entries in the main glossary.
