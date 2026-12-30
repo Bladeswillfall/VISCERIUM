@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const base = 'http://127.0.0.1:4321';
-const artifactUrl = `${base}/myrkildicary/myrkild/`;
+const artifactUrl = `${base}/myrkildicary/kildhornd/`;
 
 async function expectLoadedFont(page, family) {
   // The artefact stylesheet is added asynchronously. Wait for actual use
