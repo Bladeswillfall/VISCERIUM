@@ -10,6 +10,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Added
 
+- Added the creator-reviewed, AI-assisted Upyr article to the CITADEL Myrkildicary for Obsidian UNIT card testing ([#374](https://github.com/Bladeswillfall/VISCERIUM/pull/374)).
+
 - Replaced the relationship hierarchy layout with ELK and use its orthogonal routes for automatically laid-out article schematics. The network layout remains available.
 
 - Embedded relationship diagrams can link selected nodes to Codex articles with standard article previews.
