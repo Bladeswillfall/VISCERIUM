@@ -1,0 +1,65 @@
+---
+type Point = [number, number];
+type Route = { points: Point[]; label: Point; feedback?: boolean };
+type Layout = {
+  width: number;
+  height: number;
+  nodes: Record<string, Point>;
+  accent: string[];
+  edges: Record<string, Route>;
+};
+type Graph = {
+  nodes: { id: string; title: string }[];
+  edges: { source: string; target: string; label?: string; directed?: boolean }[];
+};
+const { graph, layout } = Astro.props as { graph: Graph; layout: Layout };
+
+// Keep semantic labels in the relationship data. Only their line breaks are visual.
+function wrap(text: string, limit: number) {
+  const lines: string[] = [];
+  for (const word of text.split(/\s+/)) {
+    const last = lines.at(-1);
+    if (last && last.length + word.length + 1 <= limit) lines[lines.length - 1] += ' ' + word;
+    else lines.push(word);
+  }
+  return lines;
+}
+const routes = graph.edges.map(edge => ({ ...edge, route: layout.edges[edge.source + '-' + edge.target] }));
+---
+<svg class="relationship-diagram" viewBox={`0 0 ${layout.width} ${layout.height}`} aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="relationship-diagram-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" class="relationship-diagram__arrow" />
+    </marker>
+    <marker id="relationship-diagram-feedback-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" class="relationship-diagram__feedback-arrow" />
+    </marker>
+  </defs>
+  {routes.map(({source, target, route, directed}) => (
+    <polyline data-diagram-edge={source + '-' + target} class:list={['relationship-diagram__connector', route.feedback && 'relationship-diagram__connector--feedback']}
+      points={route.points.map(point => point.join(',')).join(' ')}
+      marker-end={directed ? `url(#relationship-diagram-${route.feedback ? 'feedback-' : ''}arrow)` : undefined} />
+  ))}
+  {graph.nodes.map(node => {
+    const [x, y] = layout.nodes[node.id];
+    const lines = wrap(node.title, 25);
+    return (
+      <g data-diagram-node={node.id} class:list={['relationship-diagram__node', layout.accent.includes(node.id) && 'relationship-diagram__node--accent']}>
+        <rect x={x - 104} y={y - 27} width="208" height="54" rx="7" />
+        <text x={x} y={y - (lines.length - 1) * 9} text-anchor="middle" dominant-baseline="central">
+          {lines.map((line, i) => <tspan x={x} dy={i === 0 ? 0 : 18}>{line}</tspan>)}
+        </text>
+      </g>
+    );
+  })}
+  {routes.map(({source, target, route, label}) => {
+    const [x, y] = route.label;
+    const lines = wrap(label ?? '', 23);
+    return (
+      <text data-diagram-label={source + '-' + target} class:list={['relationship-diagram__label', route.feedback && 'relationship-diagram__label--feedback']}
+        x={x} y={y - (lines.length - 1) * 7} text-anchor="middle" dominant-baseline="central">
+        {lines.map((line, i) => <tspan x={x} dy={i === 0 ? 0 : 14}>{line}</tspan>)}
+      </text>
+    );
+  })}
+</svg>

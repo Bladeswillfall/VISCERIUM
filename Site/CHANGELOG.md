@@ -10,6 +10,7 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Added
 
+- Added an inline developmental relationship tree to the Myrkild article, using the existing graph renderer and a Markdown source diagram compatible with Obsidian.
 - Show glossary-backed UNIT ratings and comparative scale references in Storyteller view for articles with a published unit profile.
 
 - Added UNIT reference cards to article sidebars for published unit and entity profiles, using the article's existing artwork and preserving its reference fields and contents navigation.
