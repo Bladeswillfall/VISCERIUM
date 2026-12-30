@@ -29,7 +29,9 @@ test('marked Storyteller Markdown is removed from Lore and shown through the art
   await expect(storytellerTab).toHaveAttribute('aria-selected', 'true');
   await expect(lore).toBeHidden();
   await expect(storyteller).toBeVisible();
-  await expect(storyteller.getByRole('heading', { name: 'Storyteller View' })).toBeVisible();
+  await expect(storyteller.getByRole('heading', { name: 'Storyteller View', exact: true })).toHaveCount(0);
+  await expect(page.locator('.right-sidebar').getByRole('link', { name: 'Storyteller View', exact: true })).toHaveCount(0);
+  await expect(page.locator('.right-sidebar').getByRole('link', { name: 'Current agenda', exact: true })).toBeVisible();
   await expect(storyteller.getByRole('heading', { name: 'Current agenda' })).toBeVisible();
   await expect(storyteller).toContainText('oil and mineral extraction');
   await expect(page.locator('[data-codex-storyteller-boundary]')).toHaveCount(0);
