@@ -52,4 +52,12 @@ sidebar:
 - Individual Threat 3.
 - Technical fixture for the Storyteller body.
 
+### Encounter reference
+
+| Action | Effect |
+| --- | --- |
+| Observe | Inspect the scene. |
+
+After the reference table.
+
 <!-- viscerium:storyteller:end -->

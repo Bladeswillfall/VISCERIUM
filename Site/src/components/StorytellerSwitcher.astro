@@ -86,8 +86,8 @@ const eraStyle = starlightRoute.entry.data.eraStyle;
     return current === end ? nodes : [];
   }
 
-  function isStorytellerTitle(node: Node) {
-    if (!(node instanceof HTMLElement)) return false;
+  function storytellerTitle(node: Node): Element | null {
+    if (!(node instanceof HTMLElement)) return null;
 
     const heading = /^H[1-6]$/.test(node.tagName)
       ? node
@@ -95,23 +95,36 @@ const eraStyle = starlightRoute.entry.data.eraStyle;
         ? node.querySelector(':scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6')
         : null;
 
-    return heading?.textContent?.trim().toLowerCase() === 'storyteller view';
+    if (!heading) return null;
+    const label = heading.cloneNode(true) as Element;
+    label.querySelectorAll('.codex-heading-icon, [aria-hidden="true"]').forEach((icon) => icon.remove());
+    return label.textContent?.trim().replace(/\s+/g, ' ').toLowerCase() === 'storyteller view' ? heading : null;
   }
 
   function isMeaningfulStorytellerNode(node: Node) {
     if (node.nodeType === Node.TEXT_NODE) return Boolean(node.textContent?.trim());
-    if (!(node instanceof HTMLElement) || isStorytellerTitle(node)) return false;
+    if (!(node instanceof HTMLElement) || storytellerTitle(node)) return false;
     if (node.matches('img, picture, video, audio, iframe, table, ul, ol, blockquote, pre, hr, figure, .callout')) return true;
     return Boolean(node.textContent?.trim());
   }
 
-  function configureToc(content: HTMLElement, activateView: (view: ArticleView) => void) {
+  function configureToc(content: HTMLElement, activateView: (view: ArticleView) => void, titleIds: Set<string>) {
+    const tocLinks = '.right-sidebar a[href^="#"], mobile-starlight-toc a[href^="#"]';
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(tocLinks)) {
+      const id = decodeURIComponent(link.getAttribute('href')?.slice(1) ?? '');
+      if (!titleIds.has(id)) continue;
+      const item = link.closest('li');
+      if (!item) { link.remove(); continue; }
+      // Keep the actual sections in the TOC after removing their redundant parent title.
+      for (const child of item.querySelectorAll(':scope > :is(ul, ol) > li')) item.before(child);
+      item.remove();
+    }
     const storyIds = new Set(
       [...content.querySelectorAll<HTMLElement>('[id]')]
         .map((element) => element.id)
         .filter(Boolean),
     );
-    const items = [...document.querySelectorAll<HTMLAnchorElement>('.right-sidebar a[href^="#"]')].map((link) => {
+    const items = [...document.querySelectorAll<HTMLAnchorElement>(tocLinks)].map((link) => {
       const id = decodeURIComponent(link.getAttribute('href')?.slice(1) ?? '');
       return {
         element: link.closest('li') ?? link,
@@ -165,7 +178,16 @@ const eraStyle = starlightRoute.entry.data.eraStyle;
         continue;
       }
 
-      for (const node of storytellerNodes) storytellerContent.append(node);
+      const titleIds = new Set<string>();
+      for (const node of storytellerNodes) {
+        const title = storytellerTitle(node);
+        if (title && node instanceof HTMLElement) {
+          if (title.id) titleIds.add(title.id);
+          node.remove();
+        } else {
+          storytellerContent.append(node);
+        }
+      }
       // Both article views occupy the same reading lane, not the title container.
       storytellerContent.classList.add(...[...lorePanel.classList].filter((name) => name !== 'e-content'));
       lorePanel.after(storytellerPanel);
@@ -192,7 +214,7 @@ const eraStyle = starlightRoute.entry.data.eraStyle;
           tab.tabIndex = selected ? 0 : -1;
         }
       };
-      const activate = configureToc(storytellerContent, setPanels);
+      const activate = configureToc(storytellerContent, setPanels, titleIds);
 
       for (const tab of tabs) {
         if (!(tab instanceof HTMLButtonElement)) continue;
