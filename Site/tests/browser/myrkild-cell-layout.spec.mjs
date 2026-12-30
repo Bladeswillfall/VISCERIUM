@@ -86,6 +86,8 @@ test('Myrkild images open real Bailey-style attribution pages for all seven stra
   const gluttony = page.locator('.vc-image-right').filter({
     has: page.locator('img[src$="/myrkild-gluttony-cell.webp"]'),
   });
+  await page.getByRole('heading', { level: 3, name: 'Gluttony' }).scrollIntoViewIfNeeded();
+  await expect.poll(() => gluttony.locator('img').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
   await gluttony.locator('a.vc-image-link').click();
   await expect(page).toHaveURL(/\/attribution\/images\/myrkild-gluttony-cell-webp\/$/);
 
@@ -112,6 +114,7 @@ test('Myrkild WebP transparency drives non-rectangular contour wrapping', async 
     has: page.locator('img[src$="/myrkild-gluttony-cell.webp"]'),
   });
   const image = figure.locator('img');
+  await page.getByRole('heading', { level: 3, name: 'Gluttony' }).scrollIntoViewIfNeeded();
   await expect.poll(() => image.evaluate(node => node.complete && node.naturalWidth > 0)).toBe(true);
   const alpha = await image.evaluate(node => {
     const canvas = document.createElement('canvas');

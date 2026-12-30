@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const articleUrl = 'http://127.0.0.1:4321/myrkildicary/myrkild/';
+const articleUrl = 'http://127.0.0.1:4321/myrkildicary/kildhornd/';
 
 async function openArtifact(page, width) {
   await page.setViewportSize({width,height:900});

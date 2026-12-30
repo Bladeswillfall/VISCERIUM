@@ -131,6 +131,14 @@ The public relationship explorer does not read the Breadcrumbs plugin database.
 
 The public explorer reads canonical note properties during the site build.
 
+## Article diagrams
+
+Use a Mermaid `flowchart TD` block for a local development or hierarchy diagram. Add `%% codex-relationship-tree` immediately after the flowchart header to enable the Codex schematic renderer. Declare nodes as `A["Name"]` and directed edges as `A -->|Relationship| B`. Add `%% codex-accent A B` to emphasise specified nodes when needed.
+
+To link a diagram node to an article, add a comment such as `%% codex-link A [[Article name]]`. Use the exact node ID. Use an existing published note as the target. The build resolves the target in the current era. Add the same reference to `related:` for navigation in Obsidian.
+
+Obsidian renders the Mermaid block directly and ignores the Codex link comments. The Codex displays linked nodes as article links with previews. The Codex uses ELK to calculate node positions and orthogonal connectors. Article diagrams do not add relationships to the public explorer. Existing explicit `%% codex-layout` geometry remains an optional override for deliberately composed figures.
+
 ## Check the result
 
 1. Run `cd Site && npm run build` after a batch of relationship changes.

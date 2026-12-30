@@ -1,31 +1,25 @@
 ---
+import { wrapRelationshipLabel as wrap } from '../../lib/relationship-layout.mjs';
 type Point = [number, number];
 type Route = { points: Point[]; label: Point; feedback?: boolean };
 type Layout = {
   width: number;
   height: number;
   nodes: Record<string, Point>;
+  nodeSizes?: Record<string, Point>;
   accent: string[];
   edges: Record<string, Route>;
 };
 type Graph = {
-  nodes: { id: string; title: string }[];
+  nodes: { id: string; title: string; page?: string }[];
   edges: { source: string; target: string; label?: string; directed?: boolean }[];
 };
 const { graph, layout } = Astro.props as { graph: Graph; layout: Layout };
 
-// Keep semantic labels in the relationship data. Only their line breaks are visual.
-function wrap(text: string, limit: number) {
-  const lines: string[] = [];
-  for (const word of text.split(/\s+/)) {
-    const last = lines.at(-1);
-    if (last && last.length + word.length + 1 <= limit) lines[lines.length - 1] += ' ' + word;
-    else lines.push(word);
-  }
-  return lines;
-}
 const routes = graph.edges.map(edge => ({ ...edge, route: layout.edges[edge.source + '-' + edge.target] }));
+const linkedNodes = graph.nodes.filter(node => node.page);
 ---
+<div class="relationship-diagram-surface">
 <svg class="relationship-diagram" viewBox={`0 0 ${layout.width} ${layout.height}`} aria-hidden="true" focusable="false">
   <defs>
     <marker id="relationship-diagram-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
@@ -43,9 +37,10 @@ const routes = graph.edges.map(edge => ({ ...edge, route: layout.edges[edge.sour
   {graph.nodes.map(node => {
     const [x, y] = layout.nodes[node.id];
     const lines = wrap(node.title, 25);
+    const [width, height] = layout.nodeSizes?.[node.id] ?? [208, 54];
     return (
-      <g data-diagram-node={node.id} class:list={['relationship-diagram__node', layout.accent.includes(node.id) && 'relationship-diagram__node--accent']}>
-        <rect x={x - 104} y={y - 27} width="208" height="54" rx="7" />
+      <g data-diagram-node={node.id} class:list={['relationship-diagram__node', layout.accent.includes(node.id) && 'relationship-diagram__node--accent', node.page && 'relationship-diagram__node--linked']}>
+        <rect x={x - width / 2} y={y - height / 2} width={width} height={height} rx="7" />
         <text x={x} y={y - (lines.length - 1) * 9} text-anchor="middle" dominant-baseline="central">
           {lines.map((line, i) => <tspan x={x} dy={i === 0 ? 0 : 18}>{line}</tspan>)}
         </text>
@@ -63,3 +58,14 @@ const routes = graph.edges.map(edge => ({ ...edge, route: layout.edges[edge.sour
     );
   })}
 </svg>
+  {linkedNodes.map(node => {
+    const [x, y] = layout.nodes[node.id];
+    const [width, height] = layout.nodeSizes?.[node.id] ?? [208, 54];
+    const style = `left:${(x - width / 2) / layout.width * 100}%;top:${(y - height / 2) / layout.height * 100}%;width:${width / layout.width * 100}%;height:${height / layout.height * 100}%`;
+    return (
+      <div class="relationship-diagram-link" style={style}>
+        <a href={node.page} data-diagram-article={node.id}><span class="codex-sr-only">{node.title}</span></a>
+      </div>
+    );
+  })}
+</div>

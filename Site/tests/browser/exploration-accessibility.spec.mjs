@@ -144,7 +144,7 @@ test('network filters preserve the positions of entities while hiding unrelated 
 
   // A layout calculated on a subset must restore a complete graph on clearing.
   await filter.selectOption(relation);
-  await layout.selectOption('dagre');
+  await layout.selectOption('elk');
   await layout.selectOption('cose');
   await filter.selectOption('');
   const restored = await snapshot();
@@ -229,7 +229,9 @@ test('relationship context follows hover, selection and keyboard navigation with
   await page.keyboard.press('Escape');
   await expect.poll(snapshot).toMatchObject({ active: [], context: [], muted: [], positions: before.positions });
   await expect(hint).toBeHidden();
-  await toolbar.locator('[data-relationship-layout]').selectOption('dagre');
+  await toolbar.locator('[data-relationship-layout]').selectOption('elk');
+  await expect(root).not.toHaveAttribute('data-relationship-layout-pending', 'true');
+  await expect(toolbar.locator('[data-relationship-layout]')).toHaveValue('elk');
   await canvas.scrollIntoViewIfNeeded();
   const hierarchyNode = await point('A');
   await page.mouse.move(hierarchyNode.x, hierarchyNode.y);

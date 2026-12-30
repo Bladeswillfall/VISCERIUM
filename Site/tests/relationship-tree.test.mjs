@@ -54,3 +54,16 @@ test('note sync selects MDX only for supported article features or an MDX source
   assert.equal(outputExtension('Fixture.md', block), '.mdx');
   assert.equal(outputExtension('Fixture.md', block.replace('%% codex-relationship-tree\n', '')), '.md');
 });
+
+test('diagram article references use the contextual article resolver', () => {
+  const linked = body.replace('A["Exposure"]', '%% codex-link A [[Purespawn]]\nA["Exposure"]');
+  const parsed = parseRelationshipTree(linked);
+  assert.equal(parsed.nodes[0].article, 'Purespawn');
+  const { content } = transformRelationshipTrees('~~~mermaid\n' + linked + '~~~', target =>
+    target === 'Purespawn' ? '/myrkildicary/purespawn/' : null);
+  const payload = JSON.parse(content.match(/<RelationshipGraph graph=\{(.*?)\} embedded \/>/)[1]);
+  assert.deepEqual(payload.nodes[0], { id: 'A', title: 'Exposure', page: '/myrkildicary/purespawn/' });
+  assert.equal(payload.nodes[1].page, undefined);
+  assert.throws(() => transformRelationshipTrees('~~~mermaid\n' + linked + '~~~'), /Unresolved relationship tree article/);
+  assert.throws(() => parseRelationshipTree(linked.replace('codex-link A ', 'codex-link Z ')), /Unknown relationship tree link node/);
+});
