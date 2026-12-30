@@ -4,6 +4,7 @@ import { parseIconSpec } from '../src/lib/icon-spec.mjs';
 import { findInvalidFrontmatterReferences } from '../src/lib/frontmatter-reference.mjs';
 import { validateEraPrimerData } from '../src/lib/era-primer-data.mjs';
 import { vaultSourceSlug } from '../src/lib/codex-paths.mjs';
+import { knownMorphotype, myrkildMorphotypes } from '../src/lib/myrkild-morphotypes.mjs';
 import { resolveCommunityForPage } from '../src/lib/page-kind.mjs';
 import {
   ERA_VALUES,
@@ -157,6 +158,26 @@ function validatePublishedContinuity({ file, relativePath, data }, folderEra, ef
   }
 }
 
+function validateMyrkildPlacement({ file, relativePath, data }, fail) {
+  if (data.type !== 'myrkild-unit') return;
+  const segments = vaultSourceSlug(relativePath).split('/');
+  const era = normaliseEra(data.era);
+  const root = era === 'Universal' ? 'myrkildicary' : `eras/${era?.toLowerCase()}/myrkildicary`;
+  const prefix = root.split('/');
+  if (!era || segments.slice(0, prefix.length).join('/') !== root) {
+    fail(`Published Myrkild unit must live beneath its era's Myrkildicary (or Lore/Myrkildicary for Universal): ${relative(file)}. The Bestiary is for natural fauna.`);
+    return;
+  }
+  if (!knownMorphotype(data.morphotype)) {
+    fail(`Published Myrkild unit needs a known morphotype: ${relative(file)}.`);
+    return;
+  }
+  if (segments[prefix.length + 1] !== myrkildMorphotypes[data.morphotype].toLowerCase()
+      || segments.length !== prefix.length + 3) {
+    fail(`Myrkild morphotype folder must match morphotype: ${relative(file)}. Use <Origin>/<Morphotype>/<Name>.`);
+  }
+}
+
 function validateRecord(record, fail) {
   const { file, relativePath, data, content } = record;
 
@@ -185,6 +206,8 @@ function validateRecord(record, fail) {
     fail(`Events are chronological and cannot use era: Universal: ${relative(file)}`);
   }
   if (data.status !== 'published') return;
+
+  validateMyrkildPlacement(record, fail);
 
   validatePublishedMetadata(record, fail);
   validatePublishedContinuity(record, folderEra, effectiveEra, fail);

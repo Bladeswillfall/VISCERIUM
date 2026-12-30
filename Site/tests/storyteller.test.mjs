@@ -74,9 +74,7 @@ test('Okse stores Storyteller guidance in the article footer rather than frontma
 
 test('public switcher keeps Lore default and moves rendered Markdown between the boundaries', async () => {
   const component = await readRepo('Site/src/components/StorytellerSwitcher.astro');
-  const pageTitle = await readRepo('Site/src/components/CodexPageTitle.astro');
-
-  assert.match(pageTitle, /<StorytellerSwitcher\s*\/>/);
+  // The browser tests verify the switcher is present and functional on an article.
   assert.match(component, /role="tablist"/);
   assert.match(component, /aria-selected="true"/);
   assert.match(component, /data-codex-view-tab="storyteller"/);

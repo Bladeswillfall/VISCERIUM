@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import matter from 'gray-matter';
 import { cleanSlug, toPosixPath } from '../src/lib/codex-paths.mjs';
 import { renderAlphabeticalIndex } from '../src/lib/alphabetical-index.mjs';
+import { knownMorphotype, myrkildMorphotypes } from '../src/lib/myrkild-morphotypes.mjs';
 import { isMainModule } from './script-entry.mjs';
 
 const siteRoot = process.cwd();
@@ -31,7 +32,51 @@ function sourceRouteFromFile(file, data) {
   return cleanSlug(data.slug || relative);
 }
 
-function generatedCategorySection(descendants, childCategories) {
+function renderPageIndex(entries, idPrefix) {
+  return renderAlphabeticalIndex(entries.map((entry) => ({
+    slug: entry.slug,
+    title: entry.data.title,
+    type: entry.data.type,
+    description: entry.data.description,
+    meta: entry.data.type === 'myrkild-unit'
+      ? [entry.data.origin, entry.data.era].filter(Boolean).join(' · ')
+      : entry.data.type,
+  })), {
+    idPrefix,
+    kind: 'pages',
+    renderMeta: (entry) => entry.meta !== 'article' ? entry.meta : '',
+    renderDescription: (entry) => entry.description,
+  });
+}
+
+function pageGroups(descendants, slug) {
+  if (/(?:^|^eras\/[^/]+\/)myrkildicary(?:\/|$)/.test(slug)) {
+    const groups = new Map();
+    const overview = descendants.filter(entry => entry.data.type !== 'myrkild-unit');
+    if (overview.length) groups.set('Overview and other records', overview);
+    for (const [key, label] of Object.entries(myrkildMorphotypes)) {
+      const members = descendants.filter(entry => entry.data.type === 'myrkild-unit' && entry.data.morphotype === key);
+      if (members.length) groups.set(label, members);
+    }
+    const unresolved = descendants.filter(entry => entry.data.type === 'myrkild-unit' && !knownMorphotype(entry.data.morphotype));
+    if (unresolved.length) groups.set('Unclassified', unresolved);
+    return groups;
+  }
+  if (/^eras\/[^/]+\/bestiary$/.test(slug)) {
+    const groups = new Map();
+    for (const entry of descendants) {
+      const remainder = entry.slug.slice(slug.length + 1).split('/');
+      const label = remainder.length > 1 ? titleFromSegment(remainder[0]) : 'Other records';
+      const members = groups.get(label) ?? [];
+      members.push(entry);
+      groups.set(label, members);
+    }
+    return new Map([...groups].sort(([left], [right]) => left.localeCompare(right)));
+  }
+  return new Map([['Pages in this category', descendants]]);
+}
+
+function generatedCategorySection(descendants, childCategories, slug) {
   const lines = [];
 
   if (childCategories.length > 0) {
@@ -47,23 +92,12 @@ function generatedCategorySection(descendants, childCategories) {
     );
   }
 
-  lines.push('## Pages in this category', '');
-  if (descendants.length > 0) {
-    lines.push(
-      renderAlphabeticalIndex(descendants.map((entry) => ({
-        slug: entry.slug,
-        title: entry.data.title,
-        type: entry.data.type,
-        description: entry.data.description,
-      })), {
-        idPrefix: 'pages',
-        kind: 'pages',
-        renderMeta: (entry) => entry.type && entry.type !== 'article' ? entry.type : '',
-        renderDescription: (entry) => entry.description,
-      }),
-    );
+  if (descendants.length === 0) {
+    lines.push('## Pages in this category', '', '_No public pages are currently available in this category._');
   } else {
-    lines.push('_No public pages are currently available in this category._');
+    for (const [label, members] of pageGroups(descendants, slug)) {
+      lines.push('## ' + label, '', renderPageIndex(members, label === 'Pages in this category' ? 'pages' : 'pages-' + label.toLowerCase().replace(/[^a-z0-9]+/g, '-')), '');
+    }
   }
 
   lines.push('');
@@ -125,7 +159,7 @@ for (const category of categoryList) {
       ...candidate,
       count: descendants.filter((entry) => entry.slug.startsWith(`${candidate.slug}/`)).length,
     }));
-  const section = generatedCategorySection(descendants, childCategories);
+  const section = generatedCategorySection(descendants, childCategories, category.slug);
 
   if (existingEntry) {
     const raw = await fs.readFile(existingEntry.file, 'utf8');

@@ -454,7 +454,7 @@ body:not(:has(.home-gateway)) .codex-sidebar-art-caption {
     Hero-bearing articles opt into the pull-up; utility/plugin pages retain normal flow.
     The prose stays inset while cinematic page-title artwork bleeds to the viewport edges.
   */
-  body:not(:has(.home-gateway)):has(.content-panel > .sl-container > .codex-header-figure) .sl-markdown-content {
+  body:not(:has(.home-gateway, [data-codex-view-root]:not([hidden]))):has(.content-panel > .sl-container > .codex-header-figure) .sl-markdown-content:not(.codex-storyteller-content) {
     margin-top: -4rem;
   }
 

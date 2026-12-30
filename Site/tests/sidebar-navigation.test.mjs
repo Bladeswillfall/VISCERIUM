@@ -58,16 +58,23 @@ test('sidebar follows the canonical global and era hierarchy', async () => {
   assert.equal(citadel.items[1].link, '/eras/citadel/relationships/');
 
   const citadelGroups = citadel.items.filter((entry) => Array.isArray(entry.items));
-  assert.deepEqual(citadelGroups.slice(0, 8).map(labelOf), [
+  assert.deepEqual(citadelGroups.slice(0, 9).map(labelOf), [
     'Events',
     'Nations',
     'International Groups',
     'Professions',
     'Bestiary',
+    'Myrkildicary',
     'Flora & Fungi',
     'Weapons & Armour',
     'Transportation',
   ]);
+
+  for (const era of eraGroups.slice(0, 4)) {
+    const myrkildicary = era.items.find(entry => labelOf(entry) === 'Myrkildicary');
+    assert.ok(myrkildicary, labelOf(era));
+    assert.equal(parseIconLabel(myrkildicary.label).icon, 'local myrkild');
+  }
 
   const nations = citadelGroups.find((entry) => labelOf(entry) === 'Nations');
   assert.ok(nations);

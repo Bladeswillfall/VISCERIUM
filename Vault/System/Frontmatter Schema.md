@@ -33,6 +33,21 @@ Use `titleIcon` for a public page-title icon and `[Icon:name]` in Markdown headi
 
 These four features share a word, but they do not share content or behaviour.
 
+### UNIT reference card
+
+Published notes with `type: myrkild-unit`, or with a `unit_id` and an explicit `profile_scope: entity` or `unit`, use a UNIT reference card in place of the sidebar artwork. The same flat properties drive Obsidian Bases and the Codex card. The card does not replace the rest of the sidebar. The same resolved profile automatically provides a Storyteller reference, including scale, threat, protection and mobility. The reference also appears when the article has no authored Storyteller section. All ordered levels, labels, numerals, colours and scale definitions are maintained in [[Unit Scales]]. The build imports them into the glossary, card and Storyteller rulers. Both Obsidian vaults read the same shared note. Edit the unit properties for one unit or the scale note to update all units.
+
+Publish historical Myrkild unit profiles (`type: myrkild-unit`) beneath `Lore/Eras/<ERA>/Myrkildicary/<Origin>/<Morphotype>/`, alongside the era's Bestiary. Universal lore and explicitly Universal profiles remain under `Lore/Myrkildicary/`. Set `morphotype` to a known lowercase key from [[Myrkild Morphotypes]]. The new-unit template reads the same registry and files the draft automatically. Each Myrkildicary category index groups its own era's profiles by morphotype across origins. The build rejects an unknown morphotype or mismatched folder; unresolved draft anatomy stays `unclassified`. Retain the explicit `era` property. The build rejects published Myrkild units outside the correct era's Myrkildicary. The Bestiary is reserved for natural fauna. Other article types with linked UNIT profiles retain their own categories.
+
+For an article that refers to a separate published profile, specify its exact `unit_id`:
+
+```yaml
+sidebar:
+  unitProfile: "EXAMPLE-UNIT-ID"
+```
+
+The target must be a unique eligible published note in the public content collection. Unpublished, missing or ambiguous references leave the ordinary artwork unchanged. The card uses the article's existing image, alt text and artwork attribution, not an image from the linked profile. A profile without artwork displays a placeholder. Do not copy private Workshop profiles or game-system statistics into published frontmatter. Use unknown values rather than inferring ratings.
+
 ### Article facts sidebar
 
 Use an article facts sidebar for short, reader-safe facts that improve orientation.
