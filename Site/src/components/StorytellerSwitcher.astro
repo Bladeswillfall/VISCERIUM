@@ -105,23 +105,13 @@ const eraStyle = starlightRoute.entry.data.eraStyle;
     return Boolean(node.textContent?.trim());
   }
 
-  function configureToc(content: HTMLElement, activateView: (view: ArticleView) => void, titleIds: Set<string>) {
-    const tocLinks = '.right-sidebar a[href^="#"], mobile-starlight-toc a[href^="#"]';
-    for (const link of document.querySelectorAll<HTMLAnchorElement>(tocLinks)) {
-      const id = decodeURIComponent(link.getAttribute('href')?.slice(1) ?? '');
-      if (!titleIds.has(id)) continue;
-      const item = link.closest('li');
-      if (!item) { link.remove(); continue; }
-      // Retain the real subsections rather than hiding their parent list item.
-      for (const child of item.querySelectorAll(':scope > :is(ul, ol) > li')) item.before(child);
-      item.remove();
-    }
+  function configureToc(content: HTMLElement, activateView: (view: ArticleView) => void) {
     const storyIds = new Set(
       [...content.querySelectorAll<HTMLElement>('[id]')]
         .map((element) => element.id)
         .filter(Boolean),
     );
-    const items = [...document.querySelectorAll<HTMLAnchorElement>(tocLinks)].map((link) => {
+    const items = [...document.querySelectorAll<HTMLAnchorElement>('.right-sidebar a[href^="#"]')].map((link) => {
       const id = decodeURIComponent(link.getAttribute('href')?.slice(1) ?? '');
       return {
         element: link.closest('li') ?? link,
@@ -175,16 +165,7 @@ const eraStyle = starlightRoute.entry.data.eraStyle;
         continue;
       }
 
-      const titleIds = new Set<string>();
-      for (const node of storytellerNodes) {
-        if (isStorytellerTitle(node) && node instanceof HTMLElement) {
-          const heading = node.matches('h1,h2,h3,h4,h5,h6') ? node : node.querySelector('h1,h2,h3,h4,h5,h6');
-          if (heading?.id) titleIds.add(heading.id);
-          node.remove();
-          continue;
-        }
-        storytellerContent.append(node);
-      }
+      for (const node of storytellerNodes) storytellerContent.append(node);
       // Both article views occupy the same reading lane, not the title container.
       storytellerContent.classList.add(...[...lorePanel.classList].filter((name) => name !== 'e-content'));
       lorePanel.after(storytellerPanel);
@@ -211,7 +192,7 @@ const eraStyle = starlightRoute.entry.data.eraStyle;
           tab.tabIndex = selected ? 0 : -1;
         }
       };
-      const activate = configureToc(storytellerContent, setPanels, titleIds);
+      const activate = configureToc(storytellerContent, setPanels);
 
       for (const tab of tabs) {
         if (!(tab instanceof HTMLButtonElement)) continue;
@@ -305,30 +286,6 @@ const eraStyle = starlightRoute.entry.data.eraStyle;
     background: var(--view-tab-active);
     color: var(--sl-color-white);
     transform: translateY(-.18rem);
-  }
-
-  /* CITADEL uses broad, overlapping tabs. */
-  .codex-article-view-switcher[data-era-style='e1'] .codex-article-view-tabs {
-    gap: 0;
-    padding-inline-start: .1rem;
-  }
-
-  .codex-article-view-switcher[data-era-style='e1'] .codex-article-view-tab {
-    min-inline-size: 9.25rem;
-    padding: .78rem 1.65rem .72rem;
-    border: 0;
-    clip-path: polygon(.72rem 0, calc(100% - 1.05rem) 0, 100% 100%, 0 100%);
-    box-shadow: inset 0 1px 0 color-mix(in oklch, var(--view-tab-accent) 28%, transparent);
-  }
-
-  .codex-article-view-switcher[data-era-style='e1'] .codex-article-view-tab + .codex-article-view-tab {
-    margin-inline-start: -.55rem;
-  }
-
-  .codex-article-view-switcher[data-era-style='e1'] .codex-article-view-tab[aria-selected='true'] {
-    z-index: 4;
-    padding-inline: 1.9rem;
-    filter: drop-shadow(0 -.18rem .22rem color-mix(in oklch, var(--codex-palette-deep) 28%, transparent));
   }
 
   /* SMOG uses angular tabs with an industrial style. */
@@ -439,10 +396,6 @@ const eraStyle = starlightRoute.entry.data.eraStyle;
       min-inline-size: 0;
       flex: 1 1 50%;
       padding-inline: 1rem;
-    }
-
-    .codex-article-view-switcher[data-era-style='e1'] .codex-article-view-tab + .codex-article-view-tab {
-      margin-inline-start: -.4rem;
     }
   }
 

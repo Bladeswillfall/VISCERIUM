@@ -10,6 +10,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 
 ### Added
 
+- Added the creator-reviewed, AI-assisted Upyr article to the CITADEL Myrkildicary for Obsidian UNIT card testing ([#374](https://github.com/Bladeswillfall/VISCERIUM/pull/374)).
+
 - Replaced the relationship hierarchy layout with ELK and use its orthogonal routes for automatically laid-out article schematics. The network layout remains available.
 
 - Embedded relationship diagrams can link selected nodes to Codex articles with standard article previews.
@@ -38,6 +40,8 @@ The entries from 31 July to 1 December 2026 were reconstructed from merged GitHu
 - Added interactive Atlas regions, article previews and a reader-controlled cartographic overlay with era-themed markers, including tactile SMOG plotting pins and provisional CITADEL ink symbols ([#320](https://github.com/Bladeswillfall/VISCERIUM/pull/320)).
 
 ### Changed
+
+- Refined the CITADEL Lore and Storyteller tabs with overlapping matte faces, a continuous era-coloured dividing line and softer shadows matching article quotations ([#376](https://github.com/Bladeswillfall/VISCERIUM/pull/376)).
 
 - Renamed the planet Errack to Harth and the continent Zanbara to Zambora. Added glossary entries for the world and its continents, including phonetic pronunciations ([#362](https://github.com/Bladeswillfall/VISCERIUM/pull/362)).
 

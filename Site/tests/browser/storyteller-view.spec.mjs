@@ -49,7 +49,7 @@ test('Lore is the default and Storyteller replaces the canonical article body wi
   await expect(loreTab).toHaveAttribute('aria-selected', 'false');
   await expect(loreBody).toBeHidden();
   await expect(storytellerPanel).toBeVisible();
-  await expect(storytellerPanel.getByRole('heading', { name: 'Storyteller View', exact: true })).toHaveCount(0);
+  await expect(storytellerPanel.getByRole('heading', { name: 'Storyteller View' })).toBeVisible();
   await expect(storytellerPanel.getByRole('heading', { name: 'Recognisable presence' })).toBeVisible();
   await expect(storytellerPanel.getByRole('heading', { name: 'Current agenda' })).toBeVisible();
   await expect(storytellerPanel.getByRole('heading', { name: 'Resources and limits' })).toBeVisible();
@@ -99,14 +99,24 @@ test('CITADEL presents anchored chronicle tabs on a deliberate era-coloured page
     const tabsRect = tabs.getBoundingClientRect();
     const loreRect = lore.getBoundingClientRect();
     const storytellerRect = storyteller.getBoundingClientRect();
-    const tabStyle = getComputedStyle(tabs);
+    const rail = getComputedStyle(tabs, '::after');
+    const shadow = getComputedStyle(tabs, '::before');
+    const loreFace = getComputedStyle(lore, '::after');
+    const storytellerFace = getComputedStyle(storyteller, '::after');
     return {
-      baselineBorder: tabStyle.borderBottomWidth,
-      baselineStyle: tabStyle.borderBottomStyle,
-      loreClip: getComputedStyle(lore).clipPath,
-      storytellerClip: getComputedStyle(storyteller).clipPath,
-      loreShadow: getComputedStyle(lore).boxShadow,
-      storytellerShadow: getComputedStyle(storyteller).boxShadow,
+      railHeight: rail.height,
+      railColor: rail.backgroundColor,
+      railZ: Number(rail.zIndex),
+      shadowZ: Number(shadow.zIndex),
+      shadowMask: shadow.maskImage,
+      loreZ: Number(getComputedStyle(lore).zIndex),
+      storytellerZ: Number(getComputedStyle(storyteller).zIndex),
+      loreClip: loreFace.clipPath,
+      storytellerClip: storytellerFace.clipPath,
+      loreFill: loreFace.backgroundColor,
+      storytellerFill: storytellerFace.backgroundColor,
+      loreShadow: getComputedStyle(lore).filter,
+      storytellerShadow: getComputedStyle(storyteller).filter,
       overlap: loreRect.right - storytellerRect.left,
       edgeExtension: tabsRect.right - Math.max(loreRect.right, storytellerRect.right),
       loreTop: loreRect.top,
@@ -119,12 +129,18 @@ test('CITADEL presents anchored chronicle tabs on a deliberate era-coloured page
   });
 
   expect(geometry).not.toBeNull();
-  expect(geometry.baselineBorder).toBe('1px');
-  expect(geometry.baselineStyle).toBe('solid');
+  expect(geometry.railHeight).toBe('3px');
+  expect(geometry.railColor).toBe(geometry.loreFill);
+  expect(geometry.loreFill).not.toBe(geometry.storytellerFill);
+  expect(geometry.railZ).toBeGreaterThan(geometry.loreZ);
+  expect(geometry.loreZ).toBeGreaterThan(geometry.shadowZ);
+  expect(geometry.shadowZ).toBeGreaterThan(geometry.storytellerZ);
+  expect(geometry.shadowMask).toMatch(/linear-gradient/);
+  expect(geometry.shadowMask).toContain('24px');
   expect(geometry.loreClip).not.toBe('none');
   expect(geometry.storytellerClip).not.toBe('none');
-  expect(geometry.loreShadow).toBe('none');
-  expect(geometry.storytellerShadow).toBe('none');
+  expect(geometry.loreShadow).toContain('drop-shadow');
+  expect(geometry.storytellerShadow).toContain('drop-shadow');
   expect(geometry.overlap).toBeGreaterThan(0);
   expect(geometry.edgeExtension).toBeGreaterThan(32);
   expect(almostEqual(geometry.loreBottom, geometry.storytellerBottom)).toBe(true);
@@ -142,7 +158,14 @@ test('CITADEL presents anchored chronicle tabs on a deliberate era-coloured page
     if (!(lore instanceof HTMLElement) || !(storyteller instanceof HTMLElement)) return null;
     const loreRect = lore.getBoundingClientRect();
     const storytellerRect = storyteller.getBoundingClientRect();
+    const tabs = lore.parentElement;
     return {
+      railColor: getComputedStyle(tabs, '::after').backgroundColor,
+      railZ: Number(getComputedStyle(tabs, '::after').zIndex),
+      shadowZ: Number(getComputedStyle(tabs, '::before').zIndex),
+      loreZ: Number(getComputedStyle(lore).zIndex),
+      storytellerZ: Number(getComputedStyle(storyteller).zIndex),
+      storytellerFill: getComputedStyle(storyteller, '::after').backgroundColor,
       loreTop: loreRect.top,
       storytellerTop: storytellerRect.top,
       loreBottom: loreRect.bottom,
@@ -153,6 +176,10 @@ test('CITADEL presents anchored chronicle tabs on a deliberate era-coloured page
   });
 
   expect(switched).not.toBeNull();
+  expect(switched.railColor).toBe(switched.storytellerFill);
+  expect(switched.railZ).toBeGreaterThan(switched.storytellerZ);
+  expect(switched.storytellerZ).toBeGreaterThan(switched.shadowZ);
+  expect(switched.shadowZ).toBeGreaterThan(switched.loreZ);
   expect(almostEqual(switched.loreBottom, switched.storytellerBottom)).toBe(true);
   expect(switched.storytellerHeight).toBeGreaterThan(switched.loreHeight);
   expect(switched.storytellerTop).toBeLessThan(switched.loreTop);
@@ -194,18 +221,6 @@ test('UNIT reference card and Storyteller scales share the glossary definitions'
   await expect(guide).toBeHidden();
   await page.getByRole('tab', { name: 'Storyteller' }).click();
   await expect(guide).toBeVisible();
-  const referenceTabs = await page.locator('.codex-article-view-tabs').boundingBox();
-  const referenceGuide = await guide.boundingBox();
-  expect(referenceTabs).not.toBeNull();
-  expect(referenceGuide).not.toBeNull();
-  expect(referenceGuide.y - (referenceTabs.y + referenceTabs.height)).toBeLessThanOrEqual(24);
-  const storyContent = page.locator('[data-codex-storyteller-content]');
-  await expect(storyContent.getByRole('heading', { name: 'Storyteller View', exact: true })).toHaveCount(0);
-  const referenceTable = await storyContent.getByRole('table').boundingBox();
-  const afterTable = await storyContent.getByText('After the reference table.', { exact: true }).boundingBox();
-  expect(referenceTable).not.toBeNull();
-  expect(afterTable).not.toBeNull();
-  expect(afterTable.y - (referenceTable.y + referenceTable.height)).toBeGreaterThanOrEqual(8);
   await expect(guide.locator('li[aria-current="true"]')).toHaveCount(4);
   await expect(guide.getByRole('list', { name: 'Physical scale levels' }).locator('[aria-current="true"]')).toHaveText('Human');
   await expect(guide.getByRole('list', { name: 'Threat levels' }).locator('[aria-current="true"]')).toContainText('Severe');
@@ -261,7 +276,7 @@ test('UNIT reference card and Storyteller scales share the glossary definitions'
   await expect(ruler.locator('..')).toHaveCSS('overflow-x', 'auto');
   await guide.getByText('All scale definitions', { exact: true }).click();
   const guideBounds = await guide.boundingBox();
-  const headingBounds = await page.locator('[data-codex-storyteller-content] p').filter({ hasText: 'After the reference table.' }).boundingBox();
+  const headingBounds = await page.getByRole('heading', { name: 'Storyteller View', exact: true }).boundingBox();
   const cardBounds = await card.boundingBox();
   expect(guideBounds).not.toBeNull();
   expect(headingBounds).not.toBeNull();

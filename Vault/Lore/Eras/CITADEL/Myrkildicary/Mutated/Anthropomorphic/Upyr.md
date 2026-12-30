@@ -36,10 +36,6 @@ development_level: usable
 tags: ["myrkild","unit","citadel","gluttony","folklore"]
 ---
 
-:::caution[Development preview]
-AI-assisted working draft for creator review and layout testing. Not approved for publication or canon.
-:::
-
 A sheepfold built to keep out wolves offers little protection against something that still possesses a man's hands. The Upyr are feral constructs of Gluttony, most often found in the temperate lands of Voldrith, though the parasites from which they arise are found elsewhere upon [[Harth]]. It is often the sheep that go missing first.
 
 ## The wasting flesh
@@ -75,10 +71,6 @@ Among the Zărava Voivodeships there are those who would sooner nourish the retu
 <!-- viscerium:storyteller:start -->
 
 ## Storyteller View
-
-:::caution[Development preview]
-AI-assisted working draft for creator review and layout testing. Not approved for publication or canon.
-:::
 
 An Upyr makes a good first encounter with Gluttony. Introduce it amongst farms, villages or ruins, where the characters still expect to find shelter. Missing livestock, displaced carcasses and the wet sounds of feeding may betray its presence. Disturbed graves and wasting sickness alone prove little. An Upyr need not have a colony nearby.
 
