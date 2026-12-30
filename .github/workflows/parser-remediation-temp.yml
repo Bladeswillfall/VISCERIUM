@@ -1,0 +1,36 @@
+name: Temporary parser dependency resolution
+on:
+  push:
+    branches:
+      - security/npm-parser-remediation
+permissions:
+  contents: read
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: Site
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - run: npm install --global npm@11.18.0 --ignore-scripts --no-audit --no-fund
+      - name: Inspect upstream published ranges
+        run: |
+          npm view svgo@latest version dependencies --json
+          npm view hast-util-from-html@latest version dependencies --json
+          npm view css-select@latest version dependencies --json
+          npm view parse5@latest version dependencies --json
+      - name: Generate compatible parser upgrades
+        run: |
+          npm pkg set 'overrides.postcss-selector-parser=7.1.8'
+          npm update hast-util-from-html svgo --package-lock-only --ignore-scripts --no-audit --no-fund
+          git diff -- package.json package-lock.json
+          npm ls --package-lock-only postcss-selector-parser parse5 domutils css-what svgo hast-util-from-html
+      - name: Audit resulting lockfile
+        run: npm audit --json
