@@ -42,17 +42,19 @@ AI-assisted working draft for creator review and layout testing. Not approved fo
 
 A sheepfold built to keep out wolves offers little protection against something that still possesses a man's hands. It is often the sheep that go missing first. A farmer might blame wolves until he finds the half-eaten remains of his flock in the cellar of an abandoned house.
 
-Upyr are feral constructs of Gluttony, made from human flesh. They are most often spoken of in the temperate lands of Voldrith, though the parasites from which they arise are found elsewhere upon Harth.
+Upyr are feral constructs of Gluttony, made from human flesh. They are most often spoken of in the temperate lands of Voldrith, though the parasites from which they arise are found elsewhere upon [[Harth]].
 
 ## The wasting flesh
 
-A man comes home from the woods with a torn sleeve and a little blood on his arm. He may think nothing of it. Should the wound harbour bacteria or worms bearing the [[Myrkild|Myrkild of Gluttony]], there is every chance that he will die of the infestation. Under the right conditions, certain strains give rise to an Upyr.
+A man comes home from the woods with a torn sleeve and a little blood on his arm. He may think nothing of it. Should the wound harbour bacteria or worms bearing the [[Myrkild|Myrkild of Gluttony]], there is every chance that he will die of the infestation. Under the right conditions, certain strains give rise to an *Upyr*.
 
 There may be enough of the man's face left for his wife to recognise him. In the days that follow, the flesh wastes and the skin draws thin across the bones. There is no man left in there to recognise her. In this respect, the Upyr differs from the [[Kildhornd|Hornd-bound]].
 
 The gums shrink from the teeth, leaving the yellow roots exposed. Through the skin of the chest one may see worms writhing between the ribs, gorging themselves upon what remains of the innards.
 
-When an Upyr feeds, the jaw spreads and a slick, worm-like mouth thrusts out from within it, fastening upon the meat. Its breath reeks of rot. Blood is what it seeks above all else, though it will feed upon other organic matter. It may gorge itself until the belly is fit to burst, and still have the arms of a man who has not eaten in weeks.
+When an Upyr feeds, the jaw spreads and a slick, worm-like mouth thrusts out from within it, fastening upon the meat with rings of teeth. Its breath reeks of rot. Blood is what it seeks above all else, though it will feed upon other organic matter. It may gorge itself until the belly is fit to burst, and still have the arms of a man who has not eaten in weeks.
+
+The skin often continues to rot and wither, until it is but taut leathery parchment upon the gaunt frame. At this stage, the Myrkild within begin consuming the form itself. Where a colony is present, the biomass is brought back for greater constructs to be made.
 
 ### Whelps
 
@@ -64,19 +66,19 @@ Whether Whelps continue to grow is unknown.
 
 ### Redbellies
 
-Where there is plenty to eat, one may find an Upyr so gorged that its belly hangs like a sack of blood beneath the ribs. Hunters call these Redbellies. The skin has stretched to a thin, taut membrane through which the dark vessels and knots of worms are plain to see. The weight drags upon the creature as it walks and makes a poor climber of it.
+Where there is plenty to eat, one may find an Upyr so gorged that its belly hangs like a sack of blood beneath the ribs. Hunters call these Redbellies. The skin has stretched to a thin, taut membrane through which the dark vessels and knots of Myrkild worms are plain to see. The weight drags upon the creature as it walks and makes a poor climber of it.
 
-Such a belly can sustain the parasites for a time. Other hungry Gluttony constructs may feed upon it in turn. Should the sac burst, out comes a foul mass of blood and writhing worms. The filth may harbour living Myrkild even after the beast is dead.
+Such a belly can sustain the parasites for a time. Other hungry Gluttony constructs may feed upon it in turn. Should the sac burst, out comes a foul mass of blood and writhing worms, the filth harbouring living Myrkild even after the beast is dead.
 
 It is not known whether an Upyr can remain in this state permanently.
 
 ## Feeding grounds
 
-An Upyr remembers where it has fed. It may lie in wait for the shepherd who comes to tend his flock, or return to a farm where the animals have been left unattended. It often drags its meal into a ditch or a cellar. The grunting and wet suck of its feeding may be heard from within, long after the struggles of its prey have ceased. What remains of the carcass is foul with worms.
+Upyrs remember where they have fed. They may lie in wait for the shepherd who comes to tend his flock, or return to a farm where the animals have been left unattended. They often drag their meals into a ditch or a cellar. The grunting and wet suck of their feeding may be heard from within, long after the struggles of their prey have ceased. What remains of the carcass is foul with worms.
 
-Several Upyr may feed together where meat is plentiful. When there is little left, they will fight over the scraps and sometimes eat one another. A lone beast can be brought down by a capable hunter; half a dozen of the bastards in the dark of a cellar is another matter. Villagers caught unprepared by such a gathering stand little chance.
+Several Upyr may feed together where meat is plentiful. When there is little left, they will often fight over the scraps and sometimes eat one another. A lone beast can be brought down by a capable hunter; half a dozen of the bastards in the dark of a cellar is another matter. Villagers caught unprepared by such a gathering stand little chance.
 
-In an abandoned hamlet there may be Whelps beneath the floorboards, Gravewights in the burial grounds and Wyrmlings in the passages below. Some of the more cunning [[Purespawn]] make use of Upyr in their territories. A hunter who puts down a lone beast need not find any others, though there are places where the killing of one is the least of his troubles.
+In an abandoned hamlet there may be Whelps beneath the floorboards, [[Gravewight|Gravewights]] in the burial grounds and [[Wyrmling|Wyrmlings]] in the passages below. Some of the more cunning [[Purespawn]] make use of Upyr in their territories. A hunter who puts down a lone beast need not find any others, though there are places where the killing of one is the least of his troubles.
 
 ## A lean winter
 
