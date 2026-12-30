@@ -12,7 +12,11 @@ export const BROWSER_SPECS = Object.freeze({
     'tests/browser/sidebar-navigation.spec.mjs',
     'tests/browser/mobile-accessibility.spec.mjs',
   ]),
-  graph: Object.freeze(['tests/browser/graph.spec.mjs']),
+  graph: Object.freeze([
+    'tests/browser/graph.spec.mjs',
+    'tests/browser/exploration-accessibility.spec.mjs',
+    'tests/browser/myrkild-development-tree.spec.mjs',
+  ]),
   timeline: Object.freeze(['tests/browser/timeline-smoke.spec.mjs']),
   atlas: Object.freeze([
     'tests/browser/atlas-layout.spec.mjs',
@@ -80,7 +84,7 @@ function addBrowserForSource(checks, specs, name) {
   const lower = name.toLowerCase();
   const groups = [];
 
-  if (/(?:\/graph(?:\.|\/)|worldgraph|site-graph|relationship|cytoscape|dagre)/.test(lower)) groups.push('graph');
+  if (/(?:\/graph(?:\.|\/)|worldgraph|site-graph|relationship|cytoscape|\belk(?:js)?\b)/.test(lower)) groups.push('graph');
   if (/(?:timeline|calendar|chronicle)/.test(lower)) groups.push('timeline');
   if (/(?:atlas|leaflet|worldmap|\/maps?\/|maps\.json)/.test(lower)) groups.push('atlas');
   if (/site\/src\/(?:components\/home\/|pages\/index\.astro$|styles\/homepage\.css$)/.test(lower)) groups.push('home');
