@@ -24,7 +24,7 @@ engagement: melee
 primary_role: hunter
 disposition: predatory
 traits: ["haematophagy","parasitic worms","feral predator"]
-threat_rating: 3
+threat_rating: 2
 protection: light
 mobility: standard
 biomes: ["settlements","cellars","woodland"]
@@ -122,7 +122,7 @@ Use the Upyr for rural investigations, desperate livestock hunts or the outer re
 
 | Property | Table use |
 | --- | --- |
-| Threat III · Severe | An individual Upyr exceeds ordinary human combat parity. Prepared or coordinated opposition may be needed. |
+| Threat II · Dangerous | A prepared knight or experienced hunter can prevail against one adult, but injury and infestation remain serious risks. |
 | Human scale · Light protection | Adult human-sized body; ordinary weapons remain relevant. |
 | Standard mobility · Melee | Close-range predator; use terrain, shelter and approach routes when staging the encounter. |
 | Predatory · Animalistic | Learns routines and feeding cues. Cannot converse, bargain as a person or recall its host's life. |
@@ -151,10 +151,22 @@ For an ordinary Upyr, choose actions according to hunger, immediate prey and dan
 
 | Variation | Encounter adjustment |
 | --- | --- |
-| Whelp | Less strength and smaller scale. Can occupy spaces inaccessible to an adult. Use concealment and awkward terrain rather than adult combat capability. |
-| Redbelly | Encumbered by its swollen abdomen; climbing and pursuit are impaired. Rupture may release parasite-bearing material, creating a separate exposure hazard. |
+| Whelp · Threat I (Minor) | A competent farmer with a pitchfork and makeshift shield may prevail, at real risk. Smaller and weaker than an adult; can shelter in confined spaces. |
+| Redbelly · Threat II (Dangerous) | Engorgement impairs climbing and pursuit. Rupture may release parasite-bearing material, creating a separate exposure hazard. |
 
-Adapt the encounter to these qualitative differences. Neither variation has an approved separate Threat rating or numerical profile.
+These are individual ratings. Whelps and Redbellies remain variations of the Upyr, rather than separate UNIT profiles.
+
+#### Groups and infestations
+
+| Encounter | Illustrative Threat | Expected response |
+| --- | --- | --- |
+| Lone Whelp | I · Minor | A competent farmer with improvised equipment may prevail. |
+| Lone adult or Redbelly | II · Dangerous | A prepared knight or experienced hunter can prevail at risk. |
+| 2–4 adults | III · Severe | An experienced knight faces serious danger; coordinated hunters are preferable. |
+| 5 or more adults | IV · Severe | A lone knight is in genuine trouble. An organised armed response may be necessary. Unprepared villagers may be overwhelmed. |
+| Established colony | V or higher · Apex or above | Specialist hunters or a larger organised response may be necessary, depending on the colony's composition and extent. |
+
+The group examples describe possible encounters, not fixed ratings based on headcount. Assess terrain, surprise, numbers, coordination, equipment and other constructs. A lone Upyr remains dangerous, and several feeding together need not behave as a disciplined pack.
 
 ### Before the creature appears
 
