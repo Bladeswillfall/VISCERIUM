@@ -163,7 +163,7 @@
     color: var(--sl-color-white);
     font-family: var(--vc-font-ui);
     font-size: clamp(.79rem, .88vw, .93rem);
-    font-weight: 600;
+    font-weight: var(--codex-weight-semibold);
     letter-spacing: .16em;
     line-height: 1.15;
     text-align: start;
@@ -174,7 +174,7 @@
     flex: 0 0 auto;
     color: var(--calendar-muted);
     font-size: .74em;
-    font-weight: 500;
+    font-weight: var(--codex-weight-medium);
     letter-spacing: .11em;
   }
 
@@ -380,7 +380,7 @@
     inset-block-end: .22rem;
     color: var(--calendar-marker);
     font-size: .6rem;
-    font-weight: 700;
+    font-weight: var(--codex-weight-bold);
     line-height: 1;
   }
 
@@ -481,7 +481,7 @@
     color: var(--calendar-marker);
     background: transparent;
     font-size: .68rem;
-    font-weight: 800;
+    font-weight: var(--codex-weight-extrabold);
   }
 
   .calendar-key--marker::after { content: '!'; }
@@ -569,7 +569,7 @@
   margin: 0 0 .38rem;
   color: var(--sl-color-white);
   font-size: clamp(.79rem, .88vw, .93rem);
-  font-weight: 600;
+  font-weight: var(--codex-weight-semibold);
   letter-spacing: .16em;
   line-height: 1.15;
   text-transform: uppercase;

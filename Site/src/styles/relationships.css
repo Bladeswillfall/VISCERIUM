@@ -12,7 +12,7 @@
   color: var(--codex-accent);
   font-family: var(--vc-font-ui);
   font-size: var(--sl-text-xs);
-  font-weight: 700;
+  font-weight: var(--codex-weight-bold);
   letter-spacing: .14em;
   text-transform: uppercase;
 }
@@ -233,7 +233,7 @@
   color: var(--codex-accent);
   font-family: var(--vc-font-ui);
   font-size: var(--sl-text-xs);
-  font-weight: 700;
+  font-weight: var(--codex-weight-bold);
   letter-spacing: .12em;
   text-transform: uppercase;
   content: attr(data-label);
@@ -452,7 +452,7 @@ body .sl-markdown-content .relationship-explorer__empty h2::after {
 .relationship-diagram__node text {
   fill: var(--diagram-ink);
   font-size: 16px;
-  font-weight: 600;
+  font-weight: var(--codex-weight-semibold);
 }
 .relationship-diagram__label {
   fill: var(--diagram-ink);
@@ -461,7 +461,7 @@ body .sl-markdown-content .relationship-explorer__empty h2::after {
   stroke-linejoin: round;
   paint-order: stroke fill;
   font-size: 13.5px;
-  font-weight: 500;
+  font-weight: var(--codex-weight-medium);
 }
 .relationship-diagram__label--feedback {
   fill: var(--diagram-accent);

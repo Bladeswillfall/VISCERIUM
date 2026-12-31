@@ -117,7 +117,7 @@
   color: var(--codex-accent);
   font-family: var(--vc-font-ui);
   font-size: var(--sl-text-xs);
-  font-weight: 700;
+  font-weight: var(--codex-weight-bold);
   letter-spacing: .14em;
   text-transform: uppercase;
 }
@@ -464,7 +464,7 @@
 .atlas-popup a {
   display: inline-block;
   margin-top: .35rem;
-  font-weight: 700;
+  font-weight: var(--codex-weight-bold);
 }
 
 .atlas__marker-index {
@@ -477,7 +477,7 @@
 
 .atlas__marker-index summary {
   font-family: var(--vc-font-ui);
-  font-weight: 700;
+  font-weight: var(--codex-weight-bold);
   cursor: pointer;
 }
 
