@@ -36,8 +36,10 @@ test('sensitive imagery is opt-in concealment and persists as a reader preferenc
   const styles = read('../src/styles/reader-settings.css');
   const config = read('../astro.config.mjs');
 
-  assert.match(component, /role="switch"/);
-  assert.match(component, /data-reader-sensitive-toggle/);
+  const preferenceSwitch = read('../src/components/reader/ReaderPreferenceSwitch.astro');
+  assert.match(preferenceSwitch, /role="switch"/);
+  assert.match(preferenceSwitch, /data-reader-sensitive-toggle/);
+  assert.match(component, /preference="sensitive"/);
   assert.match(script, /const sensitiveStorageKey = 'viscerium-conceal-sensitive-media'/);
   assert.match(script, /document\.documentElement\.toggleAttribute\('data-conceal-sensitive-media', conceal\)/);
   assert.match(config, /localStorage\.getItem\('viscerium-conceal-sensitive-media'\) === 'true'/);
@@ -110,8 +112,11 @@ test('accessibility preferences remain optional and initialise before article re
     assert.ok(script.includes(key));
     assert.ok(config.includes(key));
   }
-  assert.match(component, /data-reader-dyslexia-toggle/);
-  assert.match(component, /data-reader-shortcuts-toggle/);
+  const preferenceSwitch = read('../src/components/reader/ReaderPreferenceSwitch.astro');
+  assert.match(preferenceSwitch, /data-reader-dyslexia-toggle/);
+  assert.match(preferenceSwitch, /data-reader-shortcuts-toggle/);
+  assert.match(component, /preference="dyslexia"/);
+  assert.match(component, /preference="shortcuts"/);
   assert.match(component, /Shortcut reference/);
 });
 

@@ -1,0 +1,26 @@
+---
+interface Props {
+  preference: 'dyslexia' | 'previews' | 'sensitive' | 'shortcuts';
+  label: string;
+  description: string;
+}
+
+const { preference, label, description } = Astro.props;
+---
+
+<label class:list={['reader-settings-switch-row', preference !== 'sensitive' && 'reader-settings-accessibility-row']}>
+  <span>
+    <strong>{label}</strong>
+    <small>{description}</small>
+  </span>
+  <input
+    type="checkbox"
+    role="switch"
+    aria-label={label}
+    data-reader-dyslexia-toggle={preference === 'dyslexia' ? '' : undefined}
+    data-reader-previews-toggle={preference === 'previews' ? '' : undefined}
+    data-reader-sensitive-toggle={preference === 'sensitive' ? '' : undefined}
+    data-reader-shortcuts-toggle={preference === 'shortcuts' ? '' : undefined}
+  />
+  <span class="reader-settings-switch" aria-hidden="true"></span>
+</label>

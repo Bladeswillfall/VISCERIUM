@@ -93,12 +93,17 @@ Commit `ec5e77c` passed all 678 unit tests in 6.181 seconds. The repository chec
 
 ### Phase 3: Typed components and controlled styling
 
+`ReaderPreferenceSwitch.astro` is the first migrated control. It renders the four existing reader preferences as native checkboxes with switch semantics. Its `preference` prop accepts only `dyslexia`, `previews`, `sensitive` or `shortcuts`. The caller supplies the label and description. The component owns the class names, accessibility attributes and script hooks. It does not accept arbitrary classes or styles. Keep the shared styles in `reader-settings.css`. Existing browser tests cover keyboard operation, theme persistence and mobile controls. The mobile accessibility test also checks sensitive-media opt-in and reversal.
+
+Commit `d6a7143` passed repository checks and all 679 unit tests in 5.905 seconds. The checker reported 635 findings, zero new violations and 912 ms across 105 files. The increase reflects the expanded rules.
+
 Existing calculated style attributes include local icon URLs in `CodexIcon.astro`, map geometry in `DegelSystemExplorer.astro`, graph geometry in `RelationshipTreeDiagram.astro`, archive aspect ratios in `pages/archive/index.astro` and scale ticks in `UnitReferenceGuide.astro`. The base comparison preserves these expressions. Do not exempt entire files or remove the calculations. Review future changes at the attribute level. This list is not a complete inventory.
 
 The existing `.codex-link-button` class is a candidate for an Astro link component, but a class definition alone does not justify a wrapper. Identify actual consumers and preserve era-specific selectors before migration.
 
 - [ ] Inventory actual repeated controls. Start with buttons and link buttons, then add other shared components only where repeated use justifies them.
-- [ ] Give component props closed, semantic variant and size types. Preserve native HTML semantics, keyboard behaviour, accessible names and focus states.
+- [x] Introduce a typed reader preference switch and migrate its four existing consumers.
+- [ ] Apply closed, semantic variant and size types to other recurring controls. Preserve native HTML semantics, keyboard behaviour, accessible names and focus states.
 - [ ] Check Astro types in CI. Establish a clean or bounded baseline before making existing unrelated type errors blocking.
 - [ ] Restrict arbitrary styling props, inline presentation styles and raw controls at migrated call sites with Astro-aware lint rules. Do not ban semantic HTML in editorial content.
 - [ ] Document narrow exceptions for maps, graphs, timelines, SVGs, artifacts, third-party integrations and intentional era treatments. Keep calculated geometry separate from arbitrary presentation.
