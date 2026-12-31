@@ -44,7 +44,9 @@ The aim is to stop new design drift without changing the current appearance. Kee
 - [x] Add a CSS parser-based inventory and a check for new direct hexadecimal colour values and `!important` declarations in `src/styles/**/*.css`.
 - [x] Add the check to the existing repository baseline command. Reuse the PostCSS version already resolved in the lockfile.
 - [x] Add focused tests for the policy, permitted tokens, existing declarations and new violations.
-- [ ] Run the inventory on main and record findings by stylesheet. Extend the inventory to inline and component styles, typography, spacing, radii and shadows.
+- [x] Record the initial standalone CSS inventory from the PR against main.
+- [x] Extend the check to compound hex colours, Astro style blocks and literal inline style attributes.
+- [ ] Inventory typography, spacing, radii and shadows. Review dynamic inline styles.
 - [ ] Record CI duration, test duration and CSS transfer sizes before migrations. Compare the same measurements after each significant change.
 
 Run from `Site/`:
@@ -55,13 +57,13 @@ npm run lint:design
 npm run lint:design -- --base main
 ```
 
-The initial check parses standalone CSS with PostCSS. On a pull request, it compares each file against the first parent of the merge commit. Local runs compare against main unless a different base is supplied. Existing findings may remain or be removed. A new finding, including a duplicate or a changed selector or value, fails the check. A moved legacy declaration may require conversion to a token.
+The check parses CSS with PostCSS, tokenises values with CSSTree and parses Astro templates with the Astro ESLint parser. It checks CSS and Astro files under `src/`. On a pull request, it compares each file against the first parent of the merge commit. Local runs compare against main unless a different base is supplied. Existing findings may remain or be removed. A new finding, including a duplicate or a changed selector or value, fails the check. A moved legacy declaration may require conversion to a token.
 
-Only custom property declarations in `color-tokens.css` and `era-styles.css` may add direct hex values. Presentation declarations in those files must use tokens. The `!important` rule applies to both files too. The inventory counts rule findings, not unique declarations. A declaration can trigger both rules.
+Only custom property declarations in `color-tokens.css` and `era-styles.css` may add hex values. The rule includes colours within gradients, shadows, shorthands and variable fallbacks. It ignores strings and URL tokens. Presentation declarations in those files must use tokens. The `!important` rule applies to both files too. The inventory counts rule findings, not unique declarations. A declaration can trigger both rules.
 
-This first check does not cover compound colours, colour functions, named colours, Astro style blocks, style attributes, JavaScript styles or external stylesheets. Do not treat a passing check as complete design compliance. Extend the check incrementally with parser-based rules and tests. Do not add broad file exemptions to resolve a violation.
+New literal `style` attributes in Astro templates fail the check, including string literals inside expressions. Existing attributes remain subject to the base comparison. Dynamic style expressions and spreads are not covered yet. The check also does not cover named colours, non-hex colour functions, JavaScript styles or external stylesheets. Do not treat a passing check as complete design compliance. Extend the check incrementally with parser-based rules and tests. Do not add broad file exemptions to resolve a violation.
 
-The first PR check on 31 December 2026 reported 39 standalone stylesheets, 455 findings, zero new violations and 233 ms of checker time. This measurement predates the tighter colour-owner rule above. CI now prints findings by stylesheet and rule. Use the next run as the baseline for the revised policy. The checker skips a second parse when the base and current file contents match.
+The first PR check on 31 December 2026 reported 39 standalone stylesheets, 455 findings, zero new violations and 233 ms of checker time. This measurement predates the tighter colour-owner rule above. CI now prints findings by stylesheet and rule. The revised standalone check reported 455 findings (10 direct hex and 445 important), zero new violations and 127 ms. The largest important counts were timeline-canvas (87), start-here-pages (51), header-controls (36) and navigation (34). All 673 unit tests passed in 4.512 seconds. These figures predate the expanded CSS and Astro coverage. The checker skips a second parse when the base and current file contents match.
 
 ### Phase 2: Complete shared tokens
 

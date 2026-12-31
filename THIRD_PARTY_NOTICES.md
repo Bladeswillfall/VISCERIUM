@@ -48,6 +48,8 @@ The block below is maintained from the existing npm package manifests. It record
 | Codex (`Site/`) | `@playwright/test` | development | `1.64.1` |
 | Codex (`Site/`) | `@types/leaflet` | development | `1.9.22` |
 | Codex (`Site/`) | `@typescript-eslint/parser` | development | `8.74.0` |
+| Codex (`Site/`) | `astro-eslint-parser` | development | `3.2.0` |
+| Codex (`Site/`) | `css-tree` | development | `3.2.1` |
 | Codex (`Site/`) | `eslint` | development | `10.15.0` |
 | Codex (`Site/`) | `eslint-plugin-astro` | development | `3.2.3` |
 | Codex (`Site/`) | `postcss` | development | `8.5.35` |
@@ -100,6 +102,8 @@ The lockfiles remain authoritative for exact resolved and transitive versions. T
 | [TypeScript](https://github.com/microsoft/TypeScript) (`typescript`) | TypeScript compiler API used by Astro Check | Apache-2.0 |
 | [ESLint](https://github.com/eslint/eslint) (`eslint`) | Complexity and correctness checks for repository source | MIT |
 | [ESLint Plugin Astro](https://github.com/ota-meshi/eslint-plugin-astro) (`eslint-plugin-astro`) | Astro frontmatter, templates and client-script linting | MIT |
+| [Astro ESLint parser](https://github.com/ota-meshi/astro-eslint-parser) (`astro-eslint-parser`) | Parses Astro templates for design checks | MIT |
+| [CSSTree](https://github.com/csstree/csstree) (`css-tree`) | Tokenises CSS values for design checks | MIT |
 | [PostCSS](https://github.com/postcss/postcss) (`postcss`) | Parses CSS for the design-system checks | MIT |
 | [TypeScript ESLint parser](https://github.com/typescript-eslint/typescript-eslint) (`@typescript-eslint/parser`) | Parse TypeScript source directly for ESLint | MIT |
 | [esbuild](https://github.com/evanw/esbuild) | First-party Obsidian plugin bundling | MIT |

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { designViolations, introducedViolations } from '../scripts/check-design.mjs';
+import { designViolations, introducedViolations, sourceViolations } from '../scripts/check-design.mjs';
 
 const file = 'Site/src/styles/example.css';
 const findings = (css) => designViolations(css, file);
@@ -25,4 +25,35 @@ test('legacy declarations are allowed, but added copies, changed values and chan
   for (const css of ['.a { color: #fff; color: #fff; }', '.a { color: #000; }', '@media print { .a { color: #fff; } }']) {
     assert.equal(introducedViolations(before, findings(css)).length, 1);
   }
+});
+
+
+test('finds hexadecimal colours in compound values but not URLs, comments or strings', () => {
+  const css = '.a { border: 1px solid #abc; box-shadow: 0 0 1rem #0008; background: linear-gradient(#123456, var(--surface)); color: var(--accent, #aabbccdd); mask: url(#abc); content: "#abc"; }';
+  assert.deepEqual(findings(css).map(({ declaration }) => declaration), [
+    'border: 1px solid #abc',
+    'box-shadow: 0 0 1rem #0008',
+    'background: linear-gradient(#123456, var(--surface))',
+    'color: var(--accent, #aabbccdd)',
+  ]);
+});
+
+test('checks actual Astro styles and literal style attributes without treating scripts or comments as markup', () => {
+  const source = [
+    '---',
+    'const size = 12;',
+    '---',
+    '<!-- <style>.x { color: #fff; }</style> -->',
+    '<div style="color: #abc"></div>',
+    '<div style={\'padding: 2px\'}></div>',
+    '<div style={`width: ${size}px`}></div>',
+    '<style is:global>',
+    '  .x { border: 1px solid #abc !important; }',
+    '</style>',
+    '<script>console.log("<style>");</script>',
+  ].join('\n');
+  const result = sourceViolations(source, 'Site/src/components/Example.astro');
+  assert.deepEqual(result.map(({ rule, line }) => [rule, line]), [
+    ['inline-style', 5], ['inline-style', 6], ['important', 9], ['raw-hex', 9],
+  ]);
 });
