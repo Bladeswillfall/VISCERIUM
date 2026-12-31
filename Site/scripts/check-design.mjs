@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import postcss from 'postcss';
-import { tokenize, tokenTypes, ident } from 'css-tree';
+import { tokenize, tokenTypes, ident, lexer } from 'css-tree';
 import { parseTemplate } from 'astro-eslint-parser';
 
 const repositoryRoot = fileURLToPath(new URL('../../', import.meta.url));
@@ -16,12 +16,54 @@ const colourOwners = new Set([
 ]);
 const rawHex = /^#(?:[\da-f]{3}|[\da-f]{4}|[\da-f]{6}|[\da-f]{8})$/i;
 
-function hasRawHex(value) {
-  let found = false;
+const colourFunctions = new Set(['rgb', 'rgba', 'hsl', 'hsla', 'hwb', 'lab', 'lch', 'oklab', 'oklch', 'color', 'device-cmyk']);
+const colourProperties = /(?:^--|color$|^background(?:-|$)|^border(?:-|$)|^outline(?:-|$)|^(?:box|text)-shadow$|^(?:fill|stroke|filter|mask|caret|column-rule|text-decoration|text-emphasis)(?:-|$)|^-webkit-text-(?:stroke|fill)(?:-|$))/i;
+
+function colourRules(prop, value) {
+  const rules = new Set();
+  let pendingFunction = false;
   tokenize(value, (type, start, end) => {
-    if (type === tokenTypes.Hash && rawHex.test('#' + ident.decode(value.slice(start + 1, end)))) found = true;
+    if (type === tokenTypes.WhiteSpace || type === tokenTypes.Comment) return;
+    const token = value.slice(start, end);
+    const name = ident.decode(token).toLowerCase();
+    if (pendingFunction && !(type === tokenTypes.Ident && name === 'from')) rules.add('raw-colour-function');
+    pendingFunction = type === tokenTypes.Function && colourFunctions.has(name.slice(0, -1));
+    if (type === tokenTypes.Hash && rawHex.test('#' + ident.decode(token.slice(1)))) rules.add('raw-hex');
+    if (type === tokenTypes.Ident && colourProperties.test(prop) && lexer.matchType('named-color', name).matched) {
+      rules.add('raw-colour-name');
+    }
   });
-  return found;
+  if (pendingFunction) rules.add('raw-colour-function');
+  return rules;
+}
+
+const valueGroups = [
+  ['spacing', /^(?:margin|padding)(?:-|$)|^(?:(?:row|column)-)?gap$/],
+  ['typography', /^(?:font(?:-|$)|line-height$|letter-spacing$)/],
+  ['radius', /^border(?:-[a-z]+)*-radius$/],
+  ['shadow', /^(?:box|text)-shadow$/],
+];
+
+export function createValueInventory() {
+  const values = new Map();
+  return {
+    record({ prop, value }, file) {
+      const group = valueGroups.find(([, pattern]) => pattern.test(prop))?.[0];
+      if (!group || /\bvar\s*\(/i.test(value) || /^(?:0(?:px|rem|em)?|none|inherit|initial|unset|revert(?:-layer)?)$/i.test(value.trim())) return;
+      const key = JSON.stringify([group, prop, value]);
+      const entry = values.get(key) ?? { group, prop, value, count: 0, files: new Set() };
+      entry.count++;
+      entry.files.add(file);
+      values.set(key, entry);
+    },
+    summary() {
+      return Object.fromEntries(valueGroups.map(([group]) => [group, [...values.values()]
+        .filter((entry) => entry.group === group && entry.count > 1)
+        .sort((a, b) => b.count - a.count || a.prop.localeCompare(b.prop) || a.value.localeCompare(b.value))
+        .slice(0, 8)
+        .map(({ files, ...entry }) => ({ ...entry, files: files.size }))]));
+    },
+  };
 }
 
 function declarationContext(declaration) {
@@ -32,10 +74,11 @@ function declarationContext(declaration) {
   return parents;
 }
 
-export function designViolations(css, file, { context = [], lineOffset = 0 } = {}) {
+export function designViolations(css, file, { context = [], lineOffset = 0, onDeclaration } = {}) {
   const violations = [];
   postcss.parse(css, { from: file }).walkDecls((declaration) => {
     const { prop, value, important } = declaration;
+    onDeclaration?.(declaration, file);
     const record = (rule) => violations.push({
       rule,
       line: declaration.source.start.line + lineOffset,
@@ -43,7 +86,9 @@ export function designViolations(css, file, { context = [], lineOffset = 0 } = {
       declaration: `${prop}: ${value}`,
     });
     if (important) record('important');
-    if (hasRawHex(value) && !(colourOwners.has(file) && prop.startsWith('--'))) record('raw-hex');
+    if (!(colourOwners.has(file) && prop.startsWith('--'))) {
+      for (const rule of colourRules(prop, value)) record(rule);
+    }
   });
   return violations;
 }
@@ -69,8 +114,8 @@ function inlineStyleViolations(node, template, source) {
   return violations;
 }
 
-export function sourceViolations(source, file) {
-  if (!file.endsWith('.astro')) return designViolations(source, file);
+export function sourceViolations(source, file, { onDeclaration } = {}) {
+  if (!file.endsWith('.astro')) return designViolations(source, file, { onDeclaration });
   if (!source.trim()) return [];
   const template = parseTemplate(source);
   const violations = [];
@@ -81,6 +126,7 @@ export function sourceViolations(source, file) {
       const context = node.openingElement.attributes.map((attribute) => source.slice(attribute.start, attribute.end));
       violations.push(...designViolations(source.slice(start, node.closingElement.start), file, {
         context,
+        onDeclaration,
         lineOffset: template.getLocFromIndex(start).line - 1,
       }));
     }
@@ -114,9 +160,10 @@ export function checkDesign({ root = repositoryRoot, base, inventory = false } =
     : new Set();
   let errors = 0;
   let total = 0;
+  const values = inventory || process.env.CI === 'true' ? createValueInventory() : null;
   for (const file of files) {
     const css = readFileSync(resolve(root, file), 'utf8');
-    const after = sourceViolations(css, file);
+    const after = sourceViolations(css, file, { onDeclaration: values?.record });
     total += after.length;
     if (after.length && (inventory || process.env.CI === 'true')) {
       const counts = Object.groupBy(after, ({ rule }) => rule);
@@ -129,6 +176,11 @@ export function checkDesign({ root = repositoryRoot, base, inventory = false } =
     for (const violation of introducedViolations(before, after)) {
       console.error(`${file}:${violation.line}: ${violation.rule}: ${violation.declaration}`);
       errors++;
+    }
+  }
+  if (values) {
+    for (const [group, entries] of Object.entries(values.summary())) {
+      console.log(`Repeated ${group} values: ${JSON.stringify(entries)}`);
     }
   }
   console.log(`Design check: ${files.length} CSS/Astro files, ${total} findings, ${errors} new violations (${Math.round(performance.now() - started)} ms).`);

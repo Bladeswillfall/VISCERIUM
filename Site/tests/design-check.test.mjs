@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { designViolations, introducedViolations, sourceViolations } from '../scripts/check-design.mjs';
+import { designViolations, introducedViolations, sourceViolations, createValueInventory } from '../scripts/check-design.mjs';
 
 const file = 'Site/src/styles/example.css';
 const findings = (css) => designViolations(css, file);
@@ -56,4 +56,27 @@ test('checks actual Astro styles and literal style attributes without treating s
   assert.deepEqual(result.map(({ rule, line }) => [rule, line]), [
     ['inline-style', 5], ['inline-style', 6], ['important', 9], ['raw-hex', 9],
   ]);
+});
+
+
+test('rejects literal colour functions and names but preserves semantic calculations and system colours', () => {
+  const css = '.a { color: rebeccapurple; background: linear-gradient(rgb(1 2 3), hsl(20 30% 40%)); border: 1px solid red; box-shadow: 0 0 2px oklch(.5 .1 40); outline-color: CanvasText; fill: currentColor; stroke: transparent; background-color: color-mix(in srgb, var(--accent), transparent); color: oklch(from var(--accent) l c h / .5); font-family: Red; animation-name: red; }';
+  assert.deepEqual(findings(css).map(({ rule }) => rule), [
+    'raw-colour-name', 'raw-colour-function', 'raw-colour-name', 'raw-colour-function',
+  ]);
+  assert.deepEqual(findings('.a { color: rgb(from red r g b); }').map(({ rule }) => rule), ['raw-colour-name']);
+  assert.deepEqual(findings('.a { color: var(--accent, red); }').map(({ rule }) => rule), ['raw-colour-name']);
+  assert.deepEqual(designViolations(':root { --base: oklch(.5 .1 40); --alt: red; }', 'Site/src/styles/color-tokens.css'), []);
+});
+
+test('inventories repeated presentation values across CSS and Astro without counting token usages or resets', () => {
+  const inventory = createValueInventory();
+  sourceViolations('.a { padding: 8px; margin: 0; font-size: var(--size); border-radius: 8px; }', file, { onDeclaration: inventory.record });
+  sourceViolations('<style>.b { padding: 8px; border-radius: 8px; margin: 0; font-size: var(--size); }</style>', 'Site/src/components/Example.astro', { onDeclaration: inventory.record });
+  assert.deepEqual(inventory.summary(), {
+    spacing: [{ group: 'spacing', prop: 'padding', value: '8px', count: 2, files: 2 }],
+    typography: [],
+    radius: [{ group: 'radius', prop: 'border-radius', value: '8px', count: 2, files: 2 }],
+    shadow: [],
+  });
 });

@@ -46,7 +46,9 @@ The aim is to stop new design drift without changing the current appearance. Kee
 - [x] Add focused tests for the policy, permitted tokens, existing declarations and new violations.
 - [x] Record the initial standalone CSS inventory from the PR against main.
 - [x] Extend the check to compound hex colours, Astro style blocks and literal inline style attributes.
-- [ ] Inventory typography, spacing, radii and shadows. Review dynamic inline styles.
+- [x] Add an inventory of repeated typography, spacing, radii and shadow values.
+- [x] Check literal colour functions and named colours in CSS.
+- [ ] Review the inventory results and dynamic inline styles.
 - [ ] Record CI duration, test duration and CSS transfer sizes before migrations. Compare the same measurements after each significant change.
 
 Run from `Site/`:
@@ -59,11 +61,13 @@ npm run lint:design -- --base main
 
 The check parses CSS with PostCSS, tokenises values with CSSTree and parses Astro templates with the Astro ESLint parser. It checks CSS and Astro files under `src/`. On a pull request, it compares each file against the first parent of the merge commit. Local runs compare against main unless a different base is supplied. Existing findings may remain or be removed. A new finding, including a duplicate or a changed selector or value, fails the check. A moved legacy declaration may require conversion to a token.
 
-Only custom property declarations in `color-tokens.css` and `era-styles.css` may add hex values. The rule includes colours within gradients, shadows, shorthands and variable fallbacks. It ignores strings and URL tokens. Presentation declarations in those files must use tokens. The `!important` rule applies to both files too. The inventory counts rule findings, not unique declarations. A declaration can trigger both rules.
+Only custom property declarations in `color-tokens.css` and `era-styles.css` may add hex values, literal colour functions or named colours. The rules include colours within gradients, shadows, shorthands and variable fallbacks. They ignore strings and URL tokens. The named-colour rule checks colour-related properties and custom properties. It permits `currentColor`, `transparent` and system colours. Relative colour functions with `from`, `color-mix()` and `light-dark()` remain available for token-derived colours. Literal colours inside these functions still trigger the rules. Presentation declarations in the colour owners must use tokens. The `!important` rule applies to both files too. The inventory counts rule findings, not unique declarations. A declaration can trigger both rules.
 
-New literal `style` attributes in Astro templates fail the check, including string literals inside expressions. Existing attributes remain subject to the base comparison. Dynamic style expressions and spreads are not covered yet. The check also does not cover named colours, non-hex colour functions, JavaScript styles or external stylesheets. Do not treat a passing check as complete design compliance. Extend the check incrementally with parser-based rules and tests. Do not add broad file exemptions to resolve a violation.
+New literal `style` attributes in Astro templates fail the check, including string literals inside expressions. Existing attributes remain subject to the base comparison. Dynamic style expressions and spreads are not covered yet. The check does not cover JavaScript styles, SVG presentation attributes or external stylesheets. Do not treat a passing check as complete design compliance. Extend the check incrementally with parser-based rules and tests. Do not add broad file exemptions to resolve a violation.
 
 The first PR check on 31 December 2026 reported 39 standalone stylesheets, 455 findings, zero new violations and 233 ms of checker time. This measurement predates the tighter colour-owner rule above. CI now prints findings by stylesheet and rule. The revised standalone check reported 455 findings (10 direct hex and 445 important), zero new violations and 127 ms. The largest important counts were timeline-canvas (87), start-here-pages (51), header-controls (36) and navigation (34). All 673 unit tests passed in 4.512 seconds. These figures predate the expanded CSS and Astro coverage. The checker skips a second parse when the base and current file contents match.
+
+Commit `76807e9` expanded the check to 105 CSS and Astro files. CI reported 546 findings (521 important and 25 hex), zero new violations and 465 ms. All 675 unit tests passed in 6.115 seconds. The expanded inventory prints up to eight repeated values per group, ordered by occurrence count. It reports the number of files that use each value. It excludes values containing `var()`, common resets and CSS-wide keywords. These results identify candidates for review, not mandatory token replacements.
 
 ### Phase 2: Complete shared tokens
 
