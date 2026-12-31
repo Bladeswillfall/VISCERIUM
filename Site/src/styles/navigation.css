@@ -105,6 +105,7 @@
   }
 
   .sidebar-content {
+    --codex-shadow-sidebar-current: inset 2px 0 0 var(--sl-color-accent-high);
     scrollbar-color: color-mix(in oklch, var(--codex-accent) 28%, transparent) transparent;
   }
 
@@ -151,7 +152,7 @@
 
   .sidebar-content a[aria-current='page'],
   .sidebar-content .active > a {
-    box-shadow: inset 2px 0 0 var(--sl-color-accent-high);
+    box-shadow: var(--codex-shadow-sidebar-current);
   }
 
   .sidebar-content details[open] > summary .caret {

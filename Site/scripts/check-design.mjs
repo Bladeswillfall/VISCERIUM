@@ -56,6 +56,7 @@ const sharedWeightTokens = new Map([
 const sharedShadowTokens = new Map([
   ['0 .8rem 2rem color-mix(in oklch, var(--codex-shadow-color) 45%, transparent)', '--codex-shadow-search-results'],
   ['0 .8rem 2rem var(--codex-shadow-color)', '--codex-shadow-tooltip'],
+  ['inset 2px 0 0 var(--sl-color-accent-high)', '--codex-shadow-sidebar-current'],
 ]);
 
 function isFontFace({ parent }) {

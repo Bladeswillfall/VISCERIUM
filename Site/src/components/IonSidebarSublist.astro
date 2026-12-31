@@ -323,7 +323,7 @@ const visibleSublist = sidebarGroupContent(sublist).visibleEntries;
   }
 
   .codex-sidebar-layout .sidebar-list [aria-current='page'] {
-    box-shadow: inset 2px 0 0 var(--sl-color-accent-high);
+    box-shadow: var(--codex-shadow-sidebar-current);
     color: var(--sl-color-accent-high);
     font-weight: 650;
   }
@@ -388,7 +388,6 @@ const visibleSublist = sidebarGroupContent(sublist).visibleEntries;
       margin: 0 !important;
       padding: .28rem .38rem !important;
       border: 0 !important;
-      border-block-start: 0 !important;
       border-radius: .2rem !important;
     }
 

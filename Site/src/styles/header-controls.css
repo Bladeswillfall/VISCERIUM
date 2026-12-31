@@ -211,14 +211,12 @@ html[data-codex-mobile-header][data-codex-mobile-header-hidden]:has(#starlight__
   border-radius: 0 !important;
   padding: 0 !important;
   background: var(--sl-color-bg-nav, var(--sl-color-black)) !important;
-  background-image: none !important;
   color: var(--sl-color-gray-2);
   box-shadow: none !important;
 }
 
 .codex-header-search button[data-open-modal]:hover {
   background: var(--sl-color-gray-6) !important;
-  background-image: none !important;
   color: var(--sl-color-white);
 }
 

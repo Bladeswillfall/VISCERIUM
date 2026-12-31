@@ -157,8 +157,8 @@ test('inventories repeated token-coloured shadows and ignores font-face descript
 });
 
 
-test('requires shared presentation weights and exact matching search and tooltip shadows', () => {
-  const css = '@font-face { font-family: Example; font-weight: 400; } .a { font-weight: 400; } .b { font-weight: 500; } .c { font-weight: 600; } .d { font-weight: 700; } .e { font-weight: 800; } .f { font-weight: 650; box-shadow: 0 .8rem 2rem var(--codex-shadow-color); } .g { box-shadow: 0 .8rem 2rem color-mix(in oklch, var(--codex-shadow-color) 45%, transparent); } .h { font-weight: var(--codex-weight-bold); box-shadow: var(--codex-shadow-tooltip); }';
+test('requires shared presentation weights and exact matching UI shadows', () => {
+  const css = '@font-face { font-family: Example; font-weight: 400; } .a { font-weight: 400; } .b { font-weight: 500; } .c { font-weight: 600; } .d { font-weight: 700; } .e { font-weight: 800; } .f { font-weight: 650; box-shadow: 0 .8rem 2rem var(--codex-shadow-color); } .g { box-shadow: 0 .8rem 2rem color-mix(in oklch, var(--codex-shadow-color) 45%, transparent); } .h { font-weight: var(--codex-weight-bold); box-shadow: var(--codex-shadow-tooltip); } .i { box-shadow: inset 2px 0 0 var(--sl-color-accent-high); } .j { box-shadow: var(--codex-shadow-sidebar-current); }';
   assert.deepEqual(findings(css).map(({ rule, suggestion }) => [rule, suggestion]), [
     ['shared-value', '--codex-weight-regular'],
     ['shared-value', '--codex-weight-medium'],
@@ -167,6 +167,7 @@ test('requires shared presentation weights and exact matching search and tooltip
     ['shared-value', '--codex-weight-extrabold'],
     ['shared-value', '--codex-shadow-tooltip'],
     ['shared-value', '--codex-shadow-search-results'],
+    ['shared-value', '--codex-shadow-sidebar-current'],
   ]);
 });
 
