@@ -118,13 +118,15 @@ function inlineStyleViolations(node, template, source) {
     if (attribute.type !== 'JSXAttribute' || attribute.name.name !== 'style') continue;
     const value = attribute.value;
     const literal = value?.type === 'Literal' ? value : value?.expression;
-    if (literal?.type !== 'Literal' || typeof literal.value !== 'string') continue;
+    const isLiteral = literal?.type === 'Literal' && typeof literal.value === 'string';
+    const rule = isLiteral ? 'inline-style' : 'dynamic-inline-style';
+    const expression = isLiteral ? literal.value : source.slice(attribute.start, attribute.end);
     const context = openingElement.attributes.filter((item) => ['class', 'id'].includes(item.name?.name))
       .map((item) => source.slice(item.start, item.end));
     violations.push({
-      rule: 'inline-style',
+      rule,
       line: template.getLocFromIndex(attribute.start).line,
-      key: JSON.stringify(['inline-style', tag, context, literal.value]),
+      key: JSON.stringify([rule, tag, context, expression]),
       declaration: source.slice(attribute.start, attribute.end),
     });
   }
@@ -167,6 +169,20 @@ function git(args, cwd) {
   return execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
 }
 
+function reportFileFindings(file, findings) {
+  if (!findings.length) return;
+  const counts = Object.groupBy(findings, ({ rule }) => rule);
+  console.log(`${file}: ${Object.entries(counts).map(([rule, entries]) => `${entries.length} ${rule}`).join(', ')}`);
+}
+
+function reportNewFindings(file, findings) {
+  for (const violation of findings) {
+    const hint = violation.suggestion ? `; use var(${violation.suggestion})` : '';
+    console.error(`${file}:${violation.line}: ${violation.rule}: ${violation.declaration}${hint}`);
+  }
+  return findings.length;
+}
+
 export function checkDesign({ root = repositoryRoot, base, inventory = false } = {}) {
   const started = performance.now();
   const files = [...new Set(git(['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', sourcePath], root).split('\0'))]
@@ -182,19 +198,12 @@ export function checkDesign({ root = repositoryRoot, base, inventory = false } =
     const css = readFileSync(resolve(root, file), 'utf8');
     const after = sourceViolations(css, file, { onDeclaration: values?.record });
     total += after.length;
-    if (after.length && (inventory || process.env.CI === 'true')) {
-      const counts = Object.groupBy(after, ({ rule }) => rule);
-      console.log(`${file}: ${Object.entries(counts).map(([rule, entries]) => `${entries.length} ${rule}`).join(', ')}`);
-    }
+    if (values) reportFileFindings(file, after);
     if (inventory) continue;
     const previous = previousFiles.has(file) ? git(['show', `${baseline}:${file}`], root) : '';
     if (previous === css) continue;
     const before = sourceViolations(previous, file);
-    for (const violation of introducedViolations(before, after)) {
-      const hint = violation.suggestion ? `; use var(${violation.suggestion})` : '';
-      console.error(`${file}:${violation.line}: ${violation.rule}: ${violation.declaration}${hint}`);
-      errors++;
-    }
+    errors += reportNewFindings(file, introducedViolations(before, after));
   }
   if (values) {
     for (const [group, entries] of Object.entries(values.summary())) {

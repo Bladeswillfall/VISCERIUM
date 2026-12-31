@@ -54,7 +54,7 @@ test('checks actual Astro styles and literal style attributes without treating s
   ].join('\n');
   const result = sourceViolations(source, 'Site/src/components/Example.astro');
   assert.deepEqual(result.map(({ rule, line }) => [rule, line]), [
-    ['inline-style', 5], ['inline-style', 6], ['important', 9], ['raw-hex', 9],
+    ['inline-style', 5], ['inline-style', 6], ['dynamic-inline-style', 7], ['important', 9], ['raw-hex', 9],
   ]);
 });
 
@@ -91,4 +91,17 @@ test('requires the existing spacing scale and pill radius for exact shared value
     ['shared-value', '--codex-space-xl'],
     ['shared-value', '--codex-radius-pill'],
   ]);
+});
+
+
+test('grandfathers existing calculated style attributes but rejects added or modified expressions', () => {
+  const path = 'Site/src/components/Example.astro';
+  const markup = '<div class="marker" style={position}></div>';
+  const before = sourceViolations(markup, path);
+  assert.equal(before.length, 1);
+  assert.equal(before[0].rule, 'dynamic-inline-style');
+  assert.deepEqual(introducedViolations(before, sourceViolations('\n' + markup, path)), []);
+  assert.equal(introducedViolations(before, sourceViolations(markup + markup, path)).length, 1);
+  assert.equal(introducedViolations(before, sourceViolations(markup.replace('position', 'otherPosition'), path)).length, 1);
+  assert.equal(introducedViolations(before, sourceViolations(markup.replace('marker', 'panel'), path)).length, 1);
 });

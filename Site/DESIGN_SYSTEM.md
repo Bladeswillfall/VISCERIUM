@@ -49,7 +49,8 @@ The aim is to stop new design drift without changing the current appearance. Kee
 - [x] Add an inventory of repeated typography, spacing, radii and shadow values.
 - [x] Check literal colour functions and named colours in CSS.
 - [x] Review the first repeated-value inventory.
-- [ ] Review dynamic inline styles.
+- [x] Review examples of dynamic inline styles and extend the base comparison to explicit dynamic attributes.
+- [ ] Add reviewed, narrow exceptions for new calculated geometry where necessary.
 - [ ] Record CI duration, test duration and CSS transfer sizes before migrations. Compare the same measurements after each significant change.
 
 Run from `Site/`:
@@ -64,7 +65,7 @@ The check parses CSS with PostCSS, tokenises values with CSSTree and parses Astr
 
 Only custom property declarations in `color-tokens.css` and `era-styles.css` may add hex values, literal colour functions or named colours. The rules include colours within gradients, shadows, shorthands and variable fallbacks. They ignore strings and URL tokens. The named-colour rule checks colour-related properties and custom properties. It permits `currentColor`, `transparent` and system colours. Relative colour functions with `from`, `color-mix()` and `light-dark()` remain available for token-derived colours. Literal colours inside these functions still trigger the rules. Presentation declarations in the colour owners must use tokens. The `!important` rule applies to both files too. The inventory counts rule findings, not unique declarations. A declaration can trigger both rules.
 
-New literal `style` attributes in Astro templates fail the check, including string literals inside expressions. Existing attributes remain subject to the base comparison. Dynamic style expressions and spreads are not covered yet. The check does not cover JavaScript styles, SVG presentation attributes or external stylesheets. Do not treat a passing check as complete design compliance. Extend the check incrementally with parser-based rules and tests. Do not add broad file exemptions to resolve a violation.
+New explicit `style` attributes in Astro templates fail the check. This includes literal strings and dynamic expressions. The check compares existing attributes against the base commit. Adding an attribute or changing its expression requires migration to a CSS rule or a reviewed, narrow exception. Existing calculated styles remain valid under the base comparison. Attribute spreads and changes to the values supplied by an unchanged expression are not covered. The check does not cover JavaScript styles, SVG presentation attributes or external stylesheets. Do not treat a passing check as complete design compliance. Extend the check incrementally with parser-based rules and tests. Do not add broad file exemptions to resolve a violation.
 
 The first PR check on 31 December 2026 reported 39 standalone stylesheets, 455 findings, zero new violations and 233 ms of checker time. This measurement predates the tighter colour-owner rule above. CI now prints findings by stylesheet and rule. The revised standalone check reported 455 findings (10 direct hex and 445 important), zero new violations and 127 ms. The largest important counts were timeline-canvas (87), start-here-pages (51), header-controls (36) and navigation (34). All 673 unit tests passed in 4.512 seconds. These figures predate the expanded CSS and Astro coverage. The checker skips a second parse when the base and current file contents match.
 
@@ -78,6 +79,8 @@ Use the existing `--codex-space-sm`, `--codex-space-md`, `--codex-space-lg` and 
 
 The first production migration replaces 8 declarations in header controls, navigation and reader settings with their existing tokens. The tokens retain the same values. No new tokens, selectors or layout rules are necessary. Rendered verification remains part of CI and review.
 
+Commit `ec5e77c` passed all 678 unit tests in 6.181 seconds. The repository check rejected the checker itself because its complexity reached 21. Extract reporting from the check loop rather than raise the complexity limit.
+
 
 - [x] Identify the initial shared spacing and pill-radius values in `color-tokens.css`.
 - [x] Require existing tokens for exact shared gap values and the 999px pill radius.
@@ -89,6 +92,10 @@ The first production migration replaces 8 declarations in header controls, navig
 - [ ] Reject undefined first-party tokens and new unsupported values after inventory and compatibility review.
 
 ### Phase 3: Typed components and controlled styling
+
+Existing calculated style attributes include local icon URLs in `CodexIcon.astro`, map geometry in `DegelSystemExplorer.astro`, graph geometry in `RelationshipTreeDiagram.astro`, archive aspect ratios in `pages/archive/index.astro` and scale ticks in `UnitReferenceGuide.astro`. The base comparison preserves these expressions. Do not exempt entire files or remove the calculations. Review future changes at the attribute level. This list is not a complete inventory.
+
+The existing `.codex-link-button` class is a candidate for an Astro link component, but a class definition alone does not justify a wrapper. Identify actual consumers and preserve era-specific selectors before migration.
 
 - [ ] Inventory actual repeated controls. Start with buttons and link buttons, then add other shared components only where repeated use justifies them.
 - [ ] Give component props closed, semantic variant and size types. Preserve native HTML semantics, keyboard behaviour, accessible names and focus states.
