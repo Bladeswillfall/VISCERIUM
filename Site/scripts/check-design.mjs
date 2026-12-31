@@ -93,7 +93,7 @@ export function designViolations(css, file, { context = [], lineOffset = 0, onDe
   const violations = [];
   postcss.parse(css, { from: file }).walkDecls((declaration) => {
     const { prop, value, important } = declaration;
-    onDeclaration?.(declaration, file);
+    onDeclaration?.(declaration, file, { context, lineOffset });
     const record = (rule) => violations.push({
       rule,
       line: declaration.source.start.line + lineOffset,
@@ -154,6 +154,54 @@ export function sourceViolations(source, file, { onDeclaration } = {}) {
   return violations;
 }
 
+// CSS custom property names are case-sensitive. Only check the Codex namespace.
+function referencedCodexTokens(value) {
+  const names = new Set();
+  if (!value.includes('(')) return names;
+  let variable = false;
+  tokenize(value, (type, start, end) => {
+    if (type === tokenTypes.WhiteSpace || type === tokenTypes.Comment) return;
+    const name = ident.decode(value.slice(start, end));
+    if (variable && type === tokenTypes.Ident && name.startsWith('--codex-')) names.add(name);
+    variable = type === tokenTypes.Function && name.toLowerCase() === 'var(';
+  });
+  return names;
+}
+
+export function scanDesignSource(source, file, onDeclaration) {
+  const definitions = new Set();
+  const references = [];
+  const violations = sourceViolations(source, file, {
+    onDeclaration(declaration, path, { context, lineOffset }) {
+      onDeclaration?.(declaration, path);
+      const { prop, value } = declaration;
+      if (prop.startsWith('--codex-')) definitions.add(prop);
+      for (const token of referencedCodexTokens(value)) {
+        references.push({
+          token,
+          rule: 'undefined-token',
+          line: declaration.source.start.line + lineOffset,
+          key: JSON.stringify(['undefined-token', context, declarationContext(declaration), prop, value, token]),
+          declaration: token + ' in ' + prop + ': ' + value,
+        });
+      }
+    },
+  });
+  return { definitions, references, violations };
+}
+
+// ponytail: name resolution is repository-wide, not a CSS cascade simulation.
+// If route-local availability needs enforcement, use the actual route CSS graph.
+export function resolveDesignFindings(scans) {
+  const definitions = new Set();
+  for (const scan of scans.values()) {
+    for (const token of scan.definitions) definitions.add(token);
+  }
+  return new Map([...scans].map(([file, { references, violations }]) => [
+    file, [...violations, ...references.filter(({ token }) => !definitions.has(token))],
+  ]));
+}
+
 export function introducedViolations(before, after) {
   const counts = new Map();
   for (const { key } of before) counts.set(key, (counts.get(key) ?? 0) + 1);
@@ -183,27 +231,42 @@ function reportNewFindings(file, findings) {
   return findings.length;
 }
 
+function scanSnapshots(files, previousFiles, { root, baseline, onDeclaration }) {
+  const current = new Map();
+  const previous = new Map();
+  for (const file of files) {
+    const source = readFileSync(resolve(root, file), 'utf8');
+    const scan = scanDesignSource(source, file, onDeclaration);
+    current.set(file, scan);
+    if (!previousFiles.has(file)) continue;
+    const oldSource = git(['show', `${baseline}:${file}`], root);
+    previous.set(file, oldSource === source ? scan : scanDesignSource(oldSource, file));
+  }
+  for (const file of previousFiles) {
+    if (current.has(file)) continue;
+    previous.set(file, scanDesignSource(git(['show', `${baseline}:${file}`], root), file));
+  }
+  return { current, previous };
+}
+
 export function checkDesign({ root = repositoryRoot, base, inventory = false } = {}) {
   const started = performance.now();
   const files = [...new Set(git(['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', sourcePath], root).split('\0'))]
     .filter((file) => /\.(?:css|astro)$/.test(file) && existsSync(resolve(root, file)));
   const baseline = inventory ? null : git(['rev-parse', '--verify', `${base ?? 'main'}^{commit}`], root).trim();
   const previousFiles = baseline
-    ? new Set(git(['ls-tree', '-r', '--name-only', '-z', baseline, '--', sourcePath], root).split('\0'))
+    ? new Set(git(['ls-tree', '-r', '--name-only', '-z', baseline, '--', sourcePath], root).split('\0').filter((file) => /\.(?:css|astro)$/.test(file)))
     : new Set();
+  const values = inventory || process.env.CI === 'true' ? createValueInventory() : null;
+  const { current, previous } = scanSnapshots(files, previousFiles, { root, baseline, onDeclaration: values?.record });
+  const before = resolveDesignFindings(previous);
+  const after = resolveDesignFindings(current);
   let errors = 0;
   let total = 0;
-  const values = inventory || process.env.CI === 'true' ? createValueInventory() : null;
-  for (const file of files) {
-    const css = readFileSync(resolve(root, file), 'utf8');
-    const after = sourceViolations(css, file, { onDeclaration: values?.record });
-    total += after.length;
-    if (values) reportFileFindings(file, after);
-    if (inventory) continue;
-    const previous = previousFiles.has(file) ? git(['show', `${baseline}:${file}`], root) : '';
-    if (previous === css) continue;
-    const before = sourceViolations(previous, file);
-    errors += reportNewFindings(file, introducedViolations(before, after));
+  for (const [file, findings] of after) {
+    total += findings.length;
+    if (values) reportFileFindings(file, findings);
+    if (!inventory) errors += reportNewFindings(file, introducedViolations(before.get(file) ?? [], findings));
   }
   if (values) {
     for (const [group, entries] of Object.entries(values.summary())) {

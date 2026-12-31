@@ -67,6 +67,8 @@ Only custom property declarations in `color-tokens.css` and `era-styles.css` may
 
 New explicit `style` attributes in Astro templates fail the check. This includes literal strings and dynamic expressions. The check compares existing attributes against the base commit. Adding an attribute or changing its expression requires migration to a CSS rule or a reviewed, narrow exception. Existing calculated styles remain valid under the base comparison. Attribute spreads and changes to the values supplied by an unchanged expression are not covered. The check does not cover JavaScript styles, SVG presentation attributes or external stylesheets. Do not treat a passing check as complete design compliance. Extend the check incrementally with parser-based rules and tests. Do not add broad file exemptions to resolve a violation.
 
+The checker also resolves `var(--codex-…)` references against custom property declarations in the scanned CSS and Astro files. It checks references in fallbacks and nested functions. It compares the complete base and proposed token inventories, so removing the last definition of a token can fail a check in an unchanged consumer. Other namespaces are outside this rule. Existing unresolved references remain eligible for review. A global declaration proves that a name exists, not that it is available in a particular route or CSS cascade. Runtime-only definitions, JavaScript references and `@property` registrations are not resolved. Review these cases before adding a narrow exception. Do not add dummy definitions to silence the checker.
+
 The first PR check on 31 December 2026 reported 39 standalone stylesheets, 455 findings, zero new violations and 233 ms of checker time. This measurement predates the tighter colour-owner rule above. CI now prints findings by stylesheet and rule. The revised standalone check reported 455 findings (10 direct hex and 445 important), zero new violations and 127 ms. The largest important counts were timeline-canvas (87), start-here-pages (51), header-controls (36) and navigation (34). All 673 unit tests passed in 4.512 seconds. These figures predate the expanded CSS and Astro coverage. The checker skips a second parse when the base and current file contents match.
 
 Commit `76807e9` expanded the check to 105 CSS and Astro files. CI reported 546 findings (521 important and 25 hex), zero new violations and 465 ms. All 675 unit tests passed in 6.115 seconds. The expanded inventory prints up to eight repeated values per group, ordered by occurrence count. It reports the number of files that use each value. It excludes values containing `var()`, common resets and CSS-wide keywords. These results identify candidates for review, not mandatory token replacements.
@@ -89,6 +91,8 @@ CI for `2e4cb51` confirmed 590 findings across 106 files, zero new violations an
 
 CI for `cc58b07` passed all required checks. The checker found 565 existing findings and zero new violations across 106 files in 1.077 seconds. All 679 unit tests passed in 4.068 seconds. Browser checks reported 292 passed and one skipped. The separate enabled contact form check passed. Astro checked 410 files without errors. The build produced 699 pages. Global CSS remained at 36.7 KB gzip and representative article resources at 56.3 KB gzip. The Obsidian build and checked-in bundle comparison passed.
 
+CI for `f95538e` passed the required check, all 679 unit tests and 292 browser tests, with one skipped. The checker reported 561 findings and zero new violations in 655 ms. The unit tests took 6.895 seconds.
+
 The fifth migration replaces four exact gap declarations in website-only timeline chronicle and controls CSS. The Obsidian entry point imports only `timeline-canvas.css` and `timeline-vis.css`. Keep the remaining `gap: 1rem` in `.vc-timeline-index` until the generated plugin bundle can be rebuilt. Use `var(--codex-space-lg, 1rem)` when migrating it. Run `npm run build:sync` in `Tools/obsidian-viscerium-timelines` and commit the generated Vault payload. Do not hand-edit the generated CSS. The current environment cannot install the pinned build dependencies.
 
 Commit `ec5e77c` passed all 678 unit tests in 6.181 seconds. The repository check rejected the checker itself because its complexity reached 21. Extract reporting from the check loop rather than raise the complexity limit.
@@ -105,7 +109,8 @@ Commit `ec5e77c` passed all 678 unit tests in 6.181 seconds. The repository chec
 - [ ] Consolidate shared typography, control states, spacing, border treatments and shadows.
 - [ ] Preserve the square structural radius, the .5rem ordinary control radius and intentional pill shapes.
 - [ ] Keep theme and era resolution in their existing owners. Preserve renderer-specific palettes and intentional differences.
-- [ ] Reject undefined first-party tokens and new unsupported values after inventory and compatibility review.
+- [x] Add a repository-wide check for new undefined `--codex-` references in CSS and Astro style blocks.
+- [ ] Review the unresolved token inventory, including names supplied at runtime. Extend unsupported-value rules only after compatibility review.
 
 ### Phase 3: Typed components and controlled styling
 

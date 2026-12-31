@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { designViolations, introducedViolations, sourceViolations, createValueInventory } from '../scripts/check-design.mjs';
+import { designViolations, introducedViolations, sourceViolations, createValueInventory, scanDesignSource, resolveDesignFindings } from '../scripts/check-design.mjs';
 
 const file = 'Site/src/styles/example.css';
 const findings = (css) => designViolations(css, file);
@@ -104,4 +104,27 @@ test('grandfathers existing calculated style attributes but rejects added or mod
   assert.equal(introducedViolations(before, sourceViolations(markup + markup, path)).length, 1);
   assert.equal(introducedViolations(before, sourceViolations(markup.replace('position', 'otherPosition'), path)).length, 1);
   assert.equal(introducedViolations(before, sourceViolations(markup.replace('marker', 'panel'), path)).length, 1);
+});
+
+
+test('checks Codex token names across CSS and Astro snapshots, including deleted owners', () => {
+  const owner = 'Site/src/styles/tokens.css';
+  const consumer = 'Site/src/components/Example.astro';
+  const usage = scanDesignSource([
+    '<div></div>',
+    '<style>',
+    '  .x { gap: var(--codex-space-sm); color: var(--codex-text, var(--codex-missing)); }',
+    '  .y { content: "var(--codex-quoted)"; width: var(--external-size); }',
+    '</style>',
+  ].join('\n'), consumer);
+  const definitions = scanDesignSource(':root { --codex-space-sm: .5rem; --codex-text: currentColor; }', owner);
+  const before = resolveDesignFindings(new Map([[owner, definitions], [consumer, usage]])).get(consumer);
+  assert.deepEqual(before.map(({ rule, token, line }) => [rule, token, line]), [
+    ['undefined-token', '--codex-missing', 3],
+  ]);
+  const after = resolveDesignFindings(new Map([[consumer, usage]])).get(consumer);
+  assert.deepEqual(introducedViolations(before, after).map(({ token }) => token), [
+    '--codex-space-sm', '--codex-text',
+  ]);
+  assert.deepEqual(introducedViolations(before, before), []);
 });
