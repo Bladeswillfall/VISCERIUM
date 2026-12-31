@@ -28,7 +28,7 @@
   pointer-events: none;
   transform: translate3d(0, .25rem, 0);
   transition: opacity .14s ease, transform .14s ease;
-  box-shadow: 0 .8rem 2rem var(--codex-shadow-color);
+  box-shadow: var(--codex-shadow-tooltip);
   overflow-wrap: anywhere;
 }
 

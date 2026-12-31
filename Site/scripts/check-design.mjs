@@ -45,8 +45,27 @@ const sharedGapTokens = new Map([
   [1.5, '--codex-space-xl'],
 ]);
 
-function sharedValueToken(prop, value) {
+const sharedWeightTokens = new Map([
+  ['400', '--codex-weight-regular'],
+  ['500', '--codex-weight-medium'],
+  ['600', '--codex-weight-semibold'],
+  ['700', '--codex-weight-bold'],
+  ['800', '--codex-weight-extrabold'],
+]);
+
+const sharedShadowTokens = new Map([
+  ['0 .8rem 2rem color-mix(in oklch, var(--codex-shadow-color) 45%, transparent)', '--codex-shadow-search-results'],
+  ['0 .8rem 2rem var(--codex-shadow-color)', '--codex-shadow-tooltip'],
+]);
+
+function isFontFace({ parent }) {
+  return parent?.type === 'atrule' && parent.name === 'font-face';
+}
+
+function sharedValueToken({ prop, value, parent }) {
   const normalized = value.trim().toLowerCase();
+  if (prop === 'font-weight' && !isFontFace({ parent })) return sharedWeightTokens.get(normalized);
+  if (prop === 'box-shadow') return sharedShadowTokens.get(value.trim());
   if (prop === 'border-radius' && normalized === '999px') return '--codex-radius-pill';
   if (!/^(?:gap|row-gap|column-gap)$/.test(prop) || !/^(?:\d+\.?\d*|\.\d+)rem$/.test(normalized)) return undefined;
   return sharedGapTokens.get(Number.parseFloat(normalized));
@@ -63,9 +82,9 @@ export function createValueInventory() {
   const values = new Map();
   return {
     record({ prop, value, parent }, file) {
-      if (parent?.type === 'atrule' && parent.name === 'font-face') return;
+      if (isFontFace({ parent })) return;
       const group = valueGroups.find(([, pattern]) => pattern.test(prop))?.[0];
-      if (!group || (group !== 'shadow' && /\bvar\s*\(/i.test(value)) || /^(?:0(?:px|rem|em)?|none|auto|normal|inherit|initial|unset|revert(?:-layer)?)$/i.test(value.trim())) return;
+      if (!group || /^var\(--[\w-]+\)$/.test(value.trim()) || (group !== 'shadow' && /\bvar\s*\(/i.test(value)) || /^(?:0(?:px|rem|em)?|none|auto|normal|inherit|initial|unset|revert(?:-layer)?)$/i.test(value.trim())) return;
       const key = JSON.stringify([group, prop, value]);
       const entry = values.get(key) ?? { group, prop, value, count: 0, files: new Set() };
       entry.count++;
@@ -95,15 +114,16 @@ export function designViolations(css, file, { context = [], lineOffset = 0, onDe
   postcss.parse(css, { from: file }).walkDecls((declaration) => {
     const { prop, value, important } = declaration;
     onDeclaration?.(declaration, file, { context, lineOffset });
+    const sharedToken = sharedValueToken(declaration);
     const record = (rule) => violations.push({
       rule,
       line: declaration.source.start.line + lineOffset,
       key: JSON.stringify([rule, context, declarationContext(declaration), prop, value]),
       declaration: `${prop}: ${value}`,
-      ...(rule === 'shared-value' ? { suggestion: sharedValueToken(prop, value) } : {}),
+      ...(rule === 'shared-value' ? { suggestion: sharedToken } : {}),
     });
     if (important) record('important');
-    if (sharedValueToken(prop, value)) record('shared-value');
+    if (sharedToken) record('shared-value');
     if (!(colourOwners.has(file) && prop.startsWith('--'))) {
       for (const rule of colourRules(prop, value)) record(rule);
     }

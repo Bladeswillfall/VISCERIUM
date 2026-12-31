@@ -356,7 +356,7 @@ body {
   .home-route-card__symbol,
   .home-route-card h3
 ) {
-  font-weight: var(--codex-weight-regular) !important;
+  font-weight: 400 !important;
   font-synthesis-weight: none;
 }
 

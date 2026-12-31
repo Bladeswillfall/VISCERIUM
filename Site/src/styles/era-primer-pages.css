@@ -171,7 +171,7 @@
   pointer-events: none;
   transform: translate(-50%, .35rem);
   transition: opacity .14s ease, transform .14s ease;
-  box-shadow: 0 .8rem 2rem var(--codex-shadow-color);
+  box-shadow: var(--codex-shadow-tooltip);
 }
 
 .era-primer__tip:hover::after,

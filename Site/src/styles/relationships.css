@@ -123,7 +123,7 @@
   border: 1px solid var(--codex-border);
   border-radius: var(--codex-radius);
   background: var(--codex-surface-raised-color);
-  box-shadow: 0 .8rem 2rem color-mix(in oklch, var(--codex-shadow-color) 45%, transparent);
+  box-shadow: var(--codex-shadow-search-results);
 }
 
 .relationship-search__result {

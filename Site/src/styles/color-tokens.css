@@ -47,6 +47,8 @@
     --codex-border-strong: var(--codex-palette-mid);
     --codex-sidebar-toggle-bg: #000000e6;
     --codex-shadow-color: var(--codex-fixed-dark);
+    --codex-shadow-search-results: 0 .8rem 2rem color-mix(in oklch, var(--codex-shadow-color) 45%, transparent);
+    --codex-shadow-tooltip: 0 .8rem 2rem var(--codex-shadow-color);
     --codex-nav-bg: var(--codex-palette-oled);
     --codex-nav-text: var(--codex-palette-light);
     --codex-nav-muted: var(--codex-palette-mid);
