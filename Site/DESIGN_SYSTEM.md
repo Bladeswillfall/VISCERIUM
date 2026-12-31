@@ -69,6 +69,8 @@ New explicit `style` attributes in Astro templates fail the check. This includes
 
 The checker also resolves `var(--codex-…)` references against custom property declarations in the scanned CSS and Astro files. It checks references in fallbacks and nested functions. It compares the complete base and proposed token inventories, so removing the last definition of a token can fail a check in an unchanged consumer. Other namespaces are outside this rule. Existing unresolved references remain eligible for review. A global declaration proves that a name exists, not that it is available in a particular route or CSS cascade. Runtime-only definitions, JavaScript references and `@property` registrations are not resolved. Review these cases before adding a narrow exception. Do not add dummy definitions to silence the checker.
 
+The first token-resolution run at `21bff19` passed repository checks and all 680 unit tests. It found two unresolved references, both to `--codex-z-tooltip` in article previews and smart tooltips. Both use a fallback of 1000. Define this existing semantic layer in `ion-layers.css` with the same value. Keep the fallbacks and the existing stacking order.
+
 The first PR check on 31 December 2026 reported 39 standalone stylesheets, 455 findings, zero new violations and 233 ms of checker time. This measurement predates the tighter colour-owner rule above. CI now prints findings by stylesheet and rule. The revised standalone check reported 455 findings (10 direct hex and 445 important), zero new violations and 127 ms. The largest important counts were timeline-canvas (87), start-here-pages (51), header-controls (36) and navigation (34). All 673 unit tests passed in 4.512 seconds. These figures predate the expanded CSS and Astro coverage. The checker skips a second parse when the base and current file contents match.
 
 Commit `76807e9` expanded the check to 105 CSS and Astro files. CI reported 546 findings (521 important and 25 hex), zero new violations and 465 ms. All 675 unit tests passed in 6.115 seconds. The expanded inventory prints up to eight repeated values per group, ordered by occurrence count. It reports the number of files that use each value. It excludes values containing `var()`, common resets and CSS-wide keywords. These results identify candidates for review, not mandatory token replacements.
@@ -110,7 +112,8 @@ Commit `ec5e77c` passed all 678 unit tests in 6.181 seconds. The repository chec
 - [ ] Preserve the square structural radius, the .5rem ordinary control radius and intentional pill shapes.
 - [ ] Keep theme and era resolution in their existing owners. Preserve renderer-specific palettes and intentional differences.
 - [x] Add a repository-wide check for new undefined `--codex-` references in CSS and Astro style blocks.
-- [ ] Review the unresolved token inventory, including names supplied at runtime. Extend unsupported-value rules only after compatibility review.
+- [x] Review the initial unresolved `--codex-` inventory. Declare the missing tooltip layer in its existing owner.
+- [ ] Extend unsupported-value rules only after compatibility review.
 
 ### Phase 3: Typed components and controlled styling
 
