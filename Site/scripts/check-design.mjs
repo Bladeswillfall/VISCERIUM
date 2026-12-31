@@ -133,6 +133,31 @@ function inlineStyleViolations(node, template, source) {
   return violations;
 }
 
+const readerSwitchOwner = sourcePath + 'components/reader/ReaderPreferenceSwitch.astro';
+const readerSwitchProps = new Set(['preference', 'label', 'description']);
+const readerSwitchHooks = new Set(['data-reader-dyslexia-toggle', 'data-reader-previews-toggle', 'data-reader-sensitive-toggle', 'data-reader-shortcuts-toggle']);
+
+function readerSwitchViolations(node, template, source, file) {
+  const { openingElement } = node;
+  const tag = openingElement.name.name;
+  const violations = [];
+  for (const attribute of openingElement.attributes) {
+    const name = attribute.name?.name;
+    const restrictedProp = tag === 'ReaderPreferenceSwitch' && !readerSwitchProps.has(name);
+    const rawHook = file !== readerSwitchOwner && readerSwitchHooks.has(name);
+    if (!restrictedProp && !rawHook) continue;
+    const rule = restrictedProp ? 'reader-switch-prop' : 'raw-reader-switch';
+    const declaration = source.slice(attribute.start, attribute.end);
+    violations.push({
+      rule,
+      line: template.getLocFromIndex(attribute.start).line,
+      key: JSON.stringify([rule, tag, declaration]),
+      declaration,
+    });
+  }
+  return violations;
+}
+
 export function sourceViolations(source, file, { onDeclaration } = {}) {
   if (!file.endsWith('.astro')) return designViolations(source, file, { onDeclaration });
   if (!source.trim()) return [];
@@ -150,6 +175,7 @@ export function sourceViolations(source, file, { onDeclaration } = {}) {
       }));
     }
     violations.push(...inlineStyleViolations(node, template, source));
+    violations.push(...readerSwitchViolations(node, template, source, file));
   });
   return violations;
 }

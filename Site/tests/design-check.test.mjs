@@ -128,3 +128,17 @@ test('checks Codex token names across CSS and Astro snapshots, including deleted
   ]);
   assert.deepEqual(introducedViolations(before, before), []);
 });
+
+
+test('keeps reader switches on the closed component interface without banning unrelated HTML', () => {
+  const owner = 'Site/src/components/reader/ReaderPreferenceSwitch.astro';
+  const page = 'Site/src/components/reader/ReaderSettings.astro';
+  const raw = '<input type="checkbox" data-reader-sensitive-toggle />';
+  const valid = '<ReaderPreferenceSwitch preference="sensitive" label="Sensitive" description="Hide imagery" />';
+  assert.deepEqual(sourceViolations(raw, owner), []);
+  assert.deepEqual(sourceViolations(valid + '<button class="existing">Close</button>', page), []);
+  assert.deepEqual(sourceViolations(raw, page).map(({ rule }) => rule), ['raw-reader-switch']);
+  assert.deepEqual(sourceViolations('<ReaderPreferenceSwitch class:list={classes} {...props} />', page).map(({ rule }) => rule), [
+    'reader-switch-prop', 'reader-switch-prop',
+  ]);
+});
