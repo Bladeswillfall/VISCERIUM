@@ -32,3 +32,65 @@ One stylesheet/module should own each global visual concern. When a new rule con
 3. Identify genuinely repeated primitives and patterns.
 4. Migrate incrementally with visual-regression/unit coverage where practical.
 5. Keep article content portable: the design system presents Markdown/YAML; it does not become the canonical store for lore.
+
+## Enforced design system migration
+
+Reference: [Polar Orbit: Building an LLM-safe design system](https://polar.sh/blog/orbit-llm-safe-design-system).
+
+The aim is to stop new design drift without changing the current appearance. Keep Astro, Starlight, the existing CSS cascade, Markdown, reader themes and era identities. Do not add a UI framework.
+
+### Phase 1: Inventory and initial enforcement
+
+- [x] Add a CSS parser-based inventory and a check for new direct hexadecimal colour values and `!important` declarations in `src/styles/**/*.css`.
+- [x] Add the check to the existing repository baseline command. Reuse the PostCSS version already resolved in the lockfile.
+- [x] Add focused tests for the policy, permitted tokens, existing declarations and new violations.
+- [ ] Run the inventory on main and record findings by stylesheet. Extend the inventory to inline and component styles, typography, spacing, radii and shadows.
+- [ ] Record CI duration, test duration and CSS transfer sizes before migrations. Compare the same measurements after each significant change.
+
+Run from `Site/`:
+
+```sh
+npm run lint:design -- --inventory
+npm run lint:design
+npm run lint:design -- --base main
+```
+
+The initial check parses standalone CSS with PostCSS. On a pull request, it compares each file against the first parent of the merge commit. Local runs compare against main unless a different base is supplied. Existing findings may remain or be removed. A new finding, including a duplicate or a changed selector or value, fails the check. A moved legacy declaration may require conversion to a token.
+
+Only `color-tokens.css` and `era-styles.css` may add direct hex values under this initial rule. The `!important` rule applies to both files too. The inventory counts rule findings, not unique declarations. A declaration can trigger both rules.
+
+This first check does not cover compound colours, colour functions, named colours, Astro style blocks, style attributes, JavaScript styles or external stylesheets. Do not treat a passing check as complete design compliance. Extend the check incrementally with parser-based rules and tests. Do not add broad file exemptions to resolve a violation.
+
+### Phase 2: Complete shared tokens
+
+- [ ] Identify recurring values and their current owners. Reuse semantic tokens before adding new names.
+- [ ] Consolidate shared typography, control states, spacing, border treatments and shadows.
+- [ ] Preserve the square structural radius, the .5rem ordinary control radius and intentional pill shapes.
+- [ ] Keep theme and era resolution in their existing owners. Preserve renderer-specific palettes and intentional differences.
+- [ ] Reject undefined first-party tokens and new unsupported values after inventory and compatibility review.
+
+### Phase 3: Typed components and controlled styling
+
+- [ ] Inventory actual repeated controls. Start with buttons and link buttons, then add other shared components only where repeated use justifies them.
+- [ ] Give component props closed, semantic variant and size types. Preserve native HTML semantics, keyboard behaviour, accessible names and focus states.
+- [ ] Check Astro types in CI. Establish a clean or bounded baseline before making existing unrelated type errors blocking.
+- [ ] Restrict arbitrary styling props, inline presentation styles and raw controls at migrated call sites with Astro-aware lint rules. Do not ban semantic HTML in editorial content.
+- [ ] Document narrow exceptions for maps, graphs, timelines, SVGs, artifacts, third-party integrations and intentional era treatments. Keep calculated geometry separate from arbitrary presentation.
+
+### Phase 4: Migrate and verify
+
+- [ ] Migrate shared controls and navigation first. Migrate editorial and specialist features only as their needs justify it.
+- [ ] Check affected routes in light and dark themes, all relevant eras, mobile and desktop layouts, reduced motion and forced colours.
+- [ ] Use existing browser and accessibility tests for rendered behaviour. Add visual regression coverage only where it detects a material risk that existing checks do not cover.
+- [ ] Remove superseded CSS and reduce legacy findings without changing intended appearance.
+- [ ] Verify CSS load boundaries and Obsidian timeline compatibility.
+
+### Phase 5: Protect policy and review efficiency
+
+- [ ] Review branch protection and required checks. Protect changes to policy code, token owners, exception lists, lint configuration and CI through maintainer review.
+- [ ] Evaluate executing the policy from the trusted base branch in addition to proposed policy changes. The first-phase comparison uses trusted base CSS, but runs the proposed checker and is not tamper-proof.
+- [ ] Measure incremental lint cost and combine overlapping scans where it reduces CI time.
+- [ ] Conduct the separate test-pruning audit against observable behaviour. Remove redundant or obsolete checks only when equivalent coverage exists or the behaviour is no longer required.
+- [ ] Keep checks for accessibility, interaction, theme and era compatibility. Do not replace behaviour tests with assertions about private implementation details or exact CSS text.
+
+A phase is complete when the corresponding checks run, regressions are addressed and material exceptions are recorded. Do not mark the migration complete solely because the first lint command passes.
