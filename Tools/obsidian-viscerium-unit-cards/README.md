@@ -1,21 +1,9 @@
 # VISCERIUM Unit Cards
 
-First-party Obsidian plugin providing the `VISCERIUM Cards` custom Bases view used by entity and unit databases.
+Edit `src/main.js`, `styles.css` and `manifest.json` here. The vault runtime is a generated copy. Do not edit it directly.
 
-## Source and runtime
+Run `node Tools/scripts/sync-obsidian-plugins.mjs --write` in the main repository. Use `--check` to check the generated runtime. In the Workshop checkout, run its existing `./Scripts/sync-obsidian-plugins.sh`. Commit the generated files in their respective repositories. The Workshop script preserves vault-specific plugin settings. Run `node Tools/obsidian-viscerium-unit-cards/roster-matrix.test.cjs` to test the core against the shared configuration.
 
-Edit:
+The plugin reads `Vault/System/Unit Scales.md` and `Vault/System/Reference Profiles.md`. The Workshop uses its existing System link. The temporary Workshop reference note remains a fallback until the companion PR merges. Roster intentions remain private to the Workshop. Open `System/Bases/Unit Profiles.base` in either vault. The Workshop already links to the live `Lore` and `System` folders. The shared Base includes profiles under `Lore` and `Drafts`, but excludes archived copies and templates. The live vault has no access to private Workshop drafts. Verify that Obsidian indexes the linked Lore folder before relying on combined roster counts. No separate import or index is needed if the links are indexed correctly.
 
-- `src/main.js`
-- `styles.css`
-- `manifest.json`
-
-Then sync the checked-in vault runtime:
-
-```sh
-node Tools/scripts/sync-obsidian-plugins.mjs --write
-```
-
-The view reads canonical note properties directly from Bases results. It does not create a second data store.
-
-Scale levels, labels, numerals and threat colours come from `Vault/System/Unit Scales.md`. Both vaults and the website use this shared note. Changes rerender open Bases when Obsidian detects the edit; reload the Base if an external edit is not detected. No plugin regeneration is required for rating changes. The plugin runtime itself still uses the sync command above.
+The assessor is advisory. No article metadata or threat rating is written. Desktop and mobile Obsidian runtime validation is required before release.

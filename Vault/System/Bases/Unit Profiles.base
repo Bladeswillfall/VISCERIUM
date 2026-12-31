@@ -1,0 +1,106 @@
+filters:
+  and:
+    - or:
+        - fileClass == "unit-profile"
+        - type == "myrkild-unit"
+    - or:
+        - 'file.inFolder("Lore")'
+        - 'file.inFolder("Drafts")'
+    - '!file.inFolder("Drafts/Framework/Templates")'
+    - '!file.inFolder("Templates")'
+properties:
+  title: {displayName: Profile}
+  era: {displayName: Era}
+  faction: {displayName: Faction}
+  profile_scope: {displayName: Scope}
+  composition: {displayName: Composition}
+  physical_scale: {displayName: Physical scale}
+  formation_scale: {displayName: Formation scale}
+  unit_class: {displayName: Class}
+  engagement: {displayName: Engagement}
+  primary_role: {displayName: Role}
+  unit_tier: {displayName: Roster tier}
+  status: {displayName: Publication status}
+  development_level: {displayName: Development level}
+  traits: {displayName: Traits}
+  threat_rating: {displayName: Threat}
+  protection: {displayName: Protection}
+  mobility: {displayName: Mobility}
+  disposition: {displayName: Disposition}
+  intelligence: {displayName: Intelligence}
+  member_profile: {displayName: Member profile}
+  review_status: {displayName: Review}
+views:
+  - type: viscerium-unit-cards
+    name: VISCERIUM Cards
+    groupBy: {property: era, direction: ASC}
+    order: [title, profile_scope, composition, physical_scale, formation_scale, unit_class, engagement, primary_role, traits, threat_rating, protection, mobility, description]
+    sort:
+      - {property: threat_rating, direction: DESC}
+      - {property: title, direction: ASC}
+    cardSize: 320
+    density: detailed
+  - type: cards
+    name: All profiles
+    groupBy: {property: era, direction: ASC}
+    order: [profile_scope, unit_class, primary_role, threat_rating, protection, mobility, composition]
+    sort:
+      - {property: threat_rating, direction: DESC}
+      - {property: title, direction: ASC}
+    cardSize: 260
+    imageFit: contain
+    imageAspectRatio: 1.4
+    image: image
+  - type: cards
+    name: Entities
+    filters: {and: ['profile_scope == "entity"']}
+    groupBy: {property: era, direction: ASC}
+    order: [physical_scale, unit_class, primary_role, threat_rating, protection, mobility]
+    sort:
+      - {property: threat_rating, direction: DESC}
+      - {property: title, direction: ASC}
+    cardSize: 260
+    imageFit: contain
+    imageAspectRatio: 1.4
+    image: image
+  - type: cards
+    name: Units
+    filters: {and: ['profile_scope == "unit"']}
+    groupBy: {property: era, direction: ASC}
+    order: [composition, formation_scale, unit_class, primary_role, threat_rating, protection, mobility]
+    sort:
+      - {property: threat_rating, direction: DESC}
+      - {property: title, direction: ASC}
+    cardSize: 280
+    imageFit: contain
+    imageAspectRatio: 1.4
+    image: image
+  - type: table
+    name: Threat comparison
+    order: [title, era, profile_scope, composition, physical_scale, formation_scale, unit_class, threat_rating, protection, mobility]
+    sort:
+      - {property: threat_rating, direction: DESC}
+      - {property: title, direction: ASC}
+  - type: table
+    name: Data
+    order: [title, era, faction, profile_scope, composition, member_profile, physical_scale, formation_scale, unit_class, engagement, primary_role, unit_tier, status, development_level, traits, threat_rating, threat_notes, protection, mobility, disposition, intelligence, tactics, countermeasures, signs, habitat, review_status, file.mtime]
+    sort:
+      - {property: era, direction: ASC}
+      - {property: title, direction: ASC}
+
+  - type: viscerium-unit-matrix
+    name: Roster matrix
+    rowAxis: unit_tier
+    colAxis: primary_role
+    matrixMode: compact
+    roleMode: primary
+  - type: viscerium-unit-matrix
+    name: Threat by role
+    rowAxis: threat_rating
+    colAxis: primary_role
+    matrixMode: compact
+    roleMode: primary
+  - type: viscerium-threat-assessor
+    name: Threat assessor (pilot)
+  - type: viscerium-roster-comparison
+    name: Compare rosters

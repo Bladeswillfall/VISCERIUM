@@ -451,3 +451,35 @@
     max-width: none;
   }
 }
+
+
+/* Roster matrix and advisory assessor: isolated from card layouts. */
+.vum-root { min-width:0; max-width:100%; padding:8px; }
+.vum-toolbar,.vum-assessor { display:flex; flex-wrap:wrap; gap:8px; align-items:flex-start; }
+.vum-assessor { flex-direction:column; margin-top:12px; }
+.vum-control { display:flex; flex-direction:column; gap:4px; min-width:0; max-width:100%; font-size:var(--font-ui-small); }
+.vum-control select { max-width:100%; }
+.vum-summary { color:var(--text-muted); font-size:var(--font-ui-small); padding:6px 0; }
+.vum-scroll { max-width:100%; overflow:auto; }
+.vum-table { border-collapse:separate; border-spacing:0; width:max-content; min-width:100%; font-size:var(--font-ui-small); }
+.vum-table th,.vum-table td { padding:8px; min-width:112px; max-width:340px; border:1px solid var(--background-modifier-border); vertical-align:top; white-space:normal; overflow-wrap:anywhere; }
+.vum-table th { background:var(--background-secondary); text-align:left; }
+.vum-table tbody th { position:sticky; left:0; z-index:1; }
+.vum-table .vum-empty { color:var(--text-faint); text-align:center; }
+.vum-table .vum-filled { background:var(--background-primary-alt); }
+.vum-link { display:block; width:100%; text-align:left; white-space:normal; overflow-wrap:anywhere; height:auto; padding:4px; background:transparent; box-shadow:none; color:var(--text-accent); }
+.vum-link:hover { text-decoration:underline; }
+.vum-cards { min-width:260px; max-width:320px; display:grid; gap:8px; padding:0; }
+.vum-confirm { display:flex; gap:8px; align-items:center; }
+.vum-result { border:1px solid var(--background-modifier-border); padding:10px; width:100%; box-sizing:border-box; }
+
+/* Composition is descriptive, not a count or a second title. */
+.vuc-composition .vuc-detail-value { white-space: pre-wrap; overflow-wrap: anywhere; text-overflow: clip; }
+
+/* Keep side-by-side rosters contained; stack on small screens. */
+.vum-compare {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:100%;min-width:0;}
+.vum-compare-pane{min-width:0;max-width:100%;}
+.vum-intention-label{font-weight:600;color:var(--text-muted);}
+.vum-state-conflict .vum-intention-label{color:var(--text-error);}
+.vum-state-represented,.vum-state-planned-present{background:var(--background-primary-alt);}
+@media(max-width:780px){.vum-compare{grid-template-columns:minmax(0,1fr);}}
