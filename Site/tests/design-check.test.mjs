@@ -142,3 +142,16 @@ test('keeps reader switches on the closed component interface without banning un
     'reader-switch-prop', 'reader-switch-prop',
   ]);
 });
+
+
+test('inventories repeated token-coloured shadows and ignores font-face descriptors', () => {
+  const inventory = createValueInventory();
+  sourceViolations('@font-face { font-family: Example; font-weight: 400; } .a { box-shadow: 0 2px 4px var(--shadow); }', file, { onDeclaration: inventory.record });
+  sourceViolations('@font-face { font-family: Example; font-weight: 400; } .b { box-shadow: 0 2px 4px var(--shadow); }', 'Site/src/styles/other.css', { onDeclaration: inventory.record });
+  assert.deepEqual(inventory.summary(), {
+    spacing: [],
+    typography: [],
+    radius: [],
+    shadow: [{ group: 'shadow', prop: 'box-shadow', value: '0 2px 4px var(--shadow)', count: 2, files: 2 }],
+  });
+});

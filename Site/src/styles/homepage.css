@@ -153,7 +153,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
   color: var(--home-gold);
   font-family: var(--vc-font-ui);
   font-size: .7rem;
-  font-weight: 800;
+  font-weight: var(--codex-weight-extrabold);
   letter-spacing: .24em;
   text-transform: uppercase;
 }
@@ -163,7 +163,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
   color: var(--home-text-fixed);
   font-family: var(--vc-font-display);
   font-size: var(--home-step-5);
-  font-weight: 700;
+  font-weight: var(--codex-weight-bold);
   letter-spacing: 0;
   line-height: .78;
   white-space: nowrap;
@@ -197,7 +197,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
   color: var(--sl-color-black);
   font-family: var(--vc-font-ui);
   font-size: .72rem;
-  font-weight: 800;
+  font-weight: var(--codex-weight-extrabold);
   letter-spacing: .12em;
   text-decoration: none;
   text-transform: uppercase;
@@ -354,7 +354,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
 .home-era-card__action {
   font-family: var(--vc-font-ui);
   font-size: .7rem;
-  font-weight: 800;
+  font-weight: var(--codex-weight-extrabold);
   letter-spacing: .15em;
   text-transform: uppercase;
 }
@@ -590,7 +590,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
   color: var(--home-muted);
   font-family: var(--vc-font-ui);
   font-size: .72rem;
-  font-weight: 800;
+  font-weight: var(--codex-weight-extrabold);
   letter-spacing: .13em;
   text-transform: uppercase;
 }
@@ -739,7 +739,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
     color: var(--home-text-soft-fixed);
     font-family: var(--vc-font-ui);
     font-size: .66rem;
-    font-weight: 800;
+    font-weight: var(--codex-weight-extrabold);
     letter-spacing: .13em;
     line-height: 1.3;
     text-transform: uppercase;
@@ -1086,7 +1086,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
     .record__line { display: flex; justify-content: space-between; align-items: start; gap: var(--codex-space-lg); min-height: 2.85rem; }
     .record__ordinal { color: color-mix(in srgb,var(--record-accent) 69%,var(--codex-palette-light)); font: 400 1.95rem/1 var(--display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
     .record__date { display: block; padding-top: .12rem; color: var(--codex-palette-light); text-align: end; font: 600 .69rem/1.42 var(--ui); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
-    .record__date time { display: block; color: var(--recent-text-bright); font-weight: 400; letter-spacing: 0; }
+    .record__date time { display: block; color: var(--recent-text-bright); font-weight: var(--codex-weight-regular); letter-spacing: 0; }
     .record__type { display: block; margin: .28rem 0 .4rem; color: var(--record-tone); font: 700 .69rem/1.4 var(--ui); text-transform: uppercase; letter-spacing: .06em; }
     .record h3 { margin: 0; color: var(--recent-text-bright); font: 400 clamp(1.35rem,2.15vw,1.9rem)/1.29 var(--display); text-wrap: balance; overflow-wrap: break-word; }
     .record__description { margin: .85rem 0 1.2rem; max-width: 44ch; color: var(--recent-text-body); font: 400 1.01rem/1.57 var(--reading); text-wrap: pretty; }

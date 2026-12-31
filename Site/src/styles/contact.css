@@ -41,7 +41,7 @@
 .contact-page :where(h1, h2, h3) {
   color: var(--contact-text);
   font-family: var(--vc-font-display);
-  font-weight: 400;
+  font-weight: var(--codex-weight-regular);
   font-synthesis-weight: none;
   text-wrap: balance;
 }
@@ -61,7 +61,7 @@
   color: var(--contact-accent);
   font-family: var(--vc-font-ui);
   font-size: .67rem;
-  font-weight: 800;
+  font-weight: var(--codex-weight-extrabold);
   letter-spacing: .21em;
   line-height: 1.2;
   text-transform: uppercase;
@@ -69,7 +69,7 @@
 
 .contact-inline-link {
   color: var(--contact-accent) !important;
-  font-weight: 600;
+  font-weight: var(--codex-weight-semibold);
   text-decoration-color: color-mix(in oklch, var(--contact-accent) 50%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: .18em;
@@ -207,7 +207,7 @@
   color: var(--contact-muted);
   font-family: var(--vc-font-ui);
   font-size: .62rem;
-  font-weight: 800;
+  font-weight: var(--codex-weight-extrabold);
   letter-spacing: .16em;
   line-height: 1.2;
   text-transform: uppercase;
@@ -239,7 +239,7 @@
   margin-bottom: 1.2rem;
   font-family: var(--vc-font-mono);
   font-size: .65rem;
-  font-weight: 500;
+  font-weight: var(--codex-weight-medium);
   letter-spacing: .12em;
   line-height: 1.2;
   text-transform: uppercase;
@@ -273,7 +273,7 @@
   border-radius: var(--codex-radius-pill);
   cursor: pointer;
   font-family: var(--vc-font-ui);
-  font-weight: 800;
+  font-weight: var(--codex-weight-extrabold);
   letter-spacing: .13em;
   line-height: 1;
   text-decoration: none;
@@ -321,7 +321,7 @@
   padding: 1rem 1.25rem;
   font-family: var(--vc-font-mono);
   font-size: .64rem;
-  font-weight: 500;
+  font-weight: var(--codex-weight-medium);
   letter-spacing: .11em;
   line-height: 1;
   text-transform: uppercase;
@@ -365,7 +365,7 @@
   color: var(--contact-fixed-text);
   font-family: var(--vc-font-ui);
   font-size: .72rem;
-  font-weight: 700;
+  font-weight: var(--codex-weight-bold);
   letter-spacing: .07em;
   line-height: 1.2;
   text-transform: uppercase;
@@ -375,7 +375,7 @@
   margin-left: .4rem;
   font-family: var(--vc-font-mono);
   font-size: .58rem;
-  font-weight: 400;
+  font-weight: var(--codex-weight-regular);
 }
 
 .contact-field input,
@@ -427,7 +427,7 @@
   margin: 0;
   font-family: var(--vc-font-ui);
   font-size: .69rem;
-  font-weight: 500;
+  font-weight: var(--codex-weight-medium);
   line-height: 1.55;
 }
 
@@ -517,7 +517,7 @@ body:has(.contact-page) .sl-markdown-content .contact-intro h2 {
   color: var(--contact-text);
   font-family: var(--vc-font-display);
   font-size: clamp(2.5rem, 2rem + 2vw, 4.5rem);
-  font-weight: 400;
+  font-weight: var(--codex-weight-regular);
   letter-spacing: 0;
   line-height: 1.05;
   text-transform: none;
@@ -544,7 +544,7 @@ body:has(.contact-page) .sl-markdown-content .contact-form-unavailable h3 {
   margin-block-start: 0;
   color: var(--contact-fixed-text);
   font-family: var(--vc-font-display);
-  font-weight: 400;
+  font-weight: var(--codex-weight-regular);
   letter-spacing: 0;
   text-transform: none;
 }

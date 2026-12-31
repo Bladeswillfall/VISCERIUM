@@ -85,7 +85,7 @@
   color: var(--sl-color-gray-3);
   font-family: var(--vc-font-ui, system-ui, sans-serif);
   font-size: var(--sl-text-xs);
-  font-weight: 700;
+  font-weight: var(--codex-weight-bold);
   letter-spacing: .08em;
   text-transform: uppercase;
 }
@@ -130,7 +130,7 @@
   color: var(--sl-color-white);
   font-family: var(--vc-font-ui, system-ui, sans-serif);
   font-size: var(--sl-text-sm);
-  font-weight: 700;
+  font-weight: var(--codex-weight-bold);
 }
 
 .reader-settings-section legend::after {
@@ -212,7 +212,7 @@
   color: var(--sl-color-gray-3);
   font-family: var(--vc-font-ui, system-ui, sans-serif);
   font-size: var(--sl-text-xs);
-  font-weight: 600;
+  font-weight: var(--codex-weight-semibold);
   text-align: center;
   cursor: pointer;
   transition: color 130ms ease;
@@ -449,7 +449,7 @@ html[data-conceal-sensitive-media] [data-sensitive-media='true']:not([data-sensi
 }
 .reader-shortcut-reference kbd {
   font: inherit;
-  font-weight: 600;
+  font-weight: var(--codex-weight-semibold);
   color: var(--sl-color-white);
   background: var(--sl-color-bg-inline-code);
   padding: .1rem .3rem;

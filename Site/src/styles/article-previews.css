@@ -222,7 +222,7 @@ html[data-dyslexia-reading] .codex-article-preview [data-preview-summary] {
   text-decoration: underline;
   cursor: pointer;
 }
-.codex-preview-reference dt { font-weight: 600; }
+.codex-preview-reference dt { font-weight: var(--codex-weight-semibold); }
 .codex-preview-reference dd { margin: 0 0 .65rem; }
 .codex-preview-reference a { color: var(--sl-color-accent-high); }
 .codex-preview-reference img { display: block; margin-block: .5rem; }

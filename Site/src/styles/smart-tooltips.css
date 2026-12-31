@@ -19,7 +19,7 @@
   color: var(--sl-color-white);
   font-family: var(--vc-font-body);
   font-size: .78rem;
-  font-weight: 500;
+  font-weight: var(--codex-weight-medium);
   letter-spacing: 0;
   line-height: 1.45;
   text-align: start;
@@ -81,7 +81,7 @@ html.smart-tooltips-ready .era-primer__tip::after {
   padding: .8rem .9rem;
   font-family: var(--vc-font-ui);
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: var(--codex-weight-regular);
   line-height: 1.45;
   box-shadow: 0 3px 8px rgb(0 0 0 / .24);
   pointer-events: auto;
@@ -177,7 +177,7 @@ html[data-dyslexia-reading] .codex-smart-tooltip.is-glossary {
 .codex-smart-tooltip.is-glossary .glossary-headword {
   font-family: var(--vc-font-body);
   font-size: 1.625rem;
-  font-weight: 400;
+  font-weight: var(--codex-weight-regular);
   line-height: 1.15;
   letter-spacing: normal;
   text-transform: none;

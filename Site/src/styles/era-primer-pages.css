@@ -59,7 +59,7 @@
   color: var(--era-primer-accent);
   font-family: var(--vc-font-ui);
   font-size: .67rem;
-  font-weight: 800;
+  font-weight: var(--codex-weight-extrabold);
   letter-spacing: .18em;
   text-transform: uppercase;
 }
@@ -162,7 +162,7 @@
   color: var(--sl-color-white);
   font-family: var(--vc-font-body);
   font-size: .78rem;
-  font-weight: 500;
+  font-weight: var(--codex-weight-medium);
   letter-spacing: 0;
   line-height: 1.45;
   text-align: left;
@@ -199,7 +199,7 @@
   color: var(--era-primer-accent);
   font-family: var(--vc-font-ui);
   font-size: .68rem;
-  font-weight: 800;
+  font-weight: var(--codex-weight-extrabold);
   letter-spacing: .1em;
   text-decoration: none;
   text-transform: uppercase;
@@ -289,7 +289,7 @@
   color: var(--era-primer-accent);
   font-family: var(--vc-font-ui);
   font-size: .62rem;
-  font-weight: 800;
+  font-weight: var(--codex-weight-extrabold);
   letter-spacing: .14em;
   text-transform: uppercase;
 }
@@ -309,7 +309,7 @@
   background: color-mix(in oklch, var(--sl-color-bg) 82%, transparent);
   font-family: var(--vc-font-ui);
   font-size: .64rem;
-  font-weight: 800;
+  font-weight: var(--codex-weight-extrabold);
   letter-spacing: .08em;
   text-transform: uppercase;
   backdrop-filter: blur(.45rem);
@@ -494,7 +494,7 @@
   color: var(--era-primer-accent);
   font-family: var(--vc-font-ui);
   font-size: .67rem;
-  font-weight: 800;
+  font-weight: var(--codex-weight-extrabold);
   letter-spacing: .11em;
   text-transform: uppercase;
 }

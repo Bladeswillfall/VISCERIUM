@@ -62,9 +62,10 @@ const valueGroups = [
 export function createValueInventory() {
   const values = new Map();
   return {
-    record({ prop, value }, file) {
+    record({ prop, value, parent }, file) {
+      if (parent?.type === 'atrule' && parent.name === 'font-face') return;
       const group = valueGroups.find(([, pattern]) => pattern.test(prop))?.[0];
-      if (!group || /\bvar\s*\(/i.test(value) || /^(?:0(?:px|rem|em)?|none|auto|normal|inherit|initial|unset|revert(?:-layer)?)$/i.test(value.trim())) return;
+      if (!group || (group !== 'shadow' && /\bvar\s*\(/i.test(value)) || /^(?:0(?:px|rem|em)?|none|auto|normal|inherit|initial|unset|revert(?:-layer)?)$/i.test(value.trim())) return;
       const key = JSON.stringify([group, prop, value]);
       const entry = values.get(key) ?? { group, prop, value, count: 0, files: new Set() };
       entry.count++;

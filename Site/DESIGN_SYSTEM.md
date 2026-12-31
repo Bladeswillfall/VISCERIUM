@@ -75,7 +75,7 @@ The first PR check on 31 December 2026 reported 39 standalone stylesheets, 455 f
 
 Commit `76807e9` expanded the check to 105 CSS and Astro files. CI reported 546 findings (521 important and 25 hex), zero new violations and 465 ms. All 675 unit tests passed in 6.115 seconds. The expanded inventory prints up to eight repeated values per group, ordered by occurrence count. It reports the number of files that use each value. It excludes values containing `var()`, common resets and CSS-wide keywords. These results identify candidates for review, not mandatory token replacements.
 
-Commit `08390e2` passed 677 unit tests in 4.323 seconds. CI reported 550 findings across 105 files, zero new violations and 885 ms. The first repeated-value inventory found 27 uses of `gap: 1rem` in 18 files, 17 uses of `.75rem` in 16 files, 13 uses of `.5rem` in 11 files and 16 uses of `border-radius: 999px` in 12 files. No repeated shadow value appeared under the inventory's current filter. The inventory now excludes automatic margins, normal values and font loading descriptors.
+Commit `08390e2` passed 677 unit tests in 4.323 seconds. CI reported 550 findings across 105 files, zero new violations and 885 ms. The first repeated-value inventory found 27 uses of `gap: 1rem` in 18 files, 17 uses of `.75rem` in 16 files, 13 uses of `.5rem` in 11 files and 16 uses of `border-radius: 999px` in 12 files. No repeated shadow value appeared under the inventory's current filter. The inventory excludes automatic margins and normal values. The earlier filter excluded font-loading properties, but still counted font-face weight descriptors. The revised inventory excludes all `@font-face` declarations and includes shadows that use colour variables.
 
 ### Phase 2: Complete shared tokens
 
@@ -108,12 +108,19 @@ Commit `ec5e77c` passed all 678 unit tests in 6.181 seconds. The repository chec
 - [x] Migrate the remaining matching declarations in site-only specialist and compact CSS rules.
 - [x] Migrate the four remaining site-only timeline gaps and identify the actual shared stylesheet boundary.
 - [ ] Migrate the remaining shared canvas gap with a matching fallback and regenerate the checked-in Obsidian bundle.
-- [ ] Consolidate shared typography, control states, spacing, border treatments and shadows.
+- [x] Define the existing regular, medium, semibold, bold and extrabold weights in the typography owner. Migrate the first shared and route styles.
+- [ ] Continue typography migration and review control states, border treatments and shadows.
 - [ ] Preserve the square structural radius, the .5rem ordinary control radius and intentional pill shapes.
 - [ ] Keep theme and era resolution in their existing owners. Preserve renderer-specific palettes and intentional differences.
 - [x] Add a repository-wide check for new undefined `--codex-` references in CSS and Astro style blocks.
 - [x] Review the initial unresolved `--codex-` inventory. Declare the missing tooltip layer in its existing owner.
 - [ ] Extend unsupported-value rules only after compatibility review.
+
+CI for `2752a15` passed repository checks and all 681 unit tests. The checker reported 561 findings, zero new violations and 877 ms. No unresolved Codex token references remained in the scanned styles.
+
+The typography owner now defines `--codex-weight-regular` (400), `--codex-weight-medium` (500), `--codex-weight-semibold` (600), `--codex-weight-bold` (700) and `--codex-weight-extrabold` (800). The first migration replaces 56 exact weight declarations across 10 stylesheets. Use the scale for existing presentation weights. Keep font-face descriptors, family selection, variable font ranges, role-specific sizing and dyslexia overrides unchanged. Do not treat a matching weight as evidence that two distinct typography roles should share every property.
+
+The shadow inventory previously excluded values containing a variable. It now includes token-derived shadows and reports repeated complete values. Review these before naming additional shadow tokens. Do not standardise distinct shadow geometry solely because the colour matches.
 
 ### Phase 3: Typed components and controlled styling
 
