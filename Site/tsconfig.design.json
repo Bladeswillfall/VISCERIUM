@@ -1,9 +1,0 @@
-{
-  "extends": "./tsconfig.json",
-  "include": [
-    ".astro/types.d.ts",
-    "src/**/*.d.ts",
-    "src/components/reader/ReaderPreferenceSwitch.astro",
-    "src/components/reader/ReaderSettings.astro"
-  ]
-}

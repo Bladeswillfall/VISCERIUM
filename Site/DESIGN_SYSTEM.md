@@ -101,16 +101,14 @@ Existing calculated style attributes include local icon URLs in `CodexIcon.astro
 
 Commit `17fc343` passed repository checks, the production build and all 679 unit tests in 4.507 seconds. CI inspected 106 CSS and Astro files in 944 ms, with 635 existing findings and zero new violations.
 
-The production build job now runs `npm run check:astro -- --tsconfig tsconfig.design.json` after the build and before the artifact upload. This is a required step, not a diagnostic warning. The build prepares the generated content and Astro declarations first. The scoped configuration extends the existing strict configuration and includes the migrated reader control, its consumer and project declarations. Add migrated consumers to this configuration. Do not weaken its compiler options or suppress type errors to pass CI. The full-project `npm run check:astro` command remains available. A successful scoped check does not establish that the entire site is type-correct.
+The existing `npm run build` already calls the full `npm run check:astro` through `prebuild` and `scripts/run-build-validation.mjs`. CI for commit `a9e7cde` checked 410 files and reported zero errors before the production build. The additional scoped check failed because it omitted the Starlight locals augmentation. Remove the duplicate scoped check and retain the existing full-project gate. The Cloudflare build path skips duplicate prebuild validation. The required PR production build runs the full check.
 
 The existing `.codex-link-button` class is a candidate for an Astro link component, but a class definition alone does not justify a wrapper. Identify actual consumers and preserve era-specific selectors before migration.
 
 - [ ] Inventory actual repeated controls. Start with buttons and link buttons, then add other shared components only where repeated use justifies them.
 - [x] Introduce a typed reader preference switch and migrate its four existing consumers.
 - [ ] Apply closed, semantic variant and size types to other recurring controls. Preserve native HTML semantics, keyboard behaviour, accessible names and focus states.
-- [x] Add a required Astro type check for the migrated reader components in the production build job.
-- [ ] Verify the scoped check in CI and expand its scope as more controls migrate.
-- [ ] Measure the full-project type-check baseline before making unrelated legacy diagnostics blocking.
+- [x] Confirm that the required PR build already runs full-project Astro type checking. The initial measured result is zero errors across 410 files.
 - [ ] Restrict arbitrary styling props, inline presentation styles and raw controls at migrated call sites with Astro-aware lint rules. Do not ban semantic HTML in editorial content.
 - [ ] Document narrow exceptions for maps, graphs, timelines, SVGs, artifacts, third-party integrations and intentional era treatments. Keep calculated geometry separate from arbitrary presentation.
 
@@ -124,8 +122,16 @@ The existing `.codex-link-button` class is a candidate for an Astro link compone
 
 ### Phase 5: Protect policy and review efficiency
 
-- [ ] Review branch protection and required checks. Protect changes to policy code, token owners, exception lists, lint configuration and CI through maintainer review.
-- [ ] Evaluate executing the policy from the trusted base branch in addition to proposed policy changes. The first-phase comparison uses trusted base CSS, but runs the proposed checker and is not tamper-proof.
+The active `Protect main` ruleset requires the `verify` status check, an up-to-date branch and resolution of review threads. It does not require approving reviews or code-owner review. The repository administrator bypass is active. Keep the existing ruleset unchanged in this PR. The maintainer should review changes to `Site/scripts/check-design.mjs`, its tests, `Site/package.json`, `Site/package-lock.json`, the colour owners, TypeScript configuration, `.github/workflows/` and `.github/scripts/`.
+
+The repository check now extracts the design checker from the first parent of the PR merge commit and runs it against the proposed source. It then runs the proposed baseline command as before. The initial adoption PR has no base checker, so CI reports that fact and uses the proposed checker. The base checker uses the installed PR dependencies and runs within the proposed workflow. This protects against routine changes to the checker, not intentional tampering with the workflow, dependencies or repository settings. It is not a security boundary. A required workflow or protected review policy is necessary for stronger enforcement.
+
+The `a9e7cde` build also measured 36.7 KB gzip global CSS and 56.3 KB gzip linked resources for the representative article. Record these figures before wider component migrations. All 679 unit tests passed in 4.517 seconds. The design checker took 712 ms.
+
+- [x] Review the active default-branch ruleset and required checks.
+- [x] Add execution of the base-commit design checker before the proposed baseline command.
+- [ ] Verify the base-checker path after initial adoption on main.
+- [ ] Establish maintainer review for changes to policy code, token owners, exception lists, type configuration and CI.
 - [ ] Measure incremental lint cost and combine overlapping scans where it reduces CI time.
 - [ ] Conduct the separate test-pruning audit against observable behaviour. Remove redundant or obsolete checks only when equivalent coverage exists or the behaviour is no longer required.
 - [ ] Keep checks for accessibility, interaction, theme and era compatibility. Do not replace behaviour tests with assertions about private implementation details or exact CSS text.

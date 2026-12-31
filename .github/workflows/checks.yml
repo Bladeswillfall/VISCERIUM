@@ -95,6 +95,21 @@ jobs:
           fi
 
       - run: npm ci --silent --no-audit --no-fund
+      - name: Check design rules from the PR base
+        if: github.event_name == 'pull_request'
+        run: |
+          base="$(git rev-parse --verify HEAD^1)"
+          if git cat-file -e "$base:Site/scripts/check-design.mjs" 2>/dev/null; then
+            # Keep the temporary module beside the proposed checker so its
+            # relative repository path and installed package imports resolve.
+            trusted_checker="$(mktemp scripts/.check-design-base.XXXXXX.mjs)"
+            trap 'rm -f "$trusted_checker"' EXIT
+            git show "$base:Site/scripts/check-design.mjs" > "$trusted_checker"
+            CI=false node "$trusted_checker" --base "$base"
+          else
+            echo "::notice::No design checker in the PR base. Run the proposed checker for initial adoption."
+          fi
+
       - run: npm run baseline:check
       - run: npm run doctor:vault
       - run: npm run notices:check
@@ -259,9 +274,6 @@ jobs:
             echo "Exact responsive cache-key hit: ${{ steps.responsive_cache.outputs.cache-hit }}"
             echo "Exact Astro page-cache hit: ${{ steps.astro_cache.outputs.cache-hit }}"
           } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Check migrated Astro component types
-        run: npm run check:astro -- --tsconfig tsconfig.design.json
 
       - name: Upload production build
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
