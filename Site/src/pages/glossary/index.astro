@@ -148,7 +148,7 @@ const letterId = (letter: string) => 'glossary-letter-' + (letter === '#' ? 'Oth
   [data-glossary] .glossary-filters:not([hidden]) {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .75rem;
+    gap: var(--codex-space-md);
     margin-block: 1.5rem;
     font-family: var(--vc-font-ui);
   }
@@ -211,14 +211,14 @@ const letterId = (letter: string) => 'glossary-letter-' + (letter === '#' ? 'Oth
   .sl-markdown-content[data-glossary] h2.glossary-letter::after { content: none; }
   [data-glossary] .glossary-entries {
     display: grid;
-    gap: 1.5rem;
+    gap: var(--codex-space-xl);
     min-inline-size: 0;
     padding: 0;
     margin: 0;
   }
   [data-glossary] .glossary-entry {
     display: grid;
-    gap: .5rem;
+    gap: var(--codex-space-sm);
     min-inline-size: 0;
     margin: 0;
   }
@@ -263,11 +263,11 @@ const letterId = (letter: string) => 'glossary-letter-' + (letter === '#' ? 'Oth
     [data-glossary] .glossary-filters label:first-child { grid-column: auto; }
     [data-glossary] .glossary-group {
       grid-template-columns: 4.5rem minmax(0, 1fr);
-      gap: 1rem;
+      gap: var(--codex-space-lg);
     }
     [data-glossary] .glossary-entry {
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      gap: 1.5rem;
+      gap: var(--codex-space-xl);
     }
   }
 </style>

@@ -81,6 +81,10 @@ The first production migration replaces 8 declarations in header controls, navig
 
 The second migration replaces 25 matching declarations across 7 stylesheets. It changes only exact single-value gaps and 999px radii. It retains the original selectors, declaration order, breakpoints, and route imports. Shared timeline styles and forced overrides remain unchanged. CI for the preceding commit reported 635 findings across 106 files, zero new violations and 725 ms. All 679 unit tests passed in 4.254 seconds.
 
+CI for `a0b7fb7` confirmed 610 findings across 106 files, a reduction of 25, with zero new violations. The checker took 1.011 seconds. All 679 unit tests passed in 6.986 seconds.
+
+The third migration replaces 20 declarations in 11 Astro components and pages. Only CSS values change. Preserve existing markup, selectors and intentional circular shapes. The shared timeline styles remain unchanged.
+
 Commit `ec5e77c` passed all 678 unit tests in 6.181 seconds. The repository check rejected the checker itself because its complexity reached 21. Extract reporting from the check loop rather than raise the complexity limit.
 
 
@@ -88,7 +92,8 @@ Commit `ec5e77c` passed all 678 unit tests in 6.181 seconds. The repository chec
 - [x] Require existing tokens for exact shared gap values and the 999px pill radius.
 - [x] Migrate matching declarations in shared header, navigation and reader settings.
 - [x] Extend exact-value migration to shared layout, homepage, Start Here, era primers, Support, Contact and Degel System.
-- [ ] Review remaining Astro styles and specialist routes. Preserve shared timeline CSS compatibility with Obsidian.
+- [x] Migrate exact matching gap and pill-radius declarations in the footer, sidebar, language menu, contributor and attribution components, references, webmentions, glossary, support and 404 page.
+- [ ] Review remaining specialist routes, compact declarations and shared timeline CSS. Preserve Obsidian compatibility.
 - [ ] Consolidate shared typography, control states, spacing, border treatments and shadows.
 - [ ] Preserve the square structural radius, the .5rem ordinary control radius and intentional pill shapes.
 - [ ] Keep theme and era resolution in their existing owners. Preserve renderer-specific palettes and intentional differences.

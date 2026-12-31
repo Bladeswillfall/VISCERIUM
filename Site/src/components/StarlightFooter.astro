@@ -76,7 +76,7 @@ const pageKind = classifyCodexPage(starlightRoute.entry.data, starlightRoute.ent
     }
 
     .codex-pagination :global(.pagination-links) {
-      gap: .75rem;
+      gap: var(--codex-space-md);
     }
 
     .codex-pagination :global(.pagination-links a) {
@@ -102,7 +102,7 @@ const pageKind = classifyCodexPage(starlightRoute.entry.data, starlightRoute.ent
 
     .codex-site-footer {
       flex-direction: column;
-      gap: 1.5rem;
+      gap: var(--codex-space-xl);
       box-sizing: border-box;
       max-width: none;
     }

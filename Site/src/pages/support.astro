@@ -80,7 +80,7 @@ import supportRedesignStylesHref from '../styles/support-redesign.css?url&no-inl
 
   body:has(.support-page) .support-socials {
     grid-auto-rows: 1fr;
-    gap: .75rem;
+    gap: var(--codex-space-md);
     margin: 0;
     padding: 0;
     border: 0;
@@ -150,13 +150,13 @@ import supportRedesignStylesHref from '../styles/support-redesign.css?url&no-inl
 
   body:has(.support-page) .support-contact__action {
     border-color: var(--support-accent);
-    border-radius: 999px;
+    border-radius: var(--codex-radius-pill);
     background: var(--support-accent);
     color: var(--support-bg) !important;
   }
 
   body:has(.support-page) .support-contact__action:focus-visible::after {
-    border-radius: 999px;
+    border-radius: var(--codex-radius-pill);
   }
 
   body:has(.support-page) .support-contact__action:hover,

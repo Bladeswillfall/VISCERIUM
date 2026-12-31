@@ -254,7 +254,7 @@ const { t } = Astro.locals;
     @media (max-width: 40rem) {
       .footer-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        row-gap: 1.5rem;
+        row-gap: var(--codex-space-xl);
       }
 
       .footer-policy {
@@ -276,7 +276,7 @@ const { t } = Astro.locals;
 
       .footer-wayfinder__routes {
         align-items: stretch;
-        gap: 0.5rem;
+        gap: var(--codex-space-sm);
       }
 
       .footer-wayfinder__routes a {
@@ -306,7 +306,7 @@ const { t } = Astro.locals;
       }
 
       .footer-wayfinder__routes {
-        gap: 0.5rem;
+        gap: var(--codex-space-sm);
       }
 
     }
