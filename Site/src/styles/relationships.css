@@ -413,7 +413,7 @@ body .sl-markdown-content .relationship-explorer__empty h2::after {
   --diagram-ink: var(--relationship-node-text);
   --diagram-rule: color-mix(in srgb, var(--diagram-ink) 72%, var(--relationship-canvas));
   --diagram-fill: color-mix(in srgb, var(--diagram-ink) 5%, var(--relationship-canvas));
-  --diagram-accent: #b77d78;
+  --diagram-accent: var(--relationship-diagram-accent-dark);
   display: block;
   width: 100%;
   height: auto;
@@ -421,7 +421,7 @@ body .sl-markdown-content .relationship-explorer__empty h2::after {
   font-family: var(--vc-font-ui);
 }
 :root[data-theme='light'] .relationship-diagram {
-  --diagram-accent: #823f3b;
+  --diagram-accent: var(--relationship-diagram-accent-light);
 }
 .relationship-diagram__connector {
   fill: none;

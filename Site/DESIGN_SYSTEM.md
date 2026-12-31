@@ -120,7 +120,10 @@ CI for `6ed8545` passed repository checks, the production build, Astro type chec
 
 The sidebar shadow migration preserves its local colour scope. Remove two redundant forced `background-image` resets from the header search button because the preceding colour-only `background` shorthands reset that property. Remove one redundant `border-block-start` reset from the desktop sidebar summary because the preceding `border: 0` already resets every side. Retain the shorthands and their importance. Do not remove the remaining forced declarations without cascade evidence.
 - [ ] Preserve the square structural radius, the .5rem ordinary control radius and intentional pill shapes.
-- [ ] Keep theme and era resolution in their existing owners. Preserve renderer-specific palettes and intentional differences.
+- [x] Keep theme and era resolution in their existing owners. Preserve renderer-specific palettes and intentional differences.
+- [x] Move the remaining literal CSS colours outside the palette owners into their corresponding named palette values. Retain the exact colours and alpha values.
+
+CI for `28cb4e2` passed repository checks, production build and all 684 unit tests in 6.064 seconds. It reported 571 findings, zero new violations and 1.073 seconds of checker time. The colour migration centralises the existing sidebar depth palette, atlas marker materials and shadows, diagram accents, and shadow fallbacks in `color-tokens.css`. The atlas retains its era selectors, shapes and fixed sRGB materials. The diagram retains its separate light and dark accent mappings. The mask stops use the existing fixed-dark token. Retain the literal feature-detection condition in `@supports` and CSS system colours in forced-colour rules. No broad checker exemption is added. Check the new colour inventory and browser results before marking this work verified.
 - [x] Add a repository-wide check for new undefined `--codex-` references in CSS and Astro style blocks.
 - [x] Review the initial unresolved `--codex-` inventory. Declare the missing tooltip layer in its existing owner.
 - [ ] Extend unsupported-value rules only after compatibility review.

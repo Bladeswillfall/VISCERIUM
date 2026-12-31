@@ -49,11 +49,20 @@
     --codex-shadow-color: var(--codex-fixed-dark);
     --codex-shadow-search-results: 0 .8rem 2rem color-mix(in oklch, var(--codex-shadow-color) 45%, transparent);
     --codex-shadow-tooltip: 0 .8rem 2rem var(--codex-shadow-color);
+    --codex-shadow-preview-fallback: rgb(0 0 0 / .25);
+    --codex-shadow-glossary: 0 3px 8px rgb(0 0 0 / .24);
+    --codex-shadow-unit-fallback: 0 .75rem 1.5rem rgba(0, 0, 0, .18);
     --codex-nav-bg: var(--codex-palette-oled);
     --codex-nav-text: var(--codex-palette-light);
     --codex-nav-muted: var(--codex-palette-mid);
     --codex-nav-border: var(--codex-palette-deep);
     --codex-nav-hover: var(--codex-palette-ink);
+    --codex-sidebar-hover-deep: #4f4f4f;
+    --codex-sidebar-hover-depth-0: #222;
+    --codex-sidebar-hover-depth-1: #2b2b2b;
+    --codex-sidebar-hover-depth-2: #343434;
+    --codex-sidebar-hover-depth-3: #3d3d3d;
+    --codex-sidebar-hover-depth-4: #464646;
     --codex-radius: 0;
     --codex-radius-lg: 0;
     --codex-radius-control: .5rem;
@@ -64,6 +73,21 @@
     --codex-space-md: .75rem;
     --codex-space-lg: 1rem;
     --codex-space-xl: 1.5rem;
+
+    /* Fixed atlas marker materials and relationship diagram accents. */
+    --atlas-marker-shadow: 0 .12rem .35rem #0005;
+    --atlas-marker-active-shadow: 0 .25rem .65rem #0007;
+    --atlas-marker-icon-shadow: 0 1px 1px #f6e9ca;
+    --atlas-citadel-paper: #e6d8b9;
+    --atlas-citadel-ink: #473b2d;
+    --atlas-smog-paper: #30352e;
+    --atlas-smog-ink: #e2dfc6;
+    --atlas-nearsight-paper: #172920;
+    --atlas-nearsight-ink: #b4e6b2;
+    --atlas-entropy-paper: #152630;
+    --atlas-entropy-ink: #c0e9f4;
+    --relationship-diagram-accent-dark: #b77d78;
+    --relationship-diagram-accent-light: #823f3b;
 
     /* World Graph renderer palette. */
     /* ponytail: Cytoscape 3.34 needs legacy sRGB values. Use progressive

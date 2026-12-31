@@ -300,19 +300,19 @@
   height: 1.5rem;
   place-items: center;
   box-sizing: border-box;
-  border: 1px solid var(--atlas-symbol-ink, #473b2d);
+  border: 1px solid var(--atlas-symbol-ink, var(--atlas-citadel-ink));
   border-radius: var(--atlas-symbol-radius, 50%);
-  background: var(--atlas-symbol-paper, #e6d8b9);
-  color: var(--atlas-symbol-ink, #473b2d);
-  box-shadow: 0 .12rem .35rem #0005;
+  background: var(--atlas-symbol-paper, var(--atlas-citadel-paper));
+  color: var(--atlas-symbol-ink, var(--atlas-citadel-ink));
+  box-shadow: var(--atlas-marker-shadow);
   opacity: 0;
   transition: opacity 150ms ease, transform 160ms cubic-bezier(.2,.7,.2,1), box-shadow 160ms ease;
 }
 .atlas-marker__core svg { width: 76%; height: 76%; display: block; }
-.atlas[data-atlas-era='citadel'] { --atlas-symbol-paper: #e6d8b9; --atlas-symbol-ink: #473b2d; --atlas-symbol-radius: 50%; }
-.atlas[data-atlas-era='smog'] { --atlas-symbol-paper: #30352e; --atlas-symbol-ink: #e2dfc6; --atlas-symbol-radius: 2px; }
-.atlas[data-atlas-era='nearsight'] { --atlas-symbol-paper: #172920; --atlas-symbol-ink: #b4e6b2; --atlas-symbol-radius: 0; }
-.atlas[data-atlas-era='entropy'] { --atlas-symbol-paper: #152630; --atlas-symbol-ink: #c0e9f4; --atlas-symbol-radius: 5px; }
+.atlas[data-atlas-era='citadel'] { --atlas-symbol-paper: var(--atlas-citadel-paper); --atlas-symbol-ink: var(--atlas-citadel-ink); --atlas-symbol-radius: 50%; }
+.atlas[data-atlas-era='smog'] { --atlas-symbol-paper: var(--atlas-smog-paper); --atlas-symbol-ink: var(--atlas-smog-ink); --atlas-symbol-radius: 2px; }
+.atlas[data-atlas-era='nearsight'] { --atlas-symbol-paper: var(--atlas-nearsight-paper); --atlas-symbol-ink: var(--atlas-nearsight-ink); --atlas-symbol-radius: 0; }
+.atlas[data-atlas-era='entropy'] { --atlas-symbol-paper: var(--atlas-entropy-paper); --atlas-symbol-ink: var(--atlas-entropy-ink); --atlas-symbol-radius: 5px; }
 .atlas[data-atlas-overlay='true'] .atlas-marker__core,
 .atlas-marker:hover .atlas-marker__core,
 .atlas-marker:focus .atlas-marker__core,
@@ -325,7 +325,7 @@
 .atlas-marker:focus .atlas-marker__core,
 .atlas-marker.is-selected .atlas-marker__core {
   transform: translate(var(--atlas-magnet-x, 0px), var(--atlas-magnet-y, 0px)) scale(1.12);
-  box-shadow: 0 .25rem .65rem #0007;
+  box-shadow: var(--atlas-marker-active-shadow);
 }
 /* Leave authored coordinates and Leaflet's outer icon transform untouched. */
 .atlas-marker--rift .atlas-marker__core,
@@ -345,7 +345,7 @@
 .atlas[data-atlas-era='citadel'] .atlas-marker__core {
   width: 29px;
   height: 29px;
-  filter: drop-shadow(0 1px 1px #f6e9ca);
+  filter: drop-shadow(var(--atlas-marker-icon-shadow));
 }
 .atlas[data-atlas-era='citadel'] .atlas-marker--major .atlas-marker__core {
   width: 34px;
