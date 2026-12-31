@@ -85,6 +85,8 @@ CI for `a0b7fb7` confirmed 610 findings across 106 files, a reduction of 25, wit
 
 The third migration replaces 20 declarations in 11 Astro components and pages. Only CSS values change. Preserve existing markup, selectors and intentional circular shapes. The shared timeline styles remain unchanged.
 
+CI for `2e4cb51` confirmed 590 findings across 106 files, zero new violations and 640 ms of checker time. The fourth migration replaces 25 matching declarations in 11 source files, including compact CSS rules. It retains the existing selectors, values and load boundaries. The five remaining shared-value findings occur in `timeline-canvas.css`, `timeline-chronicle.css` and `timeline-controls.css`. Keep them unchanged until the shared Obsidian renderer can be checked. Do not introduce site-only variables without a compatible fallback.
+
 Commit `ec5e77c` passed all 678 unit tests in 6.181 seconds. The repository check rejected the checker itself because its complexity reached 21. Extract reporting from the check loop rather than raise the complexity limit.
 
 
@@ -93,7 +95,8 @@ Commit `ec5e77c` passed all 678 unit tests in 6.181 seconds. The repository chec
 - [x] Migrate matching declarations in shared header, navigation and reader settings.
 - [x] Extend exact-value migration to shared layout, homepage, Start Here, era primers, Support, Contact and Degel System.
 - [x] Migrate exact matching gap and pill-radius declarations in the footer, sidebar, language menu, contributor and attribution components, references, webmentions, glossary, support and 404 page.
-- [ ] Review remaining specialist routes, compact declarations and shared timeline CSS. Preserve Obsidian compatibility.
+- [x] Migrate the remaining matching declarations in site-only specialist and compact CSS rules.
+- [ ] Review the five matching declarations in shared timeline CSS. Preserve Obsidian compatibility.
 - [ ] Consolidate shared typography, control states, spacing, border treatments and shadows.
 - [ ] Preserve the square structural radius, the .5rem ordinary control radius and intentional pill shapes.
 - [ ] Keep theme and era resolution in their existing owners. Preserve renderer-specific palettes and intentional differences.

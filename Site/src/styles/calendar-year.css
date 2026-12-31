@@ -157,7 +157,7 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: .75rem;
+    gap: var(--codex-space-md);
     margin: 0 0 .38rem;
     padding-inline: .1rem;
     color: var(--sl-color-white);
@@ -274,7 +274,7 @@
     inset-inline-start: .38rem;
     width: .31rem;
     height: .31rem;
-    border-radius: 999px;
+    border-radius: var(--codex-radius-pill);
     background: var(--calendar-season-color);
     pointer-events: none;
   }
@@ -457,7 +457,7 @@
     width: .48rem;
     height: .48rem;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--codex-radius-pill);
     flex: 0 0 auto;
   }
 

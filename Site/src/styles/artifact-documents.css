@@ -67,7 +67,7 @@
   min-height: 2.25rem;
   margin: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--codex-radius-pill);
   padding: .45rem .8rem;
   background: var(--codex-surface);
   color: var(--codex-text-body);
@@ -135,7 +135,7 @@
   box-shadow:8px 0 0 var(--artifact-paper-tone-16); opacity:.5;
 }
 .cx-artifact-folio-head {
-  display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem;
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--codex-space-sm);
   font:italic clamp(11px,2cqw,14px)/1.3 "IM Fell English",Georgia,serif;
   color:var(--artifact-ink-tone-1);
 }
@@ -183,11 +183,11 @@
   display:block; font:italic .75em/1.23 "Jim Nightshade",Georgia,serif;
   color:var(--artifact-ink-tone-11); border-inline-start:1px solid currentColor; padding:.25em .6em; margin:.2em 0 .5em;
 }
-.cx-artifact-pager {display:flex;gap:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between; margin:1rem 0 1.8rem;}
+.cx-artifact-pager {display:flex;gap:var(--codex-space-lg);flex-wrap:wrap;align-items:center;justify-content:space-between; margin:1rem 0 1.8rem;}
 .cx-artifact .cx-artifact-pager button {min-width:2.65rem;min-height:2.65rem;padding:.45rem;}
 .cx-artifact .cx-artifact-pager button:disabled {opacity:.45;cursor:default;}
 .cx-artifact-pager .cx-artifact-count {font-variant-numeric:tabular-nums}
-.cx-artifact-pager .cx-artifact-actions {display:flex;align-items:center;gap:1rem}
+.cx-artifact-pager .cx-artifact-actions {display:flex;align-items:center;gap:var(--codex-space-lg)}
 .cx-artifact-note-trigger:not(:focus-visible) {opacity:.6}
 .cx-artifact[data-preset="smog-dispatch"] {--artifact-accent:var(--artifact-smog-accent);--artifact-ink:var(--artifact-smog-ink);--artifact-paper:var(--artifact-smog-paper)}
 .cx-artifact[data-preset="smog-dispatch"] .cx-artifact-paper {

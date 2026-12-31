@@ -478,7 +478,7 @@ body .sl-markdown-content .relationship-explorer__empty h2::after {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: .5rem;
+    gap: var(--codex-space-sm);
     min-height: 44px;
     margin: 0;
     color: var(--relationship-node-text);

@@ -38,7 +38,7 @@
   .codex-gallery {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
-    gap: 1rem;
+    gap: var(--codex-space-lg);
     margin-block: 1.5rem;
   }
 
@@ -99,7 +99,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--codex-space-lg);
   margin-bottom: 1rem;
 }
 
