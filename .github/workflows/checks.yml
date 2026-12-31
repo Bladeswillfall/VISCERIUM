@@ -101,7 +101,9 @@ jobs:
 
       - name: Verify first-party Obsidian runtime payloads
         working-directory: .
-        run: node Tools/scripts/sync-obsidian-plugins.mjs --check
+        run: |
+          node Tools/scripts/sync-obsidian-plugins.mjs --check
+          node Tools/obsidian-viscerium-unit-cards/roster-matrix.test.cjs
 
   unit:
     needs: changes

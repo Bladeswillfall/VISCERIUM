@@ -519,19 +519,25 @@ function rosterCore(registry={},scales={}){
     if(restricted)return "filtered";
     return intention?.status||"undetermined";
   }
-  function compareRosters(profiles,{era,factions,orders={},intentions=[],restricted=false}={}){
+  function compareRosters(profiles,{era,factions,orders={},intentions=[],restricted=false,filters={}}={}){
     const e=key(era), fs=[...new Set((factions||[]).map(key).filter(Boolean))];
     if(!["citadel","smog","nearsight","entropy"].includes(e)||fs.length!==2||fs.some(f=>[UNKNOWN,NA,"unknown","unassigned"].includes(f)))return null;
     if(!validIntentions(intentions))return null;
     return fs.map(f=>{
-      const matrix=buildMatrix(profiles,{rowAxis:"unit_tier",colAxis:"primary_role",orders,filters:{era:e,faction:f}});
+      const matrix=buildMatrix(profiles,{rowAxis:"unit_tier",colAxis:"primary_role",orders,filters:{...filters,era:e,faction:f}});
       const notes=rosterIntentions(intentions,e,f);
       const states=Object.fromEntries(TIERS.map(t=>[t,Object.fromEntries(ROLES.map(r=>{
         const intention=notes.find(n=>n.tier===t&&n.role===r);
         const profiles=matrix.cells[t][r];
         return [r,{profiles,intention,state:cellState(profiles,intention,{restricted})}];
       }))]));
-      return {faction:f,matrix,states};
+      const matched=new Map(Object.values(matrix.cells).flatMap(row=>Object.values(row).flat()).map(p=>[p.path,p]));
+      const statuses=new Map();
+      for(const p of matched.values()){
+        const status=values(p.status)[0]||UNKNOWN;
+        statuses.set(status,(statuses.get(status)||0)+1);
+      }
+      return {faction:f,matrix,states,statuses:[...statuses].sort(([a],[b])=>a.localeCompare(b))};
     });
   }
 
@@ -746,6 +752,7 @@ class VisceriumThreatView extends VisceriumUnitCardsView {
 
 const COMPARISON_TYPE="viscerium-roster-comparison";
 function readIntentions(view,core){
+  if(!view.app.vault.getAbstractFileByPath(INTENTION_PATH))return [];
   const fm=view.app.metadataCache.getCache(INTENTION_PATH)?.frontmatter;
   return fm&&core.validIntentions(fm.roster_intentions)?fm.roster_intentions:null;
 }
@@ -764,7 +771,7 @@ class VisceriumComparisonView extends VisceriumUnitCardsView {
     const root=this.containerEl.createDiv({cls:"vum-root"});
     root.createDiv({cls:"vum-summary",text:"Compare two rosters in one era. Counts represent profiles, not members, strength or balance. Only profiles returned by this Base are counted."});
     if(intentions===null){root.createDiv({text:"Roster Intentions.md is missing or invalid. Repair the configuration before comparing."});return;}
-    profileLink(root,{title:"Edit roster intentions",path:INTENTION_PATH},this);
+    if(this.app.vault.getAbstractFileByPath(INTENTION_PATH))profileLink(root,{title:"Edit roster intentions",path:INTENTION_PATH},this);
     const toolbar=root.createDiv({cls:"vum-toolbar"});
     const output=root.createDiv({cls:"vum-output"});
     const eraOptions=[["","Choose era"],...["citadel","smog","nearsight","entropy"].map(e=>[e,e.toUpperCase()])];
@@ -779,13 +786,14 @@ class VisceriumComparisonView extends VisceriumUnitCardsView {
       output.empty();
       // Base filters may hide profiles. Always label empty cells as source-limited;
       // intentions are explicit authored notes, never proof of actual absence.
-      const result=core.compareRosters(profiles,{era:this.selection.era,factions:[this.selection.left,this.selection.right],orders,intentions,restricted:true});
+      const result=core.compareRosters(profiles,{era:this.selection.era,factions:[this.selection.left,this.selection.right],orders,intentions,restricted:true,filters:{profile_scope:String(this.config.get("comparisonScope")||""),status:String(this.config.get("comparisonStatus")||"")}});
       if(!this.selection.era||!this.selection.left||!this.selection.right||!result){output.createDiv({text:"Choose one era and two different rosters."});return;}
       const layout=output.createDiv({cls:"vum-compare"});
       for(const item of result){
         const pane=layout.createDiv({cls:"vum-compare-pane"});
         pane.createEl("h4",{text:humanize(item.faction)});
         pane.createDiv({cls:"vum-summary",text:item.matrix.profiles+" profiles · "+item.matrix.classifiedOccupied+" classified cells · "+item.matrix.unresolved+" unresolved profiles"});
+        if(item.statuses.length)pane.createDiv({cls:"vum-summary",text:item.statuses.map(([status,count])=>humanize(status)+": "+count).join(" · ")});
         const scroll=pane.createDiv({cls:"vum-scroll",attr:{tabindex:"0","aria-label":humanize(item.faction)+" roster"}});
         const table=scroll.createEl("table",{cls:"vum-table"});
         const header=table.createEl("thead").createEl("tr");
@@ -832,7 +840,10 @@ module.exports = class VisceriumUnitCardsPlugin extends Plugin {
     this.registerBasesView(COMPARISON_TYPE,{
       name:"VISCERIUM Roster Comparison",icon:"columns-2",
       factory:(controller,containerEl)=>new VisceriumComparisonView(controller,containerEl),
-      options:()=>[],
+      options:()=>[
+        {key:"comparisonScope",displayName:"Scope",type:"dropdown",default:"",options:{"":"All",entity:"Entities",unit:"Formations"}},
+        {key:"comparisonStatus",displayName:"Publication status",type:"dropdown",default:"",options:{"":"All",published:"Published",draft:"Draft",unclassified:"Unassigned"}}
+      ],
     });
     this.registerBasesView(MATRIX_TYPE, {
       name: "VISCERIUM Matrix", icon: "table",

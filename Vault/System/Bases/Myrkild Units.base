@@ -309,3 +309,20 @@ views:
     sort:
       - property: unit_id
         direction: ASC
+
+  - type: viscerium-unit-matrix
+    name: Roster matrix
+    rowAxis: unit_tier
+    colAxis: primary_role
+    matrixMode: compact
+    roleMode: primary
+  - type: viscerium-unit-matrix
+    name: Threat by role
+    rowAxis: threat_rating
+    colAxis: primary_role
+    matrixMode: compact
+    roleMode: primary
+  - type: viscerium-threat-assessor
+    name: Threat assessor (pilot)
+  - type: viscerium-roster-comparison
+    name: Compare rosters

@@ -141,3 +141,11 @@ assert.equal(resolved.axesFor({primary_role:"unknown",role:"hunter"},"primary_ro
 assert.equal(resolved.axesFor({role:"hunter"},"primary_role")[0],"hunter");
 assert.equal(resolved.BANDS.map(b=>b.min+"-"+b.max).join(","),"0-0,1-1,2-2,3-4,5-6,7-8,9-9,10-10");
 console.log("Unit card and roster core assertions passed");
+
+const mixed=[{path:"published.md",era:"CITADEL",faction:"Example A",unit_tier:"core",primary_role:"hunter",profile_scope:"entity",status:"published"},{path:"draft.md",era:"CITADEL",faction:"Example A",unit_tier:"core",primary_role:"hunter",profile_scope:"unit",status:"draft"}];
+const allMixed=resolved.compareRosters(mixed,{era:"CITADEL",factions:["Example A","Example B"]})[0];
+assert.equal(allMixed.matrix.profiles,2);
+assert.equal(JSON.stringify(allMixed.statuses),JSON.stringify([["draft",1],["published",1]]));
+assert.equal(resolved.compareRosters(mixed,{era:"CITADEL",factions:["Example A","Example B"],filters:{profile_scope:"entity"}})[0].matrix.profiles,1);
+assert.equal(resolved.compareRosters(mixed,{era:"CITADEL",factions:["Example A","Example B"],filters:{status:"draft"}})[0].states.core.hunter.profiles[0].path,"draft.md");
+assert.equal(resolved.compareRosters(mixed,{era:"CITADEL",factions:["Example A","Example B"],filters:{status:"published",profile_scope:"unit"}})[0].matrix.profiles,0);
