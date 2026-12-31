@@ -79,13 +79,16 @@ Use the existing `--codex-space-sm`, `--codex-space-md`, `--codex-space-lg` and 
 
 The first production migration replaces 8 declarations in header controls, navigation and reader settings with their existing tokens. The tokens retain the same values. No new tokens, selectors or layout rules are necessary. Rendered verification remains part of CI and review.
 
+The second migration replaces 25 matching declarations across 7 stylesheets. It changes only exact single-value gaps and 999px radii. It retains the original selectors, declaration order, breakpoints, and route imports. Shared timeline styles and forced overrides remain unchanged. CI for the preceding commit reported 635 findings across 106 files, zero new violations and 725 ms. All 679 unit tests passed in 4.254 seconds.
+
 Commit `ec5e77c` passed all 678 unit tests in 6.181 seconds. The repository check rejected the checker itself because its complexity reached 21. Extract reporting from the check loop rather than raise the complexity limit.
 
 
 - [x] Identify the initial shared spacing and pill-radius values in `color-tokens.css`.
 - [x] Require existing tokens for exact shared gap values and the 999px pill radius.
 - [x] Migrate matching declarations in shared header, navigation and reader settings.
-- [ ] Extend migration to other routes and review bespoke values.
+- [x] Extend exact-value migration to shared layout, homepage, Start Here, era primers, Support, Contact and Degel System.
+- [ ] Review remaining Astro styles and specialist routes. Preserve shared timeline CSS compatibility with Obsidian.
 - [ ] Consolidate shared typography, control states, spacing, border treatments and shadows.
 - [ ] Preserve the square structural radius, the .5rem ordinary control radius and intentional pill shapes.
 - [ ] Keep theme and era resolution in their existing owners. Preserve renderer-specific palettes and intentional differences.

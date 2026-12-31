@@ -50,7 +50,7 @@
 .right-sidebar .sl-container {
   box-sizing: border-box;
   display: grid;
-  gap: 1rem;
+  gap: var(--codex-space-lg);
   width: 100% !important;
   inline-size: 100% !important;
   max-width: none !important;

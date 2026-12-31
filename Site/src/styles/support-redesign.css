@@ -243,7 +243,7 @@
 .support-placeholder-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: var(--codex-space-lg);
 }
 
 .support-placeholder {
@@ -264,7 +264,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--codex-space-lg);
 }
 
 .support-placeholder__icon {
@@ -285,7 +285,7 @@
   display: inline-flex;
   width: fit-content;
   align-items: center;
-  gap: .5rem;
+  gap: var(--codex-space-sm);
   padding: .48rem .66rem;
   border: 1px solid var(--codex-palette-deep);
   color: var(--support-muted);
@@ -413,7 +413,7 @@
   min-height: 3.25rem;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--codex-space-lg);
   padding: .85rem 1rem;
   border: 1px solid var(--codex-palette-deep);
   font-family: var(--vc-font-ui);
@@ -627,7 +627,7 @@ body:has(.support-page) .support-placeholder__brand {
 }
 
 body:has(.support-page) .sl-markdown-content .support-cards {
-  gap: .5rem;
+  gap: var(--codex-space-sm);
   border: 0;
 }
 
@@ -675,7 +675,7 @@ body:has(.support-page) .support-placeholder p {
 
 body:has(.support-page) .support-socials {
   grid-auto-rows: 1fr;
-  gap: .75rem;
+  gap: var(--codex-space-md);
   margin: 0;
   padding: 0;
   border: 0;
@@ -745,13 +745,13 @@ body:has(.support-page) .support-contact p {
 
 body:has(.support-page) .support-contact__action {
   border-color: var(--support-accent);
-  border-radius: 999px;
+  border-radius: var(--codex-radius-pill);
   background: var(--support-accent);
   color: var(--support-bg) !important;
 }
 
 body:has(.support-page) .support-contact__action:focus-visible::after {
-  border-radius: 999px;
+  border-radius: var(--codex-radius-pill);
 }
 
 body:has(.support-page) .support-contact__action:hover,

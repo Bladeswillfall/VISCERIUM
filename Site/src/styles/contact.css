@@ -270,7 +270,7 @@
   justify-content: center;
   gap: .6rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--codex-radius-pill);
   cursor: pointer;
   font-family: var(--vc-font-ui);
   font-weight: 800;
@@ -317,7 +317,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--codex-space-lg);
   padding: 1rem 1.25rem;
   font-family: var(--vc-font-mono);
   font-size: .64rem;
@@ -330,7 +330,7 @@
 .contact-form-shell__status {
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
+  gap: var(--codex-space-sm);
   color: var(--contact-fixed-text);
 }
 
@@ -418,7 +418,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: var(--codex-space-xl);
   margin-top: 1.4rem;
 }
 
@@ -447,7 +447,7 @@
 
 .contact-form-unavailable {
   display: grid;
-  gap: .75rem;
+  gap: var(--codex-space-md);
   padding: clamp(2rem, 4vw, 3.5rem);
   background: color-mix(in oklch, var(--codex-palette-ink) 86%, var(--contact-void));
 }

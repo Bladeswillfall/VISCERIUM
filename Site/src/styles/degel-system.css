@@ -427,7 +427,7 @@
   .degel-system-article-list {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
-    gap: 1rem;
+    gap: var(--codex-space-lg);
     margin: 1.25rem 0 0;
     padding: 0;
     list-style: none;

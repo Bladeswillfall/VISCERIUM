@@ -504,7 +504,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
   min-height: 12rem;
   display: grid;
   align-content: start;
-  gap: .5rem;
+  gap: var(--codex-space-sm);
   padding: clamp(1.05rem, 1.8vw, 1.45rem);
   border: 1px solid var(--home-line);
   background:
@@ -732,7 +732,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: var(--codex-space-lg);
     padding: .72rem var(--home-gutter);
     border-block: 1px solid color-mix(in oklch, var(--codex-fixed-light) 10%, transparent);
     background: var(--home-void);
@@ -840,7 +840,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
 
   .home-tech-timeline {
     grid-auto-columns: min(76vw, 21rem);
-    gap: .75rem;
+    gap: var(--codex-space-md);
     padding-inline: 1rem;
   }
 

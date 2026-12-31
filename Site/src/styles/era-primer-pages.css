@@ -127,7 +127,7 @@
   min-height: 2rem;
   padding: .35rem .7rem;
   border: 1px solid color-mix(in oklch, var(--era-primer-accent) 26%, var(--era-primer-line));
-  border-radius: 999px;
+  border-radius: var(--codex-radius-pill);
   background: color-mix(in oklch, var(--era-primer-accent) 5%, var(--era-primer-bg));
   color: var(--era-primer-text);
   font-family: var(--vc-font-ui);
@@ -305,7 +305,7 @@
   right: 1rem;
   padding: .45rem .65rem;
   border: 1px solid color-mix(in oklch, var(--sl-color-white) 28%, transparent);
-  border-radius: 999px;
+  border-radius: var(--codex-radius-pill);
   background: color-mix(in oklch, var(--sl-color-bg) 82%, transparent);
   font-family: var(--vc-font-ui);
   font-size: .64rem;
@@ -360,7 +360,7 @@
   max-width: none;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(15rem, .42fr);
-  gap: 1.5rem;
+  gap: var(--codex-space-xl);
   align-items: end;
 }
 
@@ -408,14 +408,14 @@
 .era-primer__powers {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .75rem;
+  gap: var(--codex-space-md);
 }
 
 .era-primer__power {
   min-width: 0;
   display: grid;
   grid-template-columns: 4.6rem minmax(0, 1fr);
-  gap: 1rem;
+  gap: var(--codex-space-lg);
   align-items: center;
   padding: 1rem;
   border: 1px solid var(--era-primer-line);
@@ -481,7 +481,7 @@
 .era-primer__knowledge-grid > div {
   display: grid;
   grid-template-columns: 7rem minmax(0, 1fr);
-  gap: 1rem;
+  gap: var(--codex-space-lg);
   padding-block: .75rem;
   border-bottom: 1px solid var(--era-primer-line);
 }
