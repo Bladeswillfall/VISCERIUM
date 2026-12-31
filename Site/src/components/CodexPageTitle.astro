@@ -285,14 +285,14 @@ const breadcrumbs = breadcrumbParts.map((part, index) => {
     }
 
     .codex-stub-notice-title {
-      font-weight: 700;
+      font-weight: var(--codex-weight-bold);
     }
 
     .codex-stub-notice :global(.codex-edit-link) {
       display: inline-block;
       margin-block-start: .35rem;
       color: var(--sl-color-accent-high);
-      font-weight: 600;
+      font-weight: var(--codex-weight-semibold);
       text-decoration: underline;
       text-underline-offset: .15em;
     }
@@ -334,7 +334,7 @@ const breadcrumbs = breadcrumbParts.map((part, index) => {
       margin-top: 1rem;
       font-size: var(--sl-text-h1);
       line-height: var(--sl-line-height-headings);
-      font-weight: 600;
+      font-weight: var(--codex-weight-semibold);
       color: var(--sl-color-white);
     }
 
@@ -342,7 +342,7 @@ const breadcrumbs = breadcrumbParts.map((part, index) => {
       display: inline-block;
       margin-inline-start: 0.5rem;
       font-size: 0.45em;
-      font-weight: 500;
+      font-weight: var(--codex-weight-medium);
       line-height: 1;
       color: var(--sl-color-gray-3);
       vertical-align: 0.16em;

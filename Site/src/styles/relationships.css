@@ -12,7 +12,7 @@
   color: var(--codex-accent);
   font-family: var(--vc-font-ui);
   font-size: var(--sl-text-xs);
-  font-weight: 700;
+  font-weight: var(--codex-weight-bold);
   letter-spacing: .14em;
   text-transform: uppercase;
 }
@@ -123,7 +123,7 @@
   border: 1px solid var(--codex-border);
   border-radius: var(--codex-radius);
   background: var(--codex-surface-raised-color);
-  box-shadow: 0 .8rem 2rem color-mix(in oklch, var(--codex-shadow-color) 45%, transparent);
+  box-shadow: var(--codex-shadow-search-results);
 }
 
 .relationship-search__result {
@@ -233,7 +233,7 @@
   color: var(--codex-accent);
   font-family: var(--vc-font-ui);
   font-size: var(--sl-text-xs);
-  font-weight: 700;
+  font-weight: var(--codex-weight-bold);
   letter-spacing: .12em;
   text-transform: uppercase;
   content: attr(data-label);
@@ -413,7 +413,7 @@ body .sl-markdown-content .relationship-explorer__empty h2::after {
   --diagram-ink: var(--relationship-node-text);
   --diagram-rule: color-mix(in srgb, var(--diagram-ink) 72%, var(--relationship-canvas));
   --diagram-fill: color-mix(in srgb, var(--diagram-ink) 5%, var(--relationship-canvas));
-  --diagram-accent: #b77d78;
+  --diagram-accent: var(--relationship-diagram-accent-dark);
   display: block;
   width: 100%;
   height: auto;
@@ -421,7 +421,7 @@ body .sl-markdown-content .relationship-explorer__empty h2::after {
   font-family: var(--vc-font-ui);
 }
 :root[data-theme='light'] .relationship-diagram {
-  --diagram-accent: #823f3b;
+  --diagram-accent: var(--relationship-diagram-accent-light);
 }
 .relationship-diagram__connector {
   fill: none;
@@ -452,7 +452,7 @@ body .sl-markdown-content .relationship-explorer__empty h2::after {
 .relationship-diagram__node text {
   fill: var(--diagram-ink);
   font-size: 16px;
-  font-weight: 600;
+  font-weight: var(--codex-weight-semibold);
 }
 .relationship-diagram__label {
   fill: var(--diagram-ink);
@@ -461,7 +461,7 @@ body .sl-markdown-content .relationship-explorer__empty h2::after {
   stroke-linejoin: round;
   paint-order: stroke fill;
   font-size: 13.5px;
-  font-weight: 500;
+  font-weight: var(--codex-weight-medium);
 }
 .relationship-diagram__label--feedback {
   fill: var(--diagram-accent);
@@ -478,7 +478,7 @@ body .sl-markdown-content .relationship-explorer__empty h2::after {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: .5rem;
+    gap: var(--codex-space-sm);
     min-height: 44px;
     margin: 0;
     color: var(--relationship-node-text);

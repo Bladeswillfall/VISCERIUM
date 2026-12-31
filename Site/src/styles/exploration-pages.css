@@ -151,7 +151,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: .75rem;
+  gap: var(--codex-space-md);
   margin-bottom: .65rem;
   font-family: var(--vc-font-ui);
 }
@@ -194,7 +194,7 @@
   width: 2.8rem;
   height: .28rem;
   margin: 0 auto .55rem;
-  border-radius: 999px;
+  border-radius: var(--codex-radius-pill);
   background: var(--sl-color-gray-4);
 }
 

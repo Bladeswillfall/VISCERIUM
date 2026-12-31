@@ -190,7 +190,7 @@ const categories = [...new Set([...artwork.map(item => item.category), ...(artif
 
 <style>
   .archive { font-family: var(--vc-font-ui); }
-  .archive h1 { font-family: var(--vc-font-display); font-weight: 400; }
+  .archive h1 { font-family: var(--vc-font-display); font-weight: var(--codex-weight-regular); }
   .archive > p { max-width: 65ch; margin-block: .75rem 1.5rem; }
   .archive-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1rem; margin-block: 1.5rem; }
   .archive-filters label { display: grid; gap: .25rem; min-width: 0; flex: 1 1 10rem; }
@@ -235,7 +235,7 @@ const categories = [...new Set([...artwork.map(item => item.category), ...(artif
   }
   .archive-more { display: block; margin: 1.5rem auto; min-height: 44px; padding: .6rem 1.25rem; font: inherit; color: var(--sl-color-white); background: var(--sl-color-bg); border: 1px solid var(--codex-border-strong); cursor: pointer; }
   .archive-more:is(:hover, :focus-visible) { color: var(--sl-color-accent-high); }
-  .archive-caption { display: block; margin-top: .4rem; font-weight: 600; overflow-wrap: anywhere; }
+  .archive-caption { display: block; margin-top: .4rem; font-weight: var(--codex-weight-semibold); overflow-wrap: anywhere; }
   .archive-tile a:is(:hover, :focus-visible) .archive-caption { text-decoration: underline; }
   .archive-credit { margin: 0; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); overflow-wrap: anywhere; }
   .archive-documents { margin-top: 2rem; }

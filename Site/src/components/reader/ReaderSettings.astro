@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import CodexIcon from '../CodexIcon.astro';
+import ReaderPreferenceSwitch from './ReaderPreferenceSwitch.astro';
+import ReaderThemeOption from './ReaderThemeOption.astro';
 import { readerShortcuts } from '../../lib/reader/reader-shortcuts.mjs';
 
 const { t } = Astro.locals;
@@ -65,27 +67,9 @@ const sensitiveMediaManifestJson = JSON.stringify(sensitiveMediaManifest).replac
         <span>{t('viscerium.settings.appearance')}</span>
       </legend>
       <div class="reader-theme-options">
-        <label>
-          <input type="radio" name="reader-theme" value="auto" data-reader-theme-option />
-          <span>
-            <CodexIcon spec="desktop" />
-            <span>{t('themeSelect.auto')}</span>
-          </span>
-        </label>
-        <label>
-          <input type="radio" name="reader-theme" value="light" data-reader-theme-option />
-          <span>
-            <CodexIcon spec="light-mode" />
-            <span>{t('themeSelect.light')}</span>
-          </span>
-        </label>
-        <label>
-          <input type="radio" name="reader-theme" value="dark" data-reader-theme-option />
-          <span>
-            <CodexIcon spec="dark-mode" />
-            <span>{t('themeSelect.dark')}</span>
-          </span>
-        </label>
+        <ReaderThemeOption theme="auto" />
+        <ReaderThemeOption theme="light" />
+        <ReaderThemeOption theme="dark" />
       </div>
       <div class="reader-theme-bridge" aria-hidden="true">
         <ThemeSelect />
@@ -94,22 +78,16 @@ const sensitiveMediaManifestJson = JSON.stringify(sensitiveMediaManifest).replac
 
     <fieldset class="reader-settings-section">
       <legend>Reading</legend>
-      <label class="reader-settings-switch-row reader-settings-accessibility-row">
-        <span>
-          <strong>Dyslexia-friendly reading</strong>
-          <small>Site-wide sans-serif text, wider spacing and left-aligned prose.</small>
-        </span>
-        <input type="checkbox" role="switch" aria-label="Dyslexia-friendly reading" data-reader-dyslexia-toggle />
-        <span class="reader-settings-switch" aria-hidden="true"></span>
-      </label>
-      <label class="reader-settings-switch-row reader-settings-accessibility-row">
-        <span>
-          <strong>Article previews</strong>
-          <small>Show a short preview of linked articles.</small>
-        </span>
-        <input type="checkbox" role="switch" aria-label="Article previews" data-reader-previews-toggle />
-        <span class="reader-settings-switch" aria-hidden="true"></span>
-      </label>
+      <ReaderPreferenceSwitch
+        preference="dyslexia"
+        label="Dyslexia-friendly reading"
+        description="Site-wide sans-serif text, wider spacing and left-aligned prose."
+      />
+      <ReaderPreferenceSwitch
+        preference="previews"
+        label="Article previews"
+        description="Show a short preview of linked articles."
+      />
     </fieldset>
 
     <fieldset class="reader-settings-section">
@@ -117,32 +95,21 @@ const sensitiveMediaManifestJson = JSON.stringify(sensitiveMediaManifest).replac
         <CodexIcon spec="visibility" class="reader-settings-section-icon" />
         <span>{t('viscerium.settings.content')}</span>
       </legend>
-      <label class="reader-settings-switch-row">
-        <span>
-          <strong>{t('viscerium.settings.concealSensitive')}</strong>
-          <small>Blurs marked artwork until you reveal it.</small>
-        </span>
-        <input
-          type="checkbox"
-          role="switch"
-          aria-label={t('viscerium.settings.concealSensitive')}
-          data-reader-sensitive-toggle
-        />
-        <span class="reader-settings-switch" aria-hidden="true"></span>
-      </label>
+      <ReaderPreferenceSwitch
+        preference="sensitive"
+        label={t('viscerium.settings.concealSensitive')}
+        description="Blurs marked artwork until you reveal it."
+      />
       <p class="reader-settings-note">VISCERIUM is written for mature audiences. This setting only changes how marked images are shown.</p>
     </fieldset>
 
     <fieldset class="reader-settings-section">
       <legend>Keyboard shortcuts</legend>
-      <label class="reader-settings-switch-row reader-settings-accessibility-row">
-        <span>
-          <strong>Single-key shortcuts</strong>
-          <small>Optional navigation keys. Disabled while using controls or dialogs.</small>
-        </span>
-        <input type="checkbox" role="switch" aria-label="Single-key shortcuts" data-reader-shortcuts-toggle />
-        <span class="reader-settings-switch" aria-hidden="true"></span>
-      </label>
+      <ReaderPreferenceSwitch
+        preference="shortcuts"
+        label="Single-key shortcuts"
+        description="Optional navigation keys. Disabled while using controls or dialogs."
+      />
       <details class="reader-shortcut-reference">
         <summary>Shortcut reference</summary>
         <dl>

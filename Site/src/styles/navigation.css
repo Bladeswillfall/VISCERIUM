@@ -105,12 +105,13 @@
   }
 
   .sidebar-content {
+    --codex-shadow-sidebar-current: inset 2px 0 0 var(--sl-color-accent-high);
     scrollbar-color: color-mix(in oklch, var(--codex-accent) 28%, transparent) transparent;
   }
 
   .codex-sidebar-layout {
     display: grid;
-    gap: 1rem;
+    gap: var(--codex-space-lg);
     min-height: 100%;
   }
 
@@ -151,7 +152,7 @@
 
   .sidebar-content a[aria-current='page'],
   .sidebar-content .active > a {
-    box-shadow: inset 2px 0 0 var(--sl-color-accent-high);
+    box-shadow: var(--codex-shadow-sidebar-current);
   }
 
   .sidebar-content details[open] > summary .caret {
@@ -163,7 +164,7 @@
   .sidebar-content .individual {
     display: flex;
     align-items: center;
-    gap: .5rem;
+    gap: var(--codex-space-sm);
   }
 
   .sidebar-content .large {
@@ -236,7 +237,7 @@
     width: 2.25rem;
     height: 2.25rem;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--codex-radius-pill);
     background: var(--codex-sidebar-toggle-bg);
     color: var(--codex-nav-text);
     box-shadow: 0 .75rem 1.5rem color-mix(in oklch, var(--codex-shadow-color) 28%, transparent);
@@ -381,7 +382,7 @@ html[data-codex-desktop-sidebar] .codex-page-sidebar .sl-container {
 
   #starlight__on-this-page {
     font-family: var(--vc-font-mono);
-    font-weight: 400;
+    font-weight: var(--codex-weight-regular);
     font-size: var(--sl-text-md);
   }
 

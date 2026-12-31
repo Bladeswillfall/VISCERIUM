@@ -23,7 +23,7 @@
   font-size: 1rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
-  box-shadow: 0 4px 12px var(--codex-shadow-color, rgb(0 0 0 / .25));
+  box-shadow: 0 4px 12px var(--codex-shadow-color, var(--codex-shadow-preview-fallback));
 }
 .codex-article-preview[hidden], .codex-article-preview [hidden] { display: none; }
 .codex-article-preview:not(.is-reader) {
@@ -222,7 +222,7 @@ html[data-dyslexia-reading] .codex-article-preview [data-preview-summary] {
   text-decoration: underline;
   cursor: pointer;
 }
-.codex-preview-reference dt { font-weight: 600; }
+.codex-preview-reference dt { font-weight: var(--codex-weight-semibold); }
 .codex-preview-reference dd { margin: 0 0 .65rem; }
 .codex-preview-reference a { color: var(--sl-color-accent-high); }
 .codex-preview-reference img { display: block; margin-block: .5rem; }
@@ -347,7 +347,7 @@ html[data-dyslexia-reading] .codex-article-preview [data-preview-summary] {
 @supports (animation-timeline: scroll(self)) and (animation-range: 0 1rem) and (mask-image: linear-gradient(black, transparent)) {
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     .codex-article-preview.is-reader .codex-article-preview-body[data-preview-overflow]:not(:has(:focus-visible)) {
-      mask-image: linear-gradient(to bottom, transparent, black var(--vc-preview-fade-start), black calc(100% - var(--vc-preview-fade-end)), transparent), linear-gradient(black, black);
+      mask-image: linear-gradient(to bottom, transparent, var(--codex-fixed-dark) var(--vc-preview-fade-start), var(--codex-fixed-dark) calc(100% - var(--vc-preview-fade-end)), transparent), linear-gradient(var(--codex-fixed-dark), var(--codex-fixed-dark));
       mask-size: 100% 100%, 1rem 100%;
       mask-position: center, right;
       mask-repeat: no-repeat;

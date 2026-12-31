@@ -153,7 +153,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
   color: var(--home-gold);
   font-family: var(--vc-font-ui);
   font-size: .7rem;
-  font-weight: 800;
+  font-weight: var(--codex-weight-extrabold);
   letter-spacing: .24em;
   text-transform: uppercase;
 }
@@ -163,7 +163,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
   color: var(--home-text-fixed);
   font-family: var(--vc-font-display);
   font-size: var(--home-step-5);
-  font-weight: 700;
+  font-weight: var(--codex-weight-bold);
   letter-spacing: 0;
   line-height: .78;
   white-space: nowrap;
@@ -197,7 +197,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
   color: var(--sl-color-black);
   font-family: var(--vc-font-ui);
   font-size: .72rem;
-  font-weight: 800;
+  font-weight: var(--codex-weight-extrabold);
   letter-spacing: .12em;
   text-decoration: none;
   text-transform: uppercase;
@@ -354,7 +354,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
 .home-era-card__action {
   font-family: var(--vc-font-ui);
   font-size: .7rem;
-  font-weight: 800;
+  font-weight: var(--codex-weight-extrabold);
   letter-spacing: .15em;
   text-transform: uppercase;
 }
@@ -504,7 +504,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
   min-height: 12rem;
   display: grid;
   align-content: start;
-  gap: .5rem;
+  gap: var(--codex-space-sm);
   padding: clamp(1.05rem, 1.8vw, 1.45rem);
   border: 1px solid var(--home-line);
   background:
@@ -590,7 +590,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
   color: var(--home-muted);
   font-family: var(--vc-font-ui);
   font-size: .72rem;
-  font-weight: 800;
+  font-weight: var(--codex-weight-extrabold);
   letter-spacing: .13em;
   text-transform: uppercase;
 }
@@ -732,14 +732,14 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: var(--codex-space-lg);
     padding: .72rem var(--home-gutter);
     border-block: 1px solid color-mix(in oklch, var(--codex-fixed-light) 10%, transparent);
     background: var(--home-void);
     color: var(--home-text-soft-fixed);
     font-family: var(--vc-font-ui);
     font-size: .66rem;
-    font-weight: 800;
+    font-weight: var(--codex-weight-extrabold);
     letter-spacing: .13em;
     line-height: 1.3;
     text-transform: uppercase;
@@ -840,7 +840,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
 
   .home-tech-timeline {
     grid-auto-columns: min(76vw, 21rem);
-    gap: .75rem;
+    gap: var(--codex-space-md);
     padding-inline: 1rem;
   }
 
@@ -1041,7 +1041,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
     .recent__top { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 1.7rem; align-items: end; margin-bottom: clamp(1.5rem,2.6vw,2.6rem); }
     .recent__title { font: 400 clamp(2.35rem,5.6vw,5rem)/1.12 var(--display); letter-spacing: -.02em; margin: 0; color: var(--text); text-wrap: balance; }
     .recent__intro { margin: .72rem 0 0; max-width: 39rem; color: var(--body); font: 400 clamp(1rem,1.48vw,1.25rem)/1.58 var(--reading); }
-    .recent__actions { display: flex; gap: .75rem; align-items: center; justify-content: flex-end; align-self: end; margin: 0; }
+    .recent__actions { display: flex; gap: var(--codex-space-md); align-items: center; justify-content: flex-end; align-self: end; margin: 0; }
     .recent__actions > *, .recent__controls > * { margin-block: 0 !important; }
     .recent__view { height: 2.8rem; min-height: 2.8rem; display: inline-flex; align-items: center; gap: .6rem; background: transparent; border: 1px solid var(--codex-palette-mid); padding: .5rem .8rem; color: var(--recent-text-bright); font: 600 .79rem/1.3 var(--ui); cursor: pointer; white-space: nowrap; transition: background-color .16s ease, border-color .16s ease; }
     .recent__view:hover, .recent__view:focus-visible { background: color-mix(in srgb,var(--codex-palette-ink) 60%,var(--codex-palette-deep)); border-color: var(--codex-palette-light); }
@@ -1083,10 +1083,10 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
     .record__media img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; }
     .record__media img[hidden] { display: none; }
     .record__content { padding: 1.25rem clamp(1.1rem,2vw,1.5rem) 0; flex: 1 1 auto; }
-    .record__line { display: flex; justify-content: space-between; align-items: start; gap: 1rem; min-height: 2.85rem; }
+    .record__line { display: flex; justify-content: space-between; align-items: start; gap: var(--codex-space-lg); min-height: 2.85rem; }
     .record__ordinal { color: color-mix(in srgb,var(--record-accent) 69%,var(--codex-palette-light)); font: 400 1.95rem/1 var(--display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
     .record__date { display: block; padding-top: .12rem; color: var(--codex-palette-light); text-align: end; font: 600 .69rem/1.42 var(--ui); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
-    .record__date time { display: block; color: var(--recent-text-bright); font-weight: 400; letter-spacing: 0; }
+    .record__date time { display: block; color: var(--recent-text-bright); font-weight: var(--codex-weight-regular); letter-spacing: 0; }
     .record__type { display: block; margin: .28rem 0 .4rem; color: var(--record-tone); font: 700 .69rem/1.4 var(--ui); text-transform: uppercase; letter-spacing: .06em; }
     .record h3 { margin: 0; color: var(--recent-text-bright); font: 400 clamp(1.35rem,2.15vw,1.9rem)/1.29 var(--display); text-wrap: balance; overflow-wrap: break-word; }
     .record__description { margin: .85rem 0 1.2rem; max-width: 44ch; color: var(--recent-text-body); font: 400 1.01rem/1.57 var(--reading); text-wrap: pretty; }
@@ -1139,7 +1139,7 @@ main:has(.home-gateway) .sl-container > .home-gateway + * {
     @media (max-width: 330px) {
       .recent__intro { font-size: .99rem; }
       /* Below 331px, side thumbnails crowd the title. Keep the list, stack each card. */
-      .record { grid-template-columns: minmax(0,1fr); grid-template-areas: 'media' 'content' 'bottom'; row-gap: .5rem; }
+      .record { grid-template-columns: minmax(0,1fr); grid-template-areas: 'media' 'content' 'bottom'; row-gap: var(--codex-space-sm); }
       .record__media { height: 5.6rem; min-height: 5.6rem; }
       .record__media::before { font-size: 8.5rem; bottom: -3.6rem; right: 1.1rem; }
       .record__era-mark { left: .55rem; bottom: .5rem; }

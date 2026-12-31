@@ -7,7 +7,8 @@
   "packageManager": "npm@11.18.0",
   "scripts": {
     "dev": "node scripts/build-content.mjs --mode=dev && astro dev",
-    "baseline:check": "node scripts/check-repository-baseline.mjs && npm run lint:complexity",
+    "baseline:check": "node scripts/check-repository-baseline.mjs && npm run lint:complexity && npm run lint:design",
+    "lint:design": "node scripts/check-design.mjs",
     "lint:complexity": "node scripts/check-complexity.mjs",
     "hooks:install": "node scripts/install-git-hooks.mjs",
     "doctor:vault": "node scripts/vault-doctor.mjs && node scripts/validate-vault-assets.mjs",
@@ -110,8 +111,11 @@
     "@playwright/test": "1.64.1",
     "@types/leaflet": "1.9.22",
     "@typescript-eslint/parser": "8.74.0",
+    "astro-eslint-parser": "3.2.0",
+    "css-tree": "3.2.1",
     "eslint": "10.15.0",
     "eslint-plugin-astro": "3.2.3",
+    "postcss": "8.5.35",
     "typescript": "6.0.3"
   }
 }

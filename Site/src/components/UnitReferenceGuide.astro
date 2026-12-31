@@ -59,7 +59,7 @@ const uniqueLevels = (levels: (typeof scales)[number]['levels']) =>
     color: var(--sl-color-text);
   }
   .unit-guide-row { padding-block: .2rem; border-block-start: 1px solid var(--codex-border); }
-  .unit-guide-heading { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+  .unit-guide-heading { display: flex; align-items: baseline; gap: var(--codex-space-sm); flex-wrap: wrap; }
   .unit-guide-heading h2 { margin: 0; color: var(--sl-color-white); font-size: var(--sl-text-base); }
   .unit-guide-unknown { color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
   .unit-guide-scroll {
@@ -115,16 +115,16 @@ const uniqueLevels = (levels: (typeof scales)[number]['levels']) =>
     background: var(--sl-color-white);
     border-color: var(--sl-color-white);
   }
-  li[aria-current='true'] { color: var(--sl-color-white); font-weight: 700; }
+  li[aria-current='true'] { color: var(--sl-color-white); font-weight: var(--codex-weight-bold); }
   .unit-guide-numeral { display: block; }
   .unit-reference-guide :global(a.codex-glossary-term) { color: inherit; text-decoration: underline dotted; text-underline-offset: .2em; }
   .unit-reference-guide :global(a.codex-glossary-term:focus-visible) { outline: 2px solid var(--sl-color-accent-high); outline-offset: 2px; }
   .unit-guide-key { margin-block-start: .4rem; font-size: var(--sl-text-sm); }
-  .unit-guide-key summary { cursor: pointer; font-weight: 600; color: var(--sl-color-white); }
+  .unit-guide-key summary { cursor: pointer; font-weight: var(--codex-weight-semibold); color: var(--sl-color-white); }
   .unit-guide-key h2 { margin-block: 1rem .25rem; font-size: var(--sl-text-base); }
   .unit-guide-key dl { margin: 0; }
   .unit-guide-key dl > div { display: grid; grid-template-columns: minmax(7rem, 1fr) 2fr; gap: .5rem 1rem; padding-block: .45rem; border-block-end: 1px solid var(--codex-border); }
-  .unit-guide-key dt { font-weight: 600; color: var(--sl-color-white); }
+  .unit-guide-key dt { font-weight: var(--codex-weight-semibold); color: var(--sl-color-white); }
   .unit-guide-key dd { margin: 0; }
   @media (forced-colors: active) {
     .unit-guide-tick { opacity: 1; }

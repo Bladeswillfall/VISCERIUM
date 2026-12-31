@@ -29,7 +29,7 @@
     margin: 0 0 .35rem;
     color: var(--sl-color-white);
     font-size: var(--sl-text-xs);
-    font-weight: 700;
+    font-weight: var(--codex-weight-bold);
     letter-spacing: .12em;
     text-transform: uppercase;
   }
@@ -54,7 +54,7 @@
     background: var(--codex-surface);
     color: var(--sl-color-gray-2);
     font-size: var(--sl-text-sm);
-    font-weight: 600;
+    font-weight: var(--codex-weight-semibold);
     text-decoration: none;
   }
 

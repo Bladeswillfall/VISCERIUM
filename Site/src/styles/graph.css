@@ -1,7 +1,7 @@
 .world-graph {
   --world-graph-edge-opacity: .75;
   display: grid;
-  gap: .75rem;
+  gap: var(--codex-space-md);
   min-inline-size: 0;
 }
 
@@ -9,7 +9,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--codex-space-lg);
   padding: .65rem .8rem;
   color: var(--world-graph-muted);
   background: var(--world-graph-surface);
@@ -86,7 +86,7 @@
 .world-graph__details h2 {
   color: var(--world-graph-text);
   font-family: var(--vc-font-display, serif);
-  font-weight: 500;
+  font-weight: var(--codex-weight-medium);
 }
 
 .world-graph__details-era {
@@ -98,7 +98,7 @@
 
 .world-graph__details a {
   color: var(--world-graph-text);
-  font-weight: 700;
+  font-weight: var(--codex-weight-bold);
 }
 
 .world-graph__status {
@@ -112,7 +112,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .5rem;
+  gap: var(--codex-space-sm);
 }
 
 .world-graph__toolbar select {

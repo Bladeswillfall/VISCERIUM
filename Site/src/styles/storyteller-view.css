@@ -33,7 +33,7 @@
   inset: 0 0 3px;
   z-index: 2;
   background: linear-gradient(to top, color-mix(in oklch, var(--codex-shadow-color) 18%, transparent), transparent 12px);
-  mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(to right, transparent, var(--codex-fixed-dark) 24px, var(--codex-fixed-dark) calc(100% - 24px), transparent);
 }
 
 .codex-article-view-switcher[data-era-style='e1'] .codex-article-view-tabs::after {

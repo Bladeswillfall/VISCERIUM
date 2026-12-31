@@ -346,7 +346,7 @@
   .codex-era-context-current {
     color: var(--era-link, var(--sl-color-accent-high));
     background: color-mix(in oklch, var(--era-link, var(--sl-color-accent-high)) 10%, transparent);
-    font-weight: 700;
+    font-weight: var(--codex-weight-bold);
   }
 
   .codex-era-context-exit {
@@ -371,7 +371,7 @@
     margin-inline-end: .15rem;
     color: var(--sl-color-gray-3);
     font-size: var(--sl-text-xs);
-    font-weight: 700;
+    font-weight: var(--codex-weight-bold);
     letter-spacing: .08em;
     text-transform: uppercase;
   }
@@ -397,7 +397,7 @@
   .codex-continuity-chip.active {
     border-color: var(--era-link, var(--sl-color-accent-high));
     color: var(--era-link, var(--sl-color-accent-high));
-    font-weight: 700;
+    font-weight: var(--codex-weight-bold);
   }
 
   .codex-universal-badge {
@@ -410,7 +410,7 @@
     background: var(--sl-color-bg-nav);
     font-family: var(--sl-font-system);
     font-size: var(--sl-text-xs);
-    font-weight: 700;
+    font-weight: var(--codex-weight-bold);
     letter-spacing: .06em;
     text-transform: uppercase;
   }
@@ -441,7 +441,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: .5rem;
+    gap: var(--codex-space-sm);
     margin: 0 .35rem .75rem;
     padding-block-end: .7rem;
     border-bottom: 1px solid var(--sl-color-hairline-light);
@@ -518,7 +518,7 @@
     color: var(--sl-color-gray-3);
     font-family: var(--sl-font-system);
     font-size: var(--sl-text-xs);
-    font-weight: 700;
+    font-weight: var(--codex-weight-bold);
     letter-spacing: .07em;
     text-transform: uppercase;
   }

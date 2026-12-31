@@ -95,6 +95,21 @@ jobs:
           fi
 
       - run: npm ci --silent --no-audit --no-fund
+      - name: Check design rules from the PR base
+        if: github.event_name == 'pull_request'
+        run: |
+          base="$(git rev-parse --verify HEAD^1)"
+          if git cat-file -e "$base:Site/scripts/check-design.mjs" 2>/dev/null; then
+            # Keep the temporary module beside the proposed checker so its
+            # relative repository path and installed package imports resolve.
+            trusted_checker="$(mktemp scripts/.check-design-base.XXXXXX.mjs)"
+            trap 'rm -f "$trusted_checker"' EXIT
+            git show "$base:Site/scripts/check-design.mjs" > "$trusted_checker"
+            CI=false node "$trusted_checker" --base "$base"
+          else
+            echo "::notice::No design checker in the PR base. Run the proposed checker for initial adoption."
+          fi
+
       - run: npm run baseline:check
       - run: npm run doctor:vault
       - run: npm run notices:check
@@ -325,6 +340,40 @@ jobs:
             echo "::error file=Vault/.obsidian/plugins/viscerium-timelines/manifest.json::Checked-in timeline plugin manifest is stale. Run 'cd Tools/obsidian-viscerium-timelines && npm run build:sync', then commit the updated Vault plugin payload."
             exit 1
           }
+
+
+      # Temporary regeneration step for PR #379. Remove when the generated CSS is committed.
+      - name: Generate candidate shared timeline CSS
+        if: github.event_name == 'pull_request'
+        working-directory: Tools/obsidian-viscerium-timelines
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          import assert from 'node:assert/strict';
+          const path = '../../Site/src/styles/timeline-canvas.css';
+          let css = readFileSync(path, 'utf8');
+          for (const [before, after, count] of [
+            ['gap: 1rem;', 'gap: var(--codex-space-lg, 1rem);', 1],
+            ['font-weight: 800;', 'font-weight: var(--codex-weight-extrabold, 800);', 4],
+            ['font-weight: 400;', 'font-weight: var(--codex-weight-regular, 400);', 1],
+          ]) {
+            assert.equal(css.split(before).length - 1, count);
+            css = css.replaceAll(before, after);
+          }
+          writeFileSync(path, css);
+          NODE
+          npm run build
+          cmp --silent dist/main.js ../../Vault/.obsidian/plugins/viscerium-timelines/main.js
+          cmp --silent dist/manifest.json ../../Vault/.obsidian/plugins/viscerium-timelines/manifest.json
+          echo "TIMELINE_CSS_BLOB $(git hash-object dist/styles.css)"
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const css = readFileSync('dist/styles.css', 'utf8');
+          for (let offset = 0; offset < css.length; offset += 1500) {
+            console.log('TIMELINE_CSS_CHUNK ' + JSON.stringify(css.slice(offset, offset + 1500)));
+          }
+          NODE
+          git restore -- ../../Site/src/styles/timeline-canvas.css
 
   browser:
     needs: [changes, build]

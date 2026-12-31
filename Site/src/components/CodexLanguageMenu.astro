@@ -83,7 +83,7 @@ const flagSrc = {
     width: 2.5rem;
     height: 2.5rem;
     place-items: center;
-    border-radius: 999px;
+    border-radius: var(--codex-radius-pill);
     background: var(--sl-color-bg-nav, var(--sl-color-black));
     color: var(--sl-color-gray-2);
     cursor: pointer;
@@ -130,7 +130,7 @@ const flagSrc = {
     padding: .35rem .55rem .45rem;
     color: var(--sl-color-gray-3);
     font-size: .72rem;
-    font-weight: 600;
+    font-weight: var(--codex-weight-semibold);
   }
 
   .codex-language-menu__list {
@@ -156,7 +156,7 @@ const flagSrc = {
 
   .codex-language-menu__link[aria-current='page'] {
     background: color-mix(in srgb, var(--sl-color-gray-6) 76%, var(--codex-palette-deep));
-    font-weight: 600;
+    font-weight: var(--codex-weight-semibold);
   }
 
   .codex-language-menu__flag {
@@ -183,7 +183,7 @@ const flagSrc = {
   .codex-language-menu__secondary {
     color: var(--sl-color-gray-3);
     font-size: .74rem;
-    font-weight: 400;
+    font-weight: var(--codex-weight-regular);
   }
 
   .codex-language-menu__current {

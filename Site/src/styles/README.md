@@ -48,7 +48,8 @@ The order is deliberate: layers and tokens, typography, layout, shared component
 | `era-primer-pages.css` | `EraPrimer.astro` |
 | `degel-system.css` | `DegelSystemExplorer.astro` |
 | `storyteller-view.css` | Shared page-title Storyteller switcher boundary |
-| `timeline-vis.css`, `timeline-canvas.css`, `timeline-chronicle.css`, `timeline-controls.css` | `TimelineApp.astro` and the Obsidian plugin |
+| `timeline-vis.css`, `timeline-canvas.css` | `TimelineApp.astro` and the Obsidian plugin |
+| `timeline-chronicle.css`, `timeline-controls.css` | Website-only timeline presentation in `TimelineApp.astro` |
 | `smart-tooltips.css` | Loaded as raw CSS by `CodexPageFrame.astro` only after a route contains `[data-smart-tooltip]` |
 | `image-layout.css` | Shared article-image rules imported by `ion-layers.css` |
 

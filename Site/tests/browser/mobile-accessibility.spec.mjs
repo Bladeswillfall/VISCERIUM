@@ -28,6 +28,16 @@ test('mobile header controls expose 44px targets and remain interactive', async 
     });
     expect(isPill).toBe(true);
   }
+  const sensitive = settingsPanel.getByRole('switch', { name: 'Conceal sensitive imagery', exact: true });
+  await expect(sensitive).not.toBeChecked();
+  await sensitive.focus();
+  await page.keyboard.press('Space');
+  await expect(sensitive).toBeChecked();
+  await expect(page.locator('html')).toHaveAttribute('data-conceal-sensitive-media', '');
+  await page.keyboard.press('Space');
+  await expect(sensitive).not.toBeChecked();
+  await expect(page.locator('html')).not.toHaveAttribute('data-conceal-sensitive-media', '');
+
   await settingsButton.click();
   await expect(settingsPanel).toBeHidden();
 

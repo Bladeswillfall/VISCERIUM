@@ -1,6 +1,7 @@
 ---
 import '../../styles/relationships.css';
 import '../../styles/exploration-pages.css';
+import ExplorationFocusButton from '../ExplorationFocusButton.astro';
 import { DEFAULT_LOCALE } from '../../../site.config.mjs';
 import RelationshipTreeDiagram from './RelationshipTreeDiagram.astro';
 import { layoutRelationshipGraph } from '../../lib/relationship-layout.mjs';
@@ -150,9 +151,7 @@ const nodeById = new Map((graph?.nodes ?? []).map((node) => [node.id, node]));
           <button type="button" class="exploration-control" popovertarget="relationship-mobile-filters" aria-label={t('viscerium.relationship.filterLabel')}>
             <span aria-hidden="true">☷</span><span>{t('viscerium.common.filters')}</span>
           </button>
-          <button type="button" class="exploration-control" data-exploration-focus-toggle aria-pressed="false" aria-label={t('viscerium.common.enterFocusMode')}>
-            <span aria-hidden="true">⛶</span><span data-exploration-focus-label>{t('viscerium.common.focus')}</span>
-          </button>
+          <ExplorationFocusButton />
         </div>
       </div>
 
