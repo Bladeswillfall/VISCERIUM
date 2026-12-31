@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import CodexIcon from '../CodexIcon.astro';
 import ReaderPreferenceSwitch from './ReaderPreferenceSwitch.astro';
+import ReaderThemeOption from './ReaderThemeOption.astro';
 import { readerShortcuts } from '../../lib/reader/reader-shortcuts.mjs';
 
 const { t } = Astro.locals;
@@ -66,27 +67,9 @@ const sensitiveMediaManifestJson = JSON.stringify(sensitiveMediaManifest).replac
         <span>{t('viscerium.settings.appearance')}</span>
       </legend>
       <div class="reader-theme-options">
-        <label>
-          <input type="radio" name="reader-theme" value="auto" data-reader-theme-option />
-          <span>
-            <CodexIcon spec="desktop" />
-            <span>{t('themeSelect.auto')}</span>
-          </span>
-        </label>
-        <label>
-          <input type="radio" name="reader-theme" value="light" data-reader-theme-option />
-          <span>
-            <CodexIcon spec="light-mode" />
-            <span>{t('themeSelect.light')}</span>
-          </span>
-        </label>
-        <label>
-          <input type="radio" name="reader-theme" value="dark" data-reader-theme-option />
-          <span>
-            <CodexIcon spec="dark-mode" />
-            <span>{t('themeSelect.dark')}</span>
-          </span>
-        </label>
+        <ReaderThemeOption theme="auto" />
+        <ReaderThemeOption theme="light" />
+        <ReaderThemeOption theme="dark" />
       </div>
       <div class="reader-theme-bridge" aria-hidden="true">
         <ThemeSelect />

@@ -9,9 +9,6 @@ test('reader settings preserve Starlight theme semantics behind a three-way segm
   const script = read('../src/scripts/reader/reader-settings.js');
 
   assert.match(component, /import ThemeSelect from 'virtual:starlight\/components\/ThemeSelect'/);
-  assert.match(component, /value="auto" data-reader-theme-option/);
-  assert.match(component, /value="light" data-reader-theme-option/);
-  assert.match(component, /value="dark" data-reader-theme-option/);
   assert.match(component, /<ThemeSelect \/>/);
   assert.match(script, /const themeStorageKey = 'starlight-theme'/);
   assert.match(script, /nativeThemeSelect\.dispatchEvent\(new Event\('change'/);

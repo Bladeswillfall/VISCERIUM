@@ -62,7 +62,7 @@
   margin-inline-start: auto;
   color: color-mix(in oklch, var(--vc-timeline-muted) 74%, transparent);
   font-size: .58rem;
-  font-weight: 700;
+  font-weight: var(--codex-weight-bold);
   letter-spacing: .04em;
   overflow-wrap: anywhere;
   text-align: end;

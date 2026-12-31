@@ -154,20 +154,35 @@ function inlineStyleViolations(node, template, source) {
   return violations;
 }
 
-const readerSwitchOwner = sourcePath + 'components/reader/ReaderPreferenceSwitch.astro';
-const readerSwitchProps = new Set(['preference', 'label', 'description']);
-const readerSwitchHooks = new Set(['data-reader-dyslexia-toggle', 'data-reader-previews-toggle', 'data-reader-sensitive-toggle', 'data-reader-shortcuts-toggle']);
+const readerControlContracts = [
+  {
+    tag: 'ReaderPreferenceSwitch',
+    owner: sourcePath + 'components/reader/ReaderPreferenceSwitch.astro',
+    props: new Set(['preference', 'label', 'description']),
+    hooks: new Set(['data-reader-dyslexia-toggle', 'data-reader-previews-toggle', 'data-reader-sensitive-toggle', 'data-reader-shortcuts-toggle']),
+    propRule: 'reader-switch-prop',
+    hookRule: 'raw-reader-switch',
+  },
+  {
+    tag: 'ReaderThemeOption',
+    owner: sourcePath + 'components/reader/ReaderThemeOption.astro',
+    props: new Set(['theme']),
+    hooks: new Set(['data-reader-theme-option']),
+    propRule: 'reader-theme-prop',
+    hookRule: 'raw-reader-theme',
+  },
+];
 
-function readerSwitchViolations(node, template, source, file) {
+function readerControlViolations(node, template, source, file, contract) {
   const { openingElement } = node;
   const tag = openingElement.name.name;
   const violations = [];
   for (const attribute of openingElement.attributes) {
     const name = attribute.name?.name;
-    const restrictedProp = tag === 'ReaderPreferenceSwitch' && !readerSwitchProps.has(name);
-    const rawHook = file !== readerSwitchOwner && readerSwitchHooks.has(name);
+    const restrictedProp = tag === contract.tag && !contract.props.has(name);
+    const rawHook = file !== contract.owner && contract.hooks.has(name);
     if (!restrictedProp && !rawHook) continue;
-    const rule = restrictedProp ? 'reader-switch-prop' : 'raw-reader-switch';
+    const rule = restrictedProp ? contract.propRule : contract.hookRule;
     const declaration = source.slice(attribute.start, attribute.end);
     violations.push({
       rule,
@@ -196,7 +211,9 @@ export function sourceViolations(source, file, { onDeclaration } = {}) {
       }));
     }
     violations.push(...inlineStyleViolations(node, template, source));
-    violations.push(...readerSwitchViolations(node, template, source, file));
+    for (const contract of readerControlContracts) {
+      violations.push(...readerControlViolations(node, template, source, file, contract));
+    }
   });
   return violations;
 }

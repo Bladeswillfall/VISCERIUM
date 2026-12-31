@@ -1,0 +1,24 @@
+---
+import CodexIcon from '../CodexIcon.astro';
+
+interface Props {
+  theme: 'auto' | 'light' | 'dark';
+}
+
+const { theme } = Astro.props;
+const { t } = Astro.locals;
+const options = {
+  auto: { icon: 'desktop', label: 'themeSelect.auto' },
+  light: { icon: 'light-mode', label: 'themeSelect.light' },
+  dark: { icon: 'dark-mode', label: 'themeSelect.dark' },
+} as const;
+const { icon, label } = options[theme];
+---
+
+<label>
+  <input type="radio" name="reader-theme" value={theme} data-reader-theme-option />
+  <span>
+    <CodexIcon spec={icon} />
+    <span>{t(label)}</span>
+  </span>
+</label>

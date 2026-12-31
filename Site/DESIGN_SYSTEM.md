@@ -111,7 +111,8 @@ Commit `ec5e77c` passed all 678 unit tests in 6.181 seconds. The repository chec
 - [x] Define the existing regular, medium, semibold, bold and extrabold weights in the typography owner. Migrate the first shared and route styles.
 - [x] Enforce the shared presentation weight scale and consolidate the matching search-result and tooltip shadows.
 - [x] Migrate exact weights in common article, footer, language, contributor, reference and navigation components.
-- [ ] Continue remaining typography migration and review control states, border treatments and remaining shadows.
+- [x] Migrate the remaining non-forced ordinary site weights in archive, map index, calendar badge, category index, Degel System, era styles, search and website timeline styles.
+- [ ] Review control states, border treatments and remaining shadows.
 - [ ] Preserve the square structural radius, the .5rem ordinary control radius and intentional pill shapes.
 - [ ] Keep theme and era resolution in their existing owners. Preserve renderer-specific palettes and intentional differences.
 - [x] Add a repository-wide check for new undefined `--codex-` references in CSS and Astro style blocks.
@@ -120,7 +121,7 @@ Commit `ec5e77c` passed all 678 unit tests in 6.181 seconds. The repository chec
 
 CI for `2752a15` passed repository checks and all 681 unit tests. The checker reported 561 findings, zero new violations and 877 ms. No unresolved Codex token references remained in the scanned styles.
 
-The typography owner now defines `--codex-weight-regular` (400), `--codex-weight-medium` (500), `--codex-weight-semibold` (600), `--codex-weight-bold` (700) and `--codex-weight-extrabold` (800). The first migration replaces 55 exact weight declarations across 10 stylesheets. The second migration replaces 21 non-forced weight declarations in maps, relationships, world graphs, calendar and article styles. The cumulative total after the second migration is 76 weight substitutions. CI for `7796855` passed repository checks and all 683 unit tests in 6.484 seconds. The expanded rules reported 643 findings and zero new violations in 698 ms. The third migration replaces 45 non-forced weights across 15 site-only files. The cumulative total is 121. The second migration retains all `!important` declarations. The existing Cinzel weight override retains its literal 400 and `!important` until the cascade can be reviewed separately. Use the scale for existing presentation weights. Keep font-face descriptors, family selection, variable font ranges, role-specific sizing and dyslexia overrides unchanged. Do not treat a matching weight as evidence that two distinct typography roles should share every property.
+The typography owner now defines `--codex-weight-regular` (400), `--codex-weight-medium` (500), `--codex-weight-semibold` (600), `--codex-weight-bold` (700) and `--codex-weight-extrabold` (800). The first migration replaces 55 exact weight declarations across 10 stylesheets. The second migration replaces 21 non-forced weight declarations in maps, relationships, world graphs, calendar and article styles. The cumulative total after the second migration is 76 weight substitutions. CI for `7796855` passed repository checks and all 683 unit tests in 6.484 seconds. The expanded rules reported 643 findings and zero new violations in 698 ms. The third migration replaces 45 non-forced weights across 15 site-only files. The cumulative total after the third migration is 121. CI for `a0be3a2` passed repository checks, the production build and all 683 unit tests in 5.227 seconds. The checker found 598 findings and zero new violations in 745 ms. The fourth migration replaces 24 site-only weights, for a total of 145. Retain the forced display-font weights, shared Obsidian canvas weights and document-artifact weights. The latter represent independent renderer typography. The second migration retains all `!important` declarations. The existing Cinzel weight override retains its literal 400 and `!important` until the cascade can be reviewed separately. Use the scale for existing presentation weights. Keep font-face descriptors, family selection, variable font ranges, role-specific sizing and dyslexia overrides unchanged. Do not treat a matching weight as evidence that two distinct typography roles should share every property.
 
 The shadow inventory previously excluded values containing a variable. It now includes token-derived shadows and excludes direct token references. The search results for maps and relationships share one shadow. Smart tooltips and era primer tooltips share another. Define these two complete values in the colour owner. Preserve the distinct Leaflet popup shadow, sidebar state indicator and local artifact shadows. The shared-value rule requires existing weight and shadow tokens for exact matching presentation declarations, except font-face descriptors. Retain other deliberate weight values, such as 650.
 
@@ -132,6 +133,8 @@ CI for `baa1a31` passed 682 unit tests and the production build. The design chec
 
 Commit `d6a7143` passed repository checks and all 679 unit tests in 5.905 seconds. The checker reported 635 findings, zero new violations and 912 ms across 105 files. The increase reflects the expanded rules.
 
+`ReaderThemeOption.astro` owns the three native theme radios and their icon and translation mapping. Its only prop is `theme`, restricted to `auto`, `light` or `dark`. Preserve the fieldset, radio order, name, data hook and Starlight `ThemeSelect` bridge. The same checker protects its closed interface and reserves its explicit data hook. The existing browser tests cover theme selection and persistence. Remove the three source-text assertions for the former literal radio attributes rather than duplicating browser coverage.
+
 Existing calculated style attributes include local icon URLs in `CodexIcon.astro`, map geometry in `DegelSystemExplorer.astro`, graph geometry in `RelationshipTreeDiagram.astro`, archive aspect ratios in `pages/archive/index.astro` and scale ticks in `UnitReferenceGuide.astro`. The base comparison preserves these expressions. Do not exempt entire files or remove the calculations. Review future changes at the attribute level. This list is not a complete inventory.
 
 Commit `17fc343` passed repository checks, the production build and all 679 unit tests in 4.507 seconds. CI inspected 106 CSS and Astro files in 944 ms, with 635 existing findings and zero new violations.
@@ -141,10 +144,10 @@ The existing `npm run build` already calls the full `npm run check:astro` throug
 The existing `.codex-link-button` class is a candidate for an Astro link component, but a class definition alone does not justify a wrapper. Identify actual consumers and preserve era-specific selectors before migration.
 
 - [ ] Inventory actual repeated controls. Start with buttons and link buttons, then add other shared components only where repeated use justifies them.
-- [x] Introduce a typed reader preference switch and migrate its four existing consumers.
+- [x] Introduce typed reader preference and theme option controls. Migrate the four switches and three theme radios.
 - [ ] Apply closed, semantic variant and size types to other recurring controls. Preserve native HTML semantics, keyboard behaviour, accessible names and focus states.
 - [x] Confirm that the required PR build already runs full-project Astro type checking. The initial measured result is zero errors across 410 files.
-- [x] Enforce the closed reader preference switch interface and reserve the four existing native preference hooks for its owner.
+- [x] Enforce both closed reader control interfaces and reserve their native hooks for their owners.
 - [ ] Extend the same protection to subsequent migrated controls. Do not ban semantic HTML in editorial content.
 - [ ] Document narrow exceptions for maps, graphs, timelines, SVGs, artifacts, third-party integrations and intentional era treatments. Keep calculated geometry separate from arbitrary presentation.
 

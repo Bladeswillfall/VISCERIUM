@@ -39,7 +39,7 @@
     color: var(--codex-accent-high);
     font-family: var(--vc-font-ui);
     font-size: var(--sl-text-xs);
-    font-weight: 700;
+    font-weight: var(--codex-weight-bold);
     letter-spacing: .14em;
     text-transform: uppercase;
   }
@@ -187,7 +187,7 @@
     color: var(--degel-map-muted);
     font-family: var(--vc-font-ui);
     font-size: clamp(.62rem, .7vw, .9rem);
-    font-weight: 700;
+    font-weight: var(--codex-weight-bold);
     letter-spacing: .16em;
     text-transform: uppercase;
   }
@@ -353,7 +353,7 @@
     color: var(--degel-map-label);
     font-family: var(--vc-font-display);
     font-size: clamp(.9rem, 1.15vw, 1.55rem);
-    font-weight: 600;
+    font-weight: var(--codex-weight-semibold);
     letter-spacing: .035em;
   }
 
@@ -361,7 +361,7 @@
     color: var(--degel-map-muted);
     font-family: var(--vc-font-ui);
     font-size: clamp(.62rem, .72vw, .86rem);
-    font-weight: 700;
+    font-weight: var(--codex-weight-bold);
     letter-spacing: .12em;
     text-transform: uppercase;
   }
@@ -414,7 +414,7 @@
     color: var(--degel-map-muted);
     font-family: var(--vc-font-ui);
     font-size: clamp(.58rem, .65vw, .8rem);
-    font-weight: 700;
+    font-weight: var(--codex-weight-bold);
     letter-spacing: .14em;
     text-align: end;
   }
@@ -477,7 +477,7 @@
     color: var(--codex-accent-high);
     font-family: var(--vc-font-ui);
     font-size: var(--sl-text-xs);
-    font-weight: 700;
+    font-weight: var(--codex-weight-bold);
     letter-spacing: .1em;
     text-transform: uppercase;
   }

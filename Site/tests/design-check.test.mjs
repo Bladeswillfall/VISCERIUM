@@ -169,3 +169,16 @@ test('requires shared presentation weights and exact matching search and tooltip
     ['shared-value', '--codex-shadow-search-results'],
   ]);
 });
+
+
+test('keeps theme radio options on their closed component interface', () => {
+  const owner = 'Site/src/components/reader/ReaderThemeOption.astro';
+  const page = 'Site/src/components/reader/ReaderSettings.astro';
+  const raw = '<input type="radio" name="reader-theme" value="auto" data-reader-theme-option />';
+  assert.deepEqual(sourceViolations(raw, owner), []);
+  assert.deepEqual(sourceViolations('<ReaderThemeOption theme="auto" />', page), []);
+  assert.deepEqual(sourceViolations(raw, page).map(({ rule }) => rule), ['raw-reader-theme']);
+  assert.deepEqual(sourceViolations('<ReaderThemeOption theme="auto" class="other" {...props} />', page).map(({ rule }) => rule), [
+    'reader-theme-prop', 'reader-theme-prop',
+  ]);
+});

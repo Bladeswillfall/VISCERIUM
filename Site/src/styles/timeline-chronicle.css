@@ -71,7 +71,7 @@
   color: var(--vc-timeline-ink);
   font-family: var(--vc-font-display, Cinzel, serif);
   font-size: clamp(1.35rem, 2.5vw, 2rem);
-  font-weight: 400;
+  font-weight: var(--codex-weight-regular);
   letter-spacing: .025em;
 }
 
@@ -146,7 +146,7 @@
   color: var(--vc-timeline-ink);
   font-family: var(--vc-font-display, Cinzel, serif);
   font-size: 1.1rem;
-  font-weight: 400;
+  font-weight: var(--codex-weight-regular);
   letter-spacing: .05em;
   text-transform: uppercase;
 }
@@ -312,13 +312,13 @@
   color: var(--vc-timeline-ink);
   font-family: var(--vc-font-display, Cinzel, serif);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: var(--codex-weight-medium);
   line-height: 1.3;
 }
 
 .importance-landmark .vc-chronicle-title {
   font-size: 1.15rem;
-  font-weight: 600;
+  font-weight: var(--codex-weight-semibold);
 }
 
 .importance-major .vc-chronicle-title {
@@ -474,7 +474,7 @@
   margin-block-end: .35rem;
   color: var(--vc-timeline-ink);
   font-family: var(--vc-font-display, Cinzel, serif);
-  font-weight: 400;
+  font-weight: var(--codex-weight-regular);
 }
 
 .vc-timeline-app .vc-chronicle-more {
