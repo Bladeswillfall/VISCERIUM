@@ -397,11 +397,22 @@ function rosterCore(registry={},scales={}){
     };
   }
   function role(v){const k=key(v);if(k===NA)return NA;const r=Object.prototype.hasOwnProperty.call(ALIASES,k)?ALIASES[k]:k;return ROLES.includes(r)?r:UNKNOWN;}
+  function scopeMismatch(p,axis){
+    const scope=key(p.profile_scope);
+    return (axis==="physical_scale"&&scope==="unit")||(axis==="formation_scale"&&scope==="entity");
+  }
+  function threatKey(value){
+    if(key(value)===NA)return NA;
+    const n=rating(value);
+    return n===null?UNKNOWN:String(n);
+  }
   function axesFor(p,axis,secondary=false,orders={}){
     p=profileFields(p);
+    if(scopeMismatch(p,axis))return [NA];
     let vals;
     if(axis==="primary_role") vals=[role(p.primary_role||p.role),...(secondary?values(p.secondary_roles).map(role):[])];
     else if(axis==="faction") vals=values(p.faction).some(v=>v!==UNKNOWN&&v!==NA)?values(p.faction):values(p.myrkild_species);
+    else if(axis==="threat_rating") vals=[threatKey(p.threat_rating)];
     else if(axis==="unit_tier") vals=values(p.unit_tier).map(v=>Object.hasOwn(registry.tier_aliases||{},v)?registry.tier_aliases[v]:v);
     else if(axis==="target_specialisation") {
       vals=values(p.target_specialisation);

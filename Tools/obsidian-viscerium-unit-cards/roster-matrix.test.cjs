@@ -140,7 +140,7 @@ assert.equal(resolved.axesFor({faction:"unclassified",myrkild_species:"Envy"},"f
 assert.equal(resolved.axesFor({primary_role:"unknown",role:"hunter"},"primary_role")[0],"unclassified");
 assert.equal(resolved.axesFor({role:"hunter"},"primary_role")[0],"hunter");
 assert.equal(resolved.BANDS.map(b=>b.min+"-"+b.max).join(","),"0-0,1-1,2-2,3-4,5-6,7-8,9-9,10-10");
-console.log("Unit card and roster core assertions passed");
+
 
 const mixed=[{path:"published.md",era:"CITADEL",faction:"Example A",unit_tier:"core",primary_role:"hunter",profile_scope:"entity",status:"published"},{path:"draft.md",era:"CITADEL",faction:"Example A",unit_tier:"core",primary_role:"hunter",profile_scope:"unit",status:"draft"}];
 const allMixed=resolved.compareRosters(mixed,{era:"CITADEL",factions:["Example A","Example B"]})[0];
@@ -149,3 +149,26 @@ assert.equal(JSON.stringify(allMixed.statuses),JSON.stringify([["draft",1],["pub
 assert.equal(resolved.compareRosters(mixed,{era:"CITADEL",factions:["Example A","Example B"],filters:{profile_scope:"entity"}})[0].matrix.profiles,1);
 assert.equal(resolved.compareRosters(mixed,{era:"CITADEL",factions:["Example A","Example B"],filters:{status:"draft"}})[0].states.core.hunter.profiles[0].path,"draft.md");
 assert.equal(resolved.compareRosters(mixed,{era:"CITADEL",factions:["Example A","Example B"],filters:{status:"published",profile_scope:"unit"}})[0].matrix.profiles,0);
+
+const scopedProfiles=[
+  {path:"individual.md",profile_scope:"entity",physical_scale:"human",primary_role:"hunter"},
+  {path:"formation.md",profile_scope:"unit",formation_scale:"element",primary_role:"hunter"},
+  {path:"unresolved.md",primary_role:"hunter"}
+];
+const physical=buildMatrix(scopedProfiles,{rowAxis:"physical_scale",orders:{physical_scale:["human"]}});
+assert.equal(physical.cells.human.hunter[0].path,"individual.md");
+assert.equal(physical.cells["not-applicable"].hunter[0].path,"formation.md");
+assert.equal(physical.cells.unclassified.hunter[0].path,"unresolved.md");
+assert.equal(physical.unresolved,1);
+assert.equal(physical.inapplicable,1);
+const formation=buildMatrix(scopedProfiles,{rowAxis:"formation_scale",orders:{formation_scale:["element"]}});
+assert.equal(formation.cells.element.hunter[0].path,"formation.md");
+assert.equal(formation.cells["not-applicable"].hunter[0].path,"individual.md");
+assert.equal(resolved.axesFor({profile_scope:"unit",physical_scale:"huge"},"physical_scale")[0],"not-applicable");
+assert.equal(resolved.axesFor({profile_scope:"entity"},"physical_scale")[0],"unclassified");
+for(const threat of ["1,2",[1,2],2.5,11,"02"]){
+  assert.equal(resolved.axesFor({threat_rating:threat},"threat_rating")[0],"unclassified");
+}
+assert.equal(resolved.axesFor({threat_rating:0},"threat_rating")[0],"0");
+assert.equal(resolved.axesFor({threat_rating:"not-applicable"},"threat_rating")[0],"not-applicable");
+console.log("Unit card and roster core assertions passed");
