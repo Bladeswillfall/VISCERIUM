@@ -26,7 +26,7 @@
     minmax(18rem, 1.55fr)
     minmax(11rem, .8fr)
     auto;
-  gap: .75rem;
+  gap: var(--codex-space-md);
   align-items: end;
   padding: .85rem;
   background:

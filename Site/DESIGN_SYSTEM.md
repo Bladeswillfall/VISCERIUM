@@ -85,7 +85,11 @@ CI for `a0b7fb7` confirmed 610 findings across 106 files, a reduction of 25, wit
 
 The third migration replaces 20 declarations in 11 Astro components and pages. Only CSS values change. Preserve existing markup, selectors and intentional circular shapes. The shared timeline styles remain unchanged.
 
-CI for `2e4cb51` confirmed 590 findings across 106 files, zero new violations and 640 ms of checker time. The fourth migration replaces 25 matching declarations in 11 source files, including compact CSS rules. It retains the existing selectors, values and load boundaries. The five remaining shared-value findings occur in `timeline-canvas.css`, `timeline-chronicle.css` and `timeline-controls.css`. Keep them unchanged until the shared Obsidian renderer can be checked. Do not introduce site-only variables without a compatible fallback.
+CI for `2e4cb51` confirmed 590 findings across 106 files, zero new violations and 640 ms of checker time. The fourth migration replaces 25 matching declarations in 11 source files, including compact CSS rules. It retains the existing selectors, values and load boundaries. The five remaining shared-value findings occur in `timeline-canvas.css`, `timeline-chronicle.css` and `timeline-controls.css`.
+
+CI for `cc58b07` passed all required checks. The checker found 565 existing findings and zero new violations across 106 files in 1.077 seconds. All 679 unit tests passed in 4.068 seconds. Browser checks reported 292 passed and one skipped. The separate enabled contact form check passed. Astro checked 410 files without errors. The build produced 699 pages. Global CSS remained at 36.7 KB gzip and representative article resources at 56.3 KB gzip. The Obsidian build and checked-in bundle comparison passed.
+
+The fifth migration replaces four exact gap declarations in website-only timeline chronicle and controls CSS. The Obsidian entry point imports only `timeline-canvas.css` and `timeline-vis.css`. Keep the remaining `gap: 1rem` in `.vc-timeline-index` until the generated plugin bundle can be rebuilt. Use `var(--codex-space-lg, 1rem)` when migrating it. Run `npm run build:sync` in `Tools/obsidian-viscerium-timelines` and commit the generated Vault payload. Do not hand-edit the generated CSS. The current environment cannot install the pinned build dependencies.
 
 Commit `ec5e77c` passed all 678 unit tests in 6.181 seconds. The repository check rejected the checker itself because its complexity reached 21. Extract reporting from the check loop rather than raise the complexity limit.
 
@@ -96,7 +100,8 @@ Commit `ec5e77c` passed all 678 unit tests in 6.181 seconds. The repository chec
 - [x] Extend exact-value migration to shared layout, homepage, Start Here, era primers, Support, Contact and Degel System.
 - [x] Migrate exact matching gap and pill-radius declarations in the footer, sidebar, language menu, contributor and attribution components, references, webmentions, glossary, support and 404 page.
 - [x] Migrate the remaining matching declarations in site-only specialist and compact CSS rules.
-- [ ] Review the five matching declarations in shared timeline CSS. Preserve Obsidian compatibility.
+- [x] Migrate the four remaining site-only timeline gaps and identify the actual shared stylesheet boundary.
+- [ ] Migrate the remaining shared canvas gap with a matching fallback and regenerate the checked-in Obsidian bundle.
 - [ ] Consolidate shared typography, control states, spacing, border treatments and shadows.
 - [ ] Preserve the square structural radius, the .5rem ordinary control radius and intentional pill shapes.
 - [ ] Keep theme and era resolution in their existing owners. Preserve renderer-specific palettes and intentional differences.
