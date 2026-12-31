@@ -442,13 +442,16 @@ function rosterCore(registry={},scales={}){
     }else BANDS.push({id:String(n),severity:level.label,label:level.label+": "+group.definition,min:n,max:n});
   }
   function rating(v){if(typeof v==="number"&&Number.isInteger(v)&&v>=0&&v<=10)return v;if(typeof v==="string"&&/^(?:[0-9]|10)$/.test(v.trim()))return Number(v);return null;}
+  function referenceRating(reference,era,scope){
+    if(!reference||key(reference.era)!==key(era)||key(reference.profile_scope)!==key(scope))return null;
+    return rating(reference.threat_rating);
+  }
   function assessThreat({era,scope,reference=null,relation="reassess",response="",confirmed=false}={}){
     const fail=reason=>({status:"review",min:null,max:null,reason});
     if(!["citadel","smog","nearsight","entropy"].includes(key(era))||!["entity","unit"].includes(key(scope)))return fail("Choose a known era and profile scope.");
     if(!["unchanged","retained","reassess"].includes(relation))return fail("Choose how the reference relates to the profile.");
     const band=BANDS.find(b=>b.id===response);
-    const sameContext=reference&&key(reference.era)===key(era)&&key(reference.profile_scope)===key(scope);
-    const base=sameContext?rating(reference.threat_rating):null;
+    const base=referenceRating(reference,era,scope);
     if(!confirmed)return fail("Confirm the response assessment from the lore first.");
     if(relation==="unchanged"||relation==="retained"){
       if(base===null)return fail("A known reference in the same era and scope is required.");
@@ -717,6 +720,19 @@ class VisceriumThreatView extends VisceriumUnitCardsView {
       same.addEventListener("change",()=>show());
       const result=panel.createDiv({cls:"vum-result"});
       const update=()=>{confirm.checked=false;same.checked=false;show();};
+      const showReference=ref=>{
+        if(ref.source)result.createDiv({cls:"vum-summary",text:"Reference source: "+ref.source});
+        if(ref.evidence)result.createDiv({cls:"vum-summary",text:ref.evidence});
+        if(ref.reference_kind==="game-archetype")result.createDiv({cls:"vum-summary",text:"Game comparison only. Confirm applicability to VISCERIUM; no imported threat or performance ratings."});
+        if(ref.primary_role)result.createDiv({cls:"vum-summary",text:"Reference role: "+humanize(ref.primary_role)+" (comparison only)"});
+        if(list(ref.traits).length)result.createDiv({cls:"vum-summary",text:"Reference traits: "+list(ref.traits).join(", ")+" (comparison only)"});
+        const suggested=RC.suggestFields({target,reference:ref,confirmed:same.checked,orders:matrixOrders(scales)});
+        for(const [axis,v] of Object.entries(suggested))result.createDiv({text:"Suggested missing "+RC.AXES[axis]+": "+axisLabel(axis,v,scales,registry)});
+        if(same.checked&&!Object.keys(suggested).length)result.createDiv({cls:"vum-summary",text:"No missing descriptors can safely be inherited from this reference."});
+        for(const axis of ["physical_scale","formation_scale","protection","mobility","unit_class","engagement"]){
+          result.createDiv({cls:"vum-summary",text:RC.AXES[axis]+": reference "+(clean(ref[axis])||"unknown")+" / profile "+(clean(target[axis])||"unknown")});
+        }
+      };
       const show=()=>{
         result.empty();
         const ref=refs.find(p=>p.path===reference.value);
@@ -728,19 +744,7 @@ class VisceriumThreatView extends VisceriumUnitCardsView {
         const existing=RC.rating(target.threat_rating);
         result.createDiv({text:"Authored rating: "+(existing===null?"Unclassified":format(existing))});
         if(existing!==null&&assessment.status==="suggested"&&(existing<assessment.min||existing>assessment.max))result.createDiv({text:"Discrepancy — review evidence, not the scale."});
-        if(ref){
-          if(ref.source)result.createDiv({cls:"vum-summary",text:"Reference source: "+ref.source});
-          if(ref.evidence)result.createDiv({cls:"vum-summary",text:ref.evidence});
-          if(ref.reference_kind==="game-archetype")result.createDiv({cls:"vum-summary",text:"Game comparison only. Confirm applicability to VISCERIUM; no imported threat or performance ratings."});
-          if(ref.primary_role)result.createDiv({cls:"vum-summary",text:"Reference role: "+humanize(ref.primary_role)+" (comparison only)"});
-          if(list(ref.traits).length)result.createDiv({cls:"vum-summary",text:"Reference traits: "+list(ref.traits).join(", ")+" (comparison only)"});
-          const suggested=RC.suggestFields({target,reference:ref,confirmed:same.checked,orders:matrixOrders(scales)});
-          for(const [axis,v] of Object.entries(suggested))result.createDiv({text:"Suggested missing "+RC.AXES[axis]+": "+axisLabel(axis,v,scales,registry)});
-          if(same.checked&&!Object.keys(suggested).length)result.createDiv({cls:"vum-summary",text:"No missing descriptors can safely be inherited from this reference."});
-          for(const axis of ["physical_scale","formation_scale","protection","mobility","unit_class","engagement"]){
-            result.createDiv({cls:"vum-summary",text:RC.AXES[axis]+": reference "+(clean(ref[axis])||"unknown")+" / profile "+(clean(target[axis])||"unknown")});
-          }
-        }
+        if(ref)showReference(ref);
         result.createDiv({cls:"vum-summary",text:"Traits, irradiation, size and later era never automatically add threat. Tier and role are authored independently."});
       };
       show();
@@ -760,6 +764,18 @@ class VisceriumComparisonView extends VisceriumUnitCardsView {
   constructor(controller,containerEl){
     super(controller,containerEl);this.type=COMPARISON_TYPE;
     this.selection={era:"",left:"",right:""};
+  }
+  renderComparisonCell(td,cell){
+    if(cell.profiles.length){
+      const details=td.createEl("details");
+      details.createEl("summary",{text:String(cell.profiles.length)+" profiles"});
+      for(const p of cell.profiles)profileLink(details,p,this);
+    }else td.createDiv({text:"—"});
+    if(cell.intention){
+      const label=cell.intention.status==="planned"?"Planned":"Intentional absence";
+      td.createDiv({cls:"vum-intention-label",text:cell.state==="conflict"?"Review conflict · "+label:label});
+      td.createDiv({cls:"vum-summary",text:cell.intention.reason});
+    }
   }
   onDataUpdated(){
     this.containerEl.empty();
@@ -806,16 +822,7 @@ class VisceriumComparisonView extends VisceriumUnitCardsView {
           for(const role of core.ROLES){
             const cell=item.states[tier][role];
             const td=row.createEl("td",{cls:"vum-state-"+cell.state});
-            if(cell.profiles.length){
-              const details=td.createEl("details");
-              details.createEl("summary",{text:String(cell.profiles.length)+" profiles"});
-              for(const p of cell.profiles)profileLink(details,p,this);
-            }else td.createDiv({text:"—"});
-            if(cell.intention){
-              const label=cell.intention.status==="planned"?"Planned":"Intentional absence";
-              td.createDiv({cls:"vum-intention-label",text:cell.state==="conflict"?"Review conflict · "+label:label});
-              td.createDiv({cls:"vum-summary",text:cell.intention.reason});
-            }
+            this.renderComparisonCell(td,cell);
           }
         }
         const unresolved=new Map();
