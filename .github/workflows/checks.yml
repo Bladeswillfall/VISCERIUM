@@ -341,6 +341,40 @@ jobs:
             exit 1
           }
 
+
+      # Temporary regeneration step for PR #379. Remove when the generated CSS is committed.
+      - name: Generate candidate shared timeline CSS
+        if: github.event_name == 'pull_request'
+        working-directory: Tools/obsidian-viscerium-timelines
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          import assert from 'node:assert/strict';
+          const path = '../../Site/src/styles/timeline-canvas.css';
+          let css = readFileSync(path, 'utf8');
+          for (const [before, after, count] of [
+            ['gap: 1rem;', 'gap: var(--codex-space-lg, 1rem);', 1],
+            ['font-weight: 800;', 'font-weight: var(--codex-weight-extrabold, 800);', 4],
+            ['font-weight: 400;', 'font-weight: var(--codex-weight-regular, 400);', 1],
+          ]) {
+            assert.equal(css.split(before).length - 1, count);
+            css = css.replaceAll(before, after);
+          }
+          writeFileSync(path, css);
+          NODE
+          npm run build
+          cmp --silent dist/main.js ../../Vault/.obsidian/plugins/viscerium-timelines/main.js
+          cmp --silent dist/manifest.json ../../Vault/.obsidian/plugins/viscerium-timelines/manifest.json
+          echo "TIMELINE_CSS_BLOB $(git hash-object dist/styles.css)"
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const css = readFileSync('dist/styles.css', 'utf8');
+          for (let offset = 0; offset < css.length; offset += 1500) {
+            console.log('TIMELINE_CSS_CHUNK ' + JSON.stringify(css.slice(offset, offset + 1500)));
+          }
+          NODE
+          git restore -- ../../Site/src/styles/timeline-canvas.css
+
   browser:
     needs: [changes, build]
     if: needs.changes.outputs.browser == 'true'

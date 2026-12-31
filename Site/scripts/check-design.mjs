@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -320,18 +321,33 @@ function reportNewFindings(file, findings) {
   return findings.length;
 }
 
+function baselineSourceBlobs(baseline, root) {
+  if (!baseline) return new Map();
+  const entries = git(['ls-tree', '-r', '-z', baseline, '--', sourcePath], root).split('\0').filter(Boolean);
+  return new Map(entries.map((entry) => {
+    const tab = entry.indexOf('\t');
+    return [entry.slice(tab + 1), entry.slice(0, tab).split(' ')[2]];
+  }).filter(([file]) => /\.(?:css|astro)$/.test(file)));
+}
+
+function blobHash(bytes, format) {
+  return createHash(format).update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
+}
+
 function scanSnapshots(files, previousFiles, { root, baseline, onDeclaration }) {
   const current = new Map();
   const previous = new Map();
+  const format = baseline ? git(['rev-parse', '--show-object-format'], root).trim() : null;
   for (const file of files) {
-    const source = readFileSync(resolve(root, file), 'utf8');
+    const bytes = readFileSync(resolve(root, file));
+    const source = bytes.toString('utf8');
     const scan = scanDesignSource(source, file, onDeclaration);
     current.set(file, scan);
     if (!previousFiles.has(file)) continue;
-    const oldSource = git(['show', `${baseline}:${file}`], root);
-    previous.set(file, oldSource === source ? scan : scanDesignSource(oldSource, file));
+    const unchanged = blobHash(bytes, format) === previousFiles.get(file);
+    previous.set(file, unchanged ? scan : scanDesignSource(git(['show', `${baseline}:${file}`], root), file));
   }
-  for (const file of previousFiles) {
+  for (const file of previousFiles.keys()) {
     if (current.has(file)) continue;
     previous.set(file, scanDesignSource(git(['show', `${baseline}:${file}`], root), file));
   }
@@ -343,9 +359,7 @@ export function checkDesign({ root = repositoryRoot, base, inventory = false, de
   const files = [...new Set(git(['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', sourcePath], root).split('\0'))]
     .filter((file) => /\.(?:css|astro)$/.test(file) && existsSync(resolve(root, file)));
   const baseline = inventory ? null : git(['rev-parse', '--verify', `${base ?? 'main'}^{commit}`], root).trim();
-  const previousFiles = baseline
-    ? new Set(git(['ls-tree', '-r', '--name-only', '-z', baseline, '--', sourcePath], root).split('\0').filter((file) => /\.(?:css|astro)$/.test(file)))
-    : new Set();
+  const previousFiles = baselineSourceBlobs(baseline, root);
   const values = inventory || process.env.CI === 'true' ? createValueInventory() : null;
   const { current, previous } = scanSnapshots(files, previousFiles, { root, baseline, onDeclaration: values?.record });
   const before = resolveDesignFindings(previous);
