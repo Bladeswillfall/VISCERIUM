@@ -37,9 +37,24 @@ function colourRules(prop, value) {
   return rules;
 }
 
+// Only enforce values that already have a shared role and an exact equivalent.
+const sharedGapTokens = new Map([
+  [0.5, '--codex-space-sm'],
+  [0.75, '--codex-space-md'],
+  [1, '--codex-space-lg'],
+  [1.5, '--codex-space-xl'],
+]);
+
+function sharedValueToken(prop, value) {
+  const normalized = value.trim().toLowerCase();
+  if (prop === 'border-radius' && normalized === '999px') return '--codex-radius-pill';
+  if (!/^(?:gap|row-gap|column-gap)$/.test(prop) || !/^(?:\d+\.?\d*|\.\d+)rem$/.test(normalized)) return undefined;
+  return sharedGapTokens.get(Number.parseFloat(normalized));
+}
+
 const valueGroups = [
   ['spacing', /^(?:margin|padding)(?:-|$)|^(?:(?:row|column)-)?gap$/],
-  ['typography', /^(?:font(?:-|$)|line-height$|letter-spacing$)/],
+  ['typography', /^(?:font(?:-family|-size|-weight|-style)?$|line-height$|letter-spacing$)/],
   ['radius', /^border(?:-[a-z]+)*-radius$/],
   ['shadow', /^(?:box|text)-shadow$/],
 ];
@@ -49,7 +64,7 @@ export function createValueInventory() {
   return {
     record({ prop, value }, file) {
       const group = valueGroups.find(([, pattern]) => pattern.test(prop))?.[0];
-      if (!group || /\bvar\s*\(/i.test(value) || /^(?:0(?:px|rem|em)?|none|inherit|initial|unset|revert(?:-layer)?)$/i.test(value.trim())) return;
+      if (!group || /\bvar\s*\(/i.test(value) || /^(?:0(?:px|rem|em)?|none|auto|normal|inherit|initial|unset|revert(?:-layer)?)$/i.test(value.trim())) return;
       const key = JSON.stringify([group, prop, value]);
       const entry = values.get(key) ?? { group, prop, value, count: 0, files: new Set() };
       entry.count++;
@@ -84,8 +99,10 @@ export function designViolations(css, file, { context = [], lineOffset = 0, onDe
       line: declaration.source.start.line + lineOffset,
       key: JSON.stringify([rule, context, declarationContext(declaration), prop, value]),
       declaration: `${prop}: ${value}`,
+      ...(rule === 'shared-value' ? { suggestion: sharedValueToken(prop, value) } : {}),
     });
     if (important) record('important');
+    if (sharedValueToken(prop, value)) record('shared-value');
     if (!(colourOwners.has(file) && prop.startsWith('--'))) {
       for (const rule of colourRules(prop, value)) record(rule);
     }
@@ -174,7 +191,8 @@ export function checkDesign({ root = repositoryRoot, base, inventory = false } =
     if (previous === css) continue;
     const before = sourceViolations(previous, file);
     for (const violation of introducedViolations(before, after)) {
-      console.error(`${file}:${violation.line}: ${violation.rule}: ${violation.declaration}`);
+      const hint = violation.suggestion ? `; use var(${violation.suggestion})` : '';
+      console.error(`${file}:${violation.line}: ${violation.rule}: ${violation.declaration}${hint}`);
       errors++;
     }
   }

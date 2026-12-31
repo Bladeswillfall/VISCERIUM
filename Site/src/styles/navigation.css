@@ -110,7 +110,7 @@
 
   .codex-sidebar-layout {
     display: grid;
-    gap: 1rem;
+    gap: var(--codex-space-lg);
     min-height: 100%;
   }
 
@@ -163,7 +163,7 @@
   .sidebar-content .individual {
     display: flex;
     align-items: center;
-    gap: .5rem;
+    gap: var(--codex-space-sm);
   }
 
   .sidebar-content .large {
@@ -236,7 +236,7 @@
     width: 2.25rem;
     height: 2.25rem;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--codex-radius-pill);
     background: var(--codex-sidebar-toggle-bg);
     color: var(--codex-nav-text);
     box-shadow: 0 .75rem 1.5rem color-mix(in oklch, var(--codex-shadow-color) 28%, transparent);

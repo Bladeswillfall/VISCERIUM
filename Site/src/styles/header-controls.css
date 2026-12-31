@@ -82,7 +82,7 @@ header.header {
 .codex-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: .5rem;
+  gap: var(--codex-space-sm);
   align-items: center;
   width: 100%;
   height: 100%;
@@ -280,7 +280,7 @@ html[data-codex-mobile-header][data-codex-mobile-header-hidden]:has(#starlight__
 
 html[data-codex-wide-header] .codex-header {
   grid-template-columns: minmax(0, 1fr) minmax(16rem, 34rem) minmax(0, 1fr);
-  gap: 1rem;
+  gap: var(--codex-space-lg);
 }
 
 html[data-codex-wide-header] .codex-header-search {
@@ -394,10 +394,10 @@ html[data-codex-mobile-header] .codex-sidebar-era-toolbar a {
 
 /* Brand spacing belongs to the header rather than the global theme. */
 @layer ion {
-  .codex-header .site-title { gap: 1rem; }
+  .codex-header .site-title { gap: var(--codex-space-lg); }
   .codex-header .site-title > span {
     display: flex;
-    gap: .5rem;
+    gap: var(--codex-space-sm);
     color: var(--sl-color-white);
   }
 }

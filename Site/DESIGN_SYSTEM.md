@@ -48,7 +48,8 @@ The aim is to stop new design drift without changing the current appearance. Kee
 - [x] Extend the check to compound hex colours, Astro style blocks and literal inline style attributes.
 - [x] Add an inventory of repeated typography, spacing, radii and shadow values.
 - [x] Check literal colour functions and named colours in CSS.
-- [ ] Review the inventory results and dynamic inline styles.
+- [x] Review the first repeated-value inventory.
+- [ ] Review dynamic inline styles.
 - [ ] Record CI duration, test duration and CSS transfer sizes before migrations. Compare the same measurements after each significant change.
 
 Run from `Site/`:
@@ -69,9 +70,19 @@ The first PR check on 31 December 2026 reported 39 standalone stylesheets, 455 f
 
 Commit `76807e9` expanded the check to 105 CSS and Astro files. CI reported 546 findings (521 important and 25 hex), zero new violations and 465 ms. All 675 unit tests passed in 6.115 seconds. The expanded inventory prints up to eight repeated values per group, ordered by occurrence count. It reports the number of files that use each value. It excludes values containing `var()`, common resets and CSS-wide keywords. These results identify candidates for review, not mandatory token replacements.
 
+Commit `08390e2` passed 677 unit tests in 4.323 seconds. CI reported 550 findings across 105 files, zero new violations and 885 ms. The first repeated-value inventory found 27 uses of `gap: 1rem` in 18 files, 17 uses of `.75rem` in 16 files, 13 uses of `.5rem` in 11 files and 16 uses of `border-radius: 999px` in 12 files. No repeated shadow value appeared under the inventory's current filter. The inventory now excludes automatic margins, normal values and font loading descriptors.
+
 ### Phase 2: Complete shared tokens
 
-- [ ] Identify recurring values and their current owners. Reuse semantic tokens before adding new names.
+Use the existing `--codex-space-sm`, `--codex-space-md`, `--codex-space-lg` and `--codex-space-xl` tokens for exact matching gap values of .5rem, .75rem, 1rem and 1.5rem. This rule applies to single-value gap, row-gap and column-gap declarations. Use `--codex-radius-pill` for 999px border radii. Preserve deliberate circular shapes, other bespoke spacing and responsive values. The checker reports new exact-value violations and suggests the corresponding token. Existing violations remain eligible for incremental migration.
+
+The first production migration replaces 8 declarations in header controls, navigation and reader settings with their existing tokens. The tokens retain the same values. No new tokens, selectors or layout rules are necessary. Rendered verification remains part of CI and review.
+
+
+- [x] Identify the initial shared spacing and pill-radius values in `color-tokens.css`.
+- [x] Require existing tokens for exact shared gap values and the 999px pill radius.
+- [x] Migrate matching declarations in shared header, navigation and reader settings.
+- [ ] Extend migration to other routes and review bespoke values.
 - [ ] Consolidate shared typography, control states, spacing, border treatments and shadows.
 - [ ] Preserve the square structural radius, the .5rem ordinary control radius and intentional pill shapes.
 - [ ] Keep theme and era resolution in their existing owners. Preserve renderer-specific palettes and intentional differences.

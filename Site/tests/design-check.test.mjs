@@ -80,3 +80,15 @@ test('inventories repeated presentation values across CSS and Astro without coun
     shadow: [],
   });
 });
+
+
+test('requires the existing spacing scale and pill radius for exact shared values', () => {
+  const result = findings('.a { gap: .5rem; row-gap: 0.75rem; column-gap: 1rem; gap: 1.5rem; border-radius: 999px; gap: .45rem; border-radius: 50%; gap: var(--codex-space-sm); border-radius: var(--codex-radius-pill, 999px); }');
+  assert.deepEqual(result.map(({ rule, suggestion }) => [rule, suggestion]), [
+    ['shared-value', '--codex-space-sm'],
+    ['shared-value', '--codex-space-md'],
+    ['shared-value', '--codex-space-lg'],
+    ['shared-value', '--codex-space-xl'],
+    ['shared-value', '--codex-radius-pill'],
+  ]);
+});
