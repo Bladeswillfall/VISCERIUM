@@ -99,12 +99,18 @@ Commit `d6a7143` passed repository checks and all 679 unit tests in 5.905 second
 
 Existing calculated style attributes include local icon URLs in `CodexIcon.astro`, map geometry in `DegelSystemExplorer.astro`, graph geometry in `RelationshipTreeDiagram.astro`, archive aspect ratios in `pages/archive/index.astro` and scale ticks in `UnitReferenceGuide.astro`. The base comparison preserves these expressions. Do not exempt entire files or remove the calculations. Review future changes at the attribute level. This list is not a complete inventory.
 
+Commit `17fc343` passed repository checks, the production build and all 679 unit tests in 4.507 seconds. CI inspected 106 CSS and Astro files in 944 ms, with 635 existing findings and zero new violations.
+
+The production build job now runs `npm run check:astro -- --tsconfig tsconfig.design.json` after the build and before the artifact upload. This is a required step, not a diagnostic warning. The build prepares the generated content and Astro declarations first. The scoped configuration extends the existing strict configuration and includes the migrated reader control, its consumer and project declarations. Add migrated consumers to this configuration. Do not weaken its compiler options or suppress type errors to pass CI. The full-project `npm run check:astro` command remains available. A successful scoped check does not establish that the entire site is type-correct.
+
 The existing `.codex-link-button` class is a candidate for an Astro link component, but a class definition alone does not justify a wrapper. Identify actual consumers and preserve era-specific selectors before migration.
 
 - [ ] Inventory actual repeated controls. Start with buttons and link buttons, then add other shared components only where repeated use justifies them.
 - [x] Introduce a typed reader preference switch and migrate its four existing consumers.
 - [ ] Apply closed, semantic variant and size types to other recurring controls. Preserve native HTML semantics, keyboard behaviour, accessible names and focus states.
-- [ ] Check Astro types in CI. Establish a clean or bounded baseline before making existing unrelated type errors blocking.
+- [x] Add a required Astro type check for the migrated reader components in the production build job.
+- [ ] Verify the scoped check in CI and expand its scope as more controls migrate.
+- [ ] Measure the full-project type-check baseline before making unrelated legacy diagnostics blocking.
 - [ ] Restrict arbitrary styling props, inline presentation styles and raw controls at migrated call sites with Astro-aware lint rules. Do not ban semantic HTML in editorial content.
 - [ ] Document narrow exceptions for maps, graphs, timelines, SVGs, artifacts, third-party integrations and intentional era treatments. Keep calculated geometry separate from arbitrary presentation.
 
