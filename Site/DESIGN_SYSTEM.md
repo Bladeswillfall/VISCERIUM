@@ -119,14 +119,16 @@ Commit `ec5e77c` passed all 678 unit tests in 6.181 seconds. The repository chec
 CI for `6ed8545` passed repository checks, the production build, Astro type checking across 411 files and all 684 unit tests in 7.451 seconds. The checker reported 574 findings and zero new violations across 107 files in 953 ms.
 
 The sidebar shadow migration preserves its local colour scope. Remove two redundant forced `background-image` resets from the header search button because the preceding colour-only `background` shorthands reset that property. Remove one redundant `border-block-start` reset from the desktop sidebar summary because the preceding `border: 0` already resets every side. Retain the shorthands and their importance. Do not remove the remaining forced declarations without cascade evidence.
-- [ ] Preserve the square structural radius, the .5rem ordinary control radius and intentional pill shapes.
+- [x] Preserve the square structural radius, the .5rem ordinary control radius and intentional pill shapes. Enforce the fixed scale owners.
 - [x] Keep theme and era resolution in their existing owners. Preserve renderer-specific palettes and intentional differences.
 - [x] Move the remaining literal CSS colours outside the palette owners into their corresponding named palette values. Retain the exact colours and alpha values.
 
 CI for `28cb4e2` passed repository checks, production build and all 684 unit tests in 6.064 seconds. It reported 571 findings, zero new violations and 1.073 seconds of checker time. The colour migration centralises the existing sidebar depth palette, atlas marker materials and shadows, diagram accents, and shadow fallbacks in `color-tokens.css`. The atlas retains its era selectors, shapes and fixed sRGB materials. The diagram retains its separate light and dark accent mappings. The mask stops use the existing fixed-dark token. Retain the literal feature-detection condition in `@supports` and CSS system colours in forced-colour rules. No broad checker exemption is added. Check the new colour inventory and browser results before marking this work verified.
 - [x] Add a repository-wide check for new undefined `--codex-` references in CSS and Astro style blocks.
 - [x] Review the initial unresolved `--codex-` inventory. Declare the missing tooltip layer in its existing owner.
-- [ ] Extend unsupported-value rules only after compatibility review.
+- [x] Protect fixed shared scale definitions against new local overrides. Keep the rule limited to the established spacing, radius, weight and shared-shadow tokens.
+
+The checker now rejects a new declaration of a fixed shared token outside its owner. Spacing, structural and control radii, tooltip and search shadows belong to `color-tokens.css`. The weight scale belongs to `typography.css`. The sidebar state shadow belongs to `navigation.css`. This rule does not prohibit local renderer variables or legitimate theme and era palette mappings. Changes within an owner still require review. The Git integration test checks the actual comparison against a temporary repository, including deleted token definitions, untracked CSS and a corrected change.
 
 CI for `2752a15` passed repository checks and all 681 unit tests. The checker reported 561 findings, zero new violations and 877 ms. No unresolved Codex token references remained in the scanned styles.
 
@@ -178,6 +180,8 @@ These are review boundaries, not blanket lint exemptions. The checker still comp
 | `a11y.css` and forced-colour or reduced-motion rules | Retain accessibility overrides that prevent hidden content, inaccessible controls or unwanted motion. |
 
 The current scan covers CSS and Astro style blocks and explicit Astro attributes. It does not enforce generated DOM, SVG presentation attributes, JavaScript styles or Markdown/MDX markup. Review those separately. Do not use these boundaries to introduce arbitrary new styling or suppress existing findings.
+
+CI for `c182b20` passed repository checks, the production build, the Obsidian plugin and all 685 unit tests in 6.667 seconds. Astro checked 412 files. The checker reported 542 findings across 108 files in 765 ms. No new findings occurred. The remaining findings comprise 518 forced declarations, 14 shared-value literals and 10 dynamic style attributes. The repeated shadow inventory now contains only duplicates within individual files. Do not introduce global tokens solely for these local values.
 
 ### Phase 4: Migrate and verify
 

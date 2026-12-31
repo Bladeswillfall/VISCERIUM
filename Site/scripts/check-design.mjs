@@ -59,6 +59,14 @@ const sharedShadowTokens = new Map([
   ['inset 2px 0 0 var(--sl-color-accent-high)', '--codex-shadow-sidebar-current'],
 ]);
 
+// Fixed shared scales must be defined by their existing stylesheet owners.
+const sharedTokenOwners = new Map([
+  ...[...sharedGapTokens.values(), '--codex-radius', '--codex-radius-lg', '--codex-radius-control', '--codex-radius-pill',
+    '--codex-shadow-tooltip', '--codex-shadow-search-results'].map((token) => [token, stylesPath + 'color-tokens.css']),
+  ...[...sharedWeightTokens.values()].map((token) => [token, stylesPath + 'typography.css']),
+  ['--codex-shadow-sidebar-current', stylesPath + 'navigation.css'],
+]);
+
 function isFontFace({ parent }) {
   return parent?.type === 'atrule' && parent.name === 'font-face';
 }
@@ -123,6 +131,8 @@ export function designViolations(css, file, { context = [], lineOffset = 0, onDe
       declaration: `${prop}: ${value}`,
       ...(rule === 'shared-value' ? { suggestion: sharedToken } : {}),
     });
+    const owner = sharedTokenOwners.get(ident.decode(prop));
+    if (owner && owner !== file) record('shared-token-owner');
     if (important) record('important');
     if (sharedToken) record('shared-value');
     if (!(colourOwners.has(file) && prop.startsWith('--'))) {

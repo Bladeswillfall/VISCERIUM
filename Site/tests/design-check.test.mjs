@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { designViolations, introducedViolations, sourceViolations, createValueInventory, scanDesignSource, resolveDesignFindings } from '../scripts/check-design.mjs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { checkDesign, designViolations, introducedViolations, sourceViolations, createValueInventory, scanDesignSource, resolveDesignFindings } from '../scripts/check-design.mjs';
 
 const file = 'Site/src/styles/example.css';
 const findings = (css) => designViolations(css, file);
@@ -195,4 +199,40 @@ test('keeps exploration focus controls on their shared component interface', () 
   assert.deepEqual(sourceViolations('<ExplorationFocusButton class="other" {...props} />', page).map(({ rule }) => rule), [
     'exploration-focus-prop', 'exploration-focus-prop',
   ]);
+});
+
+
+test('keeps fixed shared scales in their owners without banning specialist variables', () => {
+  const css = '.a { --codex-space-sm: 2rem; --codex-weight-bold: 500; --codex-radius-control: 2px; --codex-shadow-sidebar-current: none; --local-geometry: 2rem; }';
+  assert.deepEqual(findings(css).map(({ rule }) => rule), Array(4).fill('shared-token-owner'));
+  assert.deepEqual(designViolations(':root { --codex-space-sm: .5rem; --codex-radius-control: .5rem; --codex-shadow-tooltip: none; }', 'Site/src/styles/color-tokens.css'), []);
+  assert.deepEqual(designViolations('html { --codex-weight-bold: 700; }', 'Site/src/styles/typography.css'), []);
+  assert.deepEqual(designViolations('.sidebar-content { --codex-shadow-sidebar-current: none; }', 'Site/src/styles/navigation.css'), []);
+  assert.deepEqual(sourceViolations('<style>.a { --codex-space-sm: 2rem; }</style>', 'Site/src/components/Example.astro').map(({ rule }) => rule), ['shared-token-owner']);
+});
+
+test('the Git-based design gate rejects deleted token definitions and new untracked styles', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'viscerium-design-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const git = (...args) => execFileSync('git', args, { cwd: root, stdio: 'ignore' });
+  git('init', '-q');
+  git('config', 'user.name', 'Design test');
+  git('config', 'user.email', 'design-test@example.invalid');
+  const styles = join(root, 'Site', 'src', 'styles');
+  mkdirSync(styles, { recursive: true });
+  const owner = join(styles, 'color-tokens.css');
+  const consumer = join(styles, 'consumer.css');
+  writeFileSync(owner, ':root { --codex-space-sm: .5rem; }');
+  writeFileSync(consumer, '.a { gap: var(--codex-space-sm); }');
+  git('add', '.');
+  git('commit', '-qm', 'Baseline');
+  assert.equal(checkDesign({ root, base: 'HEAD' }), true);
+  rmSync(owner);
+  assert.equal(checkDesign({ root, base: 'HEAD' }), false);
+  writeFileSync(owner, ':root { --codex-space-sm: .5rem; }');
+  const untracked = join(styles, 'new.css');
+  writeFileSync(untracked, '.b { --codex-space-sm: 2rem; }');
+  assert.equal(checkDesign({ root, base: 'HEAD' }), false);
+  writeFileSync(untracked, '.b { gap: var(--codex-space-sm); }');
+  assert.equal(checkDesign({ root, base: 'HEAD' }), true);
 });
