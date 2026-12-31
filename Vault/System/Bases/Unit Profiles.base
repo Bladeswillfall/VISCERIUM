@@ -3,6 +3,9 @@ filters:
     - or:
         - fileClass == "unit-profile"
         - type == "myrkild-unit"
+    - or:
+        - 'file.inFolder("Lore")'
+        - 'file.inFolder("Drafts")'
     - '!file.inFolder("Drafts/Framework/Templates")'
     - '!file.inFolder("Templates")'
 properties:
