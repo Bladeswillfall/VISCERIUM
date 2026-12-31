@@ -32,7 +32,7 @@ export function designViolations(css, file) {
       declaration: `${prop}: ${value}`,
     });
     if (important) record('important');
-    if (!colourOwners.has(file) && rawHex.test(value.trim())) record('raw-hex');
+    if (rawHex.test(value.trim()) && !(colourOwners.has(file) && prop.startsWith('--'))) record('raw-hex');
   });
   return violations;
 }
@@ -63,13 +63,17 @@ export function checkDesign({ root = repositoryRoot, base, inventory = false } =
   let errors = 0;
   let total = 0;
   for (const file of files) {
-    const after = designViolations(readFileSync(resolve(root, file), 'utf8'), file);
+    const css = readFileSync(resolve(root, file), 'utf8');
+    const after = designViolations(css, file);
     total += after.length;
-    if (inventory) {
-      if (after.length) console.log(`${file}: ${after.length} declarations flagged`);
-      continue;
+    if (after.length && (inventory || process.env.CI === 'true')) {
+      const hex = after.filter(({ rule }) => rule === 'raw-hex').length;
+      console.log(`${file}: ${hex} raw-hex, ${after.length - hex} important`);
     }
-    const before = previousFiles.has(file) ? designViolations(git(['show', `${baseline}:${file}`], root), file) : [];
+    if (inventory) continue;
+    const previous = previousFiles.has(file) ? git(['show', `${baseline}:${file}`], root) : '';
+    if (previous === css) continue;
+    const before = designViolations(previous, file);
     for (const violation of introducedViolations(before, after)) {
       console.error(`${file}:${violation.line}: ${violation.rule}: ${violation.declaration}`);
       errors++;

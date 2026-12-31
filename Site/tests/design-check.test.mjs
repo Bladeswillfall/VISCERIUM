@@ -10,11 +10,12 @@ test('rejects new direct hex values and important declarations, not comments or 
   assert.deepEqual(result.map(({ rule }) => rule), ['raw-hex', 'important']);
 });
 
-test('colour owners may define raw hex tokens but cannot add unchecked important declarations', () => {
+test('colour owners may define raw hex tokens but cannot add raw presentation colours or important declarations', () => {
   for (const name of ['color-tokens.css', 'era-styles.css']) {
     const result = designViolations(':root { --colour: #fff; color: #000 !important; }', `Site/src/styles/${name}`);
-    assert.deepEqual(result.map(({ rule }) => rule), ['important']);
+    assert.deepEqual(result.map(({ rule }) => rule), ['important', 'raw-hex']);
   }
+  assert.deepEqual(findings(':root { --colour: #fff; }').map(({ rule }) => rule), ['raw-hex']);
 });
 
 test('legacy declarations are allowed, but added copies, changed values and changed contexts are not', () => {

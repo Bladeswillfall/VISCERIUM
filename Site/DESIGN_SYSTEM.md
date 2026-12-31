@@ -57,9 +57,11 @@ npm run lint:design -- --base main
 
 The initial check parses standalone CSS with PostCSS. On a pull request, it compares each file against the first parent of the merge commit. Local runs compare against main unless a different base is supplied. Existing findings may remain or be removed. A new finding, including a duplicate or a changed selector or value, fails the check. A moved legacy declaration may require conversion to a token.
 
-Only `color-tokens.css` and `era-styles.css` may add direct hex values under this initial rule. The `!important` rule applies to both files too. The inventory counts rule findings, not unique declarations. A declaration can trigger both rules.
+Only custom property declarations in `color-tokens.css` and `era-styles.css` may add direct hex values. Presentation declarations in those files must use tokens. The `!important` rule applies to both files too. The inventory counts rule findings, not unique declarations. A declaration can trigger both rules.
 
 This first check does not cover compound colours, colour functions, named colours, Astro style blocks, style attributes, JavaScript styles or external stylesheets. Do not treat a passing check as complete design compliance. Extend the check incrementally with parser-based rules and tests. Do not add broad file exemptions to resolve a violation.
+
+The first PR check on 31 December 2026 reported 39 standalone stylesheets, 455 findings, zero new violations and 233 ms of checker time. This measurement predates the tighter colour-owner rule above. CI now prints findings by stylesheet and rule. Use the next run as the baseline for the revised policy. The checker skips a second parse when the base and current file contents match.
 
 ### Phase 2: Complete shared tokens
 

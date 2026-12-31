@@ -49,9 +49,10 @@ test("CI, package scripts, Git hooks, and Obsidian Git all carry the repository 
 
   assert.equal(
     packageJson.scripts["baseline:check"],
-    "node scripts/check-repository-baseline.mjs && npm run lint:complexity",
+    "node scripts/check-repository-baseline.mjs && npm run lint:complexity && npm run lint:design",
   );
   assert.equal(packageJson.scripts["lint:complexity"], "node scripts/check-complexity.mjs");
+  assert.equal(packageJson.scripts["lint:design"], "node scripts/check-design.mjs");
   assert.equal(packageJson.scripts["hooks:install"], "node scripts/install-git-hooks.mjs");
   assert.match(workflow, /npm run baseline:check/u);
   assert.match(hook, /check-repository-baseline\.mjs" --staged/u);
