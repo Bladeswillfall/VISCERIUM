@@ -1,6 +1,7 @@
 ---
 import '../../styles/maps.css';
 import '../../styles/exploration-pages.css';
+import ExplorationFocusButton from '../ExplorationFocusButton.astro';
 import { DEFAULT_LOCALE } from '../../../site.config.mjs';
 import { attributionRouteForAsset } from '../../lib/image-attribution.ts';
 
@@ -135,10 +136,7 @@ const atlasId = `atlas-${String(map?.id ?? 'map').replace(/[^a-z0-9_-]+/gi, '-')
               <span aria-hidden="true">↺</span>
               <span>{t('viscerium.common.reset')}</span>
             </button>
-            <button type="button" class="exploration-control" data-exploration-focus-toggle aria-pressed="false" aria-label={t('viscerium.common.enterFocusMode')}>
-              <span aria-hidden="true">⛶</span>
-              <span data-exploration-focus-label>{t('viscerium.common.focus')}</span>
-            </button>
+            <ExplorationFocusButton />
           </div>
         </div>
 

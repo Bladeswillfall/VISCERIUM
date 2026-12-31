@@ -183,3 +183,16 @@ test('keeps theme radio options on their closed component interface', () => {
     'reader-theme-prop', 'reader-theme-prop',
   ]);
 });
+
+
+test('keeps exploration focus controls on their shared component interface', () => {
+  const owner = 'Site/src/components/ExplorationFocusButton.astro';
+  const page = 'Site/src/components/maps/WorldMap.astro';
+  const raw = '<button data-exploration-focus-toggle><span data-exploration-focus-label>Focus</span></button>';
+  assert.deepEqual(sourceViolations(raw, owner), []);
+  assert.deepEqual(sourceViolations('<ExplorationFocusButton />', page), []);
+  assert.deepEqual(sourceViolations(raw, page).map(({ rule }) => rule), ['raw-exploration-focus', 'raw-exploration-focus']);
+  assert.deepEqual(sourceViolations('<ExplorationFocusButton class="other" {...props} />', page).map(({ rule }) => rule), [
+    'exploration-focus-prop', 'exploration-focus-prop',
+  ]);
+});

@@ -54,6 +54,15 @@ for (const mobile of [false, true]) {
       await page.keyboard.press('Escape');
       await expect(inspector).toBeHidden();
       await expect(trigger).toBeFocused();
+      const focus = root.locator('[data-exploration-focus-toggle]');
+      await expect(focus).toHaveAttribute('aria-pressed', 'false');
+      await focus.click();
+      await expect(page.locator('html')).toHaveAttribute('data-exploration-focus', '');
+      await expect(focus).toHaveAttribute('aria-pressed', 'true');
+      await expect(focus).toHaveAccessibleName(await root.getAttribute('data-focus-exit-label'));
+      await focus.press('Space');
+      await expect(page.locator('html')).not.toHaveAttribute('data-exploration-focus', '');
+      await expect(focus).toHaveAttribute('aria-pressed', 'false');
     } else {
       await expect(search).toBeFocused();
       await search.fill('Askalia');

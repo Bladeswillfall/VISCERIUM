@@ -155,7 +155,7 @@ function inlineStyleViolations(node, template, source) {
   return violations;
 }
 
-const readerControlContracts = [
+const controlContracts = [
   {
     tag: 'ReaderPreferenceSwitch',
     owner: sourcePath + 'components/reader/ReaderPreferenceSwitch.astro',
@@ -172,9 +172,17 @@ const readerControlContracts = [
     propRule: 'reader-theme-prop',
     hookRule: 'raw-reader-theme',
   },
+  {
+    tag: 'ExplorationFocusButton',
+    owner: sourcePath + 'components/ExplorationFocusButton.astro',
+    props: new Set(),
+    hooks: new Set(['data-exploration-focus-toggle', 'data-exploration-focus-label']),
+    propRule: 'exploration-focus-prop',
+    hookRule: 'raw-exploration-focus',
+  },
 ];
 
-function readerControlViolations(node, template, source, file, contract) {
+function controlViolations(node, template, source, file, contract) {
   const { openingElement } = node;
   const tag = openingElement.name.name;
   const violations = [];
@@ -212,8 +220,8 @@ export function sourceViolations(source, file, { onDeclaration } = {}) {
       }));
     }
     violations.push(...inlineStyleViolations(node, template, source));
-    for (const contract of readerControlContracts) {
-      violations.push(...readerControlViolations(node, template, source, file, contract));
+    for (const contract of controlContracts) {
+      violations.push(...controlViolations(node, template, source, file, contract));
     }
   });
   return violations;

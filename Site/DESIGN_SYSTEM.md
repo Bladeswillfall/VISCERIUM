@@ -136,6 +136,8 @@ The shadow inventory previously excluded values containing a variable. It now in
 
 CI for `baa1a31` passed 682 unit tests and the production build. The design checker found 561 findings and one new violation in 1.014 seconds. The change to the existing Cinzel forced weight override caused the failure. Restore the original declaration without weakening the rule. The new weight rule expands the finding inventory, so compare totals by rule rather than treating the increase as new debt.
 
+CI for `b781aa1` passed repository checks and all 684 unit tests in 5.318 seconds. The colour migration removed all 29 raw-colour findings outside the owners. The checker reported 542 total findings, zero new violations and 1.162 seconds of execution time.
+
 ### Phase 3: Typed components and controlled styling
 
 `ReaderPreferenceSwitch.astro` is the first migrated control. It renders the four existing reader preferences as native checkboxes with switch semantics. Its `preference` prop accepts only `dyslexia`, `previews`, `sensitive` or `shortcuts`. The caller supplies the label and description. The component owns the class names, accessibility attributes and script hooks. It does not accept arbitrary classes or styles. Keep the shared styles in `reader-settings.css`. Astro-aware checks reject additional attributes and prop spreads on direct `ReaderPreferenceSwitch` calls. They also reject the four preference hooks outside their owning component. This rule covers explicit attributes on direct calls, not aliased imports, dynamically created DOM or hooks introduced through spreads on native elements. Existing browser tests cover keyboard operation, theme persistence and mobile controls. The mobile accessibility test also checks sensitive-media opt-in and reversal.
@@ -150,15 +152,32 @@ Commit `17fc343` passed repository checks, the production build and all 679 unit
 
 The existing `npm run build` already calls the full `npm run check:astro` through `prebuild` and `scripts/run-build-validation.mjs`. CI for commit `a9e7cde` checked 410 files and reported zero errors before the production build. The additional scoped check failed because it omitted the Starlight locals augmentation. Remove the duplicate scoped check and retain the existing full-project gate. The Cloudflare build path skips duplicate prebuild validation. The required PR production build runs the full check.
 
-The existing `.codex-link-button` class is a candidate for an Astro link component, but a class definition alone does not justify a wrapper. Identify actual consumers and preserve era-specific selectors before migration.
+The existing `.codex-link-button` class has no direct Astro consumers in the source inventory. Do not create a wrapper solely for its CSS definition. The homepage actions use a separate design and analytics hooks. The search trigger, settings trigger and continuity links also have distinct semantics. The existing atlas and relationship graph focus buttons use identical markup and the same controller. `ExplorationFocusButton.astro` now owns both native buttons, their translated accessible names and their data hooks. It accepts no styling or other props. The browser check for mobile relationship search now checks focus mode by pointer and keyboard within the existing session. The existing RTL atlas test continues to exercise the other consumer.
 
-- [ ] Inventory actual repeated controls. Start with buttons and link buttons, then add other shared components only where repeated use justifies them.
+- [x] Inventory shared controls and identify a repeated focus button in the atlas and relationship graph.
+- [x] Consolidate both focus buttons and enforce ownership of their hooks.
 - [x] Introduce typed reader preference and theme option controls. Migrate the four switches and three theme radios.
 - [ ] Apply closed, semantic variant and size types to other recurring controls. Preserve native HTML semantics, keyboard behaviour, accessible names and focus states.
 - [x] Confirm that the required PR build already runs full-project Astro type checking. The initial measured result is zero errors across 410 files.
 - [x] Enforce both closed reader control interfaces and reserve their native hooks for their owners.
 - [ ] Extend the same protection to subsequent migrated controls. Do not ban semantic HTML in editorial content.
-- [ ] Document narrow exceptions for maps, graphs, timelines, SVGs, artifacts, third-party integrations and intentional era treatments. Keep calculated geometry separate from arbitrary presentation.
+- [x] Document the specialist boundaries below. Keep calculated geometry separate from arbitrary presentation.
+
+#### Specialist boundaries
+
+These are review boundaries, not blanket lint exemptions. The checker still compares CSS and Astro findings with the base commit. It rejects new or changed inline styles unless the policy explicitly permits the expression. Preserve the following existing requirements:
+
+| Scope | Reason and review requirement |
+| --- | --- |
+| `CodexIcon.astro` and `LocalIcon.astro` | Local icon asset URLs and SVG geometry. Keep colour inherited from the interface. Review new dynamic URLs or presentation attributes separately. |
+| `DegelSystemExplorer.astro`, atlas maps and graph components | Coordinates, aspect ratios, marker geometry and ELK positions come from renderer data. Preserve calculations and library hooks. Fixed map materials and graph sRGB palettes belong to the palette owner. |
+| Timeline canvas and vis styles | The Obsidian plugin imports these files. Preserve its standalone typography and geometry. Rebuild the plugin payload before committing changes to shared styles. |
+| `artifact-documents.css` | Document artifacts have independent print and presentation typography. Retain their intentional differences. |
+| Starlight, Telescope, Leaflet and Cytoscape integrations | Preserve native and library-specific semantics, stacking order and renderer requirements. Remove forced overrides only with evidence of equivalent cascade behaviour. |
+| `era-styles.css` and Storyteller view | Era identity, tab shapes and editorial accents are intentional. Keep palette definitions in their owner. |
+| `a11y.css` and forced-colour or reduced-motion rules | Retain accessibility overrides that prevent hidden content, inaccessible controls or unwanted motion. |
+
+The current scan covers CSS and Astro style blocks and explicit Astro attributes. It does not enforce generated DOM, SVG presentation attributes, JavaScript styles or Markdown/MDX markup. Review those separately. Do not use these boundaries to introduce arbitrary new styling or suppress existing findings.
 
 ### Phase 4: Migrate and verify
 
