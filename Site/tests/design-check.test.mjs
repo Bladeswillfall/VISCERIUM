@@ -233,6 +233,10 @@ test('the Git-based design gate rejects deleted token definitions and new untrac
   const untracked = join(styles, 'new.css');
   writeFileSync(untracked, '.b { --codex-space-sm: 2rem; }');
   assert.equal(checkDesign({ root, base: 'HEAD' }), false);
+  const output = t.mock.method(console, 'log', () => {});
+  assert.equal(checkDesign({ root, inventory: true, details: true }), true);
+  assert.ok(output.mock.calls.some(({ arguments: args }) => args[0] === 'Site/src/styles/new.css:1: shared-token-owner: --codex-space-sm: 2rem'));
+  output.mock.restore();
   writeFileSync(untracked, '.b { gap: var(--codex-space-sm); }');
   assert.equal(checkDesign({ root, base: 'HEAD' }), true);
 });

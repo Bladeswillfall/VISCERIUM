@@ -300,17 +300,23 @@ function git(args, cwd) {
   return execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
 }
 
-function reportFileFindings(file, findings) {
+function reportFileFindings(file, findings, details) {
   if (!findings.length) return;
+  if (details) {
+    for (const violation of findings) console.log(formatFinding(file, violation));
+    return;
+  }
   const counts = Object.groupBy(findings, ({ rule }) => rule);
   console.log(`${file}: ${Object.entries(counts).map(([rule, entries]) => `${entries.length} ${rule}`).join(', ')}`);
 }
 
+function formatFinding(file, violation) {
+  const hint = violation.suggestion ? `; use var(${violation.suggestion})` : '';
+  return `${file}:${violation.line}: ${violation.rule}: ${violation.declaration}${hint}`;
+}
+
 function reportNewFindings(file, findings) {
-  for (const violation of findings) {
-    const hint = violation.suggestion ? `; use var(${violation.suggestion})` : '';
-    console.error(`${file}:${violation.line}: ${violation.rule}: ${violation.declaration}${hint}`);
-  }
+  for (const violation of findings) console.error(formatFinding(file, violation));
   return findings.length;
 }
 
@@ -332,7 +338,7 @@ function scanSnapshots(files, previousFiles, { root, baseline, onDeclaration }) 
   return { current, previous };
 }
 
-export function checkDesign({ root = repositoryRoot, base, inventory = false } = {}) {
+export function checkDesign({ root = repositoryRoot, base, inventory = false, details = false } = {}) {
   const started = performance.now();
   const files = [...new Set(git(['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', sourcePath], root).split('\0'))]
     .filter((file) => /\.(?:css|astro)$/.test(file) && existsSync(resolve(root, file)));
@@ -348,7 +354,7 @@ export function checkDesign({ root = repositoryRoot, base, inventory = false } =
   let total = 0;
   for (const [file, findings] of after) {
     total += findings.length;
-    if (values) reportFileFindings(file, findings);
+    if (values) reportFileFindings(file, findings, details);
     if (!inventory) errors += reportNewFindings(file, introducedViolations(before.get(file) ?? [], findings));
   }
   if (values) {
@@ -361,8 +367,8 @@ export function checkDesign({ root = repositoryRoot, base, inventory = false } =
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { values } = parseArgs({ options: { base: { type: 'string' }, inventory: { type: 'boolean' } } });
+  const { values } = parseArgs({ options: { base: { type: 'string' }, inventory: { type: 'boolean' }, details: { type: 'boolean' } } });
   // The PR workflow checks out the merge commit. Its first parent is the trusted base.
   const base = values.base ?? (process.env.GITHUB_EVENT_NAME === 'pull_request' ? 'HEAD^1' : 'main');
-  if (!checkDesign({ base, inventory: values.inventory })) process.exitCode = 1;
+  if (!checkDesign({ base, inventory: values.inventory, details: values.details })) process.exitCode = 1;
 }

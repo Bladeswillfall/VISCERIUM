@@ -175,7 +175,7 @@
 .cx-artifact-anchor {text-decoration:underline; text-decoration-color:var(--artifact-ink-tone-9); text-decoration-thickness:1px; text-underline-offset:.1em}
 .cx-artifact-note-trigger {
   display:inline-flex; vertical-align:super; margin:0 .12em; padding:0 .08em !important;
-  min-width:1.45em; min-height:1.45em; line-height:1 !important;
+  min-width:1.45em; min-height:1.45em;
   border:0 !important; background:transparent !important; color:var(--artifact-ink-tone-10) !important;
   font:700 .75em/1 "IM Fell English",Georgia,serif !important;
 }

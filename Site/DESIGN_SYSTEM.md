@@ -57,6 +57,7 @@ Run from `Site/`:
 
 ```sh
 npm run lint:design -- --inventory
+npm run lint:design -- --inventory --details
 npm run lint:design
 npm run lint:design -- --base main
 ```
@@ -115,6 +116,8 @@ Commit `ec5e77c` passed all 678 unit tests in 6.181 seconds. The repository chec
 - [x] Consolidate the remaining repeated cross-file sidebar indicator shadow and retain distinct local shadows.
 - [x] Review matching radius literals. The remaining .5rem literals style a card and a preformatted block, not ordinary controls. Keep them independent of the control radius.
 - [ ] Review remaining control states and forced cascade overrides.
+
+The forced-override review covers the major sidebar, header, editorial shell, Start Here, calendar, graph, code block and timeline rules. Many declarations compensate for Starlight or preserve hidden states and responsive geometry. The physical and logical dimension pairs are not assumed equivalent in every writing mode. The final Start Here light-link rules use a different cascade layer, where important declarations take precedence over unlayered important declarations. Do not remove them based on selector specificity alone. The artifact note trigger declares `line-height: 1 !important` before a forced font shorthand that already sets the same line height. Remove that redundant declaration and retain the shorthand. Use `npm run lint:design -- --inventory --details` for exact source locations during the remaining audit. This inventory is read-only and does not change enforcement or normal CI output.
 
 CI for `6ed8545` passed repository checks, the production build, Astro type checking across 411 files and all 684 unit tests in 7.451 seconds. The checker reported 574 findings and zero new violations across 107 files in 953 ms.
 
@@ -182,6 +185,8 @@ These are review boundaries, not blanket lint exemptions. The checker still comp
 The current scan covers CSS and Astro style blocks and explicit Astro attributes. It does not enforce generated DOM, SVG presentation attributes, JavaScript styles or Markdown/MDX markup. Review those separately. Do not use these boundaries to introduce arbitrary new styling or suppress existing findings.
 
 CI for `c182b20` passed repository checks, the production build, the Obsidian plugin and all 685 unit tests in 6.667 seconds. Astro checked 412 files. The checker reported 542 findings across 108 files in 765 ms. No new findings occurred. The remaining findings comprise 518 forced declarations, 14 shared-value literals and 10 dynamic style attributes. The repeated shadow inventory now contains only duplicates within individual files. Do not introduce global tokens solely for these local values.
+
+CI for `b19267e` passed repository checks and all 687 unit tests in 6.754 seconds. The checker reported 542 findings and zero new violations in 767 ms. The new token owner rules and temporary Git repository test passed.
 
 ### Phase 4: Migrate and verify
 
