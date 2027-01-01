@@ -13,7 +13,7 @@ The current authorship and provenance statement is:
 The current creative-rights notice is:
 
 <!-- RIGHTS:VISCERIUM_CURRENT:START -->
-> **VISCERIUM created by Elias Vail. © 2021–2026 Elias Vail. All rights reserved.**
+> **VISCERIUM created by Elias Vail. © 2021–2027 Elias Vail. All rights reserved.**
 <!-- RIGHTS:VISCERIUM_CURRENT:END -->
 
 These statements identify the creator and current rights holder of original VISCERIUM creative material. They do not grant permission to use that material, and they do not claim ownership of third-party software or assets.
@@ -25,7 +25,7 @@ NULL Holdings Ltd is the intended future IP-holding company for VISCERIUM. It ha
 The NULL concept and its foundational materials are presently owned by Elias Vail:
 
 <!-- RIGHTS:NULL_MATERIALS:START -->
-> **NULL and its foundational materials © 2025–2026 Elias Vail. All rights reserved.**
+> **NULL and its foundational materials © 2025–2027 Elias Vail. All rights reserved.**
 <!-- RIGHTS:NULL_MATERIALS:END -->
 
 The planned role upon incorporation is:
@@ -35,7 +35,7 @@ The planned role upon incorporation is:
 After incorporation and a formal written assignment of the relevant rights, the intended creative-rights notice is:
 
 <!-- RIGHTS:VISCERIUM_PLANNED:START -->
-> **VISCERIUM created by Elias Vail. © 2021–2026 NULL Holdings Ltd. All rights reserved.**
+> **VISCERIUM created by Elias Vail. © 2021–2027 NULL Holdings Ltd. All rights reserved.**
 <!-- RIGHTS:VISCERIUM_PLANNED:END -->
 
 Do not use that corporate ownership notice before both incorporation and written assignment have occurred.

@@ -59,7 +59,7 @@ Unpublished Lore, stories, working files and private material live in the separa
 
 Published VISCERIUM Lore and creative canon are human-made.
 <!-- RIGHTS:VISCERIUM_CURRENT:START -->
-> **VISCERIUM created by Elias Vail. © 2021–2026 Elias Vail. All rights reserved.**
+> **VISCERIUM created by Elias Vail. © 2021–2027 Elias Vail. All rights reserved.**
 <!-- RIGHTS:VISCERIUM_CURRENT:END -->
 VISCERIUM's Lore, fiction, artwork, maps, characters, factions, branding and other creative material remain proprietary.
 
@@ -73,7 +73,7 @@ NULL Holdings Ltd is the intended future IP-holding company for VISCERIUM. It ha
 If that changes, it changes formally — not retroactively by aspiration.
 
 <!-- RIGHTS:VISCERIUM_PLANNED:START -->
-> **VISCERIUM created by Elias Vail. © 2021–2026 NULL Holdings Ltd. All rights reserved.**
+> **VISCERIUM created by Elias Vail. © 2021–2027 NULL Holdings Ltd. All rights reserved.**
 <!-- RIGHTS:VISCERIUM_PLANNED:END -->
 
 ## Get involved
