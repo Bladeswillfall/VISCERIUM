@@ -11,7 +11,7 @@ Original first-party software is open source under the MIT License.
 Third-party software remains subject to its own licence terms.
 
 <!-- RIGHTS:VISCERIUM_CURRENT:START -->
-> **VISCERIUM created by Elias Vail. © 2021–2026 Elias Vail. All rights reserved.**
+> **VISCERIUM created by Elias Vail. © 2021–2027 Elias Vail. All rights reserved.**
 <!-- RIGHTS:VISCERIUM_CURRENT:END -->
 
 ## Licence map
@@ -102,7 +102,7 @@ NULL Holdings Ltd has not yet been incorporated. It is therefore not named here 
 After incorporation and a formal written assignment, the intended creative-rights notice is:
 
 <!-- RIGHTS:VISCERIUM_PLANNED:START -->
-> **VISCERIUM created by Elias Vail. © 2021–2026 NULL Holdings Ltd. All rights reserved.**
+> **VISCERIUM created by Elias Vail. © 2021–2027 NULL Holdings Ltd. All rights reserved.**
 <!-- RIGHTS:VISCERIUM_PLANNED:END -->
 
 The software copyright notice in `LICENSE-CODE.md` and other rights documents must also be reviewed when that legal structure is established.
