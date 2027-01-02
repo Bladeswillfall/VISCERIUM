@@ -237,3 +237,49 @@ Edit this note in Source mode. Each scale's ordered groups contain the glossary 
 - Unknown values are not zero. They show no selected marker.
 
 Both vaults share this note through the Workshop System link. Obsidian reads the note when rendering a Base; reload the Base if an external edit has not been detected. The website reads it on the next build. Do not repeat the definitions in [[Glossary]].
+
+
+## Threat calibration benchmarks
+
+Use these examples when assigning Threat to a creature or formation. The scale measures the response required in the subject's era.
+
+The familiar fantasy creatures are approximate comparisons, not VISCERIUM canon or official game ratings. Their abilities vary between settings and systems.
+
+| Threat | Response benchmark | Familiar comparison |
+| --- | --- | --- |
+| 0 · Noncombatant | No meaningful inherent combat threat. Exposure or other indirect hazards may remain. | Ordinary civilian, domestic sheep |
+| I · Minor | Ordinary combat-scale danger. A competent person with suitable equipment may prevail. | Goblin, wolf, ordinary soldier |
+| II · Dangerous | A prepared or trained combatant can prevail at substantial risk. | Ghoul, dire wolf, experienced knight |
+| III · Severe | Beyond normal human parity. Coordinated or exceptional opposition may be necessary. | Ogre, formidable werewolf |
+| IV · Severe | Serious danger even to prepared opposition. A coordinated or exceptional response is generally required. | Troll, vampire spawn, dangerous minotaur |
+| V–VI · Apex | Specialist or substantial organised response. | Hydra, powerful vampire, lesser dragon |
+| VII–VIII · Extreme | Dedicated hunting force, heavy assets or exceptional individuals. Higher ratings can require a deliberate operation. | Adult dragon, greater demon |
+| IX · Catastrophic | Threat to formations, settlements or regional security. | Ancient dragon threatening a region |
+| X · Existential | Survival, containment or evacuation takes priority over conventional combat. | Entity threatening civilisation or the world |
+
+### Individual and group ratings
+
+Rate the subject represented by the profile. A profile with `profile_scope: entity` rates one entity. A profile with `profile_scope: unit` rates the formation as a whole.
+
+The Upyr provides a CITADEL calibration example.
+
+| Subject | Illustrative response | Threat |
+| --- | --- | --- |
+| Whelp | Competent farmer with a pitchfork and makeshift shield, at risk | I |
+| Adult Upyr | Prepared knight or experienced hunter, at risk | II |
+| Redbelly | Same individual response, with an additional contamination hazard | II |
+| 2–4 adults | Serious danger to a lone knight. Coordinated hunters are preferable. | III |
+| 5 or more adults | Organised armed response may be necessary. Unprepared villagers may be overwhelmed. | IV |
+| Established colony | Specialist or larger organised response, depending on its composition and extent | V or higher |
+
+The group examples are encounter guidance. They do not change the ratings of individual members.
+
+Assess numbers, equipment, terrain, surprise, coordination, intrinsic abilities and contamination when evaluating an encounter. Do not add or multiply individual Threat ratings to calculate a group rating. A low-rated creature can still kill an unprepared character.
+
+### TTRPG conversion
+
+Use goblins, wolves and ghouls as low-tier fantasy benchmarks. Powerful vampires and dragons provide higher-tier comparisons. Preserve the subject's actual fictional capabilities and limitations.
+
+Use the target game's rules to assign its statistics and build encounters. D&D Challenge Rating, Pathfinder creature level, Hit Dice, Shadowdark monster level, MÖRK BORG HP, and Dragonbane or Forbidden Lands monster rules measure different things. There is no direct numerical conversion from Threat.
+
+Keep system-specific statistics in conversion products. Use Threat and qualitative encounter guidance in the shared profile and Storyteller View. Test the conversion against the expected party and its resources before adopting a numerical stat block.
